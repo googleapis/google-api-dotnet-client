@@ -93,51 +93,6 @@ namespace IntegrationTests
             }
         }
 
-        // TODO: Sort out an ETagAction test that works.
-        [Fact(Skip = "GCS etag If-Match/If-None-Match support is currently broken.")]
-        public void ETags()
-        {
-            StorageService client = new StorageService(new BaseClientService.Initializer
-            {
-                HttpClientInitializer = Helper.GetApplicationDefaultCredential().CreateScoped(StorageService.Scope.DevstorageFullControl),
-                ApplicationName = "IntegrationTest",
-            });
-            var bucket = CreateTestBucket(client);
-            try
-            {
-                // Set a label with If-None-Match header. This should not change any labels
-                bucket.Labels = new Dictionary<string, string> { ["label"] = "1" };
-                var req1 = client.Buckets.Patch(bucket, bucket.Name)
-                    .Configure(req => req.ETagAction = Google.Apis.ETagAction.IfNoneMatch);
-
-                var ex1 = Assert.Throws<GoogleApiException>(() => req1.Execute());
-
-                Assert.Contains("[Precondition Failed", ex1.Message);
-                // Check that labels have not been added, and etag is the same
-                var bucket1 = client.Buckets.Get(bucket.Name).Execute();
-                Assert.Empty(bucket1.Labels.EmptyIfNull());
-                Assert.Equal(bucket.ETag, bucket1.ETag);
-                // Set a label with If-Match header. This should change labels
-                var bucket2 = client.Buckets.Patch(bucket, bucket.Name)
-                    .Configure(req => req.ETagAction = Google.Apis.ETagAction.IfMatch)
-                    .Execute();
-
-                // Check that labels have been added, and etag is different
-                Assert.NotEmpty(bucket2.Labels.EmptyIfNull());
-                Assert.NotEqual(bucket.ETag, bucket2.ETag);
-                // Set a label with If-Match header, with an out of date etag. This should not change any labels
-                var req3 = client.Buckets.Patch(bucket, bucket.Name)
-                    .Configure(req => req.ETagAction = Google.Apis.ETagAction.IfMatch);
-                
-                var ex3 = Assert.Throws<GoogleApiException>(() => req3.Execute());
-                Assert.Contains("[Precondition Failed", ex3.Message);
-            }
-            finally
-            {
-                DeleteTestBuckets(client);
-            }
-        }
-
         [Fact]
         public void UriEscaping()
         {
