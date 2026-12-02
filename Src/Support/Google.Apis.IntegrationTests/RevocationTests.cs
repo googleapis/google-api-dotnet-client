@@ -27,16 +27,14 @@ namespace IntegrationTests
 {
     public class RevocationTests
     {
-        [SkippableFact]
+        [Fact]
         public async Task RevokeFakeToken_BadRequest()
         {
-            // Requires Client Secrets file.
-            Helper.SkipOnRestrictedEnvironment();
             // Tests that the correct 400 response is received from the server, given an invalid token.
             // Validates the revoke URL and verb are correct.
             using (var f = new GoogleAuthorizationCodeFlow(new GoogleAuthorizationCodeFlow.Initializer
             {
-                ClientSecretsStream = Helper.GetClientSecretStream()
+                ClientSecrets = new ClientSecrets()
             }))
             {
                 var ex = await Assert.ThrowsAsync<TokenResponseException>(
