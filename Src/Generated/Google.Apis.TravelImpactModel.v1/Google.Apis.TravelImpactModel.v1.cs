@@ -375,6 +375,97 @@ namespace Google.Apis.TravelImpactModel.v1
         }
 
         /// <summary>
+        /// Retrieves detailed GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response
+        /// will contain all entries that match the input Scope3FlightSegment flight segments, in the same order
+        /// provided. For each flight segment, the estimates will be computed using the following cascading logic (using
+        /// the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber,
+        /// departureDate, and cabinClass. 2. Typical flight emissions given origin, destination, year in departureDate,
+        /// and cabinClass. 3. Distance-based emissions calculated using distanceKm, year in departureDate, and
+        /// cabinClass. Detailed Flight Emissions are transparent per-passenger greenhouse gas emission estimates
+        /// supplemented by comprehensive metadata detailing the calculation methodology, emissions breakdown, contrail
+        /// impact, and data provenance. They are available only for Tier 1 emissions (TIM-based). Details on how
+        /// emission estimates are computed are in [GitHub](https://github.com/google/travel-impact-model). If there is
+        /// a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to
+        /// Tier 2 or 3 emissions. If the requested future flight is not in this calendar year, we will return an empty
+        /// response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no
+        /// estimates available for a certain flight with any of the three methods, the response will return a
+        /// Scope3FlightWithDetailedEmissions object with empty emission fields. The request will still be considered
+        /// successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no
+        /// specific flight exists, or typical flight emissions are not available for the requested pair). The request
+        /// will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The request contains
+        /// more than 100 flight legs. * The input flight leg is missing one or more identifiers. For example, missing
+        /// origin/destination without a valid distance for TIM-based or typical flight emissions, or missing distance
+        /// for distance-based emissions. * The flight date is before 2019 (Scope 3 data is only available for 2019 and
+        /// after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with
+        /// fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback
+        /// methods. Consequently, one should check the source of the returned emissions (source) to confirm the results
+        /// are as expected.
+        /// </summary>
+        /// <param name="body">The body of the request.</param>
+        public virtual ComputeScope3DetailedFlightEmissionsRequest ComputeScope3DetailedFlightEmissions(Google.Apis.TravelImpactModel.v1.Data.ComputeScope3DetailedFlightEmissionsRequest body)
+        {
+            return new ComputeScope3DetailedFlightEmissionsRequest(this.service, body);
+        }
+
+        /// <summary>
+        /// Retrieves detailed GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response
+        /// will contain all entries that match the input Scope3FlightSegment flight segments, in the same order
+        /// provided. For each flight segment, the estimates will be computed using the following cascading logic (using
+        /// the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber,
+        /// departureDate, and cabinClass. 2. Typical flight emissions given origin, destination, year in departureDate,
+        /// and cabinClass. 3. Distance-based emissions calculated using distanceKm, year in departureDate, and
+        /// cabinClass. Detailed Flight Emissions are transparent per-passenger greenhouse gas emission estimates
+        /// supplemented by comprehensive metadata detailing the calculation methodology, emissions breakdown, contrail
+        /// impact, and data provenance. They are available only for Tier 1 emissions (TIM-based). Details on how
+        /// emission estimates are computed are in [GitHub](https://github.com/google/travel-impact-model). If there is
+        /// a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to
+        /// Tier 2 or 3 emissions. If the requested future flight is not in this calendar year, we will return an empty
+        /// response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no
+        /// estimates available for a certain flight with any of the three methods, the response will return a
+        /// Scope3FlightWithDetailedEmissions object with empty emission fields. The request will still be considered
+        /// successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no
+        /// specific flight exists, or typical flight emissions are not available for the requested pair). The request
+        /// will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The request contains
+        /// more than 100 flight legs. * The input flight leg is missing one or more identifiers. For example, missing
+        /// origin/destination without a valid distance for TIM-based or typical flight emissions, or missing distance
+        /// for distance-based emissions. * The flight date is before 2019 (Scope 3 data is only available for 2019 and
+        /// after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with
+        /// fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback
+        /// methods. Consequently, one should check the source of the returned emissions (source) to confirm the results
+        /// are as expected.
+        /// </summary>
+        public class ComputeScope3DetailedFlightEmissionsRequest : TravelImpactModelBaseServiceRequest<Google.Apis.TravelImpactModel.v1.Data.ComputeScope3DetailedFlightEmissionsResponse>
+        {
+            /// <summary>Constructs a new ComputeScope3DetailedFlightEmissions request.</summary>
+            public ComputeScope3DetailedFlightEmissionsRequest(Google.Apis.Services.IClientService service, Google.Apis.TravelImpactModel.v1.Data.ComputeScope3DetailedFlightEmissionsRequest body) : base(service)
+            {
+                Body = body;
+                InitParameters();
+            }
+
+            /// <summary>Gets or sets the body of this request.</summary>
+            Google.Apis.TravelImpactModel.v1.Data.ComputeScope3DetailedFlightEmissionsRequest Body { get; set; }
+
+            /// <summary>Returns the body of the request.</summary>
+            protected override object GetBody() => Body;
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "computeScope3DetailedFlightEmissions";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "POST";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "v1/flights:computeScope3DetailedFlightEmissions";
+
+            /// <summary>Initializes ComputeScope3DetailedFlightEmissions parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+            }
+        }
+
+        /// <summary>
         /// Retrieves GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will
         /// contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided.
         /// The estimates will be computed using the following cascading logic (using the first one that is available):
@@ -570,6 +661,40 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         /// <summary>List of flight legs with emission estimates.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("flightEmissions")]
         public virtual System.Collections.Generic.IList<FlightWithEmissions> FlightEmissions { get; set; }
+
+        /// <summary>
+        /// The model version under which emission estimates for all flights in this response were computed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("modelVersion")]
+        public virtual ModelVersion ModelVersion { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Input definition for the ComputeScope3DetailedFlightEmissions request.</summary>
+    public class ComputeScope3DetailedFlightEmissionsRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Flights to return detailed emission estimates for.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("flights")]
+        public virtual System.Collections.Generic.IList<Scope3FlightSegment> Flights { get; set; }
+
+        /// <summary>
+        /// Optional. The model version under which emission estimates for all flights in this request were computed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("modelVersion")]
+        public virtual ModelVersion ModelVersion { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Output definition for the ComputeScope3DetailedFlightEmissions response.</summary>
+    public class ComputeScope3DetailedFlightEmissionsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>List of flight segments with detailed emission estimates.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("flightsDetailedEmissions")]
+        public virtual System.Collections.Generic.IList<Scope3FlightWithDetailedEmissions> FlightsDetailedEmissions { get; set; }
 
         /// <summary>
         /// The model version under which emission estimates for all flights in this response were computed.
@@ -1071,6 +1196,27 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Additional metadata about the Scope 3 flight emissions calculation.</summary>
+    public class Scope3EmissionsMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Details about the provenance of data used to calculate the emissions data, including the contributing
+        /// factors with their data sources.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("emissionsProvenance")]
+        public virtual EmissionsProvenance EmissionsProvenance { get; set; }
+
+        /// <summary>
+        /// Output only. Link to the `travelimpactmodel.org` Emissions Calculator website. Example:
+        /// https://travelimpactmodel.org/lookup/scope3-flight?itinerary=ZRH-BOS-LX-52-20241225-1.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("timWebsiteEmissionsCalculatorUrl")]
+        public virtual string TimWebsiteEmissionsCalculatorUrl { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Scope 3 flight with emission estimates.</summary>
     public class Scope3FlightEmissions : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -1169,6 +1315,24 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("origin")]
         public virtual string Origin { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Scope 3 flight segment with detailed emission estimates.</summary>
+    public class Scope3FlightWithDetailedEmissions : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Additional metadata about the flight emissions calculation, including data provenance and external
+        /// references.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("emissionsMetadata")]
+        public virtual Scope3EmissionsMetadata EmissionsMetadata { get; set; }
+
+        /// <summary>All the flight emissions data.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("flightEmissions")]
+        public virtual Scope3FlightEmissions FlightEmissions { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
