@@ -15,11 +15,14 @@ limitations under the License.
 */
 
 using Google.Apis.Auth.OAuth2;
+using Google.Apis.Json;
 using Google.Apis.Tests.Mocks;
 using Google.Apis.Util;
 using Newtonsoft.Json;
 using System;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 using static Google.Apis.Auth.TokenEncodingHelpers;
@@ -174,6 +177,62 @@ namespace Google.Apis.Auth.Tests
             var options = BuildOptions(trustedAudiences: new string[] { "233772281425-ab2mcbiqmv8kh0mdnqsrkrod97qk37h0.apps.googleusercontent.com" });
             var payload = await JsonWebSignature.VerifySignedTokenAsync(FakeCertificateCache.JwtGoogleSigned, options);
             Assert.NotNull(payload);
+        }
+
+        // The audience check runs before the signature check completes, so these tokens need no valid signature.
+        private static string BuildUnsignedToken(string audienceClaim) =>
+            UrlSafeBase64Encode("{\"alg\":\"RS256\",\"typ\":\"JWT\"}") + "." +
+            UrlSafeBase64Encode("{" + audienceClaim + "\"iss\":\"issuer\",\"iat\":1600000000,\"exp\":1600003600}") + "." +
+            UrlSafeBase64Encode("not a signature");
+
+        [Theory]
+        [InlineData("\"aud\":[\"audience1\",\"other\"],", "JWT contains untrusted 'aud' claim.")]
+        [InlineData("\"aud\":[\"other\"],", "JWT contains untrusted 'aud' claim.")]
+        [InlineData("\"aud\":[\"audience1\",5],", "JWT contains untrusted 'aud' claim.")]
+        [InlineData("\"aud\":[],", "JWT must contain an 'aud' claim.")]
+        [InlineData("", "JWT must contain an 'aud' claim.")]
+        public async Task InvalidAudience_ArrayOrMissing(string audienceClaim, string expectedMessage)
+        {
+            var options = BuildOptions(trustedAudiences: new string[] { "audience1", "audience2" });
+            var ex = await Assert.ThrowsAsync<InvalidJwtException>(() =>
+                JsonWebSignature.VerifySignedTokenAsync(BuildUnsignedToken(audienceClaim), options));
+            Assert.Equal(expectedMessage, ex.Message);
+        }
+
+        [Fact]
+        public async Task ValidAudience_Array()
+        {
+            using var rsa = RSA.Create();
+            var publicKey = rsa.ExportParameters(false);
+            var certificatesJson = "{\"keys\":[{\"kty\":\"RSA\",\"n\":\"" + UrlSafeBase64Encode(publicKey.Modulus) +
+                "\",\"e\":\"" + UrlSafeBase64Encode(publicKey.Exponent) + "\"}]}";
+            var unsignedToken = UrlSafeBase64Encode("{\"alg\":\"RS256\",\"typ\":\"JWT\"}") + "." +
+                UrlSafeBase64Encode("{\"aud\":[\"audience1\",\"audience2\"],\"iss\":\"issuer\",\"iat\":1600000000,\"exp\":1600003600}");
+            var signature = rsa.SignData(Encoding.ASCII.GetBytes(unsignedToken), HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+            var token = unsignedToken + "." + UrlSafeBase64Encode(signature);
+            var options = new SignedTokenVerificationOptions
+            {
+                Clock = new MockClock(new DateTime(2020, 9, 13, 12, 30, 0, DateTimeKind.Utc)),
+                HttpClientFactory = new CountingHttpClientFactory(certificatesJson),
+                CertificatesUrl = "https://certs.test/valid_audience_array",
+                ForceCertificateRefresh = true,
+                TrustedAudiences = { "audience1", "audience2", "audience3" }
+            };
+
+            var payload = await JsonWebSignature.VerifySignedTokenAsync(token, options);
+
+            Assert.Equal(new string[] { "audience1", "audience2" }, payload.AudienceAsList);
+        }
+
+        [Theory]
+        [InlineData("\"aud\":[\"audience1\"],", new string[] { "audience1" })]
+        [InlineData("\"aud\":[\"audience1\",\"audience2\"],", new string[] { "audience1", "audience2" })]
+        [InlineData("\"aud\":[\"audience1\",5],", new string[] { "audience1", "5" })]
+        public void AudienceAsList_FromJson(string audienceClaim, string[] expectedAudiences)
+        {
+            var payload = NewtonsoftJsonSerializer.Instance.Deserialize<JsonWebSignature.Payload>(
+                "{" + audienceClaim + "\"iss\":\"issuer\"}");
+            Assert.Equal(expectedAudiences, payload.AudienceAsList);
         }
 
         [Fact]
