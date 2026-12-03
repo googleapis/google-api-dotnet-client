@@ -1,4 +1,4 @@
-/*
+﻿/*
 Copyright 2020 Google Inc
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -66,10 +66,19 @@ namespace Google.Apis.Auth
                 var validList = string.Join(", ", options.TrustedIssuers.Select(x => $"'{x}'"));
                 throw new InvalidJwtException($"JWT issuer incorrect. Must be one of: {validList}");
             }
-            // All audiences on the signed token should be trusted audiences.
-            if (options.TrustedAudiences.Count > 0 && signedToken.Payload.AudienceAsList.Except(options.TrustedAudiences).Any())
+            // The signed token should have at least one audience, and all audiences on the signed token
+            // should be trusted audiences.
+            if (options.TrustedAudiences.Count > 0)
             {
-                throw new InvalidJwtException("JWT contains untrusted 'aud' claim.");
+                var audiences = signedToken.Payload.AudienceAsList;
+                if (!audiences.Any())
+                {
+                    throw new InvalidJwtException("JWT must contain an 'aud' claim.");
+                }
+                if (audiences.Except(options.TrustedAudiences).Any())
+                {
+                    throw new InvalidJwtException("JWT contains untrusted 'aud' claim.");
+                }
             }
             // Issued at and expiration are present. Save them for time related validity checks.
             DateTimeOffset issuedAt = signedToken.Payload.IssuedAt ?? throw new InvalidJwtException("JWT must contain 'iat' and 'exp' claims");
