@@ -137,6 +137,14 @@ namespace Google.Apis.Auth
                     {
                         list.Add(asString);
                     }
+                    else if (Audience is System.Collections.IEnumerable asEnumerable)
+                    {
+                        // JArray
+                        foreach (var item in asEnumerable)
+                        {
+                            list.Add(item?.ToString());
+                        }
+                    }
 
                     return list;
                 }
