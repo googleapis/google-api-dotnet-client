@@ -57,6 +57,23 @@
         "Moq"
       ],
       "allowedVersions": "<4.18.0"
+    },
+    {
+      "description": "Disable major updates for .NET monorepo packages and SDKs",
+      "extends": [
+        "monorepo:dotnet"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "docfx 2.82.0+ dropped .NET 8/9 and requires .NET 10+",
+      "matchPackageNames": [
+        "docfx"
+      ],
+      "allowedVersions": "<2.82.0"
     }
   ],
   "schedule": ["before 8am every weekday"],
