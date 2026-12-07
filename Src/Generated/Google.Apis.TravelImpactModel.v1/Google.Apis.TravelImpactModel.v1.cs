@@ -379,27 +379,31 @@ namespace Google.Apis.TravelImpactModel.v1
         /// will contain all entries that match the input Scope3FlightSegment flight segments, in the same order
         /// provided. For each flight segment, the estimates will be computed using the following cascading logic (using
         /// the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber,
-        /// departureDate, and cabinClass. 2. Typical flight emissions given origin, destination, year in departureDate,
-        /// and cabinClass. 3. Distance-based emissions calculated using distanceKm, year in departureDate, and
-        /// cabinClass. Detailed Flight Emissions are transparent per-passenger greenhouse gas emission estimates
-        /// supplemented by comprehensive metadata detailing the calculation methodology, emissions breakdown, contrail
-        /// impact, and data provenance. They are available only for Tier 1 emissions (TIM-based). Details on how
-        /// emission estimates are computed are in [GitHub](https://github.com/google/travel-impact-model). If there is
-        /// a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to
-        /// Tier 2 or 3 emissions. If the requested future flight is not in this calendar year, we will return an empty
-        /// response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no
-        /// estimates available for a certain flight with any of the three methods, the response will return a
+        /// departureDate, and cabinClass (Tier 1). 2. Typical flight emissions given origin, destination, year in
+        /// departureDate, and cabinClass (Tier 2). 3. Distance-based emissions calculated using distanceKm, year in
+        /// departureDate, and cabinClass (Tier 3). Note that distanceKm must be explicitly provided to allow fallback
+        /// to Tier 3 (it is not computed from origin and destination). Detailed Flight Emissions are transparent
+        /// per-passenger greenhouse gas emission estimates supplemented by comprehensive metadata detailing the
+        /// calculation methodology, emissions breakdown, and data provenance. They are available only for Tier 1
+        /// emissions (TIM-based). Details on how emission estimates are computed are available on
+        /// [GitHub](https://github.com/google/travel-impact-model). If there is a future flight requested in this
+        /// calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the
+        /// requested future flight is not in this calendar year, we will return an empty response. We recommend that
+        /// for future flights, computeDetailedFlightEmissions API is used instead. If there are no estimates available
+        /// for a certain flight with any of the three methods, the response will return a
         /// Scope3FlightWithDetailedEmissions object with empty emission fields. The request will still be considered
         /// successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no
-        /// specific flight exists, or typical flight emissions are not available for the requested pair). The request
-        /// will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The request contains
-        /// more than 100 flight legs. * The input flight leg is missing one or more identifiers. For example, missing
-        /// origin/destination without a valid distance for TIM-based or typical flight emissions, or missing distance
-        /// for distance-based emissions. * The flight date is before 2019 (Scope 3 data is only available for 2019 and
-        /// after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with
-        /// fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback
-        /// methods. Consequently, one should check the source of the returned emissions (source) to confirm the results
-        /// are as expected.
+        /// specific flight exists, or typical flight emissions are not available for the requested origin/destination
+        /// pair). The request will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The
+        /// request contains more than 100 flight segments. * The input flight segment is missing one or more
+        /// identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or
+        /// TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if
+        /// you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to
+        /// specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). *
+        /// The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback
+        /// logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods.
+        /// Consequently, one should check the source of the returned emissions (source) to confirm the results are as
+        /// expected.
         /// </summary>
         /// <param name="body">The body of the request.</param>
         public virtual ComputeScope3DetailedFlightEmissionsRequest ComputeScope3DetailedFlightEmissions(Google.Apis.TravelImpactModel.v1.Data.ComputeScope3DetailedFlightEmissionsRequest body)
@@ -412,27 +416,31 @@ namespace Google.Apis.TravelImpactModel.v1
         /// will contain all entries that match the input Scope3FlightSegment flight segments, in the same order
         /// provided. For each flight segment, the estimates will be computed using the following cascading logic (using
         /// the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber,
-        /// departureDate, and cabinClass. 2. Typical flight emissions given origin, destination, year in departureDate,
-        /// and cabinClass. 3. Distance-based emissions calculated using distanceKm, year in departureDate, and
-        /// cabinClass. Detailed Flight Emissions are transparent per-passenger greenhouse gas emission estimates
-        /// supplemented by comprehensive metadata detailing the calculation methodology, emissions breakdown, contrail
-        /// impact, and data provenance. They are available only for Tier 1 emissions (TIM-based). Details on how
-        /// emission estimates are computed are in [GitHub](https://github.com/google/travel-impact-model). If there is
-        /// a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to
-        /// Tier 2 or 3 emissions. If the requested future flight is not in this calendar year, we will return an empty
-        /// response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no
-        /// estimates available for a certain flight with any of the three methods, the response will return a
+        /// departureDate, and cabinClass (Tier 1). 2. Typical flight emissions given origin, destination, year in
+        /// departureDate, and cabinClass (Tier 2). 3. Distance-based emissions calculated using distanceKm, year in
+        /// departureDate, and cabinClass (Tier 3). Note that distanceKm must be explicitly provided to allow fallback
+        /// to Tier 3 (it is not computed from origin and destination). Detailed Flight Emissions are transparent
+        /// per-passenger greenhouse gas emission estimates supplemented by comprehensive metadata detailing the
+        /// calculation methodology, emissions breakdown, and data provenance. They are available only for Tier 1
+        /// emissions (TIM-based). Details on how emission estimates are computed are available on
+        /// [GitHub](https://github.com/google/travel-impact-model). If there is a future flight requested in this
+        /// calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the
+        /// requested future flight is not in this calendar year, we will return an empty response. We recommend that
+        /// for future flights, computeDetailedFlightEmissions API is used instead. If there are no estimates available
+        /// for a certain flight with any of the three methods, the response will return a
         /// Scope3FlightWithDetailedEmissions object with empty emission fields. The request will still be considered
         /// successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no
-        /// specific flight exists, or typical flight emissions are not available for the requested pair). The request
-        /// will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The request contains
-        /// more than 100 flight legs. * The input flight leg is missing one or more identifiers. For example, missing
-        /// origin/destination without a valid distance for TIM-based or typical flight emissions, or missing distance
-        /// for distance-based emissions. * The flight date is before 2019 (Scope 3 data is only available for 2019 and
-        /// after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with
-        /// fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback
-        /// methods. Consequently, one should check the source of the returned emissions (source) to confirm the results
-        /// are as expected.
+        /// specific flight exists, or typical flight emissions are not available for the requested origin/destination
+        /// pair). The request will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The
+        /// request contains more than 100 flight segments. * The input flight segment is missing one or more
+        /// identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or
+        /// TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if
+        /// you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to
+        /// specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). *
+        /// The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback
+        /// logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods.
+        /// Consequently, one should check the source of the returned emissions (source) to confirm the results are as
+        /// expected.
         /// </summary>
         public class ComputeScope3DetailedFlightEmissionsRequest : TravelImpactModelBaseServiceRequest<Google.Apis.TravelImpactModel.v1.Data.ComputeScope3DetailedFlightEmissionsResponse>
         {
@@ -469,29 +477,30 @@ namespace Google.Apis.TravelImpactModel.v1
         /// Retrieves GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will
         /// contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided.
         /// The estimates will be computed using the following cascading logic (using the first one that is available):
-        /// 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass. 2.
-        /// Typical flight emissions given origin, destination, year in departureDate, and cabinClass. 3. Distance-based
-        /// emissions calculated using distanceKm, year in departureDate, and cabinClass. If there is a future flight
-        /// requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3
-        /// emissions. If the requested future flight is in not in this calendar year, we will return an empty response.
-        /// We recommend that for future flights, computeFlightEmissions API is used instead. If there are no estimates
-        /// available for a certain flight with any of the three methods, the response will return a
-        /// Scope3FlightEmissions object with empty emission fields. The request will still be considered successful.
-        /// Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific
-        /// flight exists, or typical flight emissions are not available for the requested pair). The request will fail
-        /// with an `INVALID_ARGUMENT` error if: * The request contains more than 1,000 flight legs. * The input flight
-        /// leg is missing one or more identifiers. For example, missing origin/destination without a valid distance for
-        /// TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS
-        /// type matching (if you want to fallback to distance-based emissions or want a distance-based emissions
-        /// estimate, you need to specify a distance). * The flight date is before 2019 (Scope 3 data is only available
-        /// for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is
-        /// processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates
-        /// using fallback methods. For example, if a request has the wrong flight number but specifies the origin and
-        /// destination, the request will still succeed, but the returned emissions will be based solely on the typical
-        /// flight emissions. Similarly, if a request is missing the origin for a typical flight emissions request, but
-        /// specifies a valid distance, the request could succeed based solely on the distance-based emissions.
-        /// Consequently, one should check the source of the returned emissions (source) to confirm the results are as
-        /// expected.
+        /// 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass (Tier
+        /// 1). 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass (Tier 2).
+        /// 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass (Tier 3).
+        /// Note that distanceKm must be explicitly provided to allow fallback to Tier 3 (it is not computed from origin
+        /// and destination). If there is a future flight requested in this calendar year, we do not support Tier 1
+        /// emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is in not in this
+        /// calendar year, we will return an empty response. We recommend that for future flights,
+        /// computeFlightEmissions API is used instead. If there are no estimates available for a certain flight with
+        /// any of the three methods, the response will return a Scope3FlightEmissions object with empty emission
+        /// fields. The request will still be considered successful. Generally, missing emissions estimates occur when
+        /// the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not
+        /// available for the requested origin/destination pair). The request will fail with an `INVALID_ARGUMENT` error
+        /// if: * The request contains more than 1,000 flight segments. * The input flight segment is missing one or
+        /// more identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or
+        /// TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if
+        /// you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to
+        /// specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). *
+        /// The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback
+        /// logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods.
+        /// For example, if a request has the wrong flight number but specifies the origin and destination, the request
+        /// will still succeed, but the returned emissions will be based solely on the typical flight emissions.
+        /// Similarly, if a request is missing the origin for a typical flight emissions request, but specifies a valid
+        /// distance, the request could succeed based solely on the distance-based emissions. Consequently, one should
+        /// check the source of the returned emissions (source) to confirm the results are as expected.
         /// </summary>
         /// <param name="body">The body of the request.</param>
         public virtual ComputeScope3FlightEmissionsRequest ComputeScope3FlightEmissions(Google.Apis.TravelImpactModel.v1.Data.ComputeScope3FlightEmissionsRequest body)
@@ -503,29 +512,30 @@ namespace Google.Apis.TravelImpactModel.v1
         /// Retrieves GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will
         /// contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided.
         /// The estimates will be computed using the following cascading logic (using the first one that is available):
-        /// 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass. 2.
-        /// Typical flight emissions given origin, destination, year in departureDate, and cabinClass. 3. Distance-based
-        /// emissions calculated using distanceKm, year in departureDate, and cabinClass. If there is a future flight
-        /// requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3
-        /// emissions. If the requested future flight is in not in this calendar year, we will return an empty response.
-        /// We recommend that for future flights, computeFlightEmissions API is used instead. If there are no estimates
-        /// available for a certain flight with any of the three methods, the response will return a
-        /// Scope3FlightEmissions object with empty emission fields. The request will still be considered successful.
-        /// Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific
-        /// flight exists, or typical flight emissions are not available for the requested pair). The request will fail
-        /// with an `INVALID_ARGUMENT` error if: * The request contains more than 1,000 flight legs. * The input flight
-        /// leg is missing one or more identifiers. For example, missing origin/destination without a valid distance for
-        /// TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS
-        /// type matching (if you want to fallback to distance-based emissions or want a distance-based emissions
-        /// estimate, you need to specify a distance). * The flight date is before 2019 (Scope 3 data is only available
-        /// for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is
-        /// processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates
-        /// using fallback methods. For example, if a request has the wrong flight number but specifies the origin and
-        /// destination, the request will still succeed, but the returned emissions will be based solely on the typical
-        /// flight emissions. Similarly, if a request is missing the origin for a typical flight emissions request, but
-        /// specifies a valid distance, the request could succeed based solely on the distance-based emissions.
-        /// Consequently, one should check the source of the returned emissions (source) to confirm the results are as
-        /// expected.
+        /// 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass (Tier
+        /// 1). 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass (Tier 2).
+        /// 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass (Tier 3).
+        /// Note that distanceKm must be explicitly provided to allow fallback to Tier 3 (it is not computed from origin
+        /// and destination). If there is a future flight requested in this calendar year, we do not support Tier 1
+        /// emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is in not in this
+        /// calendar year, we will return an empty response. We recommend that for future flights,
+        /// computeFlightEmissions API is used instead. If there are no estimates available for a certain flight with
+        /// any of the three methods, the response will return a Scope3FlightEmissions object with empty emission
+        /// fields. The request will still be considered successful. Generally, missing emissions estimates occur when
+        /// the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not
+        /// available for the requested origin/destination pair). The request will fail with an `INVALID_ARGUMENT` error
+        /// if: * The request contains more than 1,000 flight segments. * The input flight segment is missing one or
+        /// more identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or
+        /// TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if
+        /// you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to
+        /// specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). *
+        /// The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback
+        /// logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods.
+        /// For example, if a request has the wrong flight number but specifies the origin and destination, the request
+        /// will still succeed, but the returned emissions will be based solely on the typical flight emissions.
+        /// Similarly, if a request is missing the origin for a typical flight emissions request, but specifies a valid
+        /// distance, the request could succeed based solely on the distance-based emissions. Consequently, one should
+        /// check the source of the returned emissions (source) to confirm the results are as expected.
         /// </summary>
         public class ComputeScope3FlightEmissionsRequest : TravelImpactModelBaseServiceRequest<Google.Apis.TravelImpactModel.v1.Data.ComputeScope3FlightEmissionsResponse>
         {
@@ -680,7 +690,11 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         public virtual System.Collections.Generic.IList<Scope3FlightSegment> Flights { get; set; }
 
         /// <summary>
-        /// Optional. The model version under which emission estimates for all flights in this request were computed.
+        /// Optional. The model version under which emission estimates for all flights in this request were computed. If
+        /// not specified, the latest supported Scope 3 model version is used. Only the major version is used to match
+        /// the Scope 3 model version (e.g. `{"major": 2}`); minor, patch, and dated fields are ignored. See [TIM
+        /// versioning](https://github.com/google/travel-impact-model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning)
+        /// for available Scope 3 model versions.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("modelVersion")]
         public virtual ModelVersion ModelVersion { get; set; }
@@ -714,7 +728,11 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         public virtual System.Collections.Generic.IList<Scope3FlightSegment> Flights { get; set; }
 
         /// <summary>
-        /// Optional. The model version under which emission estimates for all flights in this request were computed.
+        /// Optional. The model version under which emission estimates for all flights in this request were computed. If
+        /// not specified, the latest supported Scope 3 model version is used. Only the major version is used to match
+        /// the Scope 3 model version (e.g. `{"major": 2}`); minor, patch, and dated fields are ignored. See [TIM
+        /// versioning](https://github.com/google/travel-impact-model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning)
+        /// for available Scope 3 model versions.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("modelVersion")]
         public virtual ModelVersion ModelVersion { get; set; }
@@ -837,17 +855,37 @@ namespace Google.Apis.TravelImpactModel.v1.Data
     {
         /// <summary>
         /// Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could not be
-        /// computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions.
+        /// computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This
+        /// value includes SLCP emissions and the SAF adjustment when a SAF mandate applies to the flight.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ttwEmissionsGramsPerPax")]
         public virtual EmissionsGramsPerPax TtwEmissionsGramsPerPax { get; set; }
 
         /// <summary>
         /// Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could not be
-        /// computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions.
+        /// computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This
+        /// value includes the SAF adjustment when a SAF mandate applies to the flight.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("wttEmissionsGramsPerPax")]
         public virtual EmissionsGramsPerPax WttEmissionsGramsPerPax { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Represents the detailed breakdown of the well-to-tank and tank-to-wake emissions into their individual
+    /// components.
+    /// </summary>
+    public class EmissionsBreakdownDetails : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. Breakdown of the per-passenger tank-to-wake emission estimate numbers.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ttwEmissionsBreakdown")]
+        public virtual TtwEmissionsBreakdown TtwEmissionsBreakdown { get; set; }
+
+        /// <summary>Output only. Breakdown of the per-passenger well-to-tank emission estimate numbers.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("wttEmissionsBreakdown")]
+        public virtual WttEmissionsBreakdown WttEmissionsBreakdown { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -904,6 +942,13 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("emissionsProvenance")]
         public virtual EmissionsProvenance EmissionsProvenance { get; set; }
+
+        /// <summary>
+        /// Output only. Metadata about the SAF mandate applied to the flight. Only set when a SAF mandate applies to
+        /// the flight and the emissions data source is not EASA.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sustainableAviationFuelMetadata")]
+        public virtual SustainableAviationFuelMetadata SustainableAviationFuelMetadata { get; set; }
 
         /// <summary>
         /// Output only. Link to the `travelimpactmodel.org` Emissions Calculator website. Example:
@@ -969,6 +1014,17 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("estimatedFlightDistanceKm")]
         public virtual System.Nullable<int> EstimatedFlightDistanceKm { get; set; }
 
+        /// <summary>
+        /// Output only. The fuel burn correction factor data. If not set, the fuel burn correction factor value is not
+        /// available.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("fuelBurnCorrectionFactorData")]
+        public virtual System.Nullable<double> FuelBurnCorrectionFactorData { get; set; }
+
+        /// <summary>Output only. Strategy for fuel burn correction.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("fuelBurnCorrectionStrategy")]
+        public virtual string FuelBurnCorrectionStrategy { get; set; }
+
         /// <summary>Output only. Strategy for EEA fuel burn.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fuelBurnEeaStrategy")]
         public virtual string FuelBurnEeaStrategy { get; set; }
@@ -998,6 +1054,10 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("seatAreaRatioIataStrategy")]
         public virtual string SeatAreaRatioIataStrategy { get; set; }
 
+        /// <summary>Output only. Strategy for short-lived climate pollutants.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("shortLivedClimatePollutantStrategy")]
+        public virtual string ShortLivedClimatePollutantStrategy { get; set; }
+
         /// <summary>Output only. The source of the data.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("source")]
         public virtual string Source { get; set; }
@@ -1005,6 +1065,10 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         /// <summary>Output only. The version of the source data. For example, "2025/04".</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sourceVersion")]
         public virtual string SourceVersion { get; set; }
+
+        /// <summary>Output only. Strategy for SAF mandates.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sustainableAviationFuelStrategy")]
+        public virtual string SustainableAviationFuelStrategy { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -1057,8 +1121,17 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         public virtual EmissionsBreakdown EmissionsBreakdown { get; set; }
 
         /// <summary>
+        /// Output only. Detailed breakdown of the well-to-tank and tank-to-wake emissions into their individual
+        /// components. Not set when the emissions data source is EASA.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("emissionsBreakdownDetails")]
+        public virtual EmissionsBreakdownDetails EmissionsBreakdownDetails { get; set; }
+
+        /// <summary>
         /// Output only. Per-passenger emission estimate numbers. Will not be present if emissions could not be
         /// computed. For the list of reasons why emissions could not be computed, see ComputeDetailedFlightEmissions
+        /// This value represents the sum of well-to-tank and tank-to-wake emissions. Both include the SAF adjustment
+        /// when a SAF mandate applies to the flight, and tank-to-wake also includes SLCP emissions.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("emissionsGramsPerPax")]
         public virtual EmissionsGramsPerPax EmissionsGramsPerPax { get; set; }
@@ -1116,7 +1189,10 @@ namespace Google.Apis.TravelImpactModel.v1.Data
 
         /// <summary>
         /// Optional. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed.
-        /// For the list of reasons why emissions could not be computed, see ComputeFlightEmissions.
+        /// For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This value
+        /// represents the sum of well-to-tank and tank-to-wake emissions. It includes SLCP emissions and the SAF
+        /// adjustment when a SAF mandate applies to the flight. For a detailed breakdown, use the
+        /// computeDetailedFlightEmissions API.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("emissionsGramsPerPax")]
         public virtual EmissionsGramsPerPax EmissionsGramsPerPax { get; set; }
@@ -1288,9 +1364,10 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         public virtual string Destination { get; set; }
 
         /// <summary>
-        /// Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This is used to match a flight to
-        /// distance-based emissions when origin and destination are not provided or there are no matching typical
-        /// flights.
+        /// Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This is used to match a flight to
+        /// distance-based emissions when origin and destination are not provided or there are no matching TIM-based or
+        /// typical flight emissions. Note that distance is not computed from [origin and destination, so this field
+        /// must be explicitly provided if you want to request or fall back to distance-based emissions.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("distanceKm")]
         public virtual System.Nullable<long> DistanceKm { get; set; }
@@ -1338,6 +1415,32 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Details about the various emissions from short-lived climate pollutants (SLCPs).</summary>
+    public class SlcpEmissionsBreakdown : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Per-passenger H2O emissions converted to CO2e grams per passenger, using GWP100.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("h2oEmissionsCo2eGramsPerPax")]
+        public virtual EmissionsGramsPerPax H2oEmissionsCo2eGramsPerPax { get; set; }
+
+        /// <summary>Per-passenger NOx emissions converted to CO2e grams per passenger, using GWP100.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("noxEmissionsCo2eGramsPerPax")]
+        public virtual EmissionsGramsPerPax NoxEmissionsCo2eGramsPerPax { get; set; }
+
+        /// <summary>
+        /// Per-passenger non-volatile particulate matter (nvPM) emissions converted to CO2e grams per passenger, using
+        /// GWP100.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nvpmEmissionsCo2eGramsPerPax")]
+        public virtual EmissionsGramsPerPax NvpmEmissionsCo2eGramsPerPax { get; set; }
+
+        /// <summary>Per-passenger SOx emissions converted to CO2e grams per passenger, using GWP100.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("soxEmissionsCo2eGramsPerPax")]
+        public virtual EmissionsGramsPerPax SoxEmissionsCo2eGramsPerPax { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// Represents an error encountered while processing an individual flight or market in a request. When emission
     /// estimates cannot be computed for a requested item, the `errors` field contains one or more `Status` objects
@@ -1371,6 +1474,52 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Contains metadata about the SAF mandate applied to a flight.</summary>
+    public class SustainableAviationFuelMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The fraction of the fuel that is SAF, calculated from the previous year's data. The values are
+        /// in the interval [0, 1]. For example, 0.006 means 0.6%.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("blendRatio")]
+        public virtual System.Nullable<double> BlendRatio { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Describes the components of the per-passenger tank-to-wake emission estimate numbers. The sum of the values in
+    /// this message equals the total tank-to-wake emissions.
+    /// </summary>
+    public class TtwEmissionsBreakdown : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. Per-passenger tank-to-wake emission estimate numbers, assuming exclusively conventional fuel.
+        /// Only covers Kyoto gases.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("baselineEmissionsGramsPerPax")]
+        public virtual EmissionsGramsPerPax BaselineEmissionsGramsPerPax { get; set; }
+
+        /// <summary>
+        /// Output only. Change in per-passenger tank-to-wake emission estimate numbers due to the SAF mandate that
+        /// applies to the flight, relative to `baseline_emissions_grams_per_pax`. This value is typically negative.
+        /// Only set when a SAF mandate applies to the flight.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("safAdjustmentEmissionsGramsPerPax")]
+        public virtual EmissionsGramsPerPax SafAdjustmentEmissionsGramsPerPax { get; set; }
+
+        /// <summary>
+        /// Output only. Breakdown of per-passenger emission estimate numbers from short-lived climate pollutants
+        /// (SLCPs).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("slcpEmissionsBreakdown")]
+        public virtual SlcpEmissionsBreakdown SlcpEmissionsBreakdown { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Typical flight emission estimates for a certain market</summary>
     public class TypicalFlightEmissions : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -1379,6 +1528,9 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         /// emissions could not be computed. For the list of reasons why typical flight emissions could not be computed,
         /// see
         /// [GitHub](https://github.com/google/travel-impact-model/blob/main/projects/typical_flight_emissions.md#step-7-validate-dataset).
+        /// This value represents the sum of well-to-tank and tank-to-wake emissions. Both include the SAF adjustment
+        /// when a SAF mandate applies to the flight, and tank-to-wake also includes SLCP emissions. The breakdown is
+        /// not available for typical flight emissions.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("emissionsGramsPerPax")]
         public virtual EmissionsGramsPerPax EmissionsGramsPerPax { get; set; }
@@ -1395,6 +1547,31 @@ namespace Google.Apis.TravelImpactModel.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("market")]
         public virtual Market Market { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Describes the components of the per-passenger well-to-tank emission estimate numbers. The sum of the values in
+    /// this message equals the total well-to-tank emissions.
+    /// </summary>
+    public class WttEmissionsBreakdown : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. Per-passenger well-to-tank emission estimate numbers, assuming exclusively conventional fuel.
+        /// Only covers Kyoto gases.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("baselineEmissionsGramsPerPax")]
+        public virtual EmissionsGramsPerPax BaselineEmissionsGramsPerPax { get; set; }
+
+        /// <summary>
+        /// Output only. Change in per-passenger well-to-tank emission estimate numbers due to the SAF mandate that
+        /// applies to the flight, relative to `baseline_emissions_grams_per_pax`. This value may be positive. Only set
+        /// when a SAF mandate applies to the flight.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("safAdjustmentEmissionsGramsPerPax")]
+        public virtual EmissionsGramsPerPax SafAdjustmentEmissionsGramsPerPax { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
