@@ -514,20 +514,36 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of channel activity events that match the request criteria. For example, you can retrieve
+        /// events associated with a particular channel or with the authenticated user's channel. Requests that use the
+        /// `channelId` filter don't require OAuth 2.0 authorization. Requests that use `mine=true` or `home=true`
+        /// require authorization. For method-specific error responses, see [activities.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#activities_youtube.activities.list).
+        /// For code examples, see [activities.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=activities.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more activity resource properties that the
-        /// API response will include. If the parameter identifies a property that contains child properties, the child
-        /// properties will be included in the response. For example, in an activity resource, the snippet property
-        /// contains other properties that identify the type of activity, a display title for the activity, and so
-        /// forth. If you set *part=snippet*, the API response will also contain all of those nested properties.
+        /// Required. Specifies a comma-separated list of one or more `activity` resource properties that the API
+        /// response includes. If the parameter identifies a property that contains child properties, the child
+        /// properties are included in the response. For example, in an `activity` resource, the `snippet` property
+        /// contains properties that identify the activity type, display title, and description. Setting `part=snippet`
+        /// returns all of those nested properties. Valid values are `contentDetails`, `id`, and `snippet`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of channel activity events that match the request criteria. For example, you can retrieve
+        /// events associated with a particular channel or with the authenticated user's channel. Requests that use the
+        /// `channelId` filter don't require OAuth 2.0 authorization. Requests that use `mine=true` or `home=true`
+        /// require authorization. For method-specific error responses, see [activities.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#activities_youtube.activities.list).
+        /// For code examples, see [activities.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=activities.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.ActivityListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -538,35 +554,49 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more activity resource properties that
-            /// the API response will include. If the parameter identifies a property that contains child properties,
-            /// the child properties will be included in the response. For example, in an activity resource, the snippet
-            /// property contains other properties that identify the type of activity, a display title for the activity,
-            /// and so forth. If you set *part=snippet*, the API response will also contain all of those nested
-            /// properties.
+            /// Required. Specifies a comma-separated list of one or more `activity` resource properties that the API
+            /// response includes. If the parameter identifies a property that contains child properties, the child
+            /// properties are included in the response. For example, in an `activity` resource, the `snippet` property
+            /// contains properties that identify the activity type, display title, and description. Setting
+            /// `part=snippet` returns all of those nested properties. Valid values are `contentDetails`, `id`, and
+            /// `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
+            /// <summary>
+            /// Specifies a unique YouTube channel ID to retrieve that channel's activities. Specify exactly one filter
+            /// parameter (`channelId` or `mine`). Requests that specify `channelId` don't require OAuth 2.0
+            /// authorization.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; set; }
 
+            /// <summary>
+            /// Deprecated: Home activity feeds are no longer supported; use `channelId` or `mine` to retrieve a
+            /// channel's activities instead. Requires OAuth 2.0 authorization and returns an empty response when set to
+            /// `true`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("home", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Home { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`,
+            /// inclusive. The default value is `5`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
+            /// <summary>
+            /// Set this parameter's value to `true` to retrieve a feed of the authenticated user's activities. Requires
+            /// OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId` or `mine`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mine", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Mine { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
+            /// The `pageToken` parameter identifies a specific page in the result set that should be returned. In an
+            /// API response, the `nextPageToken` and `prevPageToken` properties identify other pages that could be
             /// retrieved.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
@@ -740,14 +770,28 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a resource.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a specified caption track. If successful, this method returns an HTTP `204 No Content` response with
+        /// an empty body. For method-specific error responses, see [captions.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.delete).
+        /// For code examples, see [captions.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.delete).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Identifies the caption track to delete, using the `id` property from a `caption` resource.
+        /// </param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a specified caption track. If successful, this method returns an HTTP `204 No Content` response with
+        /// an empty body. For method-specific error responses, see [captions.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.delete).
+        /// For code examples, see [captions.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -757,6 +801,9 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Identifies the caption track to delete, using the `id` property from a `caption` resource.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
@@ -765,13 +812,10 @@ namespace Google.Apis.YouTube.v3
             public virtual string OnBehalfOf { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates
+            /// that the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+            /// specified content owner, allowing partners that manage multiple channels to authenticate once and access
+            /// data for linked channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -816,14 +860,34 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Downloads a caption track.</summary>
-        /// <param name="id">The ID of the caption track to download, required for One Platform.</param>
+        /// <summary>
+        /// Downloads a caption track. On success, the HTTP response body contains the raw binary caption file
+        /// (`Content-Type: application/octet-stream`) rather than a JSON object. By default, the track is returned in
+        /// its original format (`sbv` for `ASR` tracks) unless `tfmt` is specified, and in its original language unless
+        /// `tlang` is specified. Calling this method requires permission to edit the video's captions. For
+        /// method-specific error responses, see [captions.download
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.download).
+        /// For code examples, see [captions.download code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.download).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Identifies the caption track to download, using the `id` property from a `caption` resource.
+        /// </param>
         public virtual DownloadRequest Download(string id)
         {
             return new DownloadRequest(this.service, id);
         }
 
-        /// <summary>Downloads a caption track.</summary>
+        /// <summary>
+        /// Downloads a caption track. On success, the HTTP response body contains the raw binary caption file
+        /// (`Content-Type: application/octet-stream`) rather than a JSON object. By default, the track is returned in
+        /// its original format (`sbv` for `ASR` tracks) unless `tfmt` is specified, and in its original language unless
+        /// `tlang` is specified. Calling this method requires permission to edit the video's captions. For
+        /// method-specific error responses, see [captions.download
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.download).
+        /// For code examples, see [captions.download code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.download).
+        /// </summary>
         public class DownloadRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Download request.</summary>
@@ -834,7 +898,9 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>The ID of the caption track to download, required for One Platform.</summary>
+            /// <summary>
+            /// Required. Identifies the caption track to download, using the `id` property from a `caption` resource.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Path)]
             public virtual string Id { get; private set; }
 
@@ -843,22 +909,26 @@ namespace Google.Apis.YouTube.v3
             public virtual string OnBehalfOf { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates
+            /// that the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+            /// specified content owner, allowing partners that manage multiple channels to authenticate once and access
+            /// data for linked channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
-            /// <summary>Convert the captions into this format. Supported options are sbv, srt, and vtt.</summary>
+            /// <summary>
+            /// Converts the caption track into a specific format. If omitted, the track is returned in its original
+            /// format (`sbv` for `ASR` tracks). Supported values (case-insensitive) are `sbv` (SubViewer), `scc`
+            /// (Scenarist Closed Caption), `srt` (SubRip), `ttml` (Timed Text Markup Language), and `vtt` (WebVTT).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("tfmt", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Tfmt { get; set; }
 
-            /// <summary>tlang is the language code; machine translate the captions into this language.</summary>
+            /// <summary>
+            /// Specifies a supported [BCP-47](https://www.rfc-editor.org/info/bcp47/) language tag to machine-translate
+            /// the caption track into that language.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("tlang", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Tlang { get; set; }
 
@@ -1003,18 +1073,42 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a caption track. This method requires a media upload. Send the request to the upload URI;
+        /// metadata-only requests to the metadata URI fail with `400 contentRequired`. Uploaded files must include
+        /// timing information and conform to these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB up
+        /// to the 100 MiB upload endpoint limit fail with `503 backendError`; files over 100 MiB fail with `413
+        /// uploadTooLarge`) * **Accepted media MIME types:** `text/xml`, `application/octet-stream`, `*/*` In the
+        /// `Caption` request body, specify values for `snippet.videoId`, `snippet.language`, and `snippet.name` (up to
+        /// 150 UTF-8 bytes). You can optionally set `snippet.isDraft`. Setting any other `snippet` property fails with
+        /// `400 invalidMetadata`. For method-specific error responses, see [captions.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.insert).
+        /// For code examples, see [captions.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter specifies the caption resource parts that the API response will include. Set the
-        /// parameter value to snippet.
+        /// Required. Specifies the `caption` resource parts that the API response includes. Set the value to `snippet`
+        /// (or `id,snippet`); `snippet` is required because the request body includes the `snippet` object.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.Caption body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a caption track. This method requires a media upload. Send the request to the upload URI;
+        /// metadata-only requests to the metadata URI fail with `400 contentRequired`. Uploaded files must include
+        /// timing information and conform to these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB up
+        /// to the 100 MiB upload endpoint limit fail with `503 backendError`; files over 100 MiB fail with `413
+        /// uploadTooLarge`) * **Accepted media MIME types:** `text/xml`, `application/octet-stream`, `*/*` In the
+        /// `Caption` request body, specify values for `snippet.videoId`, `snippet.language`, and `snippet.name` (up to
+        /// 150 UTF-8 bytes). You can optionally set `snippet.isDraft`. Setting any other `snippet` property fails with
+        /// `400 invalidMetadata`. For method-specific error responses, see [captions.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.insert).
+        /// For code examples, see [captions.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Caption>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -1026,8 +1120,9 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies the caption resource parts that the API response will include. Set the
-            /// parameter value to snippet.
+            /// Required. Specifies the `caption` resource parts that the API response includes. Set the value to
+            /// `snippet` (or `id,snippet`); `snippet` is required because the request body includes the `snippet`
+            /// object.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -1037,19 +1132,17 @@ namespace Google.Apis.YouTube.v3
             public virtual string OnBehalfOf { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates
+            /// that the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+            /// specified content owner, allowing partners that manage multiple channels to authenticate once and access
+            /// data for linked channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// Extra parameter to allow automatically syncing the uploaded caption/transcript with the audio.
+            /// Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files must include
+            /// timing information.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sync", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Sync { get; set; }
@@ -1108,7 +1201,19 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a caption track. This method requires a media upload. Send the request to the upload URI;
+        /// metadata-only requests to the metadata URI fail with `400 contentRequired`. Uploaded files must include
+        /// timing information and conform to these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB up
+        /// to the 100 MiB upload endpoint limit fail with `503 backendError`; files over 100 MiB fail with `413
+        /// uploadTooLarge`) * **Accepted media MIME types:** `text/xml`, `application/octet-stream`, `*/*` In the
+        /// `Caption` request body, specify values for `snippet.videoId`, `snippet.language`, and `snippet.name` (up to
+        /// 150 UTF-8 bytes). You can optionally set `snippet.isDraft`. Setting any other `snippet` property fails with
+        /// `400 invalidMetadata`. For method-specific error responses, see [captions.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.insert).
+        /// For code examples, see [captions.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.insert).
+        /// </summary>
         /// <remarks>
         /// Considerations regarding <paramref name="stream"/>:
         /// <list type="bullet">
@@ -1128,8 +1233,8 @@ namespace Google.Apis.YouTube.v3
         /// </remarks>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter specifies the caption resource parts that the API response will include. Set the
-        /// parameter value to snippet.
+        /// Required. Specifies the `caption` resource parts that the API response includes. Set the value to `snippet`
+        /// (or `id,snippet`); `snippet` is required because the request body includes the `snippet` object.
         /// </param>
         /// <param name="stream">The stream to upload. See remarks for further information.</param>
         /// <param name="contentType">The content type of the stream to upload.</param>
@@ -1220,8 +1325,9 @@ namespace Google.Apis.YouTube.v3
             public virtual string UploadProtocol { get; set; }
 
             /// <summary>
-            /// The *part* parameter specifies the caption resource parts that the API response will include. Set the
-            /// parameter value to snippet.
+            /// Required. Specifies the `caption` resource parts that the API response includes. Set the value to
+            /// `snippet` (or `id,snippet`); `snippet` is required because the request body includes the `snippet`
+            /// object.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -1231,19 +1337,17 @@ namespace Google.Apis.YouTube.v3
             public virtual string OnBehalfOf { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates
+            /// that the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+            /// specified content owner, allowing partners that manage multiple channels to authenticate once and access
+            /// data for linked channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// Extra parameter to allow automatically syncing the uploaded caption/transcript with the audio.
+            /// Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files must include
+            /// timing information.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sync", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Sync { get; set; }
@@ -1275,18 +1379,42 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of caption tracks that are associated with a specified video. The API response doesn't
+        /// contain the actual captions; call `captions.download` to retrieve a caption track. Unauthenticated requests
+        /// (using an API key) can list servable, non-draft tracks on public videos. Retrieving tracks for private or
+        /// unlisted videos, or viewing draft or non-servable tracks, requires OAuth 2.0 authorization by a user with
+        /// access to the video's captions (such as the video owner). Callers without that access receive `404
+        /// videoNotFound` for private or unlisted videos, and draft or non-servable tracks are omitted for public
+        /// videos. For method-specific error responses, see [captions.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.list).
+        /// For code examples, see [captions.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more caption resource parts that the API
-        /// response will include. The part names that you can include in the parameter value are id and snippet.
+        /// Required. Specifies a comma-separated list of one or more `caption` resource parts that the API response
+        /// includes. Valid values are `id` and `snippet`.
         /// </param>
-        /// <param name="videoId">Returns the captions for the specified video.</param>
+        /// <param name="videoId">
+        /// Required. Specifies the YouTube video ID of the video for which the API returns caption tracks.
+        /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part, string videoId)
         {
             return new ListRequest(this.service, part, videoId);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of caption tracks that are associated with a specified video. The API response doesn't
+        /// contain the actual captions; call `captions.download` to retrieve a caption track. Unauthenticated requests
+        /// (using an API key) can list servable, non-draft tracks on public videos. Retrieving tracks for private or
+        /// unlisted videos, or viewing draft or non-servable tracks, requires OAuth 2.0 authorization by a user with
+        /// access to the video's captions (such as the video owner). Callers without that access receive `404
+        /// videoNotFound` for private or unlisted videos, and draft or non-servable tracks are omitted for public
+        /// videos. For method-specific error responses, see [captions.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.list).
+        /// For code examples, see [captions.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.CaptionListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -1298,17 +1426,22 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more caption resource parts that the API
-            /// response will include. The part names that you can include in the parameter value are id and snippet.
+            /// Required. Specifies a comma-separated list of one or more `caption` resource parts that the API response
+            /// includes. Valid values are `id` and `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Returns the captions for the specified video.</summary>
+            /// <summary>
+            /// Required. Specifies the YouTube video ID of the video for which the API returns caption tracks.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("videoId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string VideoId { get; private set; }
 
-            /// <summary>Returns the captions with the given IDs for Stubby or Apiary.</summary>
+            /// <summary>
+            /// Specifies one or more IDs identifying the `caption` resources to retrieve. Each ID must identify a
+            /// caption track associated with the specified `videoId`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
@@ -1317,13 +1450,10 @@ namespace Google.Apis.YouTube.v3
             public virtual string OnBehalfOf { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates
+            /// that the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+            /// specified content owner, allowing partners that manage multiple channels to authenticate once and access
+            /// data for linked channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -1384,18 +1514,46 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates a caption track. You can change the track's draft status, upload a new caption file for the track,
+        /// or both. When uploading a replacement caption file, the file must include timing information and conform to
+        /// these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB up to the 100 MiB upload endpoint
+        /// limit fail with `503 backendError`; files over 100 MiB fail with `413 uploadTooLarge`) * **Accepted media
+        /// MIME types:** `text/xml`, `application/octet-stream`, `*/*` In the `Caption` request body, specify `id` to
+        /// identify the track. Only `snippet.isDraft` is writable; other `snippet` properties are ignored, and omitting
+        /// `snippet.isDraft` preserves its existing value. Uploading a replacement file for an automatic speech
+        /// recognition (`ASR`) track fails with `403 forbidden`. For method-specific error responses, see
+        /// [captions.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.update).
+        /// For code examples, see [captions.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more caption resource parts that the API
-        /// response will include. The part names that you can include in the parameter value are id and snippet.
+        /// Required. Identifies both the properties that the write operation sets and the properties that the API
+        /// response includes. Set the value to `snippet` (or `id,snippet`) whenever the request body includes the
+        /// `snippet` object, such as when updating `snippet.isDraft`; otherwise, the request fails with `400
+        /// unexpectedPart`. If the body omits `snippet`, set the value to `id`. Valid values are `id` and `snippet`.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.Caption body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates a caption track. You can change the track's draft status, upload a new caption file for the track,
+        /// or both. When uploading a replacement caption file, the file must include timing information and conform to
+        /// these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB up to the 100 MiB upload endpoint
+        /// limit fail with `503 backendError`; files over 100 MiB fail with `413 uploadTooLarge`) * **Accepted media
+        /// MIME types:** `text/xml`, `application/octet-stream`, `*/*` In the `Caption` request body, specify `id` to
+        /// identify the track. Only `snippet.isDraft` is writable; other `snippet` properties are ignored, and omitting
+        /// `snippet.isDraft` preserves its existing value. Uploading a replacement file for an automatic speech
+        /// recognition (`ASR`) track fails with `403 forbidden`. For method-specific error responses, see
+        /// [captions.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.update).
+        /// For code examples, see [captions.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Caption>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -1407,8 +1565,11 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more caption resource parts that the API
-            /// response will include. The part names that you can include in the parameter value are id and snippet.
+            /// Required. Identifies both the properties that the write operation sets and the properties that the API
+            /// response includes. Set the value to `snippet` (or `id,snippet`) whenever the request body includes the
+            /// `snippet` object, such as when updating `snippet.isDraft`; otherwise, the request fails with `400
+            /// unexpectedPart`. If the body omits `snippet`, set the value to `id`. Valid values are `id` and
+            /// `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -1418,19 +1579,17 @@ namespace Google.Apis.YouTube.v3
             public virtual string OnBehalfOf { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates
+            /// that the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+            /// specified content owner, allowing partners that manage multiple channels to authenticate once and access
+            /// data for linked channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// Extra parameter to allow automatically syncing the uploaded caption/transcript with the audio.
+            /// Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files must include
+            /// timing information.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sync", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Sync { get; set; }
@@ -1489,7 +1648,20 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates a caption track. You can change the track's draft status, upload a new caption file for the track,
+        /// or both. When uploading a replacement caption file, the file must include timing information and conform to
+        /// these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB up to the 100 MiB upload endpoint
+        /// limit fail with `503 backendError`; files over 100 MiB fail with `413 uploadTooLarge`) * **Accepted media
+        /// MIME types:** `text/xml`, `application/octet-stream`, `*/*` In the `Caption` request body, specify `id` to
+        /// identify the track. Only `snippet.isDraft` is writable; other `snippet` properties are ignored, and omitting
+        /// `snippet.isDraft` preserves its existing value. Uploading a replacement file for an automatic speech
+        /// recognition (`ASR`) track fails with `403 forbidden`. For method-specific error responses, see
+        /// [captions.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.update).
+        /// For code examples, see [captions.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.update).
+        /// </summary>
         /// <remarks>
         /// Considerations regarding <paramref name="stream"/>:
         /// <list type="bullet">
@@ -1509,8 +1681,10 @@ namespace Google.Apis.YouTube.v3
         /// </remarks>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more caption resource parts that the API
-        /// response will include. The part names that you can include in the parameter value are id and snippet.
+        /// Required. Identifies both the properties that the write operation sets and the properties that the API
+        /// response includes. Set the value to `snippet` (or `id,snippet`) whenever the request body includes the
+        /// `snippet` object, such as when updating `snippet.isDraft`; otherwise, the request fails with `400
+        /// unexpectedPart`. If the body omits `snippet`, set the value to `id`. Valid values are `id` and `snippet`.
         /// </param>
         /// <param name="stream">The stream to upload. See remarks for further information.</param>
         /// <param name="contentType">The content type of the stream to upload.</param>
@@ -1601,8 +1775,11 @@ namespace Google.Apis.YouTube.v3
             public virtual string UploadProtocol { get; set; }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more caption resource parts that the API
-            /// response will include. The part names that you can include in the parameter value are id and snippet.
+            /// Required. Identifies both the properties that the write operation sets and the properties that the API
+            /// response includes. Set the value to `snippet` (or `id,snippet`) whenever the request body includes the
+            /// `snippet` object, such as when updating `snippet.isDraft`; otherwise, the request fails with `400
+            /// unexpectedPart`. If the body omits `snippet`, set the value to `id`. Valid values are `id` and
+            /// `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -1612,19 +1789,17 @@ namespace Google.Apis.YouTube.v3
             public virtual string OnBehalfOf { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates
+            /// that the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+            /// specified content owner, allowing partners that manage multiple channels to authenticate once and access
+            /// data for linked channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// Extra parameter to allow automatically syncing the uploaded caption/transcript with the audio.
+            /// Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files must include
+            /// timing information.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sync", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Sync { get; set; }
@@ -1671,14 +1846,30 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a channel banner image to YouTube and sets it as the channel's banner. This method requires a media
+        /// upload: send the image bytes as the media payload to the `/upload` URI rather than in a JSON request body
+        /// (any JSON metadata payload is ignored). Uploaded images must meet the following requirements: * **Aspect
+        /// ratio:** 16:9 * **Dimensions:** At least 2048x1152 pixels (recommended: 2560x1440 pixels) * **Maximum file
+        /// size:** 6 MiB * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream`
+        /// (decoded image must be JPEG or PNG) For method-specific error responses, see [channelBanners.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelBanners_youtube.channelBanners.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.ChannelBannerResource body)
         {
             return new InsertRequest(this.service, body);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a channel banner image to YouTube and sets it as the channel's banner. This method requires a media
+        /// upload: send the image bytes as the media payload to the `/upload` URI rather than in a JSON request body
+        /// (any JSON metadata payload is ignored). Uploaded images must meet the following requirements: * **Aspect
+        /// ratio:** 16:9 * **Dimensions:** At least 2048x1152 pixels (recommended: 2560x1440 pixels) * **Maximum file
+        /// size:** 6 MiB * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream`
+        /// (decoded image must be JPEG or PNG) For method-specific error responses, see [channelBanners.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelBanners_youtube.channelBanners.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.ChannelBannerResource>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -1688,35 +1879,40 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>Unused, channel_id is currently derived from the security context of the requestor.</summary>
+            /// <summary>
+            /// Identifies the YouTube channel that receives the uploaded banner image. Use this parameter when the
+            /// authenticated user acts as an authorized delegate for another channel. The caller must have write
+            /// permission on the specified channel, or the API returns an HTTP 403 `accountDelegationForbidden` error.
+            /// When omitted, the API targets the channel specified by `onBehalfOfContentOwnerChannel` (if set) or the
+            /// authenticated user's channel.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner`
+            /// parameter indicates that the request's authorization credentials identify a YouTube CMS user who is
+            /// acting on behalf of the content owner specified in the parameter value. This parameter is intended for
+            /// YouTube content partners that own and manage many different YouTube channels. It allows content owners
+            /// to authenticate once and get access to all their video and channel data, without having to provide
+            /// authentication credentials for each individual channel. The CMS account that the user authenticates with
+            /// must be linked to the specified YouTube content owner. To upload a banner for a channel managed by the
+            /// content owner, also specify the `onBehalfOfContentOwnerChannel` parameter.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
             /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. The `onBehalfOfContentOwnerChannel` parameter specifies the YouTube
+            /// channel ID of the channel for which the banner image is being uploaded. Specify this parameter together
+            /// with `onBehalfOfContentOwner` to target a channel managed by the content owner. If `channelId` is also
+            /// set, the request targets that channel instead; if neither is set, the request targets the authenticated
+            /// user's own channel. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating
+            /// CMS account must be linked to that content owner, and the specified channel must be linked to that
+            /// content owner. This parameter allows content owners to authenticate once and perform actions on behalf
+            /// of the specified channel without providing authentication credentials for each separate channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -1767,7 +1963,15 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a channel banner image to YouTube and sets it as the channel's banner. This method requires a media
+        /// upload: send the image bytes as the media payload to the `/upload` URI rather than in a JSON request body
+        /// (any JSON metadata payload is ignored). Uploaded images must meet the following requirements: * **Aspect
+        /// ratio:** 16:9 * **Dimensions:** At least 2048x1152 pixels (recommended: 2560x1440 pixels) * **Maximum file
+        /// size:** 6 MiB * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream`
+        /// (decoded image must be JPEG or PNG) For method-specific error responses, see [channelBanners.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelBanners_youtube.channelBanners.insert).
+        /// </summary>
         /// <remarks>
         /// Considerations regarding <paramref name="stream"/>:
         /// <list type="bullet">
@@ -1874,35 +2078,40 @@ namespace Google.Apis.YouTube.v3
             [Google.Apis.Util.RequestParameterAttribute("upload_protocol", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string UploadProtocol { get; set; }
 
-            /// <summary>Unused, channel_id is currently derived from the security context of the requestor.</summary>
+            /// <summary>
+            /// Identifies the YouTube channel that receives the uploaded banner image. Use this parameter when the
+            /// authenticated user acts as an authorized delegate for another channel. The caller must have write
+            /// permission on the specified channel, or the API returns an HTTP 403 `accountDelegationForbidden` error.
+            /// When omitted, the API targets the channel specified by `onBehalfOfContentOwnerChannel` (if set) or the
+            /// authenticated user's channel.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner`
+            /// parameter indicates that the request's authorization credentials identify a YouTube CMS user who is
+            /// acting on behalf of the content owner specified in the parameter value. This parameter is intended for
+            /// YouTube content partners that own and manage many different YouTube channels. It allows content owners
+            /// to authenticate once and get access to all their video and channel data, without having to provide
+            /// authentication credentials for each individual channel. The CMS account that the user authenticates with
+            /// must be linked to the specified YouTube content owner. To upload a banner for a channel managed by the
+            /// content owner, also specify the `onBehalfOfContentOwnerChannel` parameter.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
             /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. The `onBehalfOfContentOwnerChannel` parameter specifies the YouTube
+            /// channel ID of the channel for which the banner image is being uploaded. Specify this parameter together
+            /// with `onBehalfOfContentOwner` to target a channel managed by the content owner. If `channelId` is also
+            /// set, the request targets that channel instead; if neither is set, the request targets the authenticated
+            /// user's own channel. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating
+            /// CMS account must be linked to that content owner, and the specified channel must be linked to that
+            /// content owner. This parameter allows content owners to authenticate once and perform actions on behalf
+            /// of the specified channel without providing authentication credentials for each separate channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -1948,14 +2157,27 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a resource.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a channel section. For method-specific error responses, see [channelSections.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.delete).
+        /// For code examples, see [channelSections.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.delete).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Specifies the ID that uniquely identifies the channel section to delete. In a `channelSection`
+        /// resource, the `id` property specifies the section's ID.
+        /// </param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a channel section. For method-specific error responses, see [channelSections.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.delete).
+        /// For code examples, see [channelSections.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -1965,17 +2187,23 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Specifies the ID that uniquely identifies the channel section to delete. In a `channelSection`
+            /// resource, the `id` property specifies the section's ID.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter can only be used in a properly [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's
+            /// authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner
+            /// specified in the parameter value. This parameter is intended for YouTube content partners that own and
+            /// manage many different YouTube channels. It allows content owners to authenticate once and get access to
+            /// all their video and channel data, without having to provide authentication credentials for each
+            /// individual channel. The CMS account that the user authenticates with must be linked to the specified
+            /// YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -2012,19 +2240,42 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Adds a channel section to the authenticated user's channel. A channel can create a maximum of 10 channel
+        /// sections. In the request body, provide a `channelSection` resource. You must specify `snippet.type`.
+        /// Depending on `snippet.type`, you must also specify `contentDetails.playlists` (for `singlePlaylist` or
+        /// `multiplePlaylists`) or `contentDetails.channels` (for `multipleChannels`), and you should specify
+        /// `snippet.title` (for `multiplePlaylists` or `multipleChannels`). You can set values for `snippet.type`,
+        /// `snippet.title`, `snippet.position`, `contentDetails.playlists`, and `contentDetails.channels`. For
+        /// method-specific error responses, see [channelSections.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.insert).
+        /// For code examples, see [channelSections.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. The part names that you can
-        /// include in the parameter value are snippet and contentDetails.
+        /// Required. Serves two purposes in this operation: identifies the properties that the write operation sets and
+        /// the properties that the API response includes. Valid values are `contentDetails`, `id`, and `snippet`. You
+        /// must include `snippet`, and you must also include `contentDetails` when `snippet.type` is `singlePlaylist`,
+        /// `multiplePlaylists`, or `multipleChannels`.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.ChannelSection body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Adds a channel section to the authenticated user's channel. A channel can create a maximum of 10 channel
+        /// sections. In the request body, provide a `channelSection` resource. You must specify `snippet.type`.
+        /// Depending on `snippet.type`, you must also specify `contentDetails.playlists` (for `singlePlaylist` or
+        /// `multiplePlaylists`) or `contentDetails.channels` (for `multipleChannels`), and you should specify
+        /// `snippet.title` (for `multiplePlaylists` or `multipleChannels`). You can set values for `snippet.type`,
+        /// `snippet.title`, `snippet.position`, `contentDetails.playlists`, and `contentDetails.channels`. For
+        /// method-specific error responses, see [channelSections.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.insert).
+        /// For code examples, see [channelSections.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.ChannelSection>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -2036,38 +2287,40 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. The part names that you
-            /// can include in the parameter value are snippet and contentDetails.
+            /// Required. Serves two purposes in this operation: identifies the properties that the write operation sets
+            /// and the properties that the API response includes. Valid values are `contentDetails`, `id`, and
+            /// `snippet`. You must include `snippet`, and you must also include `contentDetails` when `snippet.type` is
+            /// `singlePlaylist`, `multiplePlaylists`, or `multipleChannels`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter can only be used in a properly [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's
+            /// authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner
+            /// specified in the parameter value. This parameter is intended for YouTube content partners that own and
+            /// manage many different YouTube channels. It allows content owners to authenticate once and get access to
+            /// all their video and channel data, without having to provide authentication credentials for each
+            /// individual channel. The CMS account that the user authenticates with must be linked to the specified
+            /// YouTube content owner. To add a channel section to a channel managed by the content owner, also specify
+            /// the `onBehalfOfContentOwnerChannel` parameter.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
             /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. The `onBehalfOfContentOwnerChannel` parameter specifies the YouTube
+            /// channel ID of the channel to which the channel section is being added. Specify this parameter together
+            /// with `onBehalfOfContentOwner` to target a channel managed by the content owner; without it, the request
+            /// targets the authenticated user's own channel. This parameter can only be used with
+            /// `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the
+            /// specified channel must be linked to that content owner. This parameter allows content owners to
+            /// authenticate once and perform actions on behalf of the specified channel without providing
+            /// authentication credentials for each separate channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -2118,21 +2371,36 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of `channelSection` resources that match the API request criteria. Requests that use the
+        /// `channelId` or `id` filter don't require OAuth 2.0 authorization for public channels. Requests that use
+        /// `mine=true` or `onBehalfOfContentOwner` require authorization. For method-specific error responses, see
+        /// [channelSections.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.list).
+        /// For code examples, see [channelSections.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more channelSection resource properties that
-        /// the API response will include. The part names that you can include in the parameter value are id, snippet,
-        /// and contentDetails. If the parameter identifies a property that contains child properties, the child
-        /// properties will be included in the response. For example, in a channelSection resource, the snippet property
-        /// contains other properties, such as a display title for the channelSection. If you set *part=snippet*, the
-        /// API response will also contain all of those nested properties.
+        /// Required. Specifies a comma-separated list of one or more `channelSection` resource properties that the API
+        /// response includes. If the parameter identifies a property that contains child properties, the child
+        /// properties are included in the response. For example, in a `channelSection` resource, the `snippet` property
+        /// contains properties such as a display title for the section. Setting `part=snippet` returns all of those
+        /// nested properties. Valid values are `contentDetails`, `id`, and `snippet`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of `channelSection` resources that match the API request criteria. Requests that use the
+        /// `channelId` or `id` filter don't require OAuth 2.0 authorization for public channels. Requests that use
+        /// `mine=true` or `onBehalfOfContentOwner` require authorization. For method-specific error responses, see
+        /// [channelSections.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.list).
+        /// For code examples, see [channelSections.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.ChannelSectionListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -2143,40 +2411,57 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more channelSection resource properties
-            /// that the API response will include. The part names that you can include in the parameter value are id,
-            /// snippet, and contentDetails. If the parameter identifies a property that contains child properties, the
-            /// child properties will be included in the response. For example, in a channelSection resource, the
-            /// snippet property contains other properties, such as a display title for the channelSection. If you set
-            /// *part=snippet*, the API response will also contain all of those nested properties.
+            /// Required. Specifies a comma-separated list of one or more `channelSection` resource properties that the
+            /// API response includes. If the parameter identifies a property that contains child properties, the child
+            /// properties are included in the response. For example, in a `channelSection` resource, the `snippet`
+            /// property contains properties such as a display title for the section. Setting `part=snippet` returns all
+            /// of those nested properties. Valid values are `contentDetails`, `id`, and `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Return the ChannelSections owned by the specified channel ID.</summary>
+            /// <summary>
+            /// Specifies a YouTube channel ID to retrieve only that channel's sections. Specify exactly one filter
+            /// parameter (`channelId`, `id`, or `mine`). Requests that specify `channelId` don't require OAuth 2.0
+            /// authorization for public channels.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; set; }
 
-            /// <summary>Return content in specified language</summary>
+            /// <summary>
+            /// Deprecated: Previously supported retrieving localized metadata for a channel section, which is no longer
+            /// supported in YouTube Studio or the YouTube app. When set, the API still validates the value as a
+            /// supported language code but ignores it when building the response.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
-            /// <summary>Return the ChannelSections with the given IDs for Stubby or Apiary.</summary>
+            /// <summary>
+            /// Specifies a comma-separated list of IDs that uniquely identify the `channelSection` resources to
+            /// retrieve (up to 50 IDs by default). Specify exactly one filter parameter (`channelId`, `id`, or `mine`).
+            /// Requests that specify `id` don't require OAuth 2.0 authorization for public channels.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
-            /// <summary>Return the ChannelSections owned by the authenticated user.</summary>
+            /// <summary>
+            /// Set this parameter's value to `true` to retrieve a feed of the channel sections associated with the
+            /// authenticated user's YouTube channel. Requires OAuth 2.0 authorization and can't be combined with
+            /// `onBehalfOfContentOwner`. Specify exactly one filter parameter (`channelId`, `id`, or `mine`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mine", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Mine { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter can only be used in a properly [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's
+            /// authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner
+            /// specified in the parameter value. This parameter is intended for YouTube content partners that own and
+            /// manage many different YouTube channels. It allows content owners to authenticate once and get access to
+            /// all their video and channel data, without having to provide authentication credentials for each
+            /// individual channel. The CMS account that the user authenticates with must be linked to the specified
+            /// YouTube content owner. This parameter can't be combined with `mine=true`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -2245,19 +2530,46 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates a channel section. In the request body, provide a `channelSection` resource. You must specify `id`
+        /// and `snippet.type`. Depending on `snippet.type`, you must also specify `contentDetails.playlists` (for
+        /// `singlePlaylist` or `multiplePlaylists`) or `contentDetails.channels` (for `multipleChannels`), and you
+        /// should specify `snippet.title` (for `multiplePlaylists` or `multipleChannels`). You can set values for
+        /// `snippet.type`, `snippet.title`, `snippet.position`, `contentDetails.playlists`, and
+        /// `contentDetails.channels`. Omitting `snippet.title` clears the section's existing title. Omitting
+        /// `contentDetails.playlists` or `contentDetails.channels` doesn't preserve existing values, so you must still
+        /// provide them when required by `snippet.type`. Omitting `snippet.position` preserves the section's existing
+        /// position. For method-specific error responses, see [channelSections.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.update).
+        /// For code examples, see [channelSections.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. The part names that you can
-        /// include in the parameter value are snippet and contentDetails.
+        /// Required. Serves two purposes in this operation: identifies the properties that the write operation sets and
+        /// the properties that the API response includes. Valid values are `contentDetails`, `id`, and `snippet`. You
+        /// must include `snippet`, and you must also include `contentDetails` when `snippet.type` is `singlePlaylist`,
+        /// `multiplePlaylists`, or `multipleChannels`.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.ChannelSection body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates a channel section. In the request body, provide a `channelSection` resource. You must specify `id`
+        /// and `snippet.type`. Depending on `snippet.type`, you must also specify `contentDetails.playlists` (for
+        /// `singlePlaylist` or `multiplePlaylists`) or `contentDetails.channels` (for `multipleChannels`), and you
+        /// should specify `snippet.title` (for `multiplePlaylists` or `multipleChannels`). You can set values for
+        /// `snippet.type`, `snippet.title`, `snippet.position`, `contentDetails.playlists`, and
+        /// `contentDetails.channels`. Omitting `snippet.title` clears the section's existing title. Omitting
+        /// `contentDetails.playlists` or `contentDetails.channels` doesn't preserve existing values, so you must still
+        /// provide them when required by `snippet.type`. Omitting `snippet.position` preserves the section's existing
+        /// position. For method-specific error responses, see [channelSections.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.update).
+        /// For code examples, see [channelSections.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.ChannelSection>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -2269,21 +2581,24 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. The part names that you
-            /// can include in the parameter value are snippet and contentDetails.
+            /// Required. Serves two purposes in this operation: identifies the properties that the write operation sets
+            /// and the properties that the API response includes. Valid values are `contentDetails`, `id`, and
+            /// `snippet`. You must include `snippet`, and you must also include `contentDetails` when `snippet.type` is
+            /// `singlePlaylist`, `multiplePlaylists`, or `multipleChannels`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter can only be used in a properly [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's
+            /// authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner
+            /// specified in the parameter value. This parameter is intended for YouTube content partners that own and
+            /// manage many different YouTube channels. It allows content owners to authenticate once and get access to
+            /// all their video and channel data, without having to provide authentication credentials for each
+            /// individual channel. The CMS account that the user authenticates with must be linked to the specified
+            /// YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -2341,20 +2656,52 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a collection of zero or more `channel` resources that match the request criteria. **Filters:** Every
+        /// request must specify exactly one of the following filter parameters: `forHandle`, `forUsername`, `id`,
+        /// `managedByMe`, or `mine`. Omitting a filter or combining multiple filters returns an HTTP 400 error.
+        /// **Authorization:** Public channel data retrieved with the `id`, `forHandle`, or `forUsername` filter doesn't
+        /// require authorization unless you request `part=auditDetails`. Requests that use `mine`, `managedByMe`, or
+        /// `onBehalfOfContentOwner` require OAuth 2.0 authorization. Requesting `part=auditDetails` requires an OAuth
+        /// 2.0 token with the `https://www.googleapis.com/auth/youtubepartner-channel-audit` scope. If the request
+        /// specifies parts other than `id` and `auditDetails`, the token must also include either the
+        /// `https://www.googleapis.com/auth/youtube.readonly` or `https://www.googleapis.com/auth/youtubepartner`
+        /// scope. The channel owner grants access during the audit process, and that access is revoked either when an
+        /// audit decision is made or two weeks after authorization. See the [channels.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channels_youtube.channels.list)
+        /// reference for error messages this method returns. For code examples, see [channels.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channels.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more channel resource properties that the
-        /// API response will include. If the parameter identifies a property that contains child properties, the child
-        /// properties will be included in the response. For example, in a channel resource, the contentDetails property
-        /// contains other properties, such as the uploads properties. As such, if you set *part=contentDetails*, the
-        /// API response will also contain all of those nested properties.
+        /// Required. Specifies a comma-separated list of one or more `channel` resource properties that the API
+        /// response includes. If the parameter identifies a property that contains child properties, the child
+        /// properties are included in the response. For example, in a `channel` resource, the `contentDetails` property
+        /// contains other properties, such as `uploads`. As such, if you set `part=contentDetails`, the API response
+        /// also contains all of those nested properties. Valid part values are `auditDetails`, `brandingSettings`,
+        /// `contentDetails`, `contentOwnerDetails`, `id`, `localizations`, `snippet`, `statistics`, `status`, and
+        /// `topicDetails`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a collection of zero or more `channel` resources that match the request criteria. **Filters:** Every
+        /// request must specify exactly one of the following filter parameters: `forHandle`, `forUsername`, `id`,
+        /// `managedByMe`, or `mine`. Omitting a filter or combining multiple filters returns an HTTP 400 error.
+        /// **Authorization:** Public channel data retrieved with the `id`, `forHandle`, or `forUsername` filter doesn't
+        /// require authorization unless you request `part=auditDetails`. Requests that use `mine`, `managedByMe`, or
+        /// `onBehalfOfContentOwner` require OAuth 2.0 authorization. Requesting `part=auditDetails` requires an OAuth
+        /// 2.0 token with the `https://www.googleapis.com/auth/youtubepartner-channel-audit` scope. If the request
+        /// specifies parts other than `id` and `auditDetails`, the token must also include either the
+        /// `https://www.googleapis.com/auth/youtube.readonly` or `https://www.googleapis.com/auth/youtubepartner`
+        /// scope. The channel owner grants access during the audit process, and that access is revoked either when an
+        /// audit decision is made or two weeks after authorization. See the [channels.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channels_youtube.channels.list)
+        /// reference for error messages this method returns. For code examples, see [channels.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channels.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.ChannelListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -2365,52 +2712,74 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more channel resource properties that
-            /// the API response will include. If the parameter identifies a property that contains child properties,
-            /// the child properties will be included in the response. For example, in a channel resource, the
-            /// contentDetails property contains other properties, such as the uploads properties. As such, if you set
-            /// *part=contentDetails*, the API response will also contain all of those nested properties.
+            /// Required. Specifies a comma-separated list of one or more `channel` resource properties that the API
+            /// response includes. If the parameter identifies a property that contains child properties, the child
+            /// properties are included in the response. For example, in a `channel` resource, the `contentDetails`
+            /// property contains other properties, such as `uploads`. As such, if you set `part=contentDetails`, the
+            /// API response also contains all of those nested properties. Valid part values are `auditDetails`,
+            /// `brandingSettings`, `contentDetails`, `contentOwnerDetails`, `id`, `localizations`, `snippet`,
+            /// `statistics`, `status`, and `topicDetails`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Return the channels within the specified guide category ID.</summary>
+            /// <summary>Deprecated: This parameter isn't supported.</summary>
             [Google.Apis.Util.RequestParameterAttribute("categoryId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string CategoryId { get; set; }
 
-            /// <summary>Return the channel associated with a YouTube handle.</summary>
+            /// <summary>
+            /// Specifies a YouTube handle, thereby requesting the channel associated with that handle. The string can
+            /// optionally begin with the `@` symbol. For example, specify `GoogleDevelopers` or `@GoogleDevelopers` for
+            /// the Google for Developers channel.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("forHandle", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ForHandle { get; set; }
 
-            /// <summary>Return the channel associated with a YouTube username.</summary>
+            /// <summary>
+            /// Specifies a YouTube username, thereby requesting the channel associated with that username.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("forUsername", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ForUsername { get; set; }
 
             /// <summary>
-            /// Stands for "host language". Specifies the localization language of the metadata to be filled into
-            /// snippet.localized. The field is filled with the default metadata if there is no localization in the
-            /// specified language. The parameter value must be a language code included in the list returned by the
-            /// i18nLanguages.list method (e.g. en_US, es_MX).
+            /// Instructs the API to return localized resource metadata for a specific application language that the
+            /// YouTube website supports. The API returns the localized metadata in `snippet.localized`. If no
+            /// localization exists for the specified language, the API falls back to `snippet.defaultLanguage`. The
+            /// parameter value must be a language code included in the list returned by the
+            /// [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list)
+            /// method of the
+            /// [`i18nLanguages`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages) resource
+            /// (for example, `en_US` or `es_MX`).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
-            /// <summary>Return the channels with the specified IDs.</summary>
+            /// <summary>
+            /// Specifies a comma-separated list of the YouTube channel ID(s) for the resource(s) that are being
+            /// retrieved. A single request can specify up to 50 channel IDs.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
-            /// <summary>Return the channels managed by the authenticated user.</summary>
+            /// <summary>
+            /// Indicates whether to return only channels managed by the authenticated YouTube content owner. This
+            /// parameter is intended only for YouTube content partners, and you must also set the
+            /// `onBehalfOfContentOwner` parameter.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("managedByMe", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> ManagedByMe { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items that should be returned in the result set. Acceptable values are
+            /// `0` to `50`, inclusive. The default value is `5`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
-            /// <summary>Return the ids of channels owned by the authenticated user.</summary>
+            /// <summary>
+            /// Indicates whether to return only channels owned by the authenticated user. Set this parameter to `true`
+            /// to instruct the API to only return channels owned by the authenticated user.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mine", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Mine { get; set; }
 
@@ -2419,21 +2788,21 @@ namespace Google.Apis.YouTube.v3
             public virtual System.Nullable<bool> MySubscribers { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on
+            /// behalf of the content owner specified in the parameter value. This parameter is intended exclusively for
+            /// YouTube content partners that own and manage many different YouTube channels. It allows content owners
+            /// to authenticate once and access all their video and channel data, without having to provide
+            /// authentication credentials for each individual channel. You must use OAuth 2.0 authorization when
+            /// setting this parameter, and the CMS account that the user authenticates with must be linked to the
+            /// specified YouTube content owner. This parameter can't be combined with the `mine` filter, and is
+            /// intended for use with the `id` and `managedByMe` filters.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set that should be returned. In an API response, the
+            /// `nextPageToken` property identifies the next page that can be retrieved.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
@@ -2550,21 +2919,62 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Modifies a channel's metadata, including `brandingSettings`, `localizations`, and `status`. Requires OAuth
+        /// 2.0 authorization. **Request body properties:** Include `id` in the request body to identify the channel
+        /// being updated, along with any writable properties for the parts listed in the `part` parameter: * `id`
+        /// (required) * `brandingSettings.channel.country` * `brandingSettings.channel.defaultLanguage` *
+        /// `brandingSettings.channel.description` * `brandingSettings.channel.keywords` *
+        /// `brandingSettings.channel.trackingAnalyticsAccountId` * `brandingSettings.channel.unsubscribedTrailer` *
+        /// `localizations.(key).title` * `localizations.(key).description` * `status.selfDeclaredMadeForKids` When
+        /// `part` includes `brandingSettings`, the API overwrites all existing values for writable
+        /// `brandingSettings.channel` properties. Omitting a writable property clears its existing value, except
+        /// omitting `brandingSettings.channel.defaultLanguage` sets the default language to `"en"`. The API ignores
+        /// values supplied for `brandingSettings.channel.title`. It ignores `brandingSettings.image` only when
+        /// accompanied by `brandingSettings.channel` properties; a `part=brandingSettings` request with only
+        /// `brandingSettings.image` returns an HTTP 400 error. Use
+        /// [`channelBanners.insert`](https://developers.google.com/youtube/data/reference/rest/v3/channelBanners/insert)
+        /// to update the channel banner directly. See the [channels.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channels_youtube.channels.update)
+        /// reference for error messages this method returns. For code examples, see [channels.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channels.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. The API currently only
-        /// allows the parameter value to be set to either brandingSettings or invideoPromotion. (You cannot update both
-        /// of those parts with a single request.) Note that this method overrides the existing values for all of the
-        /// mutable properties that are contained in any parts that the parameter value specifies.
+        /// Required. Serves two purposes in this operation: it identifies the properties that the write operation sets
+        /// as well as the properties that the API response includes. The API allows the parameter value to include
+        /// `brandingSettings`, `localizations`, `status`, and `id`. You must update `brandingSettings` in a separate
+        /// request; it can't be combined with other updatable parts in a single request. You can combine
+        /// `localizations` and `status` in the same request. Each updatable part listed in this parameter must also be
+        /// included in the request body, and every updatable part present in the request body must be listed in this
+        /// parameter. This method overrides existing values for all mutable properties contained in the specified
+        /// parts.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.Channel body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Modifies a channel's metadata, including `brandingSettings`, `localizations`, and `status`. Requires OAuth
+        /// 2.0 authorization. **Request body properties:** Include `id` in the request body to identify the channel
+        /// being updated, along with any writable properties for the parts listed in the `part` parameter: * `id`
+        /// (required) * `brandingSettings.channel.country` * `brandingSettings.channel.defaultLanguage` *
+        /// `brandingSettings.channel.description` * `brandingSettings.channel.keywords` *
+        /// `brandingSettings.channel.trackingAnalyticsAccountId` * `brandingSettings.channel.unsubscribedTrailer` *
+        /// `localizations.(key).title` * `localizations.(key).description` * `status.selfDeclaredMadeForKids` When
+        /// `part` includes `brandingSettings`, the API overwrites all existing values for writable
+        /// `brandingSettings.channel` properties. Omitting a writable property clears its existing value, except
+        /// omitting `brandingSettings.channel.defaultLanguage` sets the default language to `"en"`. The API ignores
+        /// values supplied for `brandingSettings.channel.title`. It ignores `brandingSettings.image` only when
+        /// accompanied by `brandingSettings.channel` properties; a `part=brandingSettings` request with only
+        /// `brandingSettings.image` returns an HTTP 400 error. Use
+        /// [`channelBanners.insert`](https://developers.google.com/youtube/data/reference/rest/v3/channelBanners/insert)
+        /// to update the channel banner directly. See the [channels.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channels_youtube.channels.update)
+        /// reference for error messages this method returns. For code examples, see [channels.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channels.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Channel>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -2576,24 +2986,28 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. The API currently only
-            /// allows the parameter value to be set to either brandingSettings or invideoPromotion. (You cannot update
-            /// both of those parts with a single request.) Note that this method overrides the existing values for all
-            /// of the mutable properties that are contained in any parts that the parameter value specifies.
+            /// Required. Serves two purposes in this operation: it identifies the properties that the write operation
+            /// sets as well as the properties that the API response includes. The API allows the parameter value to
+            /// include `brandingSettings`, `localizations`, `status`, and `id`. You must update `brandingSettings` in a
+            /// separate request; it can't be combined with other updatable parts in a single request. You can combine
+            /// `localizations` and `status` in the same request. Each updatable part listed in this parameter must also
+            /// be included in the request body, and every updatable part present in the request body must be listed in
+            /// this parameter. This method overrides existing values for all mutable properties contained in the
+            /// specified parts.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// The *onBehalfOfContentOwner* parameter indicates that the authenticated user is acting on behalf of the
-            /// content owner specified in the parameter value. This parameter is intended for YouTube content partners
-            /// that own and manage many different YouTube channels. It allows content owners to authenticate once and
-            /// get access to all their video and channel data, without having to provide authentication credentials for
-            /// each individual channel. The actual CMS account that the user authenticates with needs to be linked to
-            /// the specified YouTube content owner. This parameter must be provided if the request is authenticated
-            /// with credentials for a CMS content owner user acting on a managed channel. If omitted, the request
-            /// executes under the authenticated user's direct context and returns an HTTP 403 Forbidden error.
+            /// Indicates that the authenticated user is acting on behalf of the content owner specified in the
+            /// parameter value. This parameter is intended exclusively for YouTube content partners that own and manage
+            /// many different YouTube channels. It allows content owners to authenticate once and access all their
+            /// video and channel data, without having to provide authentication credentials for each individual
+            /// channel. You must use OAuth 2.0 authorization when setting this parameter, and the actual CMS account
+            /// that the user authenticates with must be linked to the specified YouTube content owner. If this
+            /// parameter is omitted, a request authenticated with credentials for a CMS content owner user acting on a
+            /// managed channel executes under the authenticated user's direct context and returns an HTTP 403 Forbidden
+            /// error.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -2651,18 +3065,42 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Creates a new top-level comment. To add a reply to an existing comment, use the
+        /// [`comments.insert`](https://developers.google.com/youtube/data/reference/rest/v3/comments/insert) method
+        /// instead. To add a comment to a post, set the `snippet.postId` property. Comments on posts are in a pilot
+        /// phase with access limited to select launch partners (approved Google Cloud projects). Broader public API
+        /// access is planned for General Availability in 2027. In the request body, specify
+        /// `snippet.topLevelComment.snippet.textOriginal` (1 to 10,000 characters after trimming whitespace) and either
+        /// `snippet.videoId` (for a video comment) or `snippet.postId` (for a post comment, approved projects only).
+        /// For method-specific error responses, see [commentThreads.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#commentThreads_youtube.commentThreads.insert).
+        /// For code examples, see [commentThreads.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=commentThreads.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter identifies the properties that the API response will include. Set the parameter value
-        /// to snippet. The snippet part has a quota cost of 2 units.
+        /// Required. Identifies the `commentThread` resource properties that the API response includes. Valid values
+        /// are `id`, `replies`, and `snippet`. The value must include `snippet` (for example, `part=snippet`).
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.CommentThread body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Creates a new top-level comment. To add a reply to an existing comment, use the
+        /// [`comments.insert`](https://developers.google.com/youtube/data/reference/rest/v3/comments/insert) method
+        /// instead. To add a comment to a post, set the `snippet.postId` property. Comments on posts are in a pilot
+        /// phase with access limited to select launch partners (approved Google Cloud projects). Broader public API
+        /// access is planned for General Availability in 2027. In the request body, specify
+        /// `snippet.topLevelComment.snippet.textOriginal` (1 to 10,000 characters after trimming whitespace) and either
+        /// `snippet.videoId` (for a video comment) or `snippet.postId` (for a post comment, approved projects only).
+        /// For method-specific error responses, see [commentThreads.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#commentThreads_youtube.commentThreads.insert).
+        /// For code examples, see [commentThreads.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=commentThreads.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.CommentThread>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -2674,8 +3112,9 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter identifies the properties that the API response will include. Set the parameter
-            /// value to snippet. The snippet part has a quota cost of 2 units.
+            /// Required. Identifies the `commentThread` resource properties that the API response includes. Valid
+            /// values are `id`, `replies`, and `snippet`. The value must include `snippet` (for example,
+            /// `part=snippet`).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -2710,17 +3149,41 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of comment threads that match the API request parameters. Retrieving comment threads for a
+        /// post is in a pilot phase with access limited to select launch partners (approved Google Cloud projects).
+        /// Broader public API access is planned for General Availability in 2027. Requests for public comment threads
+        /// (`moderationStatus=published` on public videos, posts, or channels) can use an API key without OAuth 2.0
+        /// authorization; the listed OAuth scope applies only to authorized requests. Requests that set
+        /// `moderationStatus=heldForReview`, retrieve comments on members-only videos, or include unlisted video
+        /// comments in `allThreadsRelatedToChannelId` require OAuth 2.0 authorization. For method-specific error
+        /// responses, see [commentThreads.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#commentThreads_youtube.commentThreads.list).
+        /// For code examples, see [commentThreads.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=commentThreads.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more commentThread resource properties that
-        /// the API response will include.
+        /// Required. Specifies a comma-separated list of one or more `commentThread` resource properties that the API
+        /// response includes. Valid values are `id`, `replies`, and `snippet`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of comment threads that match the API request parameters. Retrieving comment threads for a
+        /// post is in a pilot phase with access limited to select launch partners (approved Google Cloud projects).
+        /// Broader public API access is planned for General Availability in 2027. Requests for public comment threads
+        /// (`moderationStatus=published` on public videos, posts, or channels) can use an API key without OAuth 2.0
+        /// authorization; the listed OAuth scope applies only to authorized requests. Requests that set
+        /// `moderationStatus=heldForReview`, retrieve comments on members-only videos, or include unlisted video
+        /// comments in `allThreadsRelatedToChannelId` require OAuth 2.0 authorization. For method-specific error
+        /// responses, see [commentThreads.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#commentThreads_youtube.commentThreads.list).
+        /// For code examples, see [commentThreads.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=commentThreads.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.CommentThreadListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -2731,14 +3194,18 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more commentThread resource properties
-            /// that the API response will include.
+            /// Required. Specifies a comma-separated list of one or more `commentThread` resource properties that the
+            /// API response includes. Valid values are `id`, `replies`, and `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// Returns the comment threads of all videos of the channel and the channel comments as well.
+            /// Returns comment threads for all videos associated with the specified channel ID. Comment threads for
+            /// posts are omitted even for approved projects, and comments on unlisted videos are included only when the
+            /// authorized caller is the channel owner or a user with permission to manage comments for the channel.
+            /// Specify exactly one filter parameter (`allThreadsRelatedToChannelId`, `id`, `postId`, or `videoId`).
+            /// This parameter isn't supported with `order=relevance`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("allThreadsRelatedToChannelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string AllThreadsRelatedToChannelId { get; set; }
@@ -2749,27 +3216,48 @@ namespace Google.Apis.YouTube.v3
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; set; }
 
-            /// <summary>Returns the comment threads with the given IDs for Stubby or Apiary.</summary>
+            /// <summary>
+            /// Specifies a comma-separated list of comment thread IDs to retrieve. Specify exactly one filter parameter
+            /// (`allThreadsRelatedToChannelId`, `id`, `postId`, or `videoId`). Up to 50 IDs can be requested per call.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `1` to `100`,
+            /// inclusive. The default value is `20`. This parameter isn't supported with the `id` parameter.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
             /// <summary>
-            /// Limits the returned comment threads to those with the specified moderation status. Not compatible with
-            /// the 'id' filter. Valid values: published, heldForReview, likelySpam.
+            /// Limits the returned comment threads to those with the specified moderation status. The default value is
+            /// `published`. The API ignores this parameter when the request specifies `id` or `order=relevance` (except
+            /// for deprecated `likelySpam`, which returns an empty list); with `order=relevance`, the response contains
+            /// published comment threads. Setting `moderationStatus=heldForReview` requires an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication) from the channel owner or a
+            /// user with permission to manage comments for the channel. Valid values for this method: * `published`
+            /// (default): Retrieve threads of published comments. * `heldForReview`: Retrieve comment threads awaiting
+            /// review, including comments classified as likely spam. A thread is included if its top-level comment or
+            /// at least one reply is awaiting review. * `likelySpam`: Deprecated. Always returns an empty list;
+            /// comments classified as likely spam are returned under `heldForReview`. The `rejected` enum value isn't
+            /// supported for this method and falls back to `published`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("moderationStatus", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<ModerationStatusEnum> ModerationStatus { get; set; }
 
             /// <summary>
-            /// Limits the returned comment threads to those with the specified moderation status. Not compatible with
-            /// the 'id' filter. Valid values: published, heldForReview, likelySpam.
+            /// Limits the returned comment threads to those with the specified moderation status. The default value is
+            /// `published`. The API ignores this parameter when the request specifies `id` or `order=relevance` (except
+            /// for deprecated `likelySpam`, which returns an empty list); with `order=relevance`, the response contains
+            /// published comment threads. Setting `moderationStatus=heldForReview` requires an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication) from the channel owner or a
+            /// user with permission to manage comments for the channel. Valid values for this method: * `published`
+            /// (default): Retrieve threads of published comments. * `heldForReview`: Retrieve comment threads awaiting
+            /// review, including comments classified as likely spam. A thread is included if its top-level comment or
+            /// at least one reply is awaiting review. * `likelySpam`: Deprecated. Always returns an empty list;
+            /// comments classified as likely spam are returned under `heldForReview`. The `rejected` enum value isn't
+            /// supported for this method and falls back to `published`.
             /// </summary>
             public enum ModerationStatusEnum
             {
@@ -2781,7 +3269,10 @@ namespace Google.Apis.YouTube.v3
                 [Google.Apis.Util.StringValueAttribute("heldForReview")]
                 HeldForReview = 1,
 
-                /// <summary></summary>
+                /// <summary>
+                /// The comment is classified as likely spam. This value can't be set using
+                /// `comments.setModerationStatus`.
+                /// </summary>
                 [Google.Apis.Util.StringValueAttribute("likelySpam")]
                 LikelySpam = 2,
 
@@ -2790,44 +3281,60 @@ namespace Google.Apis.YouTube.v3
                 Rejected = 3,
             }
 
+            /// <summary>
+            /// Specifies the order in which the API response lists comment threads. The default value is `time`. The
+            /// `relevance` value isn't supported with `allThreadsRelatedToChannelId` or `searchTerms`, and this
+            /// parameter isn't supported with `id`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("order", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<OrderEnum> Order { get; set; }
 
+            /// <summary>
+            /// Specifies the order in which the API response lists comment threads. The default value is `time`. The
+            /// `relevance` value isn't supported with `allThreadsRelatedToChannelId` or `searchTerms`, and this
+            /// parameter isn't supported with `id`.
+            /// </summary>
             public enum OrderEnum
             {
                 /// <summary></summary>
                 [Google.Apis.Util.StringValueAttribute("orderUnspecified")]
                 OrderUnspecified = 0,
 
-                /// <summary>Order by time.</summary>
+                /// <summary>Orders comment threads by time. This is the default value.</summary>
                 [Google.Apis.Util.StringValueAttribute("time")]
                 Time = 1,
 
-                /// <summary>Order by relevance.</summary>
+                /// <summary>
+                /// Orders comment threads by relevance. Not supported with `allThreadsRelatedToChannelId` or
+                /// `searchTerms`.
+                /// </summary>
                 [Google.Apis.Util.StringValueAttribute("relevance")]
                 Relevance = 2,
             }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set to return. In an API response, the `nextPageToken` property
+            /// identifies the next page that can be retrieved. This parameter isn't supported with the `id` parameter.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
 
             /// <summary>
-            /// Limits the returned comment threads to those matching the specified key words. Not compatible with the
-            /// 'id' filter.
+            /// Limits the API response to comment threads containing the specified search terms. This parameter isn't
+            /// supported with `id` or `order=relevance`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("searchTerms", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string SearchTerms { get; set; }
 
-            /// <summary>The requested text format for the returned comments.</summary>
+            /// <summary>
+            /// Specifies whether the API returns comments formatted as HTML or plain text. The default value is `html`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("textFormat", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<TextFormatEnum> TextFormat { get; set; }
 
-            /// <summary>The requested text format for the returned comments.</summary>
+            /// <summary>
+            /// Specifies whether the API returns comments formatted as HTML or plain text. The default value is `html`.
+            /// </summary>
             public enum TextFormatEnum
             {
                 /// <summary></summary>
@@ -2843,7 +3350,10 @@ namespace Google.Apis.YouTube.v3
                 PlainText = 2,
             }
 
-            /// <summary>Returns the comment threads of the specified video.</summary>
+            /// <summary>
+            /// Returns comment threads associated with the specified video ID. Specify exactly one filter parameter
+            /// (`allThreadsRelatedToChannelId`, `id`, `postId`, or `videoId`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("videoId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string VideoId { get; set; }
 
@@ -2966,14 +3476,30 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a resource.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a comment. Only the comment's author can call this method to delete a comment. Channel owners and
+        /// moderators can hide unwanted comments by calling `comments.setModerationStatus` with `moderationStatus` set
+        /// to `rejected`. For error details, see [comments.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.delete).
+        /// For code examples, see [comments.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.delete).
+        /// </summary>
+        /// <param name="id">
+        /// Required. The `id` parameter specifies the comment ID for the resource being deleted.
+        /// </param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a comment. Only the comment's author can call this method to delete a comment. Channel owners and
+        /// moderators can hide unwanted comments by calling `comments.setModerationStatus` with `moderationStatus` set
+        /// to `rejected`. For error details, see [comments.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.delete).
+        /// For code examples, see [comments.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -2983,6 +3509,7 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>Required. The `id` parameter specifies the comment ID for the resource being deleted.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
@@ -3010,18 +3537,38 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Creates a reply to an existing comment. To add a top-level comment to a video or a post, use
+        /// `commentThreads.insert`. Comments on posts are in a pilot phase with access limited to select launch
+        /// partners (approved Google Cloud projects). Broader public API access is planned for General Availability in
+        /// 2027. Provide a `comment` resource in the request body that sets `snippet.parentId` (required) to the ID of
+        /// the parent comment and `snippet.textOriginal` (required) to the reply text. For error details, see
+        /// [comments.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.insert).
+        /// For code examples, see [comments.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter identifies the properties that the API response will include. Set the parameter value
-        /// to snippet. The snippet part has a quota cost of 2 units.
+        /// Required. The `part` parameter identifies the properties that the API response includes. Set the parameter
+        /// value to `snippet`.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.Comment body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Creates a reply to an existing comment. To add a top-level comment to a video or a post, use
+        /// `commentThreads.insert`. Comments on posts are in a pilot phase with access limited to select launch
+        /// partners (approved Google Cloud projects). Broader public API access is planned for General Availability in
+        /// 2027. Provide a `comment` resource in the request body that sets `snippet.parentId` (required) to the ID of
+        /// the parent comment and `snippet.textOriginal` (required) to the reply text. For error details, see
+        /// [comments.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.insert).
+        /// For code examples, see [comments.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Comment>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -3033,8 +3580,8 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter identifies the properties that the API response will include. Set the parameter
-            /// value to snippet. The snippet part has a quota cost of 2 units.
+            /// Required. The `part` parameter identifies the properties that the API response includes. Set the
+            /// parameter value to `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -3069,17 +3616,35 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of comments that match the API request parameters. This method returns public comments
+        /// without user authorization, plus the authenticated author's own held comments when authorized. It doesn't
+        /// return `heldForReview` or `likelySpam` comments to channel owners or moderators; use
+        /// [`commentThreads.list`](https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list)
+        /// with `moderationStatus=heldForReview` instead. For error details, see [comments.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.list).
+        /// For code examples, see [comments.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more comment resource properties that the
-        /// API response will include.
+        /// Required. The `part` parameter specifies a comma-separated list of `comment` resource properties that the
+        /// API response includes. Valid values are `id` and `snippet`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of comments that match the API request parameters. This method returns public comments
+        /// without user authorization, plus the authenticated author's own held comments when authorized. It doesn't
+        /// return `heldForReview` or `likelySpam` comments to channel owners or moderators; use
+        /// [`commentThreads.list`](https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list)
+        /// with `moderationStatus=heldForReview` instead. For error details, see [comments.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.list).
+        /// For code examples, see [comments.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.CommentListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -3090,43 +3655,49 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more comment resource properties that
-            /// the API response will include.
+            /// Required. The `part` parameter specifies a comma-separated list of `comment` resource properties that
+            /// the API response includes. Valid values are `id` and `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Returns the comments with the given IDs for One Platform.</summary>
+            /// <summary>
+            /// Returns the comments with the given IDs. Specify a single comment ID or a comma-separated list of
+            /// comment IDs. A request must specify a value for either `id` or `parentId`, but not both. When using the
+            /// `id` parameter, specify at most 50 comment IDs.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// The `maxResults` parameter specifies the maximum number of items returned in the result set. Acceptable
+            /// values are `1` to `100`, inclusive. The default value is `20`. This parameter isn't supported when
+            /// filtering by `id`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// The `pageToken` parameter identifies a specific page in the result set to return. In an API response,
+            /// the `nextPageToken` property identifies another page that can be retrieved. This parameter isn't
+            /// supported when filtering by `id`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
 
             /// <summary>
-            /// Returns replies to the specified comment. Note, currently YouTube features only one level of replies (ie
-            /// replies to top level comments). However replies to replies may be supported in the future.
+            /// Returns replies to the specified comment. YouTube supports one level of replies (replies to top-level
+            /// comments), though replies to replies may be supported in the future. A request must specify a value for
+            /// either `parentId` or `id`, but not both.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("parentId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ParentId { get; set; }
 
-            /// <summary>The requested text format for the returned comments.</summary>
+            /// <summary>The requested text format for the returned comments. Defaults to `html`.</summary>
             [Google.Apis.Util.RequestParameterAttribute("textFormat", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<TextFormatEnum> TextFormat { get; set; }
 
-            /// <summary>The requested text format for the returned comments.</summary>
+            /// <summary>The requested text format for the returned comments. Defaults to `html`.</summary>
             public enum TextFormatEnum
             {
                 /// <summary></summary>
@@ -3251,19 +3822,41 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Sets the moderation status of one or more comments.</summary>
-        /// <param name="id">Modifies the moderation status of the comments with the given IDs</param>
+        /// <summary>
+        /// Sets the moderation status of one or more comments. Channel owners and comment managers can set
+        /// `moderationStatus` to `heldForReview`, `published`, or `rejected`, and can set `banAuthor` to `true`.
+        /// Channel moderators can set `moderationStatus` only to `heldForReview` or `rejected`, and when setting
+        /// `banAuthor` to `true`, can't ban channel owners, comment managers, or other moderators. For error details,
+        /// see [comments.setModerationStatus
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.setModerationStatus).
+        /// For code examples, see [comments.setModerationStatus code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.setModerationStatus).
+        /// </summary>
+        /// <param name="id">
+        /// Required. The `id` parameter specifies a comma-separated list of IDs that identify the comments whose
+        /// moderation status is being updated. Specify at most 50 comment IDs per request.
+        /// </param>
         /// <param name="moderationStatus">
-        /// Specifies the requested moderation status. Note, comments can be in statuses, which are not available
-        /// through this call. For example, this call does not allow to mark a comment as 'likely spam'. Valid values:
-        /// 'heldForReview', 'published' or 'rejected'.
+        /// Required. Specifies the requested moderation status. Valid values are `heldForReview`, `published`, and
+        /// `rejected`. Setting a top-level comment's moderation status to `rejected` also hides all of its replies.
+        /// Comments can have statuses, such as `likelySpam`, that you can't set through this method. After a comment's
+        /// moderation status is set to `rejected`, it can't be changed to `published`.
         /// </param>
         public virtual SetModerationStatusRequest SetModerationStatus(Google.Apis.Util.Repeatable<string> id, SetModerationStatusRequest.ModerationStatusEnum moderationStatus)
         {
             return new SetModerationStatusRequest(this.service, id, moderationStatus);
         }
 
-        /// <summary>Sets the moderation status of one or more comments.</summary>
+        /// <summary>
+        /// Sets the moderation status of one or more comments. Channel owners and comment managers can set
+        /// `moderationStatus` to `heldForReview`, `published`, or `rejected`, and can set `banAuthor` to `true`.
+        /// Channel moderators can set `moderationStatus` only to `heldForReview` or `rejected`, and when setting
+        /// `banAuthor` to `true`, can't ban channel owners, comment managers, or other moderators. For error details,
+        /// see [comments.setModerationStatus
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.setModerationStatus).
+        /// For code examples, see [comments.setModerationStatus code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.setModerationStatus).
+        /// </summary>
         public class SetModerationStatusRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new SetModerationStatus request.</summary>
@@ -3274,22 +3867,27 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>Modifies the moderation status of the comments with the given IDs</summary>
+            /// <summary>
+            /// Required. The `id` parameter specifies a comma-separated list of IDs that identify the comments whose
+            /// moderation status is being updated. Specify at most 50 comment IDs per request.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; private set; }
 
             /// <summary>
-            /// Specifies the requested moderation status. Note, comments can be in statuses, which are not available
-            /// through this call. For example, this call does not allow to mark a comment as 'likely spam'. Valid
-            /// values: 'heldForReview', 'published' or 'rejected'.
+            /// Required. Specifies the requested moderation status. Valid values are `heldForReview`, `published`, and
+            /// `rejected`. Setting a top-level comment's moderation status to `rejected` also hides all of its replies.
+            /// Comments can have statuses, such as `likelySpam`, that you can't set through this method. After a
+            /// comment's moderation status is set to `rejected`, it can't be changed to `published`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("moderationStatus", Google.Apis.Util.RequestParameterType.Query)]
             public virtual ModerationStatusEnum ModerationStatus { get; private set; }
 
             /// <summary>
-            /// Specifies the requested moderation status. Note, comments can be in statuses, which are not available
-            /// through this call. For example, this call does not allow to mark a comment as 'likely spam'. Valid
-            /// values: 'heldForReview', 'published' or 'rejected'.
+            /// Required. Specifies the requested moderation status. Valid values are `heldForReview`, `published`, and
+            /// `rejected`. Setting a top-level comment's moderation status to `rejected` also hides all of its replies.
+            /// Comments can have statuses, such as `likelySpam`, that you can't set through this method. After a
+            /// comment's moderation status is set to `rejected`, it can't be changed to `published`.
             /// </summary>
             public enum ModerationStatusEnum
             {
@@ -3301,7 +3899,10 @@ namespace Google.Apis.YouTube.v3
                 [Google.Apis.Util.StringValueAttribute("heldForReview")]
                 HeldForReview = 1,
 
-                /// <summary></summary>
+                /// <summary>
+                /// The comment is classified as likely spam. This value can't be set using
+                /// `comments.setModerationStatus`.
+                /// </summary>
                 [Google.Apis.Util.StringValueAttribute("likelySpam")]
                 LikelySpam = 2,
 
@@ -3311,8 +3912,9 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// If set to true the author of the comment gets added to the ban list. This means all future comments of
-            /// the author will autmomatically be rejected. Only valid in combination with STATUS_REJECTED.
+            /// Sets whether to add the comment's author to the channel's banned users list. When set to `true`, all
+            /// future comments from the author are automatically rejected. The default value is `false`. This parameter
+            /// is valid only when `moderationStatus` is set to `rejected`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("banAuthor", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> BanAuthor { get; set; }
@@ -3357,19 +3959,37 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Modifies a comment. Comments on posts are in a pilot phase with access limited to select launch partners
+        /// (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027.
+        /// Provide a `comment` resource in the request body with `id` (required), and set `snippet.textOriginal`,
+        /// `snippet.viewerRating` (`like` or `dislike`), or both. Setting only `snippet.viewerRating` to `none` isn't
+        /// supported. Editing the text of a GIF comment isn't allowed. For error details, see [comments.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.update).
+        /// For code examples, see [comments.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter identifies the properties that the API response will include. You must at least include
-        /// the snippet part in the parameter value since that part contains all of the properties that the API request
-        /// can update.
+        /// Required. The `part` parameter identifies the properties that the API response includes. You must include at
+        /// least `snippet` in the parameter value, because that part contains all of the properties that the API
+        /// request can update. Valid values are `id` and `snippet`.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.Comment body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Modifies a comment. Comments on posts are in a pilot phase with access limited to select launch partners
+        /// (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027.
+        /// Provide a `comment` resource in the request body with `id` (required), and set `snippet.textOriginal`,
+        /// `snippet.viewerRating` (`like` or `dislike`), or both. Setting only `snippet.viewerRating` to `none` isn't
+        /// supported. Editing the text of a GIF comment isn't allowed. For error details, see [comments.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.update).
+        /// For code examples, see [comments.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Comment>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -3381,9 +4001,9 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter identifies the properties that the API response will include. You must at least
-            /// include the snippet part in the parameter value since that part contains all of the properties that the
-            /// API request can update.
+            /// Required. The `part` parameter identifies the properties that the API response includes. You must
+            /// include at least `snippet` in the parameter value, because that part contains all of the properties that
+            /// the API request can update. Valid values are `id` and `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -3433,17 +4053,29 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of application languages that the YouTube website supports. This method doesn't require OAuth
+        /// 2.0 authorization and doesn't define method-specific errors. For general API errors, see [Error
+        /// messages](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code examples,
+        /// see [i18nLanguages.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=i18nLanguages.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies the i18nLanguage resource properties that the API response will include. Set
-        /// the parameter value to snippet.
+        /// Required. Specifies the `i18nLanguage` resource properties that the API response includes. Set the parameter
+        /// value to `snippet` (or `id` to omit the `snippet` object).
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of application languages that the YouTube website supports. This method doesn't require OAuth
+        /// 2.0 authorization and doesn't define method-specific errors. For general API errors, see [Error
+        /// messages](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code examples,
+        /// see [i18nLanguages.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=i18nLanguages.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.I18nLanguageListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -3454,12 +4086,15 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies the i18nLanguage resource properties that the API response will include.
-            /// Set the parameter value to snippet.
+            /// Required. Specifies the `i18nLanguage` resource properties that the API response includes. Set the
+            /// parameter value to `snippet` (or `id` to omit the `snippet` object).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
+            /// <summary>
+            /// Specifies the language used for text values in the API response. The default value is `en_US`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
@@ -3510,17 +4145,29 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of content regions that the YouTube website supports. This method doesn't require OAuth 2.0
+        /// authorization and doesn't define method-specific errors. For general API errors, see [General
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code examples, see
+        /// [i18nRegions.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=i18nRegions.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies the i18nRegion resource properties that the API response will include. Set
-        /// the parameter value to snippet.
+        /// Required. Specifies the `i18nRegion` resource properties that the API response includes. Set the parameter
+        /// value to `snippet` (or `id` to return only region IDs).
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of content regions that the YouTube website supports. This method doesn't require OAuth 2.0
+        /// authorization and doesn't define method-specific errors. For general API errors, see [General
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code examples, see
+        /// [i18nRegions.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=i18nRegions.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.I18nRegionListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -3531,12 +4178,15 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies the i18nRegion resource properties that the API response will include.
-            /// Set the parameter value to snippet.
+            /// Required. Specifies the `i18nRegion` resource properties that the API response includes. Set the
+            /// parameter value to `snippet` (or `id` to return only region IDs).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
+            /// <summary>
+            /// Specifies the language used for text values in the API response. The default value is `en_US`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
@@ -3587,19 +4237,33 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Bind a broadcast to a stream.</summary>
-        /// <param name="id">Broadcast to bind to the stream</param>
+        /// <summary>
+        /// Binds a YouTube broadcast to a stream or removes an existing binding between a broadcast and a stream. A
+        /// broadcast can bind to only one stream at a time, while a stream can bind to multiple broadcasts. For
+        /// method-specific error responses, see [liveBroadcasts.bind
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.bind).
+        /// For code examples, see [liveBroadcasts.bind code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.bind).
+        /// </summary>
+        /// <param name="id">Required. Unique ID of the YouTube live broadcast to bind or unbind.</param>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties that
-        /// the API response will include. The part names that you can include in the parameter value are id, snippet,
-        /// contentDetails, and status.
+        /// Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API response
+        /// includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`, and
+        /// `statistics`.
         /// </param>
         public virtual BindRequest Bind(string id, Google.Apis.Util.Repeatable<string> part)
         {
             return new BindRequest(this.service, id, part);
         }
 
-        /// <summary>Bind a broadcast to a stream.</summary>
+        /// <summary>
+        /// Binds a YouTube broadcast to a stream or removes an existing binding between a broadcast and a stream. A
+        /// broadcast can bind to only one stream at a time, while a stream can bind to multiple broadcasts. For
+        /// method-specific error responses, see [liveBroadcasts.bind
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.bind).
+        /// For code examples, see [liveBroadcasts.bind code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.bind).
+        /// </summary>
         public class BindRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveBroadcast>
         {
             /// <summary>Constructs a new Bind request.</summary>
@@ -3610,48 +4274,43 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>Broadcast to bind to the stream</summary>
+            /// <summary>Required. Unique ID of the YouTube live broadcast to bind or unbind.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties
-            /// that the API response will include. The part names that you can include in the parameter value are id,
-            /// snippet, contentDetails, and status.
+            /// Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API
+            /// response includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`,
+            /// and `statistics`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The CMS account must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the channel to act on behalf of for this broadcast request. Required whenever
+            /// `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account
+            /// must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must
+            /// link the channel specified by `onBehalfOfContentOwnerChannel`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
 
-            /// <summary>Stream to bind, if not set unbind the current one.</summary>
+            /// <summary>
+            /// Unique ID of the stream to bind to the broadcast. If omitted, removes any existing stream binding from
+            /// the broadcast.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("streamId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string StreamId { get; set; }
 
@@ -3711,14 +4370,26 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Delete a given broadcast.</summary>
-        /// <param name="id">Broadcast to delete.</param>
+        /// <summary>
+        /// Deletes a broadcast. If successful, this method returns an HTTP `204 No Content` response with an empty
+        /// body. For method-specific error responses, see [liveBroadcasts.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.delete).
+        /// For code examples, see [liveBroadcasts.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.delete).
+        /// </summary>
+        /// <param name="id">Required. Unique ID of the YouTube live broadcast to delete.</param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Delete a given broadcast.</summary>
+        /// <summary>
+        /// Deletes a broadcast. If successful, this method returns an HTTP `204 No Content` response with an empty
+        /// body. For method-specific error responses, see [liveBroadcasts.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.delete).
+        /// For code examples, see [liveBroadcasts.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -3728,35 +4399,27 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>Broadcast to delete.</summary>
+            /// <summary>Required. Unique ID of the YouTube live broadcast to delete.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The CMS account must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the channel to act on behalf of for this broadcast request. Required whenever
+            /// `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account
+            /// must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must
+            /// link the channel specified by `onBehalfOfContentOwnerChannel`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -3801,19 +4464,41 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new stream for the authenticated user.</summary>
+        /// <summary>
+        /// Creates a broadcast. In the `LiveBroadcast` request body, specify values for the required properties
+        /// `snippet.title`, `snippet.scheduledStartTime`, and `status.privacyStatus`. You can also set
+        /// `snippet.description`, `snippet.categoryId`, `snippet.scheduledEndTime`, `status.selfDeclaredMadeForKids`,
+        /// and writable `contentDetails` properties. Omitted optional properties are assigned default values (for
+        /// example, `contentDetails.enableEmbed`, `contentDetails.enableDvr`, and `contentDetails.recordFromStart`
+        /// default to `true`, while `contentDetails.enableAutoStart` and `contentDetails.enableAutoStop` default to
+        /// `false`). For method-specific error responses, see [liveBroadcasts.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.insert).
+        /// For code examples, see [liveBroadcasts.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. The part properties that
-        /// you can include in the parameter value are id, snippet, contentDetails, and status.
+        /// Required. Identifies the properties that the write operation sets as well as the properties that the API
+        /// response includes. Settable parts are `contentDetails`, `snippet`, and `status`. Response parts are
+        /// `contentDetails`, `id`, `monetizationDetails`, `snippet`, `statistics`, and `status`.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.LiveBroadcast body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new stream for the authenticated user.</summary>
+        /// <summary>
+        /// Creates a broadcast. In the `LiveBroadcast` request body, specify values for the required properties
+        /// `snippet.title`, `snippet.scheduledStartTime`, and `status.privacyStatus`. You can also set
+        /// `snippet.description`, `snippet.categoryId`, `snippet.scheduledEndTime`, `status.selfDeclaredMadeForKids`,
+        /// and writable `contentDetails` properties. Omitted optional properties are assigned default values (for
+        /// example, `contentDetails.enableEmbed`, `contentDetails.enableDvr`, and `contentDetails.recordFromStart`
+        /// default to `true`, while `contentDetails.enableAutoStart` and `contentDetails.enableAutoStop` default to
+        /// `false`). For method-specific error responses, see [liveBroadcasts.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.insert).
+        /// For code examples, see [liveBroadcasts.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveBroadcast>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -3825,38 +4510,30 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. The part properties
-            /// that you can include in the parameter value are id, snippet, contentDetails, and status.
+            /// Required. Identifies the properties that the write operation sets as well as the properties that the API
+            /// response includes. Settable parts are `contentDetails`, `snippet`, and `status`. Response parts are
+            /// `contentDetails`, `id`, `monetizationDetails`, `snippet`, `statistics`, and `status`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The CMS account must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the channel to act on behalf of for this broadcast request. Required whenever
+            /// `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account
+            /// must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must
+            /// link the channel specified by `onBehalfOfContentOwnerChannel`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -3907,14 +4584,30 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Insert cuepoints in a broadcast</summary>
+        /// <summary>
+        /// Inserts an ad cuepoint into a broadcast, replacing the Content-Owner-only
+        /// [`liveCuepoints.insert`](https://developers.google.com/youtube/partner/reference/rest/v1/liveCuepoints/insert)
+        /// method without requiring Content Owner authorization. In the `Cuepoint` request body, `cueType` is required
+        /// (`cueTypeAd`), and `durationSecs`, `insertionOffsetTimeMs`, and `walltimeMs` are optional
+        /// (`insertionOffsetTimeMs` and `walltimeMs` are mutually exclusive). For method-specific error responses, see
+        /// [liveBroadcasts.insertCuepoint
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.insertCuepoint).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         public virtual InsertCuepointRequest InsertCuepoint(Google.Apis.YouTube.v3.Data.Cuepoint body)
         {
             return new InsertCuepointRequest(this.service, body);
         }
 
-        /// <summary>Insert cuepoints in a broadcast</summary>
+        /// <summary>
+        /// Inserts an ad cuepoint into a broadcast, replacing the Content-Owner-only
+        /// [`liveCuepoints.insert`](https://developers.google.com/youtube/partner/reference/rest/v1/liveCuepoints/insert)
+        /// method without requiring Content Owner authorization. In the `Cuepoint` request body, `cueType` is required
+        /// (`cueTypeAd`), and `durationSecs`, `insertionOffsetTimeMs`, and `walltimeMs` are optional
+        /// (`insertionOffsetTimeMs` and `walltimeMs` are mutually exclusive). For method-specific error responses, see
+        /// [liveBroadcasts.insertCuepoint
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.insertCuepoint).
+        /// </summary>
         public class InsertCuepointRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Cuepoint>
         {
             /// <summary>Constructs a new InsertCuepoint request.</summary>
@@ -3924,35 +4617,27 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>Broadcast to insert ads to, or equivalently `external_video_id` for internal use.</summary>
+            /// <summary>Required. Unique ID of the broadcast into which the cuepoint is inserted.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The CMS account must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the channel to act on behalf of for this broadcast request. Required whenever
+            /// `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account
+            /// must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must
+            /// link the channel specified by `onBehalfOfContentOwnerChannel`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -4019,18 +4704,30 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieve the list of broadcasts associated with the given channel.</summary>
+        /// <summary>
+        /// Returns a list of YouTube broadcasts that match the API request parameters. For method-specific error
+        /// responses, see [liveBroadcasts.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.list).
+        /// For code examples, see [liveBroadcasts.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties that
-        /// the API response will include. The part names that you can include in the parameter value are id, snippet,
-        /// contentDetails, status and statistics.
+        /// Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API response
+        /// includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`, and
+        /// `statistics`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieve the list of broadcasts associated with the given channel.</summary>
+        /// <summary>
+        /// Returns a list of YouTube broadcasts that match the API request parameters. For method-specific error
+        /// responses, see [liveBroadcasts.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.list).
+        /// For code examples, see [liveBroadcasts.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveBroadcastListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -4041,18 +4738,26 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties
-            /// that the API response will include. The part names that you can include in the parameter value are id,
-            /// snippet, contentDetails, status and statistics.
+            /// Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API
+            /// response includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`,
+            /// and `statistics`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Return broadcasts with a certain status, e.g. active broadcasts.</summary>
+            /// <summary>
+            /// Filters results to broadcasts with the specified status. You must specify exactly one filter parameter
+            /// per request (`broadcastStatus`, `id`, or `mine`). Valid values are `active` (live broadcasts), `all`
+            /// (all broadcasts), `completed` (ended broadcasts), and `upcoming` (broadcasts that haven't started).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("broadcastStatus", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<BroadcastStatusEnum> BroadcastStatus { get; set; }
 
-            /// <summary>Return broadcasts with a certain status, e.g. active broadcasts.</summary>
+            /// <summary>
+            /// Filters results to broadcasts with the specified status. You must specify exactly one filter parameter
+            /// per request (`broadcastStatus`, `id`, or `mine`). Valid values are `active` (live broadcasts), `all`
+            /// (all broadcasts), `completed` (ended broadcasts), and `upcoming` (broadcasts that haven't started).
+            /// </summary>
             public enum BroadcastStatusEnum
             {
                 /// <summary></summary>
@@ -4076,11 +4781,19 @@ namespace Google.Apis.YouTube.v3
                 Completed = 4,
             }
 
-            /// <summary>Return only broadcasts with the selected type.</summary>
+            /// <summary>
+            /// Filters results to broadcasts of the specified type. The default value is `event`. Valid values are
+            /// `all` (behaves identically to `event`), `event` (event broadcasts), and `persistent` (returns empty
+            /// results because the Stream Now workflow is deprecated).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("broadcastType", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<BroadcastTypeEnum> BroadcastType { get; set; }
 
-            /// <summary>Return only broadcasts with the selected type.</summary>
+            /// <summary>
+            /// Filters results to broadcasts of the specified type. The default value is `event`. Valid values are
+            /// `all` (behaves identically to `event`), `event` (event broadcasts), and `persistent` (returns empty
+            /// results because the Stream Now workflow is deprecated).
+            /// </summary>
             public enum BroadcastTypeEnum
             {
                 /// <summary></summary>
@@ -4100,53 +4813,53 @@ namespace Google.Apis.YouTube.v3
                 Persistent = 3,
             }
 
-            /// <summary>Return broadcasts with the given ids from Stubby or Apiary.</summary>
+            /// <summary>
+            /// A comma-separated list of YouTube broadcast IDs to retrieve. You must specify exactly one filter
+            /// parameter per request (`broadcastStatus`, `id`, or `mine`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// The maximum number of items that should be returned in the result set. Acceptable values are `0` to
+            /// `50`, inclusive. The default value is `5`. Applies only to `broadcastStatus` and `mine` queries; `id`
+            /// lookups return all matching broadcasts without capping or pagination.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
+            /// <summary>
+            /// Set to `true` to retrieve only broadcasts owned by the authenticated user. You must specify exactly one
+            /// filter parameter per request (`broadcastStatus`, `id`, or `mine`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mine", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Mine { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The CMS account must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the channel to act on behalf of for this broadcast request. Required whenever
+            /// `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account
+            /// must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must
+            /// link the channel specified by `onBehalfOfContentOwnerChannel`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set that should be returned. In an API response, the
+            /// `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved. Applies only
+            /// to `broadcastStatus` and `mine` queries; `id` lookups return all matching broadcasts without pagination.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
@@ -4239,20 +4952,44 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Transition a broadcast to a given status.</summary>
-        /// <param name="broadcastStatus">The status to which the broadcast is going to transition.</param>
-        /// <param name="id">Broadcast to transition.</param>
+        /// <summary>
+        /// Changes the status of a YouTube live broadcast and initiates any processes associated with the new status.
+        /// Verify that the bound stream's
+        /// [`status.streamStatus`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams#LiveStream.FIELDS.status)
+        /// property is `active` before moving a broadcast to the `testing` or `live` state. For method-specific error
+        /// responses, see [liveBroadcasts.transition
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.transition).
+        /// For code examples, see [liveBroadcasts.transition code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.transition).
+        /// </summary>
+        /// <param name="broadcastStatus">
+        /// Required. The status to assign to the broadcast. Valid values are `complete` (the broadcast is over and
+        /// YouTube stops transmitting video), `live` (the broadcast is visible to its audience), and `testing` (start
+        /// testing the broadcast; YouTube transmits video to the monitor stream, valid only when
+        /// `contentDetails.monitorStream.enableMonitorStream` is `true`). Before changing status to `testing` or
+        /// `live`, verify that the bound stream's `status.streamStatus` is `active`.
+        /// </param>
+        /// <param name="id">Required. Unique ID of the broadcast whose status you are changing.</param>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties that
-        /// the API response will include. The part names that you can include in the parameter value are id, snippet,
-        /// contentDetails, and status.
+        /// Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API response
+        /// includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`, and
+        /// `statistics`.
         /// </param>
         public virtual TransitionRequest Transition(TransitionRequest.BroadcastStatusEnum broadcastStatus, string id, Google.Apis.Util.Repeatable<string> part)
         {
             return new TransitionRequest(this.service, broadcastStatus, id, part);
         }
 
-        /// <summary>Transition a broadcast to a given status.</summary>
+        /// <summary>
+        /// Changes the status of a YouTube live broadcast and initiates any processes associated with the new status.
+        /// Verify that the bound stream's
+        /// [`status.streamStatus`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams#LiveStream.FIELDS.status)
+        /// property is `active` before moving a broadcast to the `testing` or `live` state. For method-specific error
+        /// responses, see [liveBroadcasts.transition
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.transition).
+        /// For code examples, see [liveBroadcasts.transition code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.transition).
+        /// </summary>
         public class TransitionRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveBroadcast>
         {
             /// <summary>Constructs a new Transition request.</summary>
@@ -4264,11 +5001,23 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>The status to which the broadcast is going to transition.</summary>
+            /// <summary>
+            /// Required. The status to assign to the broadcast. Valid values are `complete` (the broadcast is over and
+            /// YouTube stops transmitting video), `live` (the broadcast is visible to its audience), and `testing`
+            /// (start testing the broadcast; YouTube transmits video to the monitor stream, valid only when
+            /// `contentDetails.monitorStream.enableMonitorStream` is `true`). Before changing status to `testing` or
+            /// `live`, verify that the bound stream's `status.streamStatus` is `active`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("broadcastStatus", Google.Apis.Util.RequestParameterType.Query)]
             public virtual BroadcastStatusEnum BroadcastStatus { get; private set; }
 
-            /// <summary>The status to which the broadcast is going to transition.</summary>
+            /// <summary>
+            /// Required. The status to assign to the broadcast. Valid values are `complete` (the broadcast is over and
+            /// YouTube stops transmitting video), `live` (the broadcast is visible to its audience), and `testing`
+            /// (start testing the broadcast; YouTube transmits video to the monitor stream, valid only when
+            /// `contentDetails.monitorStream.enableMonitorStream` is `true`). Before changing status to `testing` or
+            /// `live`, verify that the bound stream's `status.streamStatus` is `active`.
+            /// </summary>
             public enum BroadcastStatusEnum
             {
                 /// <summary></summary>
@@ -4276,15 +5025,14 @@ namespace Google.Apis.YouTube.v3
                 StatusUnspecified = 0,
 
                 /// <summary>
-                /// Start testing the broadcast. YouTube transmits video to the broadcast's monitor stream. Note that
-                /// you can only transition a broadcast to the testing state if its
-                /// [`contentDetails.monitorStream.enableMonitorStream`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts#contentDetails.monitorStream.enableMonitorStream)
-                /// property is set to true.",
+                /// Start testing the broadcast. YouTube transmits video to the broadcast's monitor stream. You can
+                /// transition a broadcast to `testing` only if `contentDetails.monitorStream.enableMonitorStream` is
+                /// `true`.
                 /// </summary>
                 [Google.Apis.Util.StringValueAttribute("testing")]
                 Testing = 1,
 
-                /// <summary>Return only persistent broadcasts.</summary>
+                /// <summary>The broadcast is visible to its audience.</summary>
                 [Google.Apis.Util.StringValueAttribute("live")]
                 Live = 2,
 
@@ -4293,43 +5041,35 @@ namespace Google.Apis.YouTube.v3
                 Complete = 3,
             }
 
-            /// <summary>Broadcast to transition.</summary>
+            /// <summary>Required. Unique ID of the broadcast whose status you are changing.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties
-            /// that the API response will include. The part names that you can include in the parameter value are id,
-            /// snippet, contentDetails, and status.
+            /// Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API
+            /// response includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`,
+            /// and `statistics`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The CMS account must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the channel to act on behalf of for this broadcast request. Required whenever
+            /// `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account
+            /// must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must
+            /// link the channel specified by `onBehalfOfContentOwnerChannel`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -4390,25 +5130,61 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing broadcast for the authenticated user.</summary>
+        /// <summary>
+        /// Updates a broadcast. In the `LiveBroadcast` request body, specify `id` to identify the broadcast. Other
+        /// property behavior depends on the `part` parameter: * `snippet`: Requires `snippet.scheduledStartTime`;
+        /// omitted `title`, `description`, `categoryId`, and `scheduledEndTime` values preserve their existing values.
+        /// * `status`: Omitting `status.privacyStatus` preserves its existing value. You can't modify
+        /// `status.selfDeclaredMadeForKids` in an update. * `contentDetails`: Requires
+        /// `monitorStream.enableMonitorStream` (and `monitorStream.broadcastStreamDelayMs` when `enableMonitorStream`
+        /// is `true`). Omitting `enableClosedCaptions` and `closedCaptionsType` disables captions before testing; once
+        /// `testing` or `live` starts, omitting them fails if captions are enabled on the broadcast and succeeds if
+        /// captions are already disabled. `360` broadcasts must resend `projection: "360"` after testing starts.
+        /// Omitted `enableEmbed`, `enableDvr`, `recordFromStart`, `enableAutoStart`, `enableAutoStop`,
+        /// `latencyPreference`, and `availabilityConfig` values preserve their existing values. *
+        /// `monetizationDetails`: Available for YouTube Partner Program (YPP) channels; requires
+        /// `adsMonetizationStatus` (and `cuepointSchedule` with `enabled` when `adsMonetizationStatus` is `on`), except
+        /// for pause-only updates specifying only `cuepointSchedule.pauseAdsUntil`. For method-specific error
+        /// responses, see [liveBroadcasts.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.update).
+        /// For code examples, see [liveBroadcasts.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. The part properties that
-        /// you can include in the parameter value are id, snippet, contentDetails, and status. Note that this method
-        /// will override the existing values for all of the mutable properties that are contained in any parts that the
-        /// parameter value specifies. For example, a broadcast's privacy status is defined in the status part. As such,
-        /// if your request is updating a private or unlisted broadcast, and the request's part parameter value includes
-        /// the status part, the broadcast's privacy setting will be updated to whatever value the request body
-        /// specifies. If the request body does not specify a value, the existing privacy setting will be removed and
-        /// the broadcast will revert to the default privacy setting.
+        /// Required. Identifies the properties that the write operation sets as well as the properties that the API
+        /// response includes. Settable parts are `contentDetails`, `monetizationDetails`, `snippet`, and `status`.
+        /// Response parts are `contentDetails`, `id`, `monetizationDetails`, `snippet`, `statistics`, and `status`.
+        /// Properties omitted from a specified writable part generally keep their existing values, except that omitting
+        /// `snippet.scheduledStartTime` fails, omitting `contentDetails.monitorStream.enableMonitorStream` (or
+        /// `broadcastStreamDelayMs` when the monitor stream is enabled) fails, and omitting closed-caption settings
+        /// disables captions before testing.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.LiveBroadcast body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing broadcast for the authenticated user.</summary>
+        /// <summary>
+        /// Updates a broadcast. In the `LiveBroadcast` request body, specify `id` to identify the broadcast. Other
+        /// property behavior depends on the `part` parameter: * `snippet`: Requires `snippet.scheduledStartTime`;
+        /// omitted `title`, `description`, `categoryId`, and `scheduledEndTime` values preserve their existing values.
+        /// * `status`: Omitting `status.privacyStatus` preserves its existing value. You can't modify
+        /// `status.selfDeclaredMadeForKids` in an update. * `contentDetails`: Requires
+        /// `monitorStream.enableMonitorStream` (and `monitorStream.broadcastStreamDelayMs` when `enableMonitorStream`
+        /// is `true`). Omitting `enableClosedCaptions` and `closedCaptionsType` disables captions before testing; once
+        /// `testing` or `live` starts, omitting them fails if captions are enabled on the broadcast and succeeds if
+        /// captions are already disabled. `360` broadcasts must resend `projection: "360"` after testing starts.
+        /// Omitted `enableEmbed`, `enableDvr`, `recordFromStart`, `enableAutoStart`, `enableAutoStop`,
+        /// `latencyPreference`, and `availabilityConfig` values preserve their existing values. *
+        /// `monetizationDetails`: Available for YouTube Partner Program (YPP) channels; requires
+        /// `adsMonetizationStatus` (and `cuepointSchedule` with `enabled` when `adsMonetizationStatus` is `on`), except
+        /// for pause-only updates specifying only `cuepointSchedule.pauseAdsUntil`. For method-specific error
+        /// responses, see [liveBroadcasts.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.update).
+        /// For code examples, see [liveBroadcasts.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveBroadcast>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -4420,44 +5196,34 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. The part properties
-            /// that you can include in the parameter value are id, snippet, contentDetails, and status. Note that this
-            /// method will override the existing values for all of the mutable properties that are contained in any
-            /// parts that the parameter value specifies. For example, a broadcast's privacy status is defined in the
-            /// status part. As such, if your request is updating a private or unlisted broadcast, and the request's
-            /// part parameter value includes the status part, the broadcast's privacy setting will be updated to
-            /// whatever value the request body specifies. If the request body does not specify a value, the existing
-            /// privacy setting will be removed and the broadcast will revert to the default privacy setting.
+            /// Required. Identifies the properties that the write operation sets as well as the properties that the API
+            /// response includes. Settable parts are `contentDetails`, `monetizationDetails`, `snippet`, and `status`.
+            /// Response parts are `contentDetails`, `id`, `monetizationDetails`, `snippet`, `statistics`, and `status`.
+            /// Properties omitted from a specified writable part generally keep their existing values, except that
+            /// omitting `snippet.scheduledStartTime` fails, omitting `contentDetails.monitorStream.enableMonitorStream`
+            /// (or `broadcastStreamDelayMs` when the monitor stream is enabled) fails, and omitting closed-caption
+            /// settings disables captions before testing.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The CMS account must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the channel to act on behalf of for this broadcast request. Required whenever
+            /// `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account
+            /// must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must
+            /// link the channel specified by `onBehalfOfContentOwnerChannel`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -4523,14 +5289,35 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a chat ban.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Removes a permanent ban that prevents a specific user from contributing to a live chat, enabling the user to
+        /// rejoin the chat. The API request must be authorized by the channel owner or a moderator of the live chat
+        /// associated with the ban. Temporary bans can't be removed with this method. If the specified user isn't
+        /// banned, the method succeeds with an HTTP `204 No Content` status code. For method-specific error responses,
+        /// see [liveChatBans.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatBans_youtube.liveChatBans.delete).
+        /// For code examples, see [liveChatBans.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatBans.delete).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Identifies the permanent chat ban to remove. The value uniquely identifies both the ban and the
+        /// chat (use the `id` returned by `liveChatBans.insert` for a permanent ban).
+        /// </param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a chat ban.</summary>
+        /// <summary>
+        /// Removes a permanent ban that prevents a specific user from contributing to a live chat, enabling the user to
+        /// rejoin the chat. The API request must be authorized by the channel owner or a moderator of the live chat
+        /// associated with the ban. Temporary bans can't be removed with this method. If the specified user isn't
+        /// banned, the method succeeds with an HTTP `204 No Content` status code. For method-specific error responses,
+        /// see [liveChatBans.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatBans_youtube.liveChatBans.delete).
+        /// For code examples, see [liveChatBans.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatBans.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -4540,6 +5327,10 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Identifies the permanent chat ban to remove. The value uniquely identifies both the ban and
+            /// the chat (use the `id` returned by `liveChatBans.insert` for a permanent ban).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
@@ -4567,19 +5358,42 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Bans a specific user from participating in a live chat. The API request must be authorized by the channel
+        /// owner or a moderator of the live chat associated with the ban. Standard moderators can't ban the channel
+        /// owner, themselves, or any other moderator. Managing moderators can issue `temporary` (but not `permanent`)
+        /// bans against standard moderators, and can't ban the channel owner, themselves, or another managing
+        /// moderator. In the `liveChatBan` request body, specify values for `snippet.liveChatId`, `snippet.type`
+        /// (`permanent` or `temporary`), and `snippet.bannedUserDetails.channelId`. You can optionally set
+        /// `snippet.banDurationSeconds` for `temporary` bans (defaults to `300`, maximum `86400`). For method-specific
+        /// error responses, see [liveChatBans.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatBans_youtube.liveChatBans.insert).
+        /// For code examples, see [liveChatBans.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatBans.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response returns. Set the parameter value to
-        /// snippet.
+        /// Required. Serves two purposes in this operation: identifies the properties that the write operation sets and
+        /// the properties that the API response returns. Set the parameter value to `snippet`.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.LiveChatBan body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Bans a specific user from participating in a live chat. The API request must be authorized by the channel
+        /// owner or a moderator of the live chat associated with the ban. Standard moderators can't ban the channel
+        /// owner, themselves, or any other moderator. Managing moderators can issue `temporary` (but not `permanent`)
+        /// bans against standard moderators, and can't ban the channel owner, themselves, or another managing
+        /// moderator. In the `liveChatBan` request body, specify values for `snippet.liveChatId`, `snippet.type`
+        /// (`permanent` or `temporary`), and `snippet.bannedUserDetails.channelId`. You can optionally set
+        /// `snippet.banDurationSeconds` for `temporary` bans (defaults to `300`, maximum `86400`). For method-specific
+        /// error responses, see [liveChatBans.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatBans_youtube.liveChatBans.insert).
+        /// For code examples, see [liveChatBans.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatBans.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveChatBan>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -4591,9 +5405,8 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response returns. Set the parameter value to
-            /// snippet.
+            /// Required. Serves two purposes in this operation: identifies the properties that the write operation sets
+            /// and the properties that the API response returns. Set the parameter value to `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -4643,14 +5456,32 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a chat message. A call to this method has a quota cost of 20 units.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a chat message. The request must be authorized by the channel owner, a moderator of the live chat,
+        /// or the author of the message. Poll messages can't be deleted with this method; use
+        /// [liveChatMessages.transition](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages/transition)
+        /// to close an active poll. If successful, this method returns an HTTP `204` (`No Content`) response. For
+        /// method-specific error responses, see [liveChatMessages.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.delete).
+        /// For code examples, see [liveChatMessages.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.delete).
+        /// </summary>
+        /// <param name="id">Required. Specifies the YouTube live chat message ID of the resource to delete.</param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a chat message. A call to this method has a quota cost of 20 units.</summary>
+        /// <summary>
+        /// Deletes a chat message. The request must be authorized by the channel owner, a moderator of the live chat,
+        /// or the author of the message. Poll messages can't be deleted with this method; use
+        /// [liveChatMessages.transition](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages/transition)
+        /// to close an active poll. If successful, this method returns an HTTP `204` (`No Content`) response. For
+        /// method-specific error responses, see [liveChatMessages.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.delete).
+        /// For code examples, see [liveChatMessages.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -4660,6 +5491,7 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>Required. Specifies the YouTube live chat message ID of the resource to delete.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
@@ -4688,12 +5520,22 @@ namespace Google.Apis.YouTube.v3
         }
 
         /// <summary>
-        /// Inserts a new resource into this collection. A call to this method has a quota cost of 20 units.
+        /// Adds a text message or a poll to a live chat. Provide a `liveChatMessage` resource in the request body with
+        /// these required properties: * `snippet.liveChatId`: The live chat ID for the target broadcast. *
+        /// `snippet.type`: Either `textMessageEvent` or `pollEvent`. * For `textMessageEvent`, include
+        /// `snippet.textMessageDetails.messageText`. * For `pollEvent` (requires channel owner or content manager
+        /// authorization, with at most one active poll per chat), include `snippet.pollDetails.metadata` with: *
+        /// `questionText`: Poll question text (up to 100 characters). * `options`: Between 2 and 4 items displayed in
+        /// the order listed, each setting `optionText` (up to 35 characters). Do not set `tally` or
+        /// `snippet.pollDetails.status`. For method-specific error responses, see [liveChatMessages.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.insert).
+        /// For code examples, see [liveChatMessages.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.insert).
         /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The `part` parameter serves two purposes. It identifies the properties that the write operation sets as well
-        /// as the properties that the API response includes. Set the parameter value to `snippet`.
+        /// Required. Specifies the properties that the write operation sets and the resource parts that the API
+        /// response includes. This parameter must include `snippet`, and can also include `id` and `authorDetails`.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.LiveChatMessage body, Google.Apis.Util.Repeatable<string> part)
         {
@@ -4701,7 +5543,17 @@ namespace Google.Apis.YouTube.v3
         }
 
         /// <summary>
-        /// Inserts a new resource into this collection. A call to this method has a quota cost of 20 units.
+        /// Adds a text message or a poll to a live chat. Provide a `liveChatMessage` resource in the request body with
+        /// these required properties: * `snippet.liveChatId`: The live chat ID for the target broadcast. *
+        /// `snippet.type`: Either `textMessageEvent` or `pollEvent`. * For `textMessageEvent`, include
+        /// `snippet.textMessageDetails.messageText`. * For `pollEvent` (requires channel owner or content manager
+        /// authorization, with at most one active poll per chat), include `snippet.pollDetails.metadata` with: *
+        /// `questionText`: Poll question text (up to 100 characters). * `options`: Between 2 and 4 items displayed in
+        /// the order listed, each setting `optionText` (up to 35 characters). Do not set `tally` or
+        /// `snippet.pollDetails.status`. For method-specific error responses, see [liveChatMessages.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.insert).
+        /// For code examples, see [liveChatMessages.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.insert).
         /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveChatMessage>
         {
@@ -4714,8 +5566,8 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The `part` parameter serves two purposes. It identifies the properties that the write operation sets as
-            /// well as the properties that the API response includes. Set the parameter value to `snippet`.
+            /// Required. Specifies the properties that the write operation sets and the resource parts that the API
+            /// response includes. This parameter must include `snippet`, and can also include `id` and `authorDetails`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -4751,12 +5603,30 @@ namespace Google.Apis.YouTube.v3
         }
 
         /// <summary>
-        /// Retrieves a list of resources, possibly filtered. A call to this method has a quota cost of 5 units.
+        /// Lists live chat messages for a specific chat. To reduce polling and avoid exceeding your quota, use
+        /// [liveChatMessages.streamList](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages/streamList)
+        /// to receive new messages pushed from the server as they become available. On your first request, the API
+        /// returns recent chat history ordered from oldest to newest. Use `nextPageToken` from the response as the
+        /// `pageToken` parameter in your next request to retrieve subsequent messages after waiting at least
+        /// `pollingIntervalMillis` milliseconds. Public live chats can be read with an API key or OAuth 2.0
+        /// authorization. Private, members-only, or paygated live chats, and viewing active poll tallies as the channel
+        /// owner or a voter, require OAuth 2.0 authorization. For method-specific error responses, see
+        /// [liveChatMessages.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.list).
+        /// For code examples, see [liveChatMessages.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.list).
         /// </summary>
-        /// <param name="liveChatId">The ID of the live chat for which messages should be returned.</param>
+        /// <param name="liveChatId">
+        /// Required. The ID of the live chat for which messages should be returned. The live chat ID associated with a
+        /// broadcast is returned in the
+        /// [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast)
+        /// resource's `snippet.liveChatId` property or the
+        /// [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details)
+        /// resource's `liveStreamingDetails.activeLiveChatId` property.
+        /// </param>
         /// <param name="part">
-        /// The `part` parameter specifies the `liveChatMessage` resource parts that the API response includes.
-        /// Supported values are `id`, `snippet`, and `authorDetails`.
+        /// Required. Specifies a comma-separated list of `liveChatMessage` resource parts that the API response
+        /// includes. Supported values are `id`, `snippet`, and `authorDetails`.
         /// </param>
         public virtual ListRequest List(string liveChatId, Google.Apis.Util.Repeatable<string> part)
         {
@@ -4764,7 +5634,18 @@ namespace Google.Apis.YouTube.v3
         }
 
         /// <summary>
-        /// Retrieves a list of resources, possibly filtered. A call to this method has a quota cost of 5 units.
+        /// Lists live chat messages for a specific chat. To reduce polling and avoid exceeding your quota, use
+        /// [liveChatMessages.streamList](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages/streamList)
+        /// to receive new messages pushed from the server as they become available. On your first request, the API
+        /// returns recent chat history ordered from oldest to newest. Use `nextPageToken` from the response as the
+        /// `pageToken` parameter in your next request to retrieve subsequent messages after waiting at least
+        /// `pollingIntervalMillis` milliseconds. Public live chats can be read with an API key or OAuth 2.0
+        /// authorization. Private, members-only, or paygated live chats, and viewing active poll tallies as the channel
+        /// owner or a voter, require OAuth 2.0 authorization. For method-specific error responses, see
+        /// [liveChatMessages.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.list).
+        /// For code examples, see [liveChatMessages.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.list).
         /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveChatMessageListResponse>
         {
@@ -4776,36 +5657,56 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>The ID of the live chat for which messages should be returned.</summary>
+            /// <summary>
+            /// Required. The ID of the live chat for which messages should be returned. The live chat ID associated
+            /// with a broadcast is returned in the
+            /// [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast)
+            /// resource's `snippet.liveChatId` property or the
+            /// [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details)
+            /// resource's `liveStreamingDetails.activeLiveChatId` property.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("liveChatId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string LiveChatId { get; private set; }
 
             /// <summary>
-            /// The `part` parameter specifies the `liveChatMessage` resource parts that the API response includes.
-            /// Supported values are `id`, `snippet`, and `authorDetails`.
+            /// Required. Specifies a comma-separated list of `liveChatMessage` resource parts that the API response
+            /// includes. Supported values are `id`, `snippet`, and `authorDetails`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Specifies the localization language in which the system messages should be returned.</summary>
+            /// <summary>
+            /// Specifies the localization language in which system messages, Super Sticker and gift text, and currency
+            /// display strings are returned. For example, English (`en-US`, the default) formats currency as `$1.50`,
+            /// whereas French (`fr`) formats it as `1,50 $`. The value must be a language code returned by
+            /// [i18nLanguages.list](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
             /// <summary>
-            /// The `maxResults` parameter specifies the maximum number of items that should be returned in the result
-            /// set. Not used in the streaming RPC.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `200` to `2000`,
+            /// inclusive (enforced on `liveChatMessages.list`), and the default value is `500`. On
+            /// `liveChatMessages.streamList`, this caps each streamed response batch. An initial request made without a
+            /// `pageToken` returns only the most recent messages (up to 75 messages plus ticker and gift events, which
+            /// can be fewer than `maxResults`) and doesn't retrieve older messages.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
             /// <summary>
-            /// The `pageToken` parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the `nextPageToken` property identifies other pages that could be retrieved.
+            /// Identifies a specific page in the result set to retrieve. Pass the `nextPageToken` property from a
+            /// previous response to fetch subsequent messages, or to reopen `liveChatMessages.streamList` in a loop
+            /// after the server closes the stream or your client disconnects.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
 
-            /// <summary>Specifies the size of the profile image that should be returned for each user.</summary>
+            /// <summary>
+            /// Specifies the square dimensions, in pixels, of user profile images returned in
+            /// `authorDetails.profileImageUrl`. Acceptable values are `16` to `720`, inclusive. The default value is
+            /// `88` (88px by 88px); out-of-range values on `liveChatMessages.streamList` fall back to `88`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("profileImageSize", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> ProfileImageSize { get; set; }
 
@@ -4873,13 +5774,25 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Transitions a durable chat event. A call to this method has a quota cost of 20 units.</summary>
+        /// <summary>
+        /// Transitions the status of a live chat poll message to close an active poll. Setting `status` to `closed`
+        /// ends an active poll and returns the final results when `part` includes `snippet`. Before calling this
+        /// method, confirm that `snippet.pollDetails.status` is `active`. The request must be authorized by the channel
+        /// owner or content manager. For method-specific error responses, see [liveChatMessages.transition
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.transition).
+        /// </summary>
         public virtual TransitionRequest Transition()
         {
             return new TransitionRequest(this.service);
         }
 
-        /// <summary>Transitions a durable chat event. A call to this method has a quota cost of 20 units.</summary>
+        /// <summary>
+        /// Transitions the status of a live chat poll message to close an active poll. Setting `status` to `closed`
+        /// ends an active poll and returns the final results when `part` includes `snippet`. Before calling this
+        /// method, confirm that `snippet.pollDetails.status` is `active`. The request must be authorized by the channel
+        /// owner or content manager. For method-specific error responses, see [liveChatMessages.transition
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.transition).
+        /// </summary>
         public class TransitionRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveChatMessage>
         {
             /// <summary>Constructs a new Transition request.</summary>
@@ -4888,15 +5801,21 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>The ID that uniquely identifies the chat message event to transition.</summary>
+            /// <summary>Required. The ID that uniquely identifies the chat message event to transition.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; set; }
 
-            /// <summary>The status to which the chat event is going to transition.</summary>
+            /// <summary>
+            /// Required. The target status for the chat message event. You can only transition to `closed` (ending the
+            /// poll), and the poll's `snippet.pollDetails.status` must be `active`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("status", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<StatusEnum> Status { get; set; }
 
-            /// <summary>The status to which the chat event is going to transition.</summary>
+            /// <summary>
+            /// Required. The target status for the chat message event. You can only transition to `closed` (ending the
+            /// poll), and the poll's `snippet.pollDetails.status` must be `active`.
+            /// </summary>
             public enum StatusEnum
             {
                 /// <summary>Default unknown enum value.</summary>
@@ -4955,14 +5874,35 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a chat moderator.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Removes a moderator from a live chat. Removal applies to all live chats on the channel that owns the live
+        /// chat. Requests must be authorized by the owner of the live chat's channel or a user with channel-level
+        /// comment management permissions (such as a YouTube Studio Manager or Editor). This method removes either a
+        /// standard or managing moderator, and succeeds with HTTP 204 if the target user is already not a moderator.
+        /// For method-specific error responses, see [liveChatModerators.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.delete).
+        /// For code examples, see [liveChatModerators.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.delete).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Identifies the chat moderator to remove. The value uniquely identifies both the moderator and the
+        /// live chat, as returned by `liveChatModerators.list` or `liveChatModerators.insert`.
+        /// </param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a chat moderator.</summary>
+        /// <summary>
+        /// Removes a moderator from a live chat. Removal applies to all live chats on the channel that owns the live
+        /// chat. Requests must be authorized by the owner of the live chat's channel or a user with channel-level
+        /// comment management permissions (such as a YouTube Studio Manager or Editor). This method removes either a
+        /// standard or managing moderator, and succeeds with HTTP 204 if the target user is already not a moderator.
+        /// For method-specific error responses, see [liveChatModerators.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.delete).
+        /// For code examples, see [liveChatModerators.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -4972,6 +5912,10 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Identifies the chat moderator to remove. The value uniquely identifies both the moderator and
+            /// the live chat, as returned by `liveChatModerators.list` or `liveChatModerators.insert`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
@@ -4999,19 +5943,41 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Adds a standard moderator to a live chat. The moderator role applies to all live chats on the channel that
+        /// owns the live chat. Requests must be authorized by the owner of the live chat's channel or a user with
+        /// channel-level comment management permissions (such as a YouTube Studio Manager or Editor). In the request
+        /// body, provide a `liveChatModerator` resource with values for the following required properties: *
+        /// `snippet.liveChatId` * `snippet.moderatorDetails.channelId` Adding a user who is already a standard or
+        /// managing moderator succeeds without changing their role and returns the moderator resource. For
+        /// method-specific error responses, see [liveChatModerators.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.insert).
+        /// For code examples, see [liveChatModerators.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response returns. Set the parameter value to
-        /// snippet.
+        /// Required. The *part* parameter serves two purposes in this operation. It identifies the properties that the
+        /// write operation will set as well as the properties that the API response returns. Set the parameter value to
+        /// snippet .
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.LiveChatModerator body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Adds a standard moderator to a live chat. The moderator role applies to all live chats on the channel that
+        /// owns the live chat. Requests must be authorized by the owner of the live chat's channel or a user with
+        /// channel-level comment management permissions (such as a YouTube Studio Manager or Editor). In the request
+        /// body, provide a `liveChatModerator` resource with values for the following required properties: *
+        /// `snippet.liveChatId` * `snippet.moderatorDetails.channelId` Adding a user who is already a standard or
+        /// managing moderator succeeds without changing their role and returns the moderator resource. For
+        /// method-specific error responses, see [liveChatModerators.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.insert).
+        /// For code examples, see [liveChatModerators.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveChatModerator>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -5023,9 +5989,9 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response returns. Set the parameter value to
-            /// snippet.
+            /// Required. The *part* parameter serves two purposes in this operation. It identifies the properties that
+            /// the write operation will set as well as the properties that the API response returns. Set the parameter
+            /// value to snippet .
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -5060,18 +6026,39 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
-        /// <param name="liveChatId">The id of the live chat for which moderators should be returned.</param>
+        /// <summary>
+        /// Lists standard moderators for a live chat. Requests must be authorized by the owner of the live chat's
+        /// channel or a user with channel-level comment management permissions (such as a YouTube Studio Manager or
+        /// Editor). Managing moderators and inactive channels are omitted from results. For method-specific error
+        /// responses, see [liveChatModerators.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.list).
+        /// For code examples, see [liveChatModerators.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.list).
+        /// </summary>
+        /// <param name="liveChatId">
+        /// Required. Specifies the YouTube live chat for which the API returns moderators. The live chat ID associated
+        /// with a broadcast is returned in the
+        /// [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast)
+        /// resource's `snippet.liveChatId` property.
+        /// </param>
         /// <param name="part">
-        /// The *part* parameter specifies the liveChatModerator resource parts that the API response will include.
-        /// Supported values are id and snippet.
+        /// Required. The *part* parameter specifies the liveChatModerator resource parts that the API response will
+        /// include. Supported values are id and snippet.
         /// </param>
         public virtual ListRequest List(string liveChatId, Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, liveChatId, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Lists standard moderators for a live chat. Requests must be authorized by the owner of the live chat's
+        /// channel or a user with channel-level comment management permissions (such as a YouTube Studio Manager or
+        /// Editor). Managing moderators and inactive channels are omitted from results. For method-specific error
+        /// responses, see [liveChatModerators.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.list).
+        /// For code examples, see [liveChatModerators.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveChatModeratorListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -5082,20 +6069,25 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>The id of the live chat for which moderators should be returned.</summary>
+            /// <summary>
+            /// Required. Specifies the YouTube live chat for which the API returns moderators. The live chat ID
+            /// associated with a broadcast is returned in the
+            /// [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast)
+            /// resource's `snippet.liveChatId` property.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("liveChatId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string LiveChatId { get; private set; }
 
             /// <summary>
-            /// The *part* parameter specifies the liveChatModerator resource parts that the API response will include.
-            /// Supported values are id and snippet.
+            /// Required. The *part* parameter specifies the liveChatModerator resource parts that the API response will
+            /// include. Supported values are id and snippet.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`,
+            /// inclusive. The default value is `5`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
@@ -5171,14 +6163,26 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes an existing stream for the authenticated user.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a video stream. A stream can't be deleted if it is bound to an active, pre-live, or persistent
+        /// broadcast. For method-specific error responses, see [liveStreams.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.delete).
+        /// For code examples, see [liveStreams.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.delete).
+        /// </summary>
+        /// <param name="id">Required. Specifies the YouTube live stream ID for the resource to delete.</param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes an existing stream for the authenticated user.</summary>
+        /// <summary>
+        /// Deletes a video stream. A stream can't be deleted if it is bound to an active, pre-live, or persistent
+        /// broadcast. For method-specific error responses, see [liveStreams.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.delete).
+        /// For code examples, see [liveStreams.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -5188,34 +6192,33 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>Required. Specifies the YouTube live stream ID for the resource to delete.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter is intended exclusively for YouTube content partners. Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner
+            /// specified in the parameter value. This parameter is intended for YouTube content partners that own and
+            /// manage many different YouTube channels. It allows content owners to authenticate once and get access to
+            /// all their video and channel data, without having to provide authentication credentials for each
+            /// individual channel. The CMS account that the user authenticates with must be linked to the specified
+            /// YouTube content owner. To target a channel managed by the content owner, also specify
+            /// `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
             /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live
+            /// stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel
+            /// managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the
+            /// authenticating CMS account must be linked to that content owner, and the specified channel must be
+            /// linked to that content owner. This parameter allows content owners to authenticate once and perform
+            /// actions on behalf of the specified channel without providing authentication credentials for each
+            /// separate channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -5260,19 +6263,39 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new stream for the authenticated user.</summary>
+        /// <summary>
+        /// Creates a video stream. The stream enables you to send your video to YouTube, which can then broadcast the
+        /// video to your audience. Specify the following properties in the `LiveStream` request body: * **Required:**
+        /// `snippet.title`, `cdn.frameRate`, `cdn.ingestionType`, and `cdn.resolution`. * **Optional writable
+        /// properties:** `snippet.description` and `contentDetails.isReusable` (defaults to `true`). Every populated
+        /// part in the request body must be included in the `part` query parameter. For method-specific error
+        /// responses, see [liveStreams.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.insert).
+        /// For code examples, see [liveStreams.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. The part properties that
-        /// you can include in the parameter value are id, snippet, cdn, content_details, and status.
+        /// Required. Serves two purposes in this operation: it identifies the properties that the write operation sets
+        /// as well as the properties that the API response includes. Valid `part` values are `cdn`, `contentDetails`,
+        /// `id`, `snippet`, and `status`.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.LiveStream body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new stream for the authenticated user.</summary>
+        /// <summary>
+        /// Creates a video stream. The stream enables you to send your video to YouTube, which can then broadcast the
+        /// video to your audience. Specify the following properties in the `LiveStream` request body: * **Required:**
+        /// `snippet.title`, `cdn.frameRate`, `cdn.ingestionType`, and `cdn.resolution`. * **Optional writable
+        /// properties:** `snippet.description` and `contentDetails.isReusable` (defaults to `true`). Every populated
+        /// part in the request body must be included in the `part` query parameter. For method-specific error
+        /// responses, see [liveStreams.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.insert).
+        /// For code examples, see [liveStreams.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveStream>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -5284,38 +6307,36 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. The part properties
-            /// that you can include in the parameter value are id, snippet, cdn, content_details, and status.
+            /// Required. Serves two purposes in this operation: it identifies the properties that the write operation
+            /// sets as well as the properties that the API response includes. Valid `part` values are `cdn`,
+            /// `contentDetails`, `id`, `snippet`, and `status`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter is intended exclusively for YouTube content partners. Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner
+            /// specified in the parameter value. This parameter is intended for YouTube content partners that own and
+            /// manage many different YouTube channels. It allows content owners to authenticate once and get access to
+            /// all their video and channel data, without having to provide authentication credentials for each
+            /// individual channel. The CMS account that the user authenticates with must be linked to the specified
+            /// YouTube content owner. To target a channel managed by the content owner, also specify
+            /// `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
             /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live
+            /// stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel
+            /// managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the
+            /// authenticating CMS account must be linked to that content owner, and the specified channel must be
+            /// linked to that content owner. This parameter allows content owners to authenticate once and perform
+            /// actions on behalf of the specified channel without providing authentication credentials for each
+            /// separate channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -5366,18 +6387,29 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieve the list of streams associated with the given channel. --</summary>
+        /// <summary>
+        /// Returns a list of video streams that match the API request parameters. For method-specific error responses,
+        /// see [liveStreams.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.list).
+        /// For code examples, see [liveStreams.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more liveStream resource properties that the
-        /// API response will include. The part names that you can include in the parameter value are id, snippet, cdn,
-        /// and status.
+        /// Required. Specifies a comma-separated list of one or more `liveStream` resource properties that the API
+        /// response includes. Valid `part` names are `cdn`, `contentDetails`, `id`, `snippet`, and `status`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieve the list of streams associated with the given channel. --</summary>
+        /// <summary>
+        /// Returns a list of video streams that match the API request parameters. For method-specific error responses,
+        /// see [liveStreams.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.list).
+        /// For code examples, see [liveStreams.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveStreamListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -5388,60 +6420,68 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more liveStream resource properties that
-            /// the API response will include. The part names that you can include in the parameter value are id,
-            /// snippet, cdn, and status.
+            /// Required. Specifies a comma-separated list of one or more `liveStream` resource properties that the API
+            /// response includes. Valid `part` names are `cdn`, `contentDetails`, `id`, `snippet`, and `status`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Return LiveStreams with the given ids from Stubby or Apiary.</summary>
+            /// <summary>
+            /// Specifies a comma-separated list of YouTube stream IDs that identify the streams to retrieve (up to 50
+            /// IDs by default). Specify exactly one filter parameter (`id` or `mine`). Invalid or unauthorized stream
+            /// IDs are ignored.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`,
+            /// inclusive. The default value is `5`. Pagination applies only when using `mine=true`; when filtering by
+            /// `id`, `maxResults` doesn't cap or paginate the returned streams (except that `maxResults=0` returns an
+            /// empty list).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
+            /// <summary>
+            /// Set this parameter's value to `true` to retrieve reusable streams owned by the authenticated user.
+            /// Specify exactly one filter parameter (`id` or `mine`). Setting this parameter to `false` returns an
+            /// error. Non-reusable streams (`contentDetails.isReusable` set to `false`) aren't returned when using
+            /// `mine=true`; retrieve them using the `id` parameter instead.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mine", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Mine { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter is intended exclusively for YouTube content partners. Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner
+            /// specified in the parameter value. This parameter is intended for YouTube content partners that own and
+            /// manage many different YouTube channels. It allows content owners to authenticate once and get access to
+            /// all their video and channel data, without having to provide authentication credentials for each
+            /// individual channel. The CMS account that the user authenticates with must be linked to the specified
+            /// YouTube content owner. To target a channel managed by the content owner, also specify
+            /// `onBehalfOfContentOwnerChannel` (required when using `mine=true`).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
             /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live
+            /// stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel
+            /// managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the
+            /// authenticating CMS account must be linked to that content owner, and the specified channel must be
+            /// linked to that content owner. This parameter allows content owners to authenticate once and perform
+            /// actions on behalf of the specified channel without providing authentication credentials for each
+            /// separate channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set that should be returned. In an API response, the
+            /// `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
@@ -5518,22 +6558,47 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing stream for the authenticated user.</summary>
+        /// <summary>
+        /// Updates a video stream. If the properties that you want to change can't be updated, create a new stream with
+        /// the desired settings. Specify the following properties in the `LiveStream` request body: * **Required:**
+        /// `id` and `snippet.title` (`snippet` must be included in the `part` query parameter). * **Writable
+        /// properties:** `snippet.title` and `snippet.description`. Omitting `snippet.description` clears its existing
+        /// value. Both `cdn` and `contentDetails` are optional in the request body. If you include either object (with
+        /// its corresponding part in `part`), its properties must match the existing stream because `cdn.frameRate`,
+        /// `cdn.ingestionType`, `cdn.resolution`, and `contentDetails.isReusable` can't be changed after creation. If
+        /// you include `contentDetails` for a non-reusable stream, explicitly set `contentDetails.isReusable` to
+        /// `false` because it defaults to `true`. For method-specific error responses, see [liveStreams.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.update).
+        /// For code examples, see [liveStreams.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. The part properties that
-        /// you can include in the parameter value are id, snippet, cdn, and status. Note that this method will override
-        /// the existing values for all of the mutable properties that are contained in any parts that the parameter
-        /// value specifies. If the request body does not specify a value for a mutable property, the existing value for
-        /// that property will be removed.
+        /// Required. Serves two purposes in this operation: it identifies the properties that the write operation sets
+        /// as well as the properties that the API response includes. Valid `part` values are `cdn`, `contentDetails`,
+        /// `id`, `snippet`, and `status`. This method overrides the existing values for all mutable properties
+        /// contained in any parts that the parameter value specifies. If the request body omits a value for a mutable
+        /// property, the existing value for that property is removed.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.LiveStream body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing stream for the authenticated user.</summary>
+        /// <summary>
+        /// Updates a video stream. If the properties that you want to change can't be updated, create a new stream with
+        /// the desired settings. Specify the following properties in the `LiveStream` request body: * **Required:**
+        /// `id` and `snippet.title` (`snippet` must be included in the `part` query parameter). * **Writable
+        /// properties:** `snippet.title` and `snippet.description`. Omitting `snippet.description` clears its existing
+        /// value. Both `cdn` and `contentDetails` are optional in the request body. If you include either object (with
+        /// its corresponding part in `part`), its properties must match the existing stream because `cdn.frameRate`,
+        /// `cdn.ingestionType`, `cdn.resolution`, and `contentDetails.isReusable` can't be changed after creation. If
+        /// you include `contentDetails` for a non-reusable stream, explicitly set `contentDetails.isReusable` to
+        /// `false` because it defaults to `true`. For method-specific error responses, see [liveStreams.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.update).
+        /// For code examples, see [liveStreams.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveStream>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -5545,41 +6610,38 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. The part properties
-            /// that you can include in the parameter value are id, snippet, cdn, and status. Note that this method will
-            /// override the existing values for all of the mutable properties that are contained in any parts that the
-            /// parameter value specifies. If the request body does not specify a value for a mutable property, the
-            /// existing value for that property will be removed.
+            /// Required. Serves two purposes in this operation: it identifies the properties that the write operation
+            /// sets as well as the properties that the API response includes. Valid `part` values are `cdn`,
+            /// `contentDetails`, `id`, `snippet`, and `status`. This method overrides the existing values for all
+            /// mutable properties contained in any parts that the parameter value specifies. If the request body omits
+            /// a value for a mutable property, the existing value for that property is removed.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter is intended exclusively for YouTube content partners. Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner
+            /// specified in the parameter value. This parameter is intended for YouTube content partners that own and
+            /// manage many different YouTube channels. It allows content owners to authenticate once and get access to
+            /// all their video and channel data, without having to provide authentication credentials for each
+            /// individual channel. The CMS account that the user authenticates with must be linked to the specified
+            /// YouTube content owner. To target a channel managed by the content owner, also specify
+            /// `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
             /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively
+            /// for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live
+            /// stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel
+            /// managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the
+            /// authenticating CMS account must be linked to that content owner, and the specified channel must be
+            /// linked to that content owner. This parameter allows content owners to authenticate once and perform
+            /// actions on behalf of the specified channel without providing authentication credentials for each
+            /// separate channel.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -5645,17 +6707,31 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of members that match the request criteria for a channel.</summary>
+        /// <summary>
+        /// Retrieves a list of members that match the request criteria for a channel. The request must be authorized
+        /// for a channel-memberships-enabled YouTube channel by the channel owner or by a user who selected that
+        /// channel during OAuth consent and can view its revenue reports or manage its settings. Access is restricted
+        /// to allowlisted projects; reach out to your YouTube Partner Manager to request access. For method-specific
+        /// error responses, see [members.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#members_youtube.members.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies the member resource parts that the API response will include. Set the
-        /// parameter value to snippet.
+        /// Required. Specifies the `member` resource parts that the API response includes. Set the parameter value to
+        /// `snippet`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of members that match the request criteria for a channel.</summary>
+        /// <summary>
+        /// Retrieves a list of members that match the request criteria for a channel. The request must be authorized
+        /// for a channel-memberships-enabled YouTube channel by the channel owner or by a user who selected that
+        /// channel during OAuth consent and can view its revenue reports or manage its settings. Access is restricted
+        /// to allowlisted projects; reach out to your YouTube Partner Manager to request access. For method-specific
+        /// error responses, see [members.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#members_youtube.members.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.MemberListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -5666,54 +6742,77 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies the member resource parts that the API response will include. Set the
-            /// parameter value to snippet.
+            /// Required. Specifies the `member` resource parts that the API response includes. Set the parameter value
+            /// to `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// Comma separated list of channel IDs. Only data about members that are part of this list will be included
-            /// in the response.
+            /// Specifies a comma-separated list of YouTube channel IDs (for example, `UC_1,UC_2,UC_3`) to check the
+            /// membership status of specific users. Only members in this list are included in the response, and
+            /// unrecognized channel IDs are ignored. Up to 100 channel IDs can be specified per call.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filterByMemberChannelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string FilterByMemberChannelId { get; set; }
 
-            /// <summary>Filter members in the results set to the ones that have access to a level.</summary>
+            /// <summary>
+            /// Specifies a membership level ID that sets the minimum level members in the result set must have access
+            /// to. Corresponds to the
+            /// [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id)
+            /// property of a `membershipsLevel` resource.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hasAccessToLevel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string HasAccessToLevel { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `1000`,
+            /// inclusive. The default value is `5`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
-            /// <summary>Parameter that specifies which channel members to return.</summary>
+            /// <summary>
+            /// Specifies which channel members to return. The default value is `all_current`. * `all_current`
+            /// (default): Returns current members from newest to oldest. The end of the list is reached when the
+            /// response doesn't contain a `nextPageToken`. * `updates`: Returns only members that joined, rejoined, or
+            /// upgraded since the previous API call, ordered from oldest update to newest. The first call without a
+            /// `pageToken` starts a new update stream and returns no members; poll with the returned `nextPageToken`
+            /// before it expires to retrieve subsequent updates. Every `updates` response includes a `nextPageToken`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mode", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<ModeEnum> Mode { get; set; }
 
-            /// <summary>Parameter that specifies which channel members to return.</summary>
+            /// <summary>
+            /// Specifies which channel members to return. The default value is `all_current`. * `all_current`
+            /// (default): Returns current members from newest to oldest. The end of the list is reached when the
+            /// response doesn't contain a `nextPageToken`. * `updates`: Returns only members that joined, rejoined, or
+            /// upgraded since the previous API call, ordered from oldest update to newest. The first call without a
+            /// `pageToken` starts a new update stream and returns no members; poll with the returned `nextPageToken`
+            /// before it expires to retrieve subsequent updates. Every `updates` response includes a `nextPageToken`.
+            /// </summary>
             public enum ModeEnum
             {
                 /// <summary></summary>
                 [Google.Apis.Util.StringValueAttribute("listMembersModeUnknown")]
                 ListMembersModeUnknown = 0,
 
-                /// <summary>Return only members that joined after the first call with this mode was made.</summary>
+                /// <summary>
+                /// Returns only members that joined, rejoined, or upgraded since the previous API call.
+                /// </summary>
                 [Google.Apis.Util.StringValueAttribute("updates")]
                 Updates = 1,
 
-                /// <summary>Return all current members, from newest to oldest.</summary>
+                /// <summary>Returns all current members, from newest to oldest.</summary>
                 [Google.Apis.Util.StringValueAttribute("all_current")]
                 AllCurrent = 2,
             }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set to return. Use the `nextPageToken` value from a previous
+            /// API response. Each token is specific to the `mode` used in the original request; passing a token with a
+            /// different `mode` returns HTTP 400 `invalidMode`. Tokens expire after a limited time and return HTTP 400
+            /// `invalidPageToken` if reused after expiration.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
@@ -5797,17 +6896,38 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of all pricing levels offered by a creator to the fans.</summary>
+        /// <summary>
+        /// Returns the approved pricing levels offered by the channel that authorized the API request. This method
+        /// applies only to the authorized, channel-memberships-enabled YouTube channel (or a channel delegated during
+        /// OAuth consent where the caller holds monetization read permission). Approved levels are returned in implicit
+        /// display order (from lowest to highest price) with the following outcomes: * If channel memberships are
+        /// enabled or paused and the channel has approved pricing levels, the API returns the list of levels. * If
+        /// channel memberships are enabled or paused with no approved pricing levels, the API returns an empty list. *
+        /// If channel memberships aren't enabled (or the authenticated account has no channel), the API returns a `400
+        /// channelMembershipsNotEnabled` error. For method-specific error responses, see [membershipsLevels.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#membershipsLevels_youtube.membershipsLevels.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies the membershipsLevel resource parts that the API response will include.
-        /// Supported values are id and snippet.
+        /// Required. Specifies a comma-separated list of one or more `membershipsLevel` resource parts that the API
+        /// response includes. Valid values are `id` and `snippet`. The `id` property is always included in each
+        /// returned resource, even if you only request `snippet`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of all pricing levels offered by a creator to the fans.</summary>
+        /// <summary>
+        /// Returns the approved pricing levels offered by the channel that authorized the API request. This method
+        /// applies only to the authorized, channel-memberships-enabled YouTube channel (or a channel delegated during
+        /// OAuth consent where the caller holds monetization read permission). Approved levels are returned in implicit
+        /// display order (from lowest to highest price) with the following outcomes: * If channel memberships are
+        /// enabled or paused and the channel has approved pricing levels, the API returns the list of levels. * If
+        /// channel memberships are enabled or paused with no approved pricing levels, the API returns an empty list. *
+        /// If channel memberships aren't enabled (or the authenticated account has no channel), the API returns a `400
+        /// channelMembershipsNotEnabled` error. For method-specific error responses, see [membershipsLevels.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#membershipsLevels_youtube.membershipsLevels.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.MembershipsLevelListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -5818,8 +6938,9 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies the membershipsLevel resource parts that the API response will include.
-            /// Supported values are id and snippet.
+            /// Required. Specifies a comma-separated list of one or more `membershipsLevel` resource parts that the API
+            /// response includes. Valid values are `id` and `snippet`. The `id` property is always included in each
+            /// returned resource, even if you only request `snippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -5863,13 +6984,23 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a playlist thumbnail image. Deleting images from podcast playlists isn't supported (`403
+        /// forbidden`); undesignate the playlist as a podcast before deleting its image. For method-specific error
+        /// responses, see [playlistImages.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.delete).
+        /// </summary>
         public virtual DeleteRequest Delete()
         {
             return new DeleteRequest(this.service);
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a playlist thumbnail image. Deleting images from podcast playlists isn't supported (`403
+        /// forbidden`); undesignate the playlist as a podcast before deleting its image. For method-specific error
+        /// responses, see [playlistImages.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -5878,18 +7009,19 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>Id to identify this image. This is returned from by the List method.</summary>
+            /// <summary>
+            /// Required. Identifies the playlist image to delete, using the `id` property returned by
+            /// `playlistImages.list` or `playlistImages.insert`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -5926,14 +7058,38 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a custom thumbnail image and adds it to a playlist. This method requires a media upload to the
+        /// upload URI (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform
+        /// to these constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5%
+        /// tolerance * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded
+        /// image must be JPEG or PNG) In the `PlaylistImage` request body, specify `snippet.playlistId` and
+        /// `snippet.type` (must be `hero`). Do not specify `id`, `snippet.width`, or `snippet.height`, which fail with
+        /// `400 invalidFieldSpecified`. If an image of that type already exists on the playlist, the request fails with
+        /// `409 imageTypeAlreadyExists`; call `playlistImages.update` instead. The playlist's channel must be eligible
+        /// for custom thumbnails, or the request fails with `403 forbidden`. For method-specific error responses, see
+        /// [playlistImages.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.PlaylistImage body)
         {
             return new InsertRequest(this.service, body);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a custom thumbnail image and adds it to a playlist. This method requires a media upload to the
+        /// upload URI (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform
+        /// to these constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5%
+        /// tolerance * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded
+        /// image must be JPEG or PNG) In the `PlaylistImage` request body, specify `snippet.playlistId` and
+        /// `snippet.type` (must be `hero`). Do not specify `id`, `snippet.width`, or `snippet.height`, which fail with
+        /// `400 invalidFieldSpecified`. If an image of that type already exists on the playlist, the request fails with
+        /// `409 imageTypeAlreadyExists`; call `playlistImages.update` instead. The playlist's channel must be eligible
+        /// for custom thumbnails, or the request fails with `403 forbidden`. For method-specific error responses, see
+        /// [playlistImages.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.PlaylistImage>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -5944,35 +7100,31 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of a channel managed by the content owner in `onBehalfOfContentOwner`. This parameter is
+            /// optional when `onBehalfOfContentOwner` is set, and can only be used together with
+            /// `onBehalfOfContentOwner`. The authenticating CMS account and the specified channel must both be linked
+            /// to that content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
 
-            /// <summary>The *part* parameter specifies the properties that the API response will include.</summary>
+            /// <summary>
+            /// Required. Specifies a comma-separated list of one or more `playlistImage` resource properties that the
+            /// API response includes. The only supported value is `snippet`, which returns `snippet` and its child
+            /// properties.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; set; }
 
@@ -6022,7 +7174,19 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a custom thumbnail image and adds it to a playlist. This method requires a media upload to the
+        /// upload URI (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform
+        /// to these constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5%
+        /// tolerance * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded
+        /// image must be JPEG or PNG) In the `PlaylistImage` request body, specify `snippet.playlistId` and
+        /// `snippet.type` (must be `hero`). Do not specify `id`, `snippet.width`, or `snippet.height`, which fail with
+        /// `400 invalidFieldSpecified`. If an image of that type already exists on the playlist, the request fails with
+        /// `409 imageTypeAlreadyExists`; call `playlistImages.update` instead. The playlist's channel must be eligible
+        /// for custom thumbnails, or the request fails with `403 forbidden`. For method-specific error responses, see
+        /// [playlistImages.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.insert).
+        /// </summary>
         /// <remarks>
         /// Considerations regarding <paramref name="stream"/>:
         /// <list type="bullet">
@@ -6130,35 +7294,31 @@ namespace Google.Apis.YouTube.v3
             public virtual string UploadProtocol { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of a channel managed by the content owner in `onBehalfOfContentOwner`. This parameter is
+            /// optional when `onBehalfOfContentOwner` is set, and can only be used together with
+            /// `onBehalfOfContentOwner`. The authenticating CMS account and the specified channel must both be linked
+            /// to that content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
 
-            /// <summary>The *part* parameter specifies the properties that the API response will include.</summary>
+            /// <summary>
+            /// Required. Specifies a comma-separated list of one or more `playlistImage` resource properties that the
+            /// API response includes. The only supported value is `snippet`, which returns `snippet` and its child
+            /// properties.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; set; }
 
@@ -6188,13 +7348,27 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a collection of playlist images that match the API request parameters. Only standard playlists (`PL`
+        /// prefix) are supported; other playlist types fail with `400 playlistTypeUnsupported`. Unauthenticated
+        /// requests (using an API key) can list images for public playlists. Retrieving images for private playlists
+        /// requires OAuth 2.0 authorization; unauthorized requests for private playlists return `404 notFound`. For
+        /// method-specific error responses, see [playlistImages.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.list).
+        /// </summary>
         public virtual ListRequest List()
         {
             return new ListRequest(this.service);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a collection of playlist images that match the API request parameters. Only standard playlists (`PL`
+        /// prefix) are supported; other playlist types fail with `400 playlistTypeUnsupported`. Unauthenticated
+        /// requests (using an API key) can list images for public playlists. Retrieving images for private playlists
+        /// requires OAuth 2.0 authorization; unauthorized requests for private playlists return `404 notFound`. For
+        /// method-specific error responses, see [playlistImages.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.PlaylistImageListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -6204,57 +7378,52 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`,
+            /// inclusive. The default value is `5`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of a channel managed by the content owner in `onBehalfOfContentOwner`. This parameter is
+            /// optional when `onBehalfOfContentOwner` is set, and can only be used together with
+            /// `onBehalfOfContentOwner`. The authenticating CMS account and the specified channel must both be linked
+            /// to that content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
+            /// The `pageToken` parameter identifies a specific page in the result set that should be returned. In an
+            /// API response, the `nextPageToken` and `prevPageToken` properties identify other pages that could be
             /// retrieved.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
 
-            /// <summary>Return PlaylistImages for this playlist id.</summary>
+            /// <summary>
+            /// Required. Specifies the unique ID of the playlist whose images to retrieve. Only standard playlists
+            /// (`PL` prefix) are supported.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Parent { get; set; }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more playlistImage resource properties
-            /// that the API response will include. If the parameter identifies a property that contains child
-            /// properties, the child properties will be included in the response.
+            /// Required. Specifies a comma-separated list of one or more `playlistImage` resource properties that the
+            /// API response includes. The only supported value is `snippet`, which returns `snippet` and its child
+            /// properties.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; set; }
@@ -6323,14 +7492,38 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates the thumbnail image for an existing playlist. This method requires a media upload to the upload URI
+        /// (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform to these
+        /// constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5% tolerance
+        /// * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must
+        /// be JPEG or PNG) In the `PlaylistImage` request body, specify `id` (the playlist image ID returned by
+        /// `playlistImages.list` or `playlistImages.insert`). Do not specify `snippet` (fails with `400
+        /// snippetNotAllowed`) and do not pass a `part` query parameter (fails with `400 unexpectedPart`). The image
+        /// must already exist on the playlist, or the request fails with `404 playlistImageNotFound`; call
+        /// `playlistImages.insert` to add a new image. The playlist's channel must be eligible for custom thumbnails,
+        /// or the request fails with `403 forbidden`. For method-specific error responses, see [playlistImages.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.PlaylistImage body)
         {
             return new UpdateRequest(this.service, body);
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates the thumbnail image for an existing playlist. This method requires a media upload to the upload URI
+        /// (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform to these
+        /// constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5% tolerance
+        /// * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must
+        /// be JPEG or PNG) In the `PlaylistImage` request body, specify `id` (the playlist image ID returned by
+        /// `playlistImages.list` or `playlistImages.insert`). Do not specify `snippet` (fails with `400
+        /// snippetNotAllowed`) and do not pass a `part` query parameter (fails with `400 unexpectedPart`). The image
+        /// must already exist on the playlist, or the request fails with `404 playlistImageNotFound`; call
+        /// `playlistImages.insert` to add a new image. The playlist's channel must be eligible for custom thumbnails,
+        /// or the request fails with `403 forbidden`. For method-specific error responses, see [playlistImages.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.PlaylistImage>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -6341,18 +7534,18 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
-            /// <summary>The *part* parameter specifies the properties that the API response will include.</summary>
+            /// <summary>
+            /// Unsupported on `playlistImages.update`. Passing `part` fails with `400 unexpectedPart`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; set; }
 
@@ -6394,7 +7587,19 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates the thumbnail image for an existing playlist. This method requires a media upload to the upload URI
+        /// (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform to these
+        /// constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5% tolerance
+        /// * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must
+        /// be JPEG or PNG) In the `PlaylistImage` request body, specify `id` (the playlist image ID returned by
+        /// `playlistImages.list` or `playlistImages.insert`). Do not specify `snippet` (fails with `400
+        /// snippetNotAllowed`) and do not pass a `part` query parameter (fails with `400 unexpectedPart`). The image
+        /// must already exist on the playlist, or the request fails with `404 playlistImageNotFound`; call
+        /// `playlistImages.insert` to add a new image. The playlist's channel must be eligible for custom thumbnails,
+        /// or the request fails with `403 forbidden`. For method-specific error responses, see [playlistImages.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.update).
+        /// </summary>
         /// <remarks>
         /// Considerations regarding <paramref name="stream"/>:
         /// <list type="bullet">
@@ -6502,18 +7707,18 @@ namespace Google.Apis.YouTube.v3
             public virtual string UploadProtocol { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
-            /// <summary>The *part* parameter specifies the properties that the API response will include.</summary>
+            /// <summary>
+            /// Unsupported on `playlistImages.update`. Passing `part` fails with `400 unexpectedPart`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; set; }
 
@@ -6558,14 +7763,28 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a resource.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a playlist item. If successful, this method returns an HTTP `204 No Content` response with an empty
+        /// body. For method-specific error responses, see [playlistItems.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.delete).
+        /// For code examples, see [playlistItems.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.delete).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Identifies the playlist item to delete, using the `id` property from a `playlistItem` resource.
+        /// </param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a playlist item. If successful, this method returns an HTTP `204 No Content` response with an empty
+        /// body. For method-specific error responses, see [playlistItems.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.delete).
+        /// For code examples, see [playlistItems.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -6575,17 +7794,20 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Identifies the playlist item to delete, using the `id` property from a `playlistItem`
+            /// resource.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The authenticating CMS account must be [linked to the specified content
+            /// owner](https://support.google.com/youtube/answer/4524878).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -6622,18 +7844,39 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Adds a resource to a playlist. In the `PlaylistItem` request body, specify values for `snippet.playlistId`
+        /// and `snippet.resourceId` (with `kind` set to `youtube#video` and `videoId` set to the video ID). You can
+        /// optionally set `snippet.position` if the playlist uses manual sorting. All other request body fields
+        /// (including `contentDetails.note`, `contentDetails.startAt`, and `contentDetails.endAt`) are ignored; call
+        /// `playlistItems.update` after inserting to set `contentDetails.note`. For method-specific error responses,
+        /// see [playlistItems.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.insert).
+        /// For code examples, see [playlistItems.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include.
+        /// Required. Identifies both the properties that the write operation sets and the properties that the API
+        /// response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`. The value must include
+        /// `snippet`, and any part populated in the request body (other than `id`) must also be listed in `part`.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.PlaylistItem body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Adds a resource to a playlist. In the `PlaylistItem` request body, specify values for `snippet.playlistId`
+        /// and `snippet.resourceId` (with `kind` set to `youtube#video` and `videoId` set to the video ID). You can
+        /// optionally set `snippet.position` if the playlist uses manual sorting. All other request body fields
+        /// (including `contentDetails.note`, `contentDetails.startAt`, and `contentDetails.endAt`) are ignored; call
+        /// `playlistItems.update` after inserting to set `contentDetails.note`. For method-specific error responses,
+        /// see [playlistItems.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.insert).
+        /// For code examples, see [playlistItems.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.PlaylistItem>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -6645,20 +7888,21 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include.
+            /// Required. Identifies both the properties that the write operation sets and the properties that the API
+            /// response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`. The value must
+            /// include `snippet`, and any part populated in the request body (other than `id`) must also be listed in
+            /// `part`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The authenticating CMS account must be [linked to the specified content
+            /// owner](https://support.google.com/youtube/answer/4524878).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -6701,20 +7945,38 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a collection of playlist items that match the API request parameters. You can retrieve all of the
+        /// playlist items in a specified playlist or retrieve one or more playlist items by their unique IDs.
+        /// Retrieving items in a public or unlisted playlist doesn't require OAuth 2.0 authorization. Retrieving items
+        /// in a private playlist or using `onBehalfOfContentOwner` requires authorization. For method-specific error
+        /// responses, see [playlistItems.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.list).
+        /// For code examples, see [playlistItems.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more playlistItem resource properties that
-        /// the API response will include. If the parameter identifies a property that contains child properties, the
-        /// child properties will be included in the response. For example, in a playlistItem resource, the snippet
-        /// property contains numerous fields, including the title, description, position, and resourceId properties. As
-        /// such, if you set *part=snippet*, the API response will contain all of those properties.
+        /// Required. Specifies a comma-separated list of one or more `playlistItem` resource properties that the API
+        /// response includes. If the parameter identifies a property that contains child properties, the child
+        /// properties are included in the response. For example, in a `playlistItem` resource, the `snippet` property
+        /// contains fields such as `title`, `description`, `position`, and `resourceId`. Setting `part=snippet` returns
+        /// all of those properties. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a collection of playlist items that match the API request parameters. You can retrieve all of the
+        /// playlist items in a specified playlist or retrieve one or more playlist items by their unique IDs.
+        /// Retrieving items in a public or unlisted playlist doesn't require OAuth 2.0 authorization. Retrieving items
+        /// in a private playlist or using `onBehalfOfContentOwner` requires authorization. For method-specific error
+        /// responses, see [playlistItems.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.list).
+        /// For code examples, see [playlistItems.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.PlaylistItemListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -6725,51 +7987,63 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more playlistItem resource properties
-            /// that the API response will include. If the parameter identifies a property that contains child
-            /// properties, the child properties will be included in the response. For example, in a playlistItem
-            /// resource, the snippet property contains numerous fields, including the title, description, position, and
-            /// resourceId properties. As such, if you set *part=snippet*, the API response will contain all of those
-            /// properties.
+            /// Required. Specifies a comma-separated list of one or more `playlistItem` resource properties that the
+            /// API response includes. If the parameter identifies a property that contains child properties, the child
+            /// properties are included in the response. For example, in a `playlistItem` resource, the `snippet`
+            /// property contains fields such as `title`, `description`, `position`, and `resourceId`. Setting
+            /// `part=snippet` returns all of those properties. Valid values are `contentDetails`, `id`, `snippet`, and
+            /// `status`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
+            /// <summary>
+            /// Specifies a comma-separated list of one or more unique playlist item IDs (up to 50 IDs). Specify exactly
+            /// one filter parameter (`id` or `playlistId`). When `id` is specified, `maxResults`, `pageToken`, and
+            /// `videoId` are ignored and all matching items are returned in a single page.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`,
+            /// inclusive. The default value is `5`. Applies only when `playlistId` is specified; ignored when `id` is
+            /// specified.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The authenticating CMS account must be [linked to the specified content
+            /// owner](https://support.google.com/youtube/answer/4524878).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set to return. In an API response, the `nextPageToken` and
+            /// `prevPageToken` properties identify other pages that can be retrieved. Applies only when `playlistId` is
+            /// specified; ignored when `id` is specified.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
 
-            /// <summary>Return the playlist items within the given playlist.</summary>
+            /// <summary>
+            /// Specifies the unique ID of the playlist for which you want to retrieve playlist items. Specify exactly
+            /// one filter parameter (`id` or `playlistId`). Unsupported playlist types (such as watch history or watch
+            /// later) return an empty list.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("playlistId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PlaylistId { get; set; }
 
-            /// <summary>Return the playlist items associated with the given video ID.</summary>
+            /// <summary>
+            /// Specifies that the request returns only playlist items that contain the specified video. Applies only
+            /// when `playlistId` is specified; ignored when `id` is specified.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("videoId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string VideoId { get; set; }
 
@@ -6845,25 +8119,48 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Modifies a playlist item. For example, you can update the item's position in the playlist or its
+        /// `contentDetails.note`. In the `PlaylistItem` request body, specify values for `id`, `snippet.playlistId`,
+        /// and `snippet.resourceId` (with `kind` set to `youtube#video` and `videoId` set to the video ID). You can set
+        /// `snippet.position` (for manually sorted playlists) and `contentDetails.note` (up to 280 characters, when
+        /// `contentDetails` is included in `part`). If the playlist uses manual sorting and the request omits
+        /// `snippet.position`, the item moves to position `0`. If `part` includes `contentDetails` and the request
+        /// omits `contentDetails.note`, any existing note is cleared. All other request body fields (including
+        /// deprecated `contentDetails.startAt` and `contentDetails.endAt`) are ignored. For method-specific error
+        /// responses, see [playlistItems.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.update).
+        /// For code examples, see [playlistItems.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. Note that this method will
-        /// override the existing values for all of the mutable properties that are contained in any parts that the
-        /// parameter value specifies. For example, a playlist item can specify a start time and end time, which
-        /// identify the times portion of the video that should play when users watch the video in the playlist. If your
-        /// request is updating a playlist item that sets these values, and the request's part parameter value includes
-        /// the contentDetails part, the playlist item's start and end times will be updated to whatever value the
-        /// request body specifies. If the request body does not specify values, the existing start and end times will
-        /// be removed and replaced with the default settings.
+        /// Required. Identifies both the properties that the write operation sets and the properties that the API
+        /// response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`. The value must include
+        /// `snippet`, and any part populated in the request body (other than `id`) must also be listed in `part`.
+        /// Updating a part overwrites mutable properties in that part. For example, if `part` includes
+        /// `contentDetails`, `contentDetails.note` is updated to the value in the request body or cleared if omitted.
+        /// On a manually sorted playlist, omitting `snippet.position` moves the item to position `0`.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.PlaylistItem body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Modifies a playlist item. For example, you can update the item's position in the playlist or its
+        /// `contentDetails.note`. In the `PlaylistItem` request body, specify values for `id`, `snippet.playlistId`,
+        /// and `snippet.resourceId` (with `kind` set to `youtube#video` and `videoId` set to the video ID). You can set
+        /// `snippet.position` (for manually sorted playlists) and `contentDetails.note` (up to 280 characters, when
+        /// `contentDetails` is included in `part`). If the playlist uses manual sorting and the request omits
+        /// `snippet.position`, the item moves to position `0`. If `part` includes `contentDetails` and the request
+        /// omits `contentDetails.note`, any existing note is cleared. All other request body fields (including
+        /// deprecated `contentDetails.startAt` and `contentDetails.endAt`) are ignored. For method-specific error
+        /// responses, see [playlistItems.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.update).
+        /// For code examples, see [playlistItems.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.PlaylistItem>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -6875,27 +8172,23 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. Note that this method
-            /// will override the existing values for all of the mutable properties that are contained in any parts that
-            /// the parameter value specifies. For example, a playlist item can specify a start time and end time, which
-            /// identify the times portion of the video that should play when users watch the video in the playlist. If
-            /// your request is updating a playlist item that sets these values, and the request's part parameter value
-            /// includes the contentDetails part, the playlist item's start and end times will be updated to whatever
-            /// value the request body specifies. If the request body does not specify values, the existing start and
-            /// end times will be removed and replaced with the default settings.
+            /// Required. Identifies both the properties that the write operation sets and the properties that the API
+            /// response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`. The value must
+            /// include `snippet`, and any part populated in the request body (other than `id`) must also be listed in
+            /// `part`. Updating a part overwrites mutable properties in that part. For example, if `part` includes
+            /// `contentDetails`, `contentDetails.note` is updated to the value in the request body or cleared if
+            /// omitted. On a manually sorted playlist, omitting `snippet.position` moves the item to position `0`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. The authenticating CMS account must be [linked to the specified content
+            /// owner](https://support.google.com/youtube/answer/4524878).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -6953,14 +8246,31 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a resource.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a playlist. If successful, this method returns an HTTP `204 No Content` response with an empty body.
+        /// Only standard user playlists (`PL` prefix) can be deleted; other playlist types fail with `400
+        /// playlistOperationUnsupported`. For method-specific error responses, see [playlists.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.delete).
+        /// For code examples, see [playlists.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.delete).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Specifies the YouTube playlist ID of the playlist to delete, using the `id` property from a
+        /// `playlist` resource.
+        /// </param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a playlist. If successful, this method returns an HTTP `204 No Content` response with an empty body.
+        /// Only standard user playlists (`PL` prefix) can be deleted; other playlist types fail with `400
+        /// playlistOperationUnsupported`. For method-specific error responses, see [playlists.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.delete).
+        /// For code examples, see [playlists.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -6970,17 +8280,19 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Specifies the YouTube playlist ID of the playlist to delete, using the `id` property from a
+            /// `playlist` resource.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and manage playlists for linked
+            /// channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -7017,18 +8329,42 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Creates a playlist. In the `Playlist` request body, specify `snippet.title` (required). You can also set
+        /// `snippet.description`, `snippet.defaultLanguage`, `status.privacyStatus` (defaults to `private` when
+        /// omitted), and `localizations` (requires `snippet.defaultLanguage` and `localizations` in `part`). Every
+        /// resource part included in the request body must also be listed in the `part` parameter. You can't set
+        /// `status.podcastStatus` when creating a playlist; use
+        /// [`playlists.update`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/update) after
+        /// uploading a square playlist image. For method-specific error responses, see [playlists.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.insert).
+        /// For code examples, see [playlists.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include.
+        /// Required. Identifies the `playlist` resource properties that the write operation sets as well as the
+        /// properties that the API response includes. Valid values are `contentDetails`, `id`, `localizations`,
+        /// `player`, `snippet`, and `status`. You must include `snippet` and any other writable part (`status` or
+        /// `localizations`) provided in the request body.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.Playlist body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Creates a playlist. In the `Playlist` request body, specify `snippet.title` (required). You can also set
+        /// `snippet.description`, `snippet.defaultLanguage`, `status.privacyStatus` (defaults to `private` when
+        /// omitted), and `localizations` (requires `snippet.defaultLanguage` and `localizations` in `part`). Every
+        /// resource part included in the request body must also be listed in the `part` parameter. You can't set
+        /// `status.podcastStatus` when creating a playlist; use
+        /// [`playlists.update`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/update) after
+        /// uploading a square playlist image. For method-specific error responses, see [playlists.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.insert).
+        /// For code examples, see [playlists.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Playlist>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -7040,37 +8376,31 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include.
+            /// Required. Identifies the `playlist` resource properties that the write operation sets as well as the
+            /// properties that the API response includes. Valid values are `contentDetails`, `id`, `localizations`,
+            /// `player`, `snippet`, and `status`. You must include `snippet` and any other writable part (`status` or
+            /// `localizations`) provided in the request body.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and act on behalf of linked
+            /// channels. You must also specify `onBehalfOfContentOwnerChannel` when using this parameter.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the channel for which the playlist is being created. This parameter is required when
+            /// `onBehalfOfContentOwner` is specified, and can only be used together with it. Both the authenticating
+            /// CMS account and the specified channel must be linked to the content owner identified by
+            /// `onBehalfOfContentOwner`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -7121,20 +8451,41 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a collection of playlists that match the API request parameters. For example, you can retrieve all
+        /// playlists that the authenticated user owns, or retrieve one or more playlists by their unique IDs.
+        /// Unauthenticated requests (using an API key) can retrieve public playlists using `channelId`, or public and
+        /// unlisted playlists using `id`. Retrieving private playlists, listing unlisted playlists using `channelId`,
+        /// using `mine=true`, or specifying `onBehalfOfContentOwner` requires OAuth 2.0 authorization. For
+        /// method-specific error responses, see [playlists.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.list).
+        /// For code examples, see [playlists.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more playlist resource properties that the
-        /// API response will include. If the parameter identifies a property that contains child properties, the child
-        /// properties will be included in the response. For example, in a playlist resource, the snippet property
-        /// contains properties like author, title, description, tags, and timeCreated. As such, if you set
-        /// *part=snippet*, the API response will contain all of those properties.
+        /// Required. Specifies a comma-separated list of one or more `playlist` resource properties that the API
+        /// response includes. If the parameter identifies a property that contains child properties, the child
+        /// properties are included in the response. For example, in a `playlist` resource, `snippet` contains
+        /// properties such as `title`, `description`, `channelId`, and `publishedAt`, so setting `part=snippet` returns
+        /// all of those properties. Valid values are `contentDetails`, `id`, `localizations`, `player`, `snippet`, and
+        /// `status`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a collection of playlists that match the API request parameters. For example, you can retrieve all
+        /// playlists that the authenticated user owns, or retrieve one or more playlists by their unique IDs.
+        /// Unauthenticated requests (using an API key) can retrieve public playlists using `channelId`, or public and
+        /// unlisted playlists using `id`. Retrieving private playlists, listing unlisted playlists using `channelId`,
+        /// using `mine=true`, or specifying `onBehalfOfContentOwner` requires OAuth 2.0 authorization. For
+        /// method-specific error responses, see [playlists.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.list).
+        /// For code examples, see [playlists.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.PlaylistListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -7145,71 +8496,86 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more playlist resource properties that
-            /// the API response will include. If the parameter identifies a property that contains child properties,
-            /// the child properties will be included in the response. For example, in a playlist resource, the snippet
-            /// property contains properties like author, title, description, tags, and timeCreated. As such, if you set
-            /// *part=snippet*, the API response will contain all of those properties.
+            /// Required. Specifies a comma-separated list of one or more `playlist` resource properties that the API
+            /// response includes. If the parameter identifies a property that contains child properties, the child
+            /// properties are included in the response. For example, in a `playlist` resource, `snippet` contains
+            /// properties such as `title`, `description`, `channelId`, and `publishedAt`, so setting `part=snippet`
+            /// returns all of those properties. Valid values are `contentDetails`, `id`, `localizations`, `player`,
+            /// `snippet`, and `status`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Return the playlists owned by the specified channel ID.</summary>
+            /// <summary>
+            /// Specifies a YouTube channel ID to return that channel's playlists. Specify exactly one filter parameter
+            /// (`channelId`, `id`, or `mine`). Unauthenticated requests return public playlists; authenticated requests
+            /// by the channel owner or an authorized content owner also return private and unlisted playlists.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; set; }
 
-            /// <summary>Return content in specified language</summary>
+            /// <summary>
+            /// Instructs the API to retrieve localized resource metadata for a specific [application language that
+            /// YouTube supports](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages). The value
+            /// must be a language code returned by
+            /// [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list).
+            /// When localized details are available in that language, `snippet.localized` contains the localized
+            /// values; otherwise, `snippet.localized` contains details in the playlist's default language.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
-            /// <summary>Return the playlists with the given IDs for Stubby or Apiary.</summary>
+            /// <summary>
+            /// Specifies a comma-separated list of up to 50 YouTube playlist IDs for the resources to retrieve. Specify
+            /// exactly one filter parameter (`channelId`, `id`, or `mine`). Unreadable or unsupported playlist IDs are
+            /// omitted from the response.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`,
+            /// inclusive. The default value is `5`. Setting `0` returns an empty result set. When filtering by `id`,
+            /// non-zero values are still validated and populate pagination metadata (`pageInfo.resultsPerPage` and page
+            /// tokens), but do not limit the returned `items`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
-            /// <summary>Return the playlists owned by the authenticated user.</summary>
+            /// <summary>
+            /// Set this parameter's value to `true` to return only playlists owned by the authenticated user. Requires
+            /// OAuth 2.0 authorization, and setting `false` returns an error. Specify exactly one filter parameter
+            /// (`channelId`, `id`, or `mine`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mine", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Mine { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and access data for linked
+            /// channels. When combining this parameter with `mine=true`, you must also specify
+            /// `onBehalfOfContentOwnerChannel`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube
+            /// channel ID of the managed channel whose playlists are being retrieved. This parameter can only be used
+            /// together with `onBehalfOfContentOwner`, and is required when using `onBehalfOfContentOwner` with
+            /// `mine=true`. Both the authenticating CMS account and the specified channel must be linked to the content
+            /// owner identified by `onBehalfOfContentOwner`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set to return. In an API response, `nextPageToken` and
+            /// `prevPageToken` identify other pages that can be retrieved. When filtering by `id`, `pageToken` is still
+            /// validated and used to populate pagination metadata, but does not paginate the returned `items`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
@@ -7302,22 +8668,50 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Modifies a playlist. For example, you can change a playlist's title, description, or privacy status. In the
+        /// `Playlist` request body, specify `id` and `snippet.title` (required). You can also set
+        /// `snippet.description`, `snippet.defaultLanguage`, `status.privacyStatus`, `status.podcastStatus` (enabling
+        /// requires a square playlist image), and `localizations` (requires `snippet.defaultLanguage` and
+        /// `localizations` in `part`). Every resource part included in the request body must also be listed in the
+        /// `part` parameter. Omitting `snippet.description`, `snippet.defaultLanguage`, or `localizations` clears their
+        /// existing values (including when `localizations` is omitted from `part`). Omitting `status.privacyStatus` or
+        /// `status.podcastStatus` preserves their existing values. Only standard user playlists (`PL` prefix) and
+        /// legacy favorites playlists (`FL` prefix) can be updated; other playlist types fail with `400
+        /// playlistOperationUnsupported`. For method-specific error responses, see [playlists.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.update).
+        /// For code examples, see [playlists.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. Note that this method will
-        /// override the existing values for mutable properties that are contained in any parts that the request body
-        /// specifies. For example, a playlist's description is contained in the snippet part, which must be included in
-        /// the request body. If the request does not specify a value for the snippet.description property, the
-        /// playlist's existing description will be deleted.
+        /// Required. Identifies the `playlist` resource properties that the write operation sets as well as the
+        /// properties that the API response includes. Valid values are `contentDetails`, `id`, `localizations`,
+        /// `player`, `snippet`, and `status`. You must include `snippet` and any other writable part (`status` or
+        /// `localizations`) provided in the request body. Omitted `snippet.description`, `snippet.defaultLanguage`, and
+        /// `localizations` values are cleared, while omitted `status.privacyStatus` and `status.podcastStatus` values
+        /// are preserved.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.Playlist body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Modifies a playlist. For example, you can change a playlist's title, description, or privacy status. In the
+        /// `Playlist` request body, specify `id` and `snippet.title` (required). You can also set
+        /// `snippet.description`, `snippet.defaultLanguage`, `status.privacyStatus`, `status.podcastStatus` (enabling
+        /// requires a square playlist image), and `localizations` (requires `snippet.defaultLanguage` and
+        /// `localizations` in `part`). Every resource part included in the request body must also be listed in the
+        /// `part` parameter. Omitting `snippet.description`, `snippet.defaultLanguage`, or `localizations` clears their
+        /// existing values (including when `localizations` is omitted from `part`). Omitting `status.privacyStatus` or
+        /// `status.podcastStatus` preserves their existing values. Only standard user playlists (`PL` prefix) and
+        /// legacy favorites playlists (`FL` prefix) can be updated; other playlist types fail with `400
+        /// playlistOperationUnsupported`. For method-specific error responses, see [playlists.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.update).
+        /// For code examples, see [playlists.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Playlist>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -7329,24 +8723,22 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. Note that this method
-            /// will override the existing values for mutable properties that are contained in any parts that the
-            /// request body specifies. For example, a playlist's description is contained in the snippet part, which
-            /// must be included in the request body. If the request does not specify a value for the
-            /// snippet.description property, the playlist's existing description will be deleted.
+            /// Required. Identifies the `playlist` resource properties that the write operation sets as well as the
+            /// properties that the API response includes. Valid values are `contentDetails`, `id`, `localizations`,
+            /// `player`, `snippet`, and `status`. You must include `snippet` and any other writable part (`status` or
+            /// `localizations`) provided in the request body. Omitted `snippet.description`, `snippet.defaultLanguage`,
+            /// and `localizations` values are cleared, while omitted `status.privacyStatus` and `status.podcastStatus`
+            /// values are preserved.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and manage playlists for linked
+            /// channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -7431,7 +8823,7 @@ namespace Google.Apis.YouTube.v3
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Filter on resources belonging to this channelId. (Force TAP rebuild)</summary>
+            /// <summary>Filter on resources belonging to this channelId.</summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; set; }
 
@@ -7682,7 +9074,7 @@ namespace Google.Apis.YouTube.v3
             [Google.Apis.Util.RequestParameterAttribute("topicId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string TopicId { get; set; }
 
-            /// <summary>Restrict results to a particular set of resource types from One Platform.</summary>
+            /// <summary>Restrict results to a particular set of resource types.</summary>
             [Google.Apis.Util.RequestParameterAttribute("type", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Type { get; set; }
 
@@ -8170,14 +9562,29 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Deletes a resource.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a subscription. If successful, this method returns an HTTP `204 No Content` response with an empty
+        /// body. For method-specific error responses, see [subscriptions.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.delete).
+        /// For code examples, see [subscriptions.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.delete).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Identifies the YouTube subscription to delete, using the `id` property from a `subscription`
+        /// resource. The authenticated user must own the subscription.
+        /// </param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a subscription. If successful, this method returns an HTTP `204 No Content` response with an empty
+        /// body. For method-specific error responses, see [subscriptions.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.delete).
+        /// For code examples, see [subscriptions.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -8187,6 +9594,10 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Identifies the YouTube subscription to delete, using the `id` property from a `subscription`
+            /// resource. The authenticated user must own the subscription.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
@@ -8214,18 +9625,40 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Adds a subscription for the authenticated user's channel. In the `Subscription` request body,
+        /// `snippet.resourceId.channelId` is required to identify the channel to subscribe to (omitting it or passing
+        /// an invalid channel ID returns `404 publisherNotFound`), and `part` must include `snippet`. If specified,
+        /// `snippet.channelId` must match the authenticated user's channel ID. The authenticated user must have a
+        /// verified email address. YouTube doesn't persist `contentDetails.activityType`; new subscriptions always
+        /// include all public activity. For method-specific error responses, see [subscriptions.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.insert).
+        /// For code examples, see [subscriptions.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include.
+        /// Required. The `part` parameter serves two purposes in this operation. It identifies the properties that the
+        /// write operation sets as well as the properties that the API response includes. Valid values are
+        /// `contentDetails`, `id`, `snippet`, and `subscriberSnippet`. Set `part` to include `snippet`, because the
+        /// request body must contain the `snippet` object.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.Subscription body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Adds a subscription for the authenticated user's channel. In the `Subscription` request body,
+        /// `snippet.resourceId.channelId` is required to identify the channel to subscribe to (omitting it or passing
+        /// an invalid channel ID returns `404 publisherNotFound`), and `part` must include `snippet`. If specified,
+        /// `snippet.channelId` must match the authenticated user's channel ID. The authenticated user must have a
+        /// verified email address. YouTube doesn't persist `contentDetails.activityType`; new subscriptions always
+        /// include all public activity. For method-specific error responses, see [subscriptions.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.insert).
+        /// For code examples, see [subscriptions.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Subscription>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -8237,8 +9670,10 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include.
+            /// Required. The `part` parameter serves two purposes in this operation. It identifies the properties that
+            /// the write operation sets as well as the properties that the API response includes. Valid values are
+            /// `contentDetails`, `id`, `snippet`, and `subscriberSnippet`. Set `part` to include `snippet`, because the
+            /// request body must contain the `snippet` object.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -8273,20 +9708,36 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns subscription resources that match the API request criteria. Requests that use `channelId` to
+        /// retrieve public subscriptions don't require OAuth 2.0 authorization. Requests that use `id`, `mine`,
+        /// `mySubscribers`, or `myRecentSubscribers` require OAuth 2.0 authorization. For method-specific error
+        /// responses, see [subscriptions.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.list).
+        /// For code examples, see [subscriptions.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more subscription resource properties that
-        /// the API response will include. If the parameter identifies a property that contains child properties, the
-        /// child properties will be included in the response. For example, in a subscription resource, the snippet
-        /// property contains other properties, such as a display title for the subscription. If you set *part=snippet*,
-        /// the API response will also contain all of those nested properties.
+        /// Required. Specifies a comma-separated list of one or more `subscription` resource properties that the API
+        /// response includes. If the parameter identifies a property that contains child properties, the child
+        /// properties are included in the response. For example, in a `subscription` resource, the `snippet` property
+        /// contains other properties, such as a display title for the subscription. Setting `part=snippet` returns all
+        /// of those nested properties. Valid values are `contentDetails`, `id`, `snippet`, and `subscriberSnippet`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns subscription resources that match the API request criteria. Requests that use `channelId` to
+        /// retrieve public subscriptions don't require OAuth 2.0 authorization. Requests that use `id`, `mine`,
+        /// `mySubscribers`, or `myRecentSubscribers` require OAuth 2.0 authorization. For method-specific error
+        /// responses, see [subscriptions.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.list).
+        /// For code examples, see [subscriptions.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.SubscriptionListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -8297,81 +9748,113 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more subscription resource properties
-            /// that the API response will include. If the parameter identifies a property that contains child
-            /// properties, the child properties will be included in the response. For example, in a subscription
-            /// resource, the snippet property contains other properties, such as a display title for the subscription.
-            /// If you set *part=snippet*, the API response will also contain all of those nested properties.
+            /// Required. Specifies a comma-separated list of one or more `subscription` resource properties that the
+            /// API response includes. If the parameter identifies a property that contains child properties, the child
+            /// properties are included in the response. For example, in a `subscription` resource, the `snippet`
+            /// property contains other properties, such as a display title for the subscription. Setting `part=snippet`
+            /// returns all of those nested properties. Valid values are `contentDetails`, `id`, `snippet`, and
+            /// `subscriberSnippet`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Return the subscriptions of the given channel owner.</summary>
+            /// <summary>
+            /// Specifies a YouTube channel ID to return that channel's public subscriptions (or the authenticated
+            /// user's subscriptions when matching the caller's channel). Requests for public subscriptions don't
+            /// require OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`, `mine`,
+            /// `myRecentSubscribers`, or `mySubscribers`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; set; }
 
             /// <summary>
-            /// Return the subscriptions to the subset of these channels that the authenticated user is subscribed to.
+            /// Specifies a comma-separated list of channel IDs. The API response includes only subscriptions matching
+            /// those channels.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("forChannelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ForChannelId { get; set; }
 
-            /// <summary>Return the subscriptions with the given IDs for Stubby or Apiary.</summary>
+            /// <summary>
+            /// Specifies a comma-separated list of up to 50 YouTube subscription IDs to retrieve. Specify exactly one
+            /// filter parameter (`channelId`, `id`, `mine`, `myRecentSubscribers`, or `mySubscribers`). Requires OAuth
+            /// 2.0 authorization and returns only subscriptions belonging to the authenticated user (IDs belonging to
+            /// other users are skipped).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`,
+            /// inclusive. The default value is `5`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
-            /// <summary>Flag for returning the subscriptions of the authenticated user.</summary>
+            /// <summary>
+            /// Set to `true` to retrieve a feed of the authenticated user's subscriptions (setting `false` fails with
+            /// HTTP 400). Requires OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`,
+            /// `mine`, `myRecentSubscribers`, or `mySubscribers`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mine", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> Mine { get; set; }
 
+            /// <summary>
+            /// Set to `true` to retrieve subscribers of the authenticated user who have made their subscriptions
+            /// public, sorted in reverse chronological order (newest first), up to 1,000 results. Only `true` is
+            /// supported. Requires OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`,
+            /// `mine`, `myRecentSubscribers`, or `mySubscribers`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("myRecentSubscribers", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> MyRecentSubscribers { get; set; }
 
-            /// <summary>Return the subscribers of the given channel owner.</summary>
+            /// <summary>
+            /// Set to `true` to retrieve subscribers of the authenticated user who have made their subscriptions
+            /// public, sorted in reverse chronological order (newest first), up to 1,000 results. Only `true` is
+            /// supported. Requires OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`,
+            /// `mine`, `myRecentSubscribers`, or `mySubscribers`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("mySubscribers", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> MySubscribers { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners. Indicates that the request's authorization
+            /// credentials identify a YouTube CMS user acting on behalf of the content owner specified in the parameter
+            /// value. The CMS account that the user authenticates with must be linked to the specified YouTube content
+            /// owner. Although the API validates content owner authorization (and requires
+            /// `onBehalfOfContentOwnerChannel` when combined with `mine=true`), `subscriptions.list` doesn't support
+            /// channel delegation and evaluates user-scoped filters (`mine`, `id`, `mySubscribers`, and
+            /// `myRecentSubscribers`) against the authenticated user's account.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Intended exclusively for YouTube content partners and valid only in a properly [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Specifies a YouTube channel
+            /// ID and can only be used together with `onBehalfOfContentOwner`, which is required when specifying this
+            /// parameter. The authenticating CMS account must be linked to the specified content owner and have reader
+            /// permissions on the specified channel. Although the API validates these permissions, `subscriptions.list`
+            /// doesn't delegate subscription queries to the specified channel and evaluates user-scoped filters
+            /// (`mine`, `id`, `mySubscribers`, and `myRecentSubscribers`) against the authenticated user's account.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
 
-            /// <summary>The order of the returned subscriptions</summary>
+            /// <summary>
+            /// Specifies how to sort returned subscriptions when listing the authenticated user's own subscriptions
+            /// (`mine=true`, or `channelId` matching the caller); ignored for other filters. The default value is
+            /// `relevance`. Valid values are `alphabetical` (sort alphabetically), `relevance` (sort by relevance), and
+            /// `unread` (sort by order of activity).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("order", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<OrderEnum> Order { get; set; }
 
-            /// <summary>The order of the returned subscriptions</summary>
+            /// <summary>
+            /// Specifies how to sort returned subscriptions when listing the authenticated user's own subscriptions
+            /// (`mine=true`, or `channelId` matching the caller); ignored for other filters. The default value is
+            /// `relevance`. Valid values are `alphabetical` (sort alphabetically), `relevance` (sort by relevance), and
+            /// `unread` (sort by order of activity).
+            /// </summary>
             public enum OrderEnum
             {
                 /// <summary></summary>
@@ -8392,9 +9875,8 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set to return (up to 1,000 reachable results). In an API
+            /// response, the `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
@@ -8526,17 +10008,40 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Lists Super Chat and Super Sticker events for a channel's live streams. Initial requests without a
+        /// `pageToken` return up to `maxResults` (default `5`, maximum `50`) recent events from the previous 30 days,
+        /// ordered from newest to oldest, and set `nextPageToken` to poll for newer events. Continuation requests with
+        /// a `pageToken` select the oldest unreturned events newer than the token timestamp from the 50 most recent
+        /// events so pages advance chronologically, while items within each page are ordered from newest to oldest. If
+        /// more than 50 events newer than the token exist, older unreturned events are skipped. Removed events and
+        /// events from blocked users are omitted. For method-specific error responses, see [superChatEvents.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#superChatEvents_youtube.superChatEvents.list).
+        /// For code examples, see [superChatEvents.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=superChatEvents.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies the superChatEvent resource parts that the API response will include. This
-        /// parameter is currently not supported.
+        /// Required. Specifies the `superChatEvent` resource parts that the API response includes. Supported values are
+        /// `id` and `snippet`. Both `id` and `snippet` are always returned in the response regardless of which
+        /// supported value is requested. Other values return an `unknownPart` error.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Lists Super Chat and Super Sticker events for a channel's live streams. Initial requests without a
+        /// `pageToken` return up to `maxResults` (default `5`, maximum `50`) recent events from the previous 30 days,
+        /// ordered from newest to oldest, and set `nextPageToken` to poll for newer events. Continuation requests with
+        /// a `pageToken` select the oldest unreturned events newer than the token timestamp from the 50 most recent
+        /// events so pages advance chronologically, while items within each page are ordered from newest to oldest. If
+        /// more than 50 events newer than the token exist, older unreturned events are skipped. Removed events and
+        /// events from blocked users are omitted. For method-specific error responses, see [superChatEvents.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#superChatEvents_youtube.superChatEvents.list).
+        /// For code examples, see [superChatEvents.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=superChatEvents.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.SuperChatEventListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -8547,27 +10052,34 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies the superChatEvent resource parts that the API response will include.
-            /// This parameter is currently not supported.
+            /// Required. Specifies the `superChatEvent` resource parts that the API response includes. Supported values
+            /// are `id` and `snippet`. Both `id` and `snippet` are always returned in the response regardless of which
+            /// supported value is requested. Other values return an `unknownPart` error.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Return rendered funding amounts in specified language.</summary>
+            /// <summary>
+            /// Specifies the language used to format `snippet.displayString` and localize
+            /// `snippet.superStickerMetadata.altText`. The value must be a language code included in the list returned
+            /// by the
+            /// [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list)
+            /// method. The default value is `en-US`, which formats display strings using English conventions (for
+            /// example, `$1.00` rather than `1,00 $`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `1` to `50`,
+            /// inclusive. The default value is `5`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved.
+            /// Identifies a specific page in the result set to return. In an API response, the `nextPageToken` property
+            /// identifies the next page of newer events that can be retrieved.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
@@ -9096,18 +10608,47 @@ namespace Google.Apis.YouTube.v3
         }
 
         /// <summary>
-        /// As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple
-        /// videos, which doesn't result in creation of a single resource), I use a custom verb here.
+        /// Uploads a custom video thumbnail to YouTube and sets it for a video, including YouTube Shorts. When
+        /// uploading a custom thumbnail for a YouTube Short, call this method only after the video finishes processing
+        /// (when
+        /// [`processingDetails.processingStatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.processing_details)
+        /// is `succeeded`). If called before video processing is complete, the custom thumbnail might not be applied to
+        /// the Short. This method requires a media upload: send the raw binary image data as the media payload to the
+        /// `/upload` URI. No JSON metadata body (`ThumbnailDetails`) is accepted; the empty **Request body** section
+        /// applies only to JSON metadata, not the binary media upload. Uploaded files must meet the following
+        /// requirements: * **Maximum file size:** 50 MiB (2 MiB for `Movies` category videos; minimum 4 bytes). Uploads
+        /// larger than 50 MiB return HTTP 413 `uploadTooLarge`; uploads smaller than 4 bytes or larger than 2 MiB for
+        /// `Movies` videos return HTTP 400 `invalidImage`. * **Accepted media MIME types:** `image/jpeg`, `image/png`,
+        /// `application/octet-stream` For method-specific error responses, see [thumbnails.set
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#thumbnails_youtube.thumbnails.set).
+        /// For code examples, see [thumbnails.set code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=thumbnails.set).
         /// </summary>
-        /// <param name="videoId">Returns the Thumbnail with the given video IDs for Stubby or Apiary.</param>
+        /// <param name="videoId">
+        /// Required. The `videoId` parameter specifies a YouTube video ID for which the custom video thumbnail is being
+        /// provided.
+        /// </param>
         public virtual SetRequest Set(string videoId)
         {
             return new SetRequest(this.service, videoId);
         }
 
         /// <summary>
-        /// As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple
-        /// videos, which doesn't result in creation of a single resource), I use a custom verb here.
+        /// Uploads a custom video thumbnail to YouTube and sets it for a video, including YouTube Shorts. When
+        /// uploading a custom thumbnail for a YouTube Short, call this method only after the video finishes processing
+        /// (when
+        /// [`processingDetails.processingStatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.processing_details)
+        /// is `succeeded`). If called before video processing is complete, the custom thumbnail might not be applied to
+        /// the Short. This method requires a media upload: send the raw binary image data as the media payload to the
+        /// `/upload` URI. No JSON metadata body (`ThumbnailDetails`) is accepted; the empty **Request body** section
+        /// applies only to JSON metadata, not the binary media upload. Uploaded files must meet the following
+        /// requirements: * **Maximum file size:** 50 MiB (2 MiB for `Movies` category videos; minimum 4 bytes). Uploads
+        /// larger than 50 MiB return HTTP 413 `uploadTooLarge`; uploads smaller than 4 bytes or larger than 2 MiB for
+        /// `Movies` videos return HTTP 400 `invalidImage`. * **Accepted media MIME types:** `image/jpeg`, `image/png`,
+        /// `application/octet-stream` For method-specific error responses, see [thumbnails.set
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#thumbnails_youtube.thumbnails.set).
+        /// For code examples, see [thumbnails.set code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=thumbnails.set).
         /// </summary>
         public class SetRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.ThumbnailSetResponse>
         {
@@ -9118,18 +10659,21 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>Returns the Thumbnail with the given video IDs for Stubby or Apiary.</summary>
+            /// <summary>
+            /// Required. The `videoId` parameter specifies a YouTube video ID for which the custom video thumbnail is
+            /// being provided.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("videoId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string VideoId { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner`
+            /// parameter indicates that the request's authorization credentials identify a YouTube CMS user who is
+            /// acting on behalf of the content owner specified in the parameter value. This parameter is intended for
+            /// YouTube content partners that own and manage many different YouTube channels. It allows content owners
+            /// to authenticate once and get access to all their video and channel data, without having to provide
+            /// authentication credentials for each individual channel. The CMS account that the user authenticates with
+            /// must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -9167,8 +10711,21 @@ namespace Google.Apis.YouTube.v3
         }
 
         /// <summary>
-        /// As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple
-        /// videos, which doesn't result in creation of a single resource), I use a custom verb here.
+        /// Uploads a custom video thumbnail to YouTube and sets it for a video, including YouTube Shorts. When
+        /// uploading a custom thumbnail for a YouTube Short, call this method only after the video finishes processing
+        /// (when
+        /// [`processingDetails.processingStatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.processing_details)
+        /// is `succeeded`). If called before video processing is complete, the custom thumbnail might not be applied to
+        /// the Short. This method requires a media upload: send the raw binary image data as the media payload to the
+        /// `/upload` URI. No JSON metadata body (`ThumbnailDetails`) is accepted; the empty **Request body** section
+        /// applies only to JSON metadata, not the binary media upload. Uploaded files must meet the following
+        /// requirements: * **Maximum file size:** 50 MiB (2 MiB for `Movies` category videos; minimum 4 bytes). Uploads
+        /// larger than 50 MiB return HTTP 413 `uploadTooLarge`; uploads smaller than 4 bytes or larger than 2 MiB for
+        /// `Movies` videos return HTTP 400 `invalidImage`. * **Accepted media MIME types:** `image/jpeg`, `image/png`,
+        /// `application/octet-stream` For method-specific error responses, see [thumbnails.set
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#thumbnails_youtube.thumbnails.set).
+        /// For code examples, see [thumbnails.set code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=thumbnails.set).
         /// </summary>
         /// <remarks>
         /// Considerations regarding <paramref name="stream"/>:
@@ -9187,7 +10744,10 @@ namespace Google.Apis.YouTube.v3
         /// <item><description>Caller is responsible for closing the <paramref name="stream"/></description></item>
         /// </list>
         /// </remarks>
-        /// <param name="videoId">Returns the Thumbnail with the given video IDs for Stubby or Apiary.</param>
+        /// <param name="videoId">
+        /// Required. The `videoId` parameter specifies a YouTube video ID for which the custom video thumbnail is being
+        /// provided.
+        /// </param>
         /// <param name="stream">The stream to upload. See remarks for further information.</param>
         /// <param name="contentType">The content type of the stream to upload.</param>
         public virtual SetMediaUpload Set(string videoId, System.IO.Stream stream, string contentType)
@@ -9276,18 +10836,21 @@ namespace Google.Apis.YouTube.v3
             [Google.Apis.Util.RequestParameterAttribute("upload_protocol", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string UploadProtocol { get; set; }
 
-            /// <summary>Returns the Thumbnail with the given video IDs for Stubby or Apiary.</summary>
+            /// <summary>
+            /// Required. The `videoId` parameter specifies a YouTube video ID for which the custom video thumbnail is
+            /// being provided.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("videoId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string VideoId { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner`
+            /// parameter indicates that the request's authorization credentials identify a YouTube CMS user who is
+            /// acting on behalf of the content owner specified in the parameter value. This parameter is intended for
+            /// YouTube content partners that own and manage many different YouTube channels. It allows content owners
+            /// to authenticate once and get access to all their video and channel data, without having to provide
+            /// authentication credentials for each individual channel. The CMS account that the user authenticates with
+            /// must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -9333,17 +10896,31 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Retrieves a list of reasons that can be used to report abusive videos. For error responses, see
+        /// [videoAbuseReportReasons.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videoAbuseReportReasons_youtube.videoAbuseReportReasons.list).
+        /// For code examples, see [videoAbuseReportReasons.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videoAbuseReportReasons.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies the videoCategory resource parts that the API response will include.
-        /// Supported values are id and snippet.
+        /// Required. Specifies the `videoAbuseReportReason` resource parts that the API response includes. Supported
+        /// values are `id` and `snippet`. Setting `part=snippet` also includes the `id` property in each returned
+        /// resource. To request multiple parts, pass repeated `part` query parameters (for example,
+        /// `part=id&amp;amp;part=snippet`) rather than a comma-separated list.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Retrieves a list of reasons that can be used to report abusive videos. For error responses, see
+        /// [videoAbuseReportReasons.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videoAbuseReportReasons_youtube.videoAbuseReportReasons.list).
+        /// For code examples, see [videoAbuseReportReasons.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videoAbuseReportReasons.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.VideoAbuseReportReasonListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -9354,12 +10931,21 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies the videoCategory resource parts that the API response will include.
-            /// Supported values are id and snippet.
+            /// Required. Specifies the `videoAbuseReportReason` resource parts that the API response includes.
+            /// Supported values are `id` and `snippet`. Setting `part=snippet` also includes the `id` property in each
+            /// returned resource. To request multiple parts, pass repeated `part` query parameters (for example,
+            /// `part=id&amp;amp;part=snippet`) rather than a comma-separated list.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
+            /// <summary>
+            /// Specifies the language used for text values in the API response. The default value is `en-US`. Specify a
+            /// hyphenated language code supported by YouTube, such as `en-US`, `es`, or `fr` (available from the
+            /// [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list)
+            /// method). Unsupported language codes return an HTTP 400 error; underscore locale identifiers such as
+            /// `fr_FR` fall back to English (`en-US`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
@@ -9410,17 +10996,29 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of categories that can be associated with YouTube videos. Requests don't require OAuth 2.0
+        /// authorization; an API key is sufficient. For error responses, see [videoCategories.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videoCategories_youtube.videoCategories.list).
+        /// For code examples, see [videoCategories.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videoCategories.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies the videoCategory resource properties that the API response will include. Set
-        /// the parameter value to snippet.
+        /// Required. Specifies the `videoCategory` resource properties that the API response includes. Valid values are
+        /// `id` and `snippet` (the response includes `snippet` even when only `id` is specified).
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of categories that can be associated with YouTube videos. Requests don't require OAuth 2.0
+        /// authorization; an API key is sufficient. For error responses, see [videoCategories.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videoCategories_youtube.videoCategories.list).
+        /// For code examples, see [videoCategories.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videoCategories.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.VideoCategoryListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -9431,19 +11029,34 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies the videoCategory resource properties that the API response will include.
-            /// Set the parameter value to snippet.
+            /// Required. Specifies the `videoCategory` resource properties that the API response includes. Valid values
+            /// are `id` and `snippet` (the response includes `snippet` even when only `id` is specified).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
+            /// <summary>
+            /// Specifies the language used for text values in the API response, such as `snippet.title`. Supported
+            /// values are the language codes returned by
+            /// [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list).
+            /// The default value is `en-US`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
-            /// <summary>Returns the video categories with the given IDs for Stubby or Apiary.</summary>
+            /// <summary>
+            /// Specifies a comma-separated list of video category IDs for the resources to retrieve (without spaces
+            /// around commas), or specify `id` multiple times (up to 50 IDs by default). Specify exactly one filter
+            /// parameter (`id` or `regionCode`). Unrecognized category IDs are omitted from the response.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
+            /// <summary>
+            /// Instructs the API to return the list of video categories available in the specified country. The
+            /// parameter value is an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country
+            /// code. Specify exactly one filter parameter (`id` or `regionCode`).
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("regionCode", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RegionCode { get; set; }
 
@@ -9510,13 +11123,25 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Returns the trainability status of a video.</summary>
+        /// <summary>
+        /// Returns the trainability status of a video. Calling this method doesn't require authentication, an API key,
+        /// or YouTube Data API quota units. Authenticated requests are also accepted. If the requested video isn't
+        /// found or isn't accessible, the API returns HTTP 200 with `permitted` set to `["None"]`. For method-specific
+        /// error responses, see [videoTrainability.get
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videoTrainability_youtube.videoTrainability.get).
+        /// </summary>
         public virtual GetRequest Get()
         {
             return new GetRequest(this.service);
         }
 
-        /// <summary>Returns the trainability status of a video.</summary>
+        /// <summary>
+        /// Returns the trainability status of a video. Calling this method doesn't require authentication, an API key,
+        /// or YouTube Data API quota units. Authenticated requests are also accepted. If the requested video isn't
+        /// found or isn't accessible, the API returns HTTP 200 with `permitted` set to `["None"]`. For method-specific
+        /// error responses, see [videoTrainability.get
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videoTrainability_youtube.videoTrainability.get).
+        /// </summary>
         public class GetRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.VideoTrainability>
         {
             /// <summary>Constructs a new Get request.</summary>
@@ -9525,7 +11150,7 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
-            /// <summary>The ID of the video to retrieve.</summary>
+            /// <summary>The ID of the video to retrieve. You must provide a video ID.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; set; }
 
@@ -9569,8 +11194,13 @@ namespace Google.Apis.YouTube.v3
         }
 
         /// <summary>
-        /// Retrieves a batch of VideoStat resources, possibly filtered. BatchGetStats is intentionally not atomic to
-        /// provide a better user experience.
+        /// Retrieves a batch of video statistics for the specified video IDs. This method isn't atomic; invalid,
+        /// missing, or inaccessible video IDs are omitted from `items` rather than failing the batch.
+        /// **Authorization:** Public video queries work with an API key. OAuth 2.0 authorization is required for
+        /// non-public videos and `onBehalfOfContentOwner`. **Quota impact:** A call to this method uses the dedicated
+        /// Video Batch Get Stats quota bucket (`1` unit per call, with default limits of `10,000` calls per day and
+        /// `600` calls per minute per project). For error responses, see [YouTube Data API
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors).
         /// </summary>
         public virtual BatchGetStatsRequest BatchGetStats()
         {
@@ -9578,8 +11208,13 @@ namespace Google.Apis.YouTube.v3
         }
 
         /// <summary>
-        /// Retrieves a batch of VideoStat resources, possibly filtered. BatchGetStats is intentionally not atomic to
-        /// provide a better user experience.
+        /// Retrieves a batch of video statistics for the specified video IDs. This method isn't atomic; invalid,
+        /// missing, or inaccessible video IDs are omitted from `items` rather than failing the batch.
+        /// **Authorization:** Public video queries work with an API key. OAuth 2.0 authorization is required for
+        /// non-public videos and `onBehalfOfContentOwner`. **Quota impact:** A call to this method uses the dedicated
+        /// Video Batch Get Stats quota bucket (`1` unit per call, with default limits of `10,000` calls per day and
+        /// `600` calls per minute per project). For error responses, see [YouTube Data API
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors).
         /// </summary>
         public class BatchGetStatsRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.BatchGetStatsResponse>
         {
@@ -9590,29 +11225,26 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// Required. Return videos with the given ids. The number of IDs specified cannot exceed 50.
+            /// Required. Specifies a comma-separated list (or repeated query parameters) of YouTube video IDs. The
+            /// number of IDs specified can't exceed 50. Invalid or inaccessible video IDs are omitted from `items`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             /// <summary>
-            /// Optional. **Note:** This parameter is intended exclusively for YouTube content partners. The
-            /// `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Optional. Indicates that the request's authorization credentials identify a YouTube CMS user who is
+            /// acting on behalf of the content owner specified in the parameter value. This parameter can only be used
+            /// in a properly authorized request and is intended exclusively for YouTube content partners. It allows
+            /// content owners that own and manage multiple YouTube channels to authenticate once and access their video
+            /// and channel data without providing separate authentication credentials for each individual channel. The
+            /// CMS account that the user authenticates with must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// Required. The `**part**` parameter specifies a comma-separated list of one or more `videoStat` resource
-            /// properties that the API response will include. If the parameter identifies a property that contains
-            /// child properties, the child properties will be included in the response. For example, in a `videoStat`
-            /// resource, the `statistics` property contains `view_count` and `like_count`. As such, if you set
-            /// `**part=snippet**`, the API response will contain all of those properties.
+            /// Required. Specifies a comma-separated list of one or more `videoStat` resource properties that the API
+            /// response includes. Valid values are `contentDetails`, `id`, `snippet`, and `statistics`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; set; }
@@ -9657,14 +11289,26 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Deletes a resource.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Deletes a YouTube video. If successful, this method returns an HTTP `204 No Content` response with an empty
+        /// body. For method-specific error responses, see [videos.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.delete).
+        /// For code examples, see [videos.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.delete).
+        /// </summary>
+        /// <param name="id">Required. Specifies the YouTube video ID for the resource that is being deleted.</param>
         public virtual DeleteRequest Delete(string id)
         {
             return new DeleteRequest(this.service, id);
         }
 
-        /// <summary>Deletes a resource.</summary>
+        /// <summary>
+        /// Deletes a YouTube video. If successful, this method returns an HTTP `204 No Content` response with an empty
+        /// body. For method-specific error responses, see [videos.delete
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.delete).
+        /// For code examples, see [videos.delete code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.delete).
+        /// </summary>
         public class DeleteRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Delete request.</summary>
@@ -9674,17 +11318,17 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>Required. Specifies the YouTube video ID for the resource that is being deleted.</summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on
+            /// behalf of the content owner specified in the parameter value. This parameter can only be used in a
+            /// properly authorized request and is intended exclusively for YouTube content partners. It allows content
+            /// owners that own and manage multiple YouTube channels to authenticate once and access their video and
+            /// channel data without providing separate authentication credentials for each individual channel. The CMS
+            /// account that the user authenticates with must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -9721,14 +11365,29 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves the ratings that the authorized user gave to a list of specified videos.</summary>
-        /// <param name="id"><c>null</c></param>
+        /// <summary>
+        /// Retrieves the ratings that the authorized user gave to a list of specified videos. For general error
+        /// responses, see [General
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code examples, see
+        /// [videos.getRating code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.getRating).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Specifies a comma-separated list (or repeated query parameters) of up to 50 YouTube video IDs for
+        /// which you are retrieving rating data. Invalid video IDs are silently omitted from `items`.
+        /// </param>
         public virtual GetRatingRequest GetRating(Google.Apis.Util.Repeatable<string> id)
         {
             return new GetRatingRequest(this.service, id);
         }
 
-        /// <summary>Retrieves the ratings that the authorized user gave to a list of specified videos.</summary>
+        /// <summary>
+        /// Retrieves the ratings that the authorized user gave to a list of specified videos. For general error
+        /// responses, see [General
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code examples, see
+        /// [videos.getRating code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.getRating).
+        /// </summary>
         public class GetRatingRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.VideoGetRatingResponse>
         {
             /// <summary>Constructs a new GetRating request.</summary>
@@ -9738,6 +11397,10 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Specifies a comma-separated list (or repeated query parameters) of up to 50 YouTube video IDs
+            /// for which you are retrieving rating data. Invalid video IDs are silently omitted from `items`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; private set; }
 
@@ -9785,22 +11448,58 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a video to YouTube and optionally sets the video's metadata. This method requires a media upload
+        /// using the Upload URI; metadata-only requests fail with `400 badRequest`. Uploaded files must conform to
+        /// these constraints: * **Maximum file size:** `256 GiB` (about 275 GB) * **Accepted media MIME types:**
+        /// `video/*`, `application/octet-stream` Every part included in the `Video` request body must also appear in
+        /// the `part` query parameter. No request body properties are required: omitted `snippet.title` defaults to the
+        /// `Slug` HTTP header or `"unknown"`, omitted `snippet.categoryId` uses the default category, and omitted
+        /// `status.privacyStatus` defaults to `public`. Writable parts are `brandPartner`, `localizations`,
+        /// `paidProductPlacementDetails`, `recordingDetails`, `snippet`, and `status`. Within those parts, fields
+        /// marked `Output only.` on the
+        /// [`Video`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video) resource can't be set.
+        /// **Quota impact:** A call to this method uses the dedicated Video Uploads [quota
+        /// bucket](https://developers.google.com/youtube/data/determine_quota_cost) (`1` unit per call, with default
+        /// limits of `100` uploads per day and `100` per minute per project). For method-specific error responses, see
+        /// [videos.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.insert).
+        /// For code examples, see [videos.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.insert).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. Note that not all parts
-        /// contain properties that can be set when inserting or updating a video. For example, the statistics object
-        /// encapsulates statistics that YouTube calculates for a video and does not contain values that you can set or
-        /// modify. If the parameter value specifies a part that does not contain mutable values, that part will still
-        /// be included in the API response.
+        /// Required. Serves two purposes in this operation: it identifies the properties that the write operation sets
+        /// as well as the properties that the API response includes. Accepted values are `brandPartner`,
+        /// `contentDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`, `player`,
+        /// `recordingDetails`, `snippet`, `statistics`, and `status`. Parts that don't contain writable values (such as
+        /// `statistics`) are still included in the API response when specified. Passing `fileDetails`,
+        /// `processingDetails`, `suggestions`, or `topicDetails` returns `400 unexpectedPart`.
         /// </param>
         public virtual InsertRequest Insert(Google.Apis.YouTube.v3.Data.Video body, Google.Apis.Util.Repeatable<string> part)
         {
             return new InsertRequest(this.service, body, part);
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a video to YouTube and optionally sets the video's metadata. This method requires a media upload
+        /// using the Upload URI; metadata-only requests fail with `400 badRequest`. Uploaded files must conform to
+        /// these constraints: * **Maximum file size:** `256 GiB` (about 275 GB) * **Accepted media MIME types:**
+        /// `video/*`, `application/octet-stream` Every part included in the `Video` request body must also appear in
+        /// the `part` query parameter. No request body properties are required: omitted `snippet.title` defaults to the
+        /// `Slug` HTTP header or `"unknown"`, omitted `snippet.categoryId` uses the default category, and omitted
+        /// `status.privacyStatus` defaults to `public`. Writable parts are `brandPartner`, `localizations`,
+        /// `paidProductPlacementDetails`, `recordingDetails`, `snippet`, and `status`. Within those parts, fields
+        /// marked `Output only.` on the
+        /// [`Video`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video) resource can't be set.
+        /// **Quota impact:** A call to this method uses the dedicated Video Uploads [quota
+        /// bucket](https://developers.google.com/youtube/data/determine_quota_cost) (`1` unit per call, with default
+        /// limits of `100` uploads per day and `100` per minute per project). For method-specific error responses, see
+        /// [videos.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.insert).
+        /// For code examples, see [videos.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.insert).
+        /// </summary>
         public class InsertRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Video>
         {
             /// <summary>Constructs a new Insert request.</summary>
@@ -9812,12 +11511,12 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. Note that not all parts
-            /// contain properties that can be set when inserting or updating a video. For example, the statistics
-            /// object encapsulates statistics that YouTube calculates for a video and does not contain values that you
-            /// can set or modify. If the parameter value specifies a part that does not contain mutable values, that
-            /// part will still be included in the API response.
+            /// Required. Serves two purposes in this operation: it identifies the properties that the write operation
+            /// sets as well as the properties that the API response includes. Accepted values are `brandPartner`,
+            /// `contentDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`,
+            /// `player`, `recordingDetails`, `snippet`, `statistics`, and `status`. Parts that don't contain writable
+            /// values (such as `statistics`) are still included in the API response when specified. Passing
+            /// `fileDetails`, `processingDetails`, `suggestions`, or `topicDetails` returns `400 unexpectedPart`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -9827,36 +11526,30 @@ namespace Google.Apis.YouTube.v3
             public virtual System.Nullable<bool> AutoLevels { get; set; }
 
             /// <summary>
-            /// Notify the channel subscribers about the new video. As default, the notification is enabled.
+            /// Indicates whether YouTube should notify channel subscribers about the new video. Set to `true` (default)
+            /// to notify subscribers, or `false` to suppress notifications.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("notifySubscribers", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> NotifySubscribers { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on
+            /// behalf of the content owner specified in the parameter value. This parameter can only be used in a
+            /// properly authorized request and is intended exclusively for YouTube content partners. You must also
+            /// specify `onBehalfOfContentOwnerChannel` when using this parameter with `videos.insert`. The CMS account
+            /// that the user authenticates with must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Specifies the YouTube channel ID of the channel to which a video is being added. This parameter can only
+            /// be used in a properly [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication) and is intended exclusively
+            /// for YouTube content partners. This parameter is required when `onBehalfOfContentOwner` is set, and can
+            /// only be used in conjunction with that parameter. The request must be authorized using a CMS account
+            /// linked to the content owner specified by `onBehalfOfContentOwner`, and the channel specified by
+            /// `onBehalfOfContentOwnerChannel` must also be linked to that content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -9935,7 +11628,25 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Inserts a new resource into this collection.</summary>
+        /// <summary>
+        /// Uploads a video to YouTube and optionally sets the video's metadata. This method requires a media upload
+        /// using the Upload URI; metadata-only requests fail with `400 badRequest`. Uploaded files must conform to
+        /// these constraints: * **Maximum file size:** `256 GiB` (about 275 GB) * **Accepted media MIME types:**
+        /// `video/*`, `application/octet-stream` Every part included in the `Video` request body must also appear in
+        /// the `part` query parameter. No request body properties are required: omitted `snippet.title` defaults to the
+        /// `Slug` HTTP header or `"unknown"`, omitted `snippet.categoryId` uses the default category, and omitted
+        /// `status.privacyStatus` defaults to `public`. Writable parts are `brandPartner`, `localizations`,
+        /// `paidProductPlacementDetails`, `recordingDetails`, `snippet`, and `status`. Within those parts, fields
+        /// marked `Output only.` on the
+        /// [`Video`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video) resource can't be set.
+        /// **Quota impact:** A call to this method uses the dedicated Video Uploads [quota
+        /// bucket](https://developers.google.com/youtube/data/determine_quota_cost) (`1` unit per call, with default
+        /// limits of `100` uploads per day and `100` per minute per project). For method-specific error responses, see
+        /// [videos.insert
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.insert).
+        /// For code examples, see [videos.insert code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.insert).
+        /// </summary>
         /// <remarks>
         /// Considerations regarding <paramref name="stream"/>:
         /// <list type="bullet">
@@ -9955,12 +11666,12 @@ namespace Google.Apis.YouTube.v3
         /// </remarks>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. Note that not all parts
-        /// contain properties that can be set when inserting or updating a video. For example, the statistics object
-        /// encapsulates statistics that YouTube calculates for a video and does not contain values that you can set or
-        /// modify. If the parameter value specifies a part that does not contain mutable values, that part will still
-        /// be included in the API response.
+        /// Required. Serves two purposes in this operation: it identifies the properties that the write operation sets
+        /// as well as the properties that the API response includes. Accepted values are `brandPartner`,
+        /// `contentDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`, `player`,
+        /// `recordingDetails`, `snippet`, `statistics`, and `status`. Parts that don't contain writable values (such as
+        /// `statistics`) are still included in the API response when specified. Passing `fileDetails`,
+        /// `processingDetails`, `suggestions`, or `topicDetails` returns `400 unexpectedPart`.
         /// </param>
         /// <param name="stream">The stream to upload. See remarks for further information.</param>
         /// <param name="contentType">The content type of the stream to upload.</param>
@@ -10051,12 +11762,12 @@ namespace Google.Apis.YouTube.v3
             public virtual string UploadProtocol { get; set; }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. Note that not all parts
-            /// contain properties that can be set when inserting or updating a video. For example, the statistics
-            /// object encapsulates statistics that YouTube calculates for a video and does not contain values that you
-            /// can set or modify. If the parameter value specifies a part that does not contain mutable values, that
-            /// part will still be included in the API response.
+            /// Required. Serves two purposes in this operation: it identifies the properties that the write operation
+            /// sets as well as the properties that the API response includes. Accepted values are `brandPartner`,
+            /// `contentDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`,
+            /// `player`, `recordingDetails`, `snippet`, `statistics`, and `status`. Parts that don't contain writable
+            /// values (such as `statistics`) are still included in the API response when specified. Passing
+            /// `fileDetails`, `processingDetails`, `suggestions`, or `topicDetails` returns `400 unexpectedPart`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
@@ -10066,36 +11777,30 @@ namespace Google.Apis.YouTube.v3
             public virtual System.Nullable<bool> AutoLevels { get; set; }
 
             /// <summary>
-            /// Notify the channel subscribers about the new video. As default, the notification is enabled.
+            /// Indicates whether YouTube should notify channel subscribers about the new video. Set to `true` (default)
+            /// to notify subscribers, or `false` to suppress notifications.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("notifySubscribers", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> NotifySubscribers { get; set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on
+            /// behalf of the content owner specified in the parameter value. This parameter can only be used in a
+            /// properly authorized request and is intended exclusively for YouTube content partners. You must also
+            /// specify `onBehalfOfContentOwnerChannel` when using this parameter with `videos.insert`. The CMS account
+            /// that the user authenticates with must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// This parameter can only be used in a properly [authorized
-            /// request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is
-            /// intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-            /// specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-            /// required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be
-            /// used in conjunction with that parameter. In addition, the request must be authorized using a CMS account
-            /// that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-            /// channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content
-            /// owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube
-            /// content partners that own and manage many different YouTube channels. It allows content owners to
-            /// authenticate once and perform actions on behalf of the channel specified in the parameter value, without
-            /// having to provide authentication credentials for each separate channel.
+            /// Specifies the YouTube channel ID of the channel to which a video is being added. This parameter can only
+            /// be used in a properly [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication) and is intended exclusively
+            /// for YouTube content partners. This parameter is required when `onBehalfOfContentOwner` is set, and can
+            /// only be used in conjunction with that parameter. The request must be authorized using a CMS account
+            /// linked to the content owner specified by `onBehalfOfContentOwner`, and the channel specified by
+            /// `onBehalfOfContentOwnerChannel` must also be linked to that content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwnerChannel", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwnerChannel { get; set; }
@@ -10131,20 +11836,35 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of videos that match the API request parameters. **Authorization:** Public video queries
+        /// using `id` or `chart` work with an API key. OAuth 2.0 authorization is required for `myRating`, private
+        /// videos, the `brandPartner` part, owner-only parts (`fileDetails`, `processingDetails`, and `suggestions`),
+        /// and `onBehalfOfContentOwner`. For method-specific error responses, see [videos.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.list). For
+        /// code examples, see [videos.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.list).
+        /// </summary>
         /// <param name="part">
-        /// The *part* parameter specifies a comma-separated list of one or more video resource properties that the API
-        /// response will include. If the parameter identifies a property that contains child properties, the child
-        /// properties will be included in the response. For example, in a video resource, the snippet property contains
-        /// the channelId, title, description, tags, and categoryId properties. As such, if you set *part=snippet*, the
-        /// API response will contain all of those properties.
+        /// Required. Specifies a comma-separated list of one or more `video` resource properties that the API response
+        /// includes. Valid values are `brandPartner`, `contentDetails`, `fileDetails`, `id`, `liveStreamingDetails`,
+        /// `localizations`, `paidProductPlacementDetails`, `player`, `processingDetails`, `recordingDetails`,
+        /// `snippet`, `statistics`, `status`, `suggestions`, and `topicDetails`.
         /// </param>
         public virtual ListRequest List(Google.Apis.Util.Repeatable<string> part)
         {
             return new ListRequest(this.service, part);
         }
 
-        /// <summary>Retrieves a list of resources, possibly filtered.</summary>
+        /// <summary>
+        /// Returns a list of videos that match the API request parameters. **Authorization:** Public video queries
+        /// using `id` or `chart` work with an API key. OAuth 2.0 authorization is required for `myRating`, private
+        /// videos, the `brandPartner` part, owner-only parts (`fileDetails`, `processingDetails`, and `suggestions`),
+        /// and `onBehalfOfContentOwner`. For method-specific error responses, see [videos.list
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.list). For
+        /// code examples, see [videos.list code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.list).
+        /// </summary>
         public class ListRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.VideoListResponse>
         {
             /// <summary>Constructs a new List request.</summary>
@@ -10155,20 +11875,25 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter specifies a comma-separated list of one or more video resource properties that the
-            /// API response will include. If the parameter identifies a property that contains child properties, the
-            /// child properties will be included in the response. For example, in a video resource, the snippet
-            /// property contains the channelId, title, description, tags, and categoryId properties. As such, if you
-            /// set *part=snippet*, the API response will contain all of those properties.
+            /// Required. Specifies a comma-separated list of one or more `video` resource properties that the API
+            /// response includes. Valid values are `brandPartner`, `contentDetails`, `fileDetails`, `id`,
+            /// `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`, `player`, `processingDetails`,
+            /// `recordingDetails`, `snippet`, `statistics`, `status`, `suggestions`, and `topicDetails`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
-            /// <summary>Return the videos that are in the specified chart.</summary>
+            /// <summary>
+            /// Identifies the chart that you want to retrieve. Specify exactly one of `chart`, `id`, or `myRating`. Set
+            /// to `mostPopular` to return the most popular videos for the specified `regionCode` and `videoCategoryId`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("chart", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<ChartEnum> Chart { get; set; }
 
-            /// <summary>Return the videos that are in the specified chart.</summary>
+            /// <summary>
+            /// Identifies the chart that you want to retrieve. Specify exactly one of `chart`, `id`, or `myRating`. Set
+            /// to `mostPopular` to return the most popular videos for the specified `regionCode` and `videoCategoryId`.
+            /// </summary>
             public enum ChartEnum
             {
                 /// <summary></summary>
@@ -10176,57 +11901,70 @@ namespace Google.Apis.YouTube.v3
                 ChartUnspecified = 0,
 
                 /// <summary>
-                /// Return the most popular videos for the specified [content
-                /// region](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#regionCode) and
-                /// [video
-                /// category](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#videoCategoryId).
+                /// Returns the most popular videos for the specified `regionCode` and `videoCategoryId`.
                 /// </summary>
                 [Google.Apis.Util.StringValueAttribute("mostPopular")]
                 MostPopular = 1,
             }
 
             /// <summary>
-            /// Stands for "host language". Specifies the localization language of the metadata to be filled into
-            /// snippet.localized. The field is filled with the default metadata if there is no localization in the
-            /// specified language. The parameter value must be a language code included in the list returned by the
-            /// i18nLanguages.list method (e.g. en_US, es_MX).
+            /// Specifies the localization language for metadata in `snippet.localized`. The value must be a language
+            /// code from
+            /// [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list)
+            /// (for example, `en-GB` or `es-419`; see
+            /// [`i18nLanguages`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages)). Falls
+            /// back to default-language metadata if no localization exists.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Hl { get; set; }
 
-            /// <summary>Return videos with the given ids.</summary>
+            /// <summary>
+            /// Specifies a comma-separated list of YouTube video IDs (up to 50 IDs per request). Specify exactly one of
+            /// `chart`, `id`, or `myRating`. Invalid or inaccessible video IDs are omitted from `items`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Id { get; set; }
 
             [Google.Apis.Util.RequestParameterAttribute("locale", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Locale { get; set; }
 
+            /// <summary>
+            /// Specifies the maximum height in pixels of the embedded player returned in the `player.embedHtml`
+            /// property. Acceptable values are 72 to 8192, inclusive. If both `maxWidth` and `maxHeight` are specified,
+            /// the embedded player might be shorter than `maxHeight` to preserve the video's aspect ratio.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxHeight", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<int> MaxHeight { get; set; }
 
             /// <summary>
-            /// The *maxResults* parameter specifies the maximum number of items that should be returned in the result
-            /// set. *Note:* This parameter is supported for use in conjunction with the
-            /// [`myRating`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#myRating) and
-            /// [`chart`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#chart) parameters,
-            /// but it is not supported for use in conjunction with the
-            /// [`id`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#id) parameter.
+            /// Specifies the maximum number of items returned in the result set. Acceptable values are `1` to `50`,
+            /// inclusive. The default value is `5`. Supported with `myRating` and `chart`; ignored when using `id`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<long> MaxResults { get; set; }
 
-            /// <summary>Return the player with maximum height specified in</summary>
+            /// <summary>
+            /// Specifies the maximum width in pixels of the embedded player returned in the `player.embedHtml`
+            /// property. Acceptable values are 72 to 8192, inclusive. If both `maxWidth` and `maxHeight` are specified,
+            /// the embedded player might be narrower than `maxWidth` to preserve the video's aspect ratio.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("maxWidth", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<int> MaxWidth { get; set; }
 
             /// <summary>
-            /// Return videos liked/disliked by the authenticated user. Does not support RateType.RATED_TYPE_NONE.
+            /// Returns videos rated `like` or `dislike` by the authenticated user. Specify exactly one of `chart`,
+            /// `id`, or `myRating`. Requires OAuth 2.0 authorization. Setting this parameter to `none` skips the rating
+            /// lookup and returns an empty `items` list. Pagination stops at 1,000 videos even if
+            /// `pageInfo.totalResults` is higher.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("myRating", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<MyRatingEnum> MyRating { get; set; }
 
             /// <summary>
-            /// Return videos liked/disliked by the authenticated user. Does not support RateType.RATED_TYPE_NONE.
+            /// Returns videos rated `like` or `dislike` by the authenticated user. Specify exactly one of `chart`,
+            /// `id`, or `myRating`. Requires OAuth 2.0 authorization. Setting this parameter to `none` skips the rating
+            /// lookup and returns an empty `items` list. Pagination stops at 1,000 videos even if
+            /// `pageInfo.totalResults` is higher.
             /// </summary>
             public enum MyRatingEnum
             {
@@ -10244,34 +11982,37 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on
+            /// behalf of the content owner specified in the parameter value. This parameter can only be used in a
+            /// properly authorized request and is intended exclusively for YouTube content partners. It allows content
+            /// owners that own and manage multiple YouTube channels to authenticate once and access their video and
+            /// channel data without providing separate authentication credentials for each individual channel. The CMS
+            /// account that the user authenticates with must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
 
             /// <summary>
-            /// The *pageToken* parameter identifies a specific page in the result set that should be returned. In an
-            /// API response, the nextPageToken and prevPageToken properties identify other pages that could be
-            /// retrieved. *Note:* This parameter is supported for use in conjunction with the
-            /// [`myRating`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#myRating) and
-            /// [`chart`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#chart) parameters,
-            /// but it is not supported for use in conjunction with the
-            /// [`id`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#id) parameter.
+            /// Identifies a specific page in the result set to return. In an API response, `nextPageToken` and
+            /// `prevPageToken` identify other pages that can be retrieved. Supported with `myRating` and `chart`; not
+            /// supported with `id`.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
 
-            /// <summary>Use a chart that is specific to the specified region</summary>
+            /// <summary>
+            /// Instructs the API to return a chart specific to the specified ISO 3166-1 alpha-2 country code. Use only
+            /// with `chart`; the default value is `"US"`.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("regionCode", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RegionCode { get; set; }
 
-            /// <summary>Use chart that is specific to the specified video category</summary>
+            /// <summary>
+            /// Identifies the [video
+            /// category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories) for which the
+            /// chart should be retrieved. Use only with `chart`; the default value is `"0"`, which doesn't restrict the
+            /// chart to a category.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("videoCategoryId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string VideoCategoryId { get; set; }
 
@@ -10395,15 +12136,36 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Adds a like or dislike rating to a video or removes a rating from a video.</summary>
-        /// <param name="id"><c>null</c></param>
-        /// <param name="rating"><c>null</c></param>
+        /// <summary>
+        /// Adds a like or dislike rating to a video or removes a rating from a video. Rating a video through the API
+        /// doesn't affect the video's public like or dislike count; it records the authenticated user's personal rating
+        /// and updates the user's Likes playlist. If successful, this method returns an HTTP `204 No Content` response
+        /// with an empty body. For method-specific error responses, see [videos.rate
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.rate). For
+        /// code examples, see [videos.rate code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.rate).
+        /// </summary>
+        /// <param name="id">
+        /// Required. Specifies the YouTube video ID of the video that is being rated or having its rating removed.
+        /// </param>
+        /// <param name="rating">
+        /// Required. Specifies the rating to record: `like` or `dislike` to set a rating, or `none` to remove any
+        /// rating the authenticated user previously set for the video.
+        /// </param>
         public virtual RateRequest Rate(string id, RateRequest.RatingEnum rating)
         {
             return new RateRequest(this.service, id, rating);
         }
 
-        /// <summary>Adds a like or dislike rating to a video or removes a rating from a video.</summary>
+        /// <summary>
+        /// Adds a like or dislike rating to a video or removes a rating from a video. Rating a video through the API
+        /// doesn't affect the video's public like or dislike count; it records the authenticated user's personal rating
+        /// and updates the user's Likes playlist. If successful, this method returns an HTTP `204 No Content` response
+        /// with an empty body. For method-specific error responses, see [videos.rate
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.rate). For
+        /// code examples, see [videos.rate code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.rate).
+        /// </summary>
         public class RateRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Rate request.</summary>
@@ -10414,12 +12176,23 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Specifies the YouTube video ID of the video that is being rated or having its rating removed.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("id", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Id { get; private set; }
 
+            /// <summary>
+            /// Required. Specifies the rating to record: `like` or `dislike` to set a rating, or `none` to remove any
+            /// rating the authenticated user previously set for the video.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("rating", Google.Apis.Util.RequestParameterType.Query)]
             public virtual RatingEnum Rating { get; private set; }
 
+            /// <summary>
+            /// Required. Specifies the rating to record: `like` or `dislike` to set a rating, or `none` to remove any
+            /// rating the authenticated user previously set for the video.
+            /// </summary>
             public enum RatingEnum
             {
                 /// <summary>The entity has not been rated.</summary>
@@ -10467,14 +12240,22 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Report abuse for a video.</summary>
+        /// <summary>
+        /// Reports a video for containing abusive content. If successful, this method returns an HTTP `204 No Content`
+        /// response with an empty body. For method-specific error responses, see [videos.reportAbuse
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.reportAbuse).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         public virtual ReportAbuseRequest ReportAbuse(Google.Apis.YouTube.v3.Data.VideoAbuseReport body)
         {
             return new ReportAbuseRequest(this.service, body);
         }
 
-        /// <summary>Report abuse for a video.</summary>
+        /// <summary>
+        /// Reports a video for containing abusive content. If successful, this method returns an HTTP `204 No Content`
+        /// response with an empty body. For method-specific error responses, see [videos.reportAbuse
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.reportAbuse).
+        /// </summary>
         public class ReportAbuseRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new ReportAbuse request.</summary>
@@ -10526,27 +12307,62 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates a video's metadata. In the `Video` request body, `id` is required, and every part included in the
+        /// body must also appear in the `part` query parameter. When `part` includes `snippet` and `snippet` is
+        /// updated, both `snippet.title` and `snippet.categoryId` are required. Updating `snippet.title` is blocked
+        /// while a Title Test &amp;amp; Compare experiment is active. Writable parts are `brandPartner`,
+        /// `localizations`, `paidProductPlacementDetails`, `recordingDetails`, `snippet`, and `status`. Within those
+        /// parts, fields marked `Output only.` on the
+        /// [`Video`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video) resource can't be set.
+        /// When updating a part, omitted properties such as `snippet.description` and `snippet.tags` are cleared,
+        /// `snippet.defaultAudioLanguage` resets to `"en-US"`, `status.embeddable` and `status.publicStatsViewable`
+        /// reset to `false`, `status.license` resets to `youtube`, and including `brandPartner` in `part` with an empty
+        /// or omitted `brandPartner` object removes an existing brand partner link. Omitting `status.privacyStatus`,
+        /// `status.selfDeclaredMadeForKids`, `status.containsSyntheticMedia`, `snippet.defaultLanguage`, or
+        /// `recordingDetails.recordingDate` preserves the existing value, except that updating `status` on
+        /// forced-private or members-only videos requires sending the current `status.privacyStatus` value to avoid a
+        /// `403 forbiddenPrivacySetting` error. For method-specific error responses, see [videos.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.update).
+        /// For code examples, see [videos.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.update).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="part">
-        /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-        /// operation will set as well as the properties that the API response will include. Note that this method will
-        /// override the existing values for all of the mutable properties that are contained in any parts that the
-        /// parameter value specifies. For example, a video's privacy setting is contained in the status part. As such,
-        /// if your request is updating a private video, and the request's part parameter value includes the status
-        /// part, the video's privacy setting will be updated to whatever value the request body specifies. If the
-        /// request body does not specify a value, the existing privacy setting will be removed and the video will
-        /// revert to the default privacy setting. In addition, not all parts contain properties that can be set when
-        /// inserting or updating a video. For example, the statistics object encapsulates statistics that YouTube
-        /// calculates for a video and does not contain values that you can set or modify. If the parameter value
-        /// specifies a part that does not contain mutable values, that part will still be included in the API response.
+        /// Required. Serves two purposes in this operation: it identifies the properties that the write operation sets
+        /// as well as the properties that the API response includes. Valid values are `brandPartner`, `contentDetails`,
+        /// `fileDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`, `player`,
+        /// `processingDetails`, `recordingDetails`, `snippet`, `statistics`, `status`, `suggestions`, and
+        /// `topicDetails`. When updating a writable part, omitted properties are cleared or reset to their defaults
+        /// except for the preserved fields listed in the method description (including the `status.privacyStatus`
+        /// requirement for forced-private and members-only videos). Parts that don't contain writable values (such as
+        /// `statistics`) are still included in the API response when specified.
         /// </param>
         public virtual UpdateRequest Update(Google.Apis.YouTube.v3.Data.Video body, Google.Apis.Util.Repeatable<string> part)
         {
             return new UpdateRequest(this.service, body, part);
         }
 
-        /// <summary>Updates an existing resource.</summary>
+        /// <summary>
+        /// Updates a video's metadata. In the `Video` request body, `id` is required, and every part included in the
+        /// body must also appear in the `part` query parameter. When `part` includes `snippet` and `snippet` is
+        /// updated, both `snippet.title` and `snippet.categoryId` are required. Updating `snippet.title` is blocked
+        /// while a Title Test &amp;amp; Compare experiment is active. Writable parts are `brandPartner`,
+        /// `localizations`, `paidProductPlacementDetails`, `recordingDetails`, `snippet`, and `status`. Within those
+        /// parts, fields marked `Output only.` on the
+        /// [`Video`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video) resource can't be set.
+        /// When updating a part, omitted properties such as `snippet.description` and `snippet.tags` are cleared,
+        /// `snippet.defaultAudioLanguage` resets to `"en-US"`, `status.embeddable` and `status.publicStatsViewable`
+        /// reset to `false`, `status.license` resets to `youtube`, and including `brandPartner` in `part` with an empty
+        /// or omitted `brandPartner` object removes an existing brand partner link. Omitting `status.privacyStatus`,
+        /// `status.selfDeclaredMadeForKids`, `status.containsSyntheticMedia`, `snippet.defaultLanguage`, or
+        /// `recordingDetails.recordingDate` preserves the existing value, except that updating `status` on
+        /// forced-private or members-only videos requires sending the current `status.privacyStatus` value to avoid a
+        /// `403 forbiddenPrivacySetting` error. For method-specific error responses, see [videos.update
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.update).
+        /// For code examples, see [videos.update code
+        /// snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.update).
+        /// </summary>
         public class UpdateRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.Video>
         {
             /// <summary>Constructs a new Update request.</summary>
@@ -10558,30 +12374,26 @@ namespace Google.Apis.YouTube.v3
             }
 
             /// <summary>
-            /// The *part* parameter serves two purposes in this operation. It identifies the properties that the write
-            /// operation will set as well as the properties that the API response will include. Note that this method
-            /// will override the existing values for all of the mutable properties that are contained in any parts that
-            /// the parameter value specifies. For example, a video's privacy setting is contained in the status part.
-            /// As such, if your request is updating a private video, and the request's part parameter value includes
-            /// the status part, the video's privacy setting will be updated to whatever value the request body
-            /// specifies. If the request body does not specify a value, the existing privacy setting will be removed
-            /// and the video will revert to the default privacy setting. In addition, not all parts contain properties
-            /// that can be set when inserting or updating a video. For example, the statistics object encapsulates
-            /// statistics that YouTube calculates for a video and does not contain values that you can set or modify.
-            /// If the parameter value specifies a part that does not contain mutable values, that part will still be
-            /// included in the API response.
+            /// Required. Serves two purposes in this operation: it identifies the properties that the write operation
+            /// sets as well as the properties that the API response includes. Valid values are `brandPartner`,
+            /// `contentDetails`, `fileDetails`, `id`, `liveStreamingDetails`, `localizations`,
+            /// `paidProductPlacementDetails`, `player`, `processingDetails`, `recordingDetails`, `snippet`,
+            /// `statistics`, `status`, `suggestions`, and `topicDetails`. When updating a writable part, omitted
+            /// properties are cleared or reset to their defaults except for the preserved fields listed in the method
+            /// description (including the `status.privacyStatus` requirement for forced-private and members-only
+            /// videos). Parts that don't contain writable values (such as `statistics`) are still included in the API
+            /// response when specified.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
             public virtual Google.Apis.Util.Repeatable<string> Part { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The actual CMS account
-            /// that the user authenticates with must be linked to the specified YouTube content owner.
+            /// Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on
+            /// behalf of the content owner specified in the parameter value. This parameter can only be used in a
+            /// properly authorized request and is intended exclusively for YouTube content partners. It allows content
+            /// owners that own and manage multiple YouTube channels to authenticate once and access their video and
+            /// channel data without providing separate authentication credentials for each individual channel. The CMS
+            /// account that the user authenticates with must be linked to the specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -10639,15 +12451,40 @@ namespace Google.Apis.YouTube.v3
             this.service = service;
         }
 
-        /// <summary>Allows upload of watermark image and setting it for a channel.</summary>
+        /// <summary>
+        /// Uploads a watermark image to YouTube and sets it for a channel. Every request must include both an uploaded
+        /// image and an `InvideoBranding` JSON request body (`timing` is required), sent to the upload URI
+        /// (`/upload/youtube/v3/watermarks/set`). Requests sent to the metadata-only URI without image media fail.
+        /// Uploaded images must meet the following requirements: * **Aspect ratio:** Square (1:1) * **Dimensions:**
+        /// 150x150 pixels to 1920x1920 pixels * **Maximum file size:** 1 MiB (uploads between 1 MiB and 10 MiB are
+        /// rejected with HTTP 400 `badRequest`; uploads over 10 MiB fail with HTTP 413 `uploadTooLarge`) * **Accepted
+        /// media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` If successful, this method returns
+        /// an HTTP `204 No Content` response with an empty body. For method-specific error responses, see
+        /// [watermarks.set
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.watermarks.set).
+        /// </summary>
         /// <param name="body">The body of the request.</param>
-        /// <param name="channelId"><c>null</c></param>
+        /// <param name="channelId">
+        /// Required. Specifies the YouTube channel ID for which the watermark is being provided. The authenticated user
+        /// must have write permission on the specified channel.
+        /// </param>
         public virtual SetRequest Set(Google.Apis.YouTube.v3.Data.InvideoBranding body, string channelId)
         {
             return new SetRequest(this.service, body, channelId);
         }
 
-        /// <summary>Allows upload of watermark image and setting it for a channel.</summary>
+        /// <summary>
+        /// Uploads a watermark image to YouTube and sets it for a channel. Every request must include both an uploaded
+        /// image and an `InvideoBranding` JSON request body (`timing` is required), sent to the upload URI
+        /// (`/upload/youtube/v3/watermarks/set`). Requests sent to the metadata-only URI without image media fail.
+        /// Uploaded images must meet the following requirements: * **Aspect ratio:** Square (1:1) * **Dimensions:**
+        /// 150x150 pixels to 1920x1920 pixels * **Maximum file size:** 1 MiB (uploads between 1 MiB and 10 MiB are
+        /// rejected with HTTP 400 `badRequest`; uploads over 10 MiB fail with HTTP 413 `uploadTooLarge`) * **Accepted
+        /// media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` If successful, this method returns
+        /// an HTTP `204 No Content` response with an empty body. For method-specific error responses, see
+        /// [watermarks.set
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.watermarks.set).
+        /// </summary>
         public class SetRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Set request.</summary>
@@ -10658,17 +12495,20 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Specifies the YouTube channel ID for which the watermark is being provided. The authenticated
+            /// user must have write permission on the specified channel.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and manage linked channels without
+            /// authenticating separately for each channel. The authenticating CMS account must be linked to the
+            /// specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -10711,7 +12551,18 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Allows upload of watermark image and setting it for a channel.</summary>
+        /// <summary>
+        /// Uploads a watermark image to YouTube and sets it for a channel. Every request must include both an uploaded
+        /// image and an `InvideoBranding` JSON request body (`timing` is required), sent to the upload URI
+        /// (`/upload/youtube/v3/watermarks/set`). Requests sent to the metadata-only URI without image media fail.
+        /// Uploaded images must meet the following requirements: * **Aspect ratio:** Square (1:1) * **Dimensions:**
+        /// 150x150 pixels to 1920x1920 pixels * **Maximum file size:** 1 MiB (uploads between 1 MiB and 10 MiB are
+        /// rejected with HTTP 400 `badRequest`; uploads over 10 MiB fail with HTTP 413 `uploadTooLarge`) * **Accepted
+        /// media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` If successful, this method returns
+        /// an HTTP `204 No Content` response with an empty body. For method-specific error responses, see
+        /// [watermarks.set
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.watermarks.set).
+        /// </summary>
         /// <remarks>
         /// Considerations regarding <paramref name="stream"/>:
         /// <list type="bullet">
@@ -10730,7 +12581,10 @@ namespace Google.Apis.YouTube.v3
         /// </list>
         /// </remarks>
         /// <param name="body">The body of the request.</param>
-        /// <param name="channelId"><c>null</c></param>
+        /// <param name="channelId">
+        /// Required. Specifies the YouTube channel ID for which the watermark is being provided. The authenticated user
+        /// must have write permission on the specified channel.
+        /// </param>
         /// <param name="stream">The stream to upload. See remarks for further information.</param>
         /// <param name="contentType">The content type of the stream to upload.</param>
         public virtual SetMediaUpload Set(Google.Apis.YouTube.v3.Data.InvideoBranding body, string channelId, System.IO.Stream stream, string contentType)
@@ -10819,17 +12673,20 @@ namespace Google.Apis.YouTube.v3
             [Google.Apis.Util.RequestParameterAttribute("upload_protocol", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string UploadProtocol { get; set; }
 
+            /// <summary>
+            /// Required. Specifies the YouTube channel ID for which the watermark is being provided. The authenticated
+            /// user must have write permission on the specified channel.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and manage linked channels without
+            /// authenticating separately for each channel. The authenticating CMS account must be linked to the
+            /// specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -10861,14 +12718,31 @@ namespace Google.Apis.YouTube.v3
             }
         }
 
-        /// <summary>Allows removal of channel watermark.</summary>
-        /// <param name="channelId"><c>null</c></param>
+        /// <summary>
+        /// Deletes a channel's API-configured watermark image. This method only removes a watermark configured through
+        /// the YouTube Data API; it does not remove a watermark set in YouTube Studio. If successful, this method
+        /// returns an HTTP `204 No Content` response with an empty body. Calling this method for a channel without an
+        /// API-configured watermark returns HTTP 404 `notFound`. For method-specific error responses, see
+        /// [watermarks.unset
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.watermarks.unset).
+        /// </summary>
+        /// <param name="channelId">
+        /// Required. Specifies the YouTube channel ID for which the watermark is being removed. The authenticated user
+        /// must have write permission on the specified channel.
+        /// </param>
         public virtual UnsetRequest Unset(string channelId)
         {
             return new UnsetRequest(this.service, channelId);
         }
 
-        /// <summary>Allows removal of channel watermark.</summary>
+        /// <summary>
+        /// Deletes a channel's API-configured watermark image. This method only removes a watermark configured through
+        /// the YouTube Data API; it does not remove a watermark set in YouTube Studio. If successful, this method
+        /// returns an HTTP `204 No Content` response with an empty body. Calling this method for a channel without an
+        /// API-configured watermark returns HTTP 404 `notFound`. For method-specific error responses, see
+        /// [watermarks.unset
+        /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.watermarks.unset).
+        /// </summary>
         public class UnsetRequest : YouTubeBaseServiceRequest<string>
         {
             /// <summary>Constructs a new Unset request.</summary>
@@ -10878,17 +12752,20 @@ namespace Google.Apis.YouTube.v3
                 InitParameters();
             }
 
+            /// <summary>
+            /// Required. Specifies the YouTube channel ID for which the watermark is being removed. The authenticated
+            /// user must have write permission on the specified channel.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("channelId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string ChannelId { get; private set; }
 
             /// <summary>
-            /// *Note:* This parameter is intended exclusively for YouTube content partners. The
-            /// *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a
-            /// YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This
-            /// parameter is intended for YouTube content partners that own and manage many different YouTube channels.
-            /// It allows content owners to authenticate once and get access to all their video and channel data,
-            /// without having to provide authentication credentials for each individual channel. The CMS account that
-            /// the user authenticates with must be linked to the specified YouTube content owner.
+            /// Intended exclusively for YouTube content partners and valid only in an [authorized
+            /// request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's
+            /// authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner,
+            /// allowing partners that manage multiple channels to authenticate once and manage linked channels without
+            /// authenticating separately for each channel. The authenticating CMS account must be linked to the
+            /// specified YouTube content owner.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("onBehalfOfContentOwner", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OnBehalfOfContentOwner { get; set; }
@@ -10995,8 +12872,19 @@ namespace Google.Apis.YouTube.v3
                     }
 
                     /// <summary>
-                    /// Allows a user to load live chat through a server-streamed RPC. A call to this method has a quota
-                    /// cost of 5 units.
+                    /// Establishes a server-streaming connection to receive live chat messages for a specific chat with
+                    /// low latency. When you connect, the API sends recent chat history and continues pushing new
+                    /// messages over the open connection, ordered from oldest to newest within each response. Each
+                    /// stream is short-lived and closes from the server side after about 10 seconds (with a 30-second
+                    /// RPC deadline). Each response includes a `nextPageToken`; call `liveChatMessages.streamList` in a
+                    /// loop, passing the latest `nextPageToken` as `pageToken` whenever the server ends the stream or
+                    /// your client disconnects. For a Python gRPC streaming example, see the [Streaming Live
+                    /// Chat](https://developers.google.com/youtube/data/live/streaming-live-chat) guide. Public live
+                    /// chats can be read with an API key or OAuth 2.0 authorization. Private, members-only, or paygated
+                    /// live chats, and viewing active poll tallies as the channel owner or a voter, require OAuth 2.0
+                    /// authorization. For method-specific HTTP REST and gRPC error responses, see
+                    /// [liveChatMessages.streamList
+                    /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.streamList).
                     /// </summary>
                     public virtual StreamRequest Stream()
                     {
@@ -11004,8 +12892,19 @@ namespace Google.Apis.YouTube.v3
                     }
 
                     /// <summary>
-                    /// Allows a user to load live chat through a server-streamed RPC. A call to this method has a quota
-                    /// cost of 5 units.
+                    /// Establishes a server-streaming connection to receive live chat messages for a specific chat with
+                    /// low latency. When you connect, the API sends recent chat history and continues pushing new
+                    /// messages over the open connection, ordered from oldest to newest within each response. Each
+                    /// stream is short-lived and closes from the server side after about 10 seconds (with a 30-second
+                    /// RPC deadline). Each response includes a `nextPageToken`; call `liveChatMessages.streamList` in a
+                    /// loop, passing the latest `nextPageToken` as `pageToken` whenever the server ends the stream or
+                    /// your client disconnects. For a Python gRPC streaming example, see the [Streaming Live
+                    /// Chat](https://developers.google.com/youtube/data/live/streaming-live-chat) guide. Public live
+                    /// chats can be read with an API key or OAuth 2.0 authorization. Private, members-only, or paygated
+                    /// live chats, and viewing active poll tallies as the channel owner or a voter, require OAuth 2.0
+                    /// authorization. For method-specific HTTP REST and gRPC error responses, see
+                    /// [liveChatMessages.streamList
+                    /// errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.streamList).
                     /// </summary>
                     public class StreamRequest : YouTubeBaseServiceRequest<Google.Apis.YouTube.v3.Data.LiveChatMessageListResponse>
                     {
@@ -11016,39 +12915,58 @@ namespace Google.Apis.YouTube.v3
                         }
 
                         /// <summary>
-                        /// Specifies the localization language in which the system messages should be returned.
+                        /// Specifies the localization language in which system messages, Super Sticker and gift text,
+                        /// and currency display strings are returned. For example, English (`en-US`, the default)
+                        /// formats currency as `$1.50`, whereas French (`fr`) formats it as `1,50 $`. The value must be
+                        /// a language code returned by
+                        /// [i18nLanguages.list](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list).
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("hl", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual string Hl { get; set; }
 
-                        /// <summary>The ID of the live chat for which messages should be returned.</summary>
+                        /// <summary>
+                        /// Required. The ID of the live chat for which messages should be returned. The live chat ID
+                        /// associated with a broadcast is returned in the
+                        /// [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast)
+                        /// resource's `snippet.liveChatId` property or the
+                        /// [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details)
+                        /// resource's `liveStreamingDetails.activeLiveChatId` property.
+                        /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("liveChatId", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual string LiveChatId { get; set; }
 
                         /// <summary>
-                        /// The `maxResults` parameter specifies the maximum number of items that should be returned in
-                        /// the result set. Not used in the streaming RPC.
+                        /// Specifies the maximum number of items returned in the result set. Acceptable values are
+                        /// `200` to `2000`, inclusive (enforced on `liveChatMessages.list`), and the default value is
+                        /// `500`. On `liveChatMessages.streamList`, this caps each streamed response batch. An initial
+                        /// request made without a `pageToken` returns only the most recent messages (up to 75 messages
+                        /// plus ticker and gift events, which can be fewer than `maxResults`) and doesn't retrieve
+                        /// older messages.
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual System.Nullable<long> MaxResults { get; set; }
 
                         /// <summary>
-                        /// The `pageToken` parameter identifies a specific page in the result set that should be
-                        /// returned. In an API response, the `nextPageToken` property identifies other pages that could
-                        /// be retrieved.
+                        /// Identifies a specific page in the result set to retrieve. Pass the `nextPageToken` property
+                        /// from a previous response to fetch subsequent messages, or to reopen
+                        /// `liveChatMessages.streamList` in a loop after the server closes the stream or your client
+                        /// disconnects.
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual string PageToken { get; set; }
 
                         /// <summary>
-                        /// The `part` parameter specifies the `liveChatMessage` resource parts that the API response
-                        /// includes. Supported values are `id`, `snippet`, and `authorDetails`.
+                        /// Required. Specifies a comma-separated list of `liveChatMessage` resource parts that the API
+                        /// response includes. Supported values are `id`, `snippet`, and `authorDetails`.
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("part", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual Google.Apis.Util.Repeatable<string> Part { get; set; }
 
                         /// <summary>
-                        /// Specifies the size of the profile image that should be returned for each user.
+                        /// Specifies the square dimensions, in pixels, of user profile images returned in
+                        /// `authorDetails.profileImageUrl`. Acceptable values are `16` to `720`, inclusive. The default
+                        /// value is `88` (88px by 88px); out-of-range values on `liveChatMessages.streamList` fall back
+                        /// to `88`.
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("profileImageSize", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual System.Nullable<long> ProfileImageSize { get; set; }
@@ -11169,16 +13087,16 @@ namespace Google.Apis.YouTube.v3.Data
 
     /// <summary>
     /// An `activity` resource contains information about an action that a particular channel, or user, has taken on
-    /// YouTube. The actions reported in activity feeds include sharing a video, uploading a video, and so forth. Each
-    /// `activity` resource identifies the type of action, the channel associated with the action, and the resource(s)
-    /// associated with the action, such as the video that was rated or uploaded.
+    /// YouTube. The actions reported in activity feeds include uploading a video, subscribing to a channel, and adding
+    /// a video to a playlist. Each `activity` resource identifies the type of action, the channel associated with the
+    /// action, and the resource(s) associated with the action, such as the uploaded video or subscribed channel.
     /// </summary>
     public class Activity : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
         /// The `contentDetails` object contains information about the content associated with the activity. For
-        /// example, if the `snippet.type` value is `videoRated`, then the `contentDetails` object's content identifies
-        /// the rated video.
+        /// example, if the `snippet.type` value is `upload`, then the `contentDetails` object identifies the uploaded
+        /// video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
         public virtual ActivityContentDetails ContentDetails { get; set; }
@@ -11196,7 +13114,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The `snippet` object contains basic details about the activity, including the activity's type and group ID.
+        /// The `snippet` object contains basic details about the activity, including the activity's type, title,
+        /// description, and thumbnails.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual ActivitySnippet Snippet { get; set; }
@@ -11258,7 +13177,7 @@ namespace Google.Apis.YouTube.v3.Data
 
         /// <summary>
         /// The `subscription` object contains information about a channel that a user subscribed to. This property is
-        /// only present if the `snippet.type` is `subscription`.
+        /// only present if the `snippet.type` is `subscription` and the channel's subscriptions are public.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subscription")]
         public virtual ActivityContentDetailsSubscription Subscription { get; set; }
@@ -11279,7 +13198,6 @@ namespace Google.Apis.YouTube.v3.Data
     {
         /// <summary>
         /// The `resourceId` object contains information that identifies the resource associated with a bulletin post.
-        /// @mutable youtube.activities.insert
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("resourceId")]
         public virtual ResourceId ResourceId { get; set; }
@@ -11480,6 +13398,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
+        /// <summary>A list of activities that match the request criteria.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<Activity> Items { get; set; }
 
@@ -11515,9 +13434,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string VisitorId { get; set; }
     }
 
-    /// <summary>
-    /// Basic details about an activity, including title, description, thumbnails, activity type and group. Next ID: 12
-    /// </summary>
+    /// <summary>Basic details about an activity, including title, description, thumbnails, and activity type.</summary>
     public class ActivitySnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>The ID that YouTube uses to uniquely identify the channel associated with the activity.</summary>
@@ -11528,9 +13445,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("channelTitle")]
         public virtual string ChannelTitle { get; set; }
 
-        /// <summary>
-        /// The description of the resource primarily associated with the activity. @mutable youtube.activities.insert
-        /// </summary>
+        /// <summary>The description of the resource primarily associated with the activity.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
@@ -11604,14 +13519,19 @@ namespace Google.Apis.YouTube.v3.Data
     /// </summary>
     public class AvailabilityConfigGlobalConfig : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Optional. Regions where video is blocked</summary>
+        /// <summary>
+        /// Optional. Regions where the video is blocked, specified as uppercase two-letter ISO 3166-1 alpha-2 country
+        /// codes.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("excludedRegionCodes")]
         public virtual System.Collections.Generic.IList<string> ExcludedRegionCodes { get; set; }
 
         /// <summary>
-        /// Default time window where video is available for all non-blocked regions Not supported for upcoming / active
-        /// live broadcasts. If start time is unspecified, video is already available If end time is unspecified, video
-        /// is available forever Specified start and end times cannot be more than five years in the future.
+        /// Default time window when the video is available for all non-blocked regions. Required for VODs and completed
+        /// live broadcasts (pass an empty `{}` object for immediate, indefinite availability); not supported for
+        /// upcoming or active live broadcasts. If the start time is unspecified, the video is available immediately. If
+        /// the end time is unspecified, the video is available indefinitely. Start and end times can't be more than
+        /// five years in the future.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("interval")]
         public virtual Interval Interval { get; set; }
@@ -11624,7 +13544,7 @@ namespace Google.Apis.YouTube.v3.Data
     public class AvailabilityConfigRegionsConfig : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Required. List of regions and time windows where video is available. If a region is specified multiple
+        /// Required. A list of regions and time windows where the video is available. If a region is specified multiple
         /// times, the union of all intervals is used.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("regionIntervals")]
@@ -11638,14 +13558,19 @@ namespace Google.Apis.YouTube.v3.Data
     public class AvailabilityConfigRegionsConfigRegionInterval : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Time window where video is available for the region. Not supported for upcoming / active live broadcasts. If
-        /// start time is unspecified, video is already available If end time is unspecified, video is available forever
-        /// Specified start and end times cannot be more than five years in the future.
+        /// Time window when the video is available for the region. Required for VODs and completed live broadcasts
+        /// (pass an empty `{}` object for immediate, indefinite availability); not supported for upcoming or active
+        /// live broadcasts. If the start time is unspecified, the video is available immediately. If the end time is
+        /// unspecified, the video is available indefinitely. Start and end times can't be more than five years in the
+        /// future.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("interval")]
         public virtual Interval Interval { get; set; }
 
-        /// <summary>Required. Region where video is available</summary>
+        /// <summary>
+        /// Required. Region where the video is available, specified as an uppercase two-letter ISO 3166-1 alpha-2
+        /// country code.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("regionCode")]
         public virtual string RegionCode { get; set; }
 
@@ -11653,12 +13578,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>
-    /// Response for the Videos.stats API. Returns VideoStat information about a batch of videos. VideoStat contains a
-    /// subset of the information in Video that is relevant to statistics and content details. BatchGetStats is
-    /// intentionally not atomic to provide a better user experience. BatchGetStatsResponse returns a summary to help
-    /// users understand the outcome of the operation.
-    /// </summary>
+    /// <summary>Returns video statistics for the requested videos.</summary>
     public class BatchGetStatsResponse : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Etag of this resource.</summary>
@@ -11670,22 +13590,29 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<VideoStat> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#batchGetStatsResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#batchGetStatsResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
     }
 
     /// <summary>
-    /// Details about the brand partner linked to the video for Creator Initiated Linking (CIL). Next ID: 6
+    /// Details about the brand partner linked to the video for Creator Initiated Brand Partner Access (CI BPA).
     /// </summary>
     public class BrandPartner : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Required. Channel handle, must begin with "@"</summary>
+        /// <summary>
+        /// Optional. Input only. Channel handle (must begin with `"@"`). Set either `channelId` or `channelHandle` when
+        /// linking a brand partner. This field is accepted on write requests only; responses return `channelId`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelHandle")]
         public virtual string ChannelHandle { get; set; }
 
-        /// <summary>Required. External Channel ID, must begin with "UC"</summary>
+        /// <summary>
+        /// Optional. External channel ID (must begin with `"UC"`). Set either `channelId` or `channelHandle` when
+        /// linking a brand partner (only `channelId` is returned in responses). Omitting both (or omitting the
+        /// `brandPartner` object from the request body) when updating the `brandPartner` part removes an existing link.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
@@ -11694,7 +13621,7 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *caption* resource represents a YouTube caption track. A caption track is associated with exactly one YouTube
+    /// A `caption` resource represents a YouTube caption track. A caption track is associated with exactly one YouTube
     /// video.
     /// </summary>
     public class Caption : Google.Apis.Requests.IDirectResponseSchema
@@ -11707,11 +13634,13 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#caption".</summary>
+        /// <summary>
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#caption"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The snippet object contains basic details about the caption.</summary>
+        /// <summary>The `snippet` object contains basic details about the caption.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual CaptionSnippet Snippet { get; set; }
     }
@@ -11744,55 +13673,69 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Basic details about a caption track, such as its language and name.</summary>
     public class CaptionSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The type of audio track associated with the caption track.</summary>
+        /// <summary>
+        /// The type of audio track associated with the caption track. `unknown` is the default value; `primary`
+        /// corresponds to the video's primary audio track; `commentary` corresponds to an alternate audio track with
+        /// commentary, such as director's commentary; `descriptive` corresponds to an alternate audio track with
+        /// additional descriptive audio. This property is read-only; setting it in a `captions.insert` request fails
+        /// with `400 invalidMetadata`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("audioTrackType")]
         public virtual string AudioTrackType { get; set; }
 
         /// <summary>
-        /// The reason that YouTube failed to process the caption track. This property is only present if the state
-        /// property's value is failed.
+        /// The reason that YouTube failed to process the caption track. This property is only present if the
+        /// `snippet.status` property's value is `failed`. `unknownFormat` means the track's format wasn't recognized;
+        /// `unsupportedFormat` means the format isn't supported; `processingFailed` means YouTube failed to process the
+        /// uploaded track. This property is read-only; setting it in a `captions.insert` request fails with `400
+        /// invalidMetadata`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("failureReason")]
         public virtual string FailureReason { get; set; }
 
         /// <summary>
-        /// Indicates whether YouTube synchronized the caption track to the audio track in the video. The value will be
-        /// true if a sync was explicitly requested when the caption track was uploaded. For example, when calling the
-        /// captions.insert or captions.update methods, you can set the sync parameter to true to instruct YouTube to
-        /// sync the uploaded track to the video. If the value is false, YouTube uses the time codes in the uploaded
-        /// caption track to determine when to display captions.
+        /// Indicates whether YouTube automatically synchronized the caption track to the video's audio track. If the
+        /// value is `false`, YouTube uses the time codes in the uploaded caption track to determine when to display
+        /// captions. This property is read-only; setting it in a `captions.insert` request fails with `400
+        /// invalidMetadata`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isAutoSynced")]
         public virtual System.Nullable<bool> IsAutoSynced { get; set; }
 
         /// <summary>
         /// Indicates whether the track contains closed captions for the deaf and hard of hearing. The default value is
-        /// false.
+        /// `false`. This property is read-only; setting it in a `captions.insert` request fails with `400
+        /// invalidMetadata`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isCC")]
         public virtual System.Nullable<bool> IsCC { get; set; }
 
         /// <summary>
-        /// Indicates whether the caption track is a draft. If the value is true, then the track is not publicly
-        /// visible. The default value is false. @mutable youtube.captions.insert youtube.captions.update
+        /// Indicates whether the caption track is a draft. If the value is `true`, then the track is not publicly
+        /// visible. The default value is `false`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isDraft")]
         public virtual System.Nullable<bool> IsDraft { get; set; }
 
         /// <summary>
-        /// Indicates whether caption track is formatted for "easy reader," meaning it is at a third-grade level for
-        /// language learners. The default value is false.
+        /// Indicates whether the caption track is formatted for "easy reader," meaning it is at a third-grade level for
+        /// language learners. The default value is `false`. This property is read-only; setting it in a
+        /// `captions.insert` request fails with `400 invalidMetadata`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isEasyReader")]
         public virtual System.Nullable<bool> IsEasyReader { get; set; }
 
         /// <summary>
-        /// Indicates whether the caption track uses large text for the vision-impaired. The default value is false.
+        /// Indicates whether the caption track uses large text for the vision-impaired. The default value is `false`.
+        /// This property is read-only; setting it in a `captions.insert` request fails with `400 invalidMetadata`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isLarge")]
         public virtual System.Nullable<bool> IsLarge { get; set; }
 
-        /// <summary>The language of the caption track. The property value is a BCP-47 language tag.</summary>
+        /// <summary>
+        /// The language of the caption track. The property value is a [BCP-47](https://www.rfc-editor.org/info/bcp47/)
+        /// language tag.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("language")]
         public virtual string Language { get; set; }
 
@@ -11819,21 +13762,31 @@ namespace Google.Apis.YouTube.v3.Data
 
         /// <summary>
         /// The name of the caption track. The name is intended to be visible to the user as an option during playback.
+        /// The maximum supported length is 150 bytes (UTF-8 encoded).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
-        /// <summary>The caption track's status.</summary>
+        /// <summary>
+        /// The caption track's status. `serving` indicates the track has been processed and is available to serve
+        /// (draft tracks remain hidden from viewers); `syncing` indicates the track is being processed; `failed`
+        /// indicates YouTube failed to process the track. This property is read-only; setting it in a `captions.insert`
+        /// request fails with `400 invalidMetadata`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual string Status { get; set; }
 
-        /// <summary>The caption track's type.</summary>
+        /// <summary>
+        /// The caption track's type. `standard` (the default) identifies a regular caption track; `ASR` identifies a
+        /// track generated using automatic speech recognition; `forced` identifies a track that plays when no other
+        /// track is selected in the player (for example, subtitles for an alien language). This property is read-only;
+        /// setting it in a `captions.insert` request fails with `400 invalidMetadata`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("trackKind")]
         public virtual string TrackKind { get; set; }
 
         /// <summary>
-        /// The ID that YouTube uses to uniquely identify the video associated with the caption track. @mutable
-        /// youtube.captions.insert
+        /// The ID that YouTube uses to uniquely identify the video associated with the caption track.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("videoId")]
         public virtual string VideoId { get; set; }
@@ -11845,26 +13798,43 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Brief description of the live stream cdn settings.</summary>
     public class CdnSettings : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The format of the video stream that you are sending to Youtube. </summary>
+        /// <summary>
+        /// Deprecated: No longer supported; any supplied value is ignored. Use `cdn.frameRate` and `cdn.resolution`
+        /// instead to specify the frame rate and resolution separately.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("format")]
         public virtual string Format { get; set; }
 
-        /// <summary>The frame rate of the inbound video data.</summary>
+        /// <summary>
+        /// The frame rate of the inbound video data. Set this property to `variable` to have YouTube automatically
+        /// detect your streamed video's frame rate; when using `variable`, you must also set `cdn.resolution` to
+        /// `variable`. The `60fps` value is only valid when `cdn.resolution` is `720p`, `1080p`, `1440p`, or `2160p`.
+        /// See the YouTube Help Center for [recommended encoder
+        /// settings](https://support.google.com/youtube/answer/2853702).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("frameRate")]
         public virtual string FrameRate { get; set; }
 
         /// <summary>
-        /// The ingestionInfo object contains information that YouTube provides that you need to transmit your RTMP or
-        /// HTTP stream to YouTube.
+        /// Output only. The `ingestionInfo` object contains information that YouTube provides that you need to transmit
+        /// your stream to YouTube.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ingestionInfo")]
         public virtual IngestionInfo IngestionInfo { get; set; }
 
-        /// <summary> The method or protocol used to transmit the video stream.</summary>
+        /// <summary>
+        /// The method or protocol used to transmit the video stream. The `rtmp` value includes RTMPS.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ingestionType")]
         public virtual string IngestionType { get; set; }
 
-        /// <summary>The resolution of the inbound video data.</summary>
+        /// <summary>
+        /// The resolution of the inbound video data. Set this property to `variable` to have YouTube automatically
+        /// detect your streamed video's resolution; when using `variable`, you must also set `cdn.frameRate` to
+        /// `variable`. Setting `cdn.frameRate` to `60fps` requires a resolution of `720p`, `1080p`, `1440p`, or
+        /// `2160p`. See the YouTube Help Center for [recommended encoder
+        /// settings](https://support.google.com/youtube/answer/2853702).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("resolution")]
         public virtual string Resolution { get; set; }
 
@@ -11876,8 +13846,10 @@ namespace Google.Apis.YouTube.v3.Data
     public class Channel : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The auditionDetails object encapsulates channel data that is relevant for YouTube Partners during the
-        /// audition process.
+        /// Encapsulates channel data that is relevant for YouTube Partners during the audit process. Accessing this
+        /// object requires authorization from the channel owner with the `youtubepartner-channel-audit` OAuth scope,
+        /// which is revoked when an audit decision is made or two weeks after authorization. Requests for unowned
+        /// channels return an empty `auditDetails` object.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("auditDetails")]
         public virtual ChannelAuditDetails AuditDetails { get; set; }
@@ -11891,8 +13863,9 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual ChannelContentDetails ContentDetails { get; set; }
 
         /// <summary>
-        /// The contentOwnerDetails object encapsulates channel data that is relevant for YouTube Partners linked with
-        /// the channel.
+        /// Encapsulates channel data that is relevant for YouTube Partners linked with the channel. This object's
+        /// fields are populated only when the request sets the `onBehalfOfContentOwner` parameter and is authorized by
+        /// the linked content owner; other requests return an empty `contentOwnerDetails` object.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentOwnerDetails")]
         public virtual ChannelContentOwnerDetails ContentOwnerDetails { get; set; }
@@ -11916,7 +13889,11 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>Localizations for different languages</summary>
+        /// <summary>
+        /// Encapsulates translations of the channel's metadata. The property value is a map of string keys to objects.
+        /// Each key is a [BCP-47 language tag](https://www.rfc-editor.org/info/bcp47) that identifies a language to
+        /// which the channel's metadata has been translated.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("localizations")]
         public virtual System.Collections.Generic.IDictionary<string, ChannelLocalization> Localizations { get; set; }
 
@@ -11936,27 +13913,30 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual ChannelStatus Status { get; set; }
 
         /// <summary>
-        /// The topicDetails object encapsulates information about Freebase topics associated with the channel.
+        /// Encapsulates information about topics associated with the channel. Freebase topic IDs
+        /// (`topicDetails.topicIds`) were deprecated on November 10, 2016, as announced in the [API revision
+        /// history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016); use
+        /// `topicDetails.topicCategories` instead.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("topicDetails")]
         public virtual ChannelTopicDetails TopicDetails { get; set; }
     }
 
-    /// <summary>
-    /// The auditDetails object encapsulates channel data that is relevant for YouTube Partners during the audit
-    /// process.
-    /// </summary>
+    /// <summary>Encapsulates channel data that is relevant for YouTube Partners during the audit process.</summary>
     public class ChannelAuditDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Whether or not the channel respects the community guidelines.</summary>
+        /// <summary>Whether the channel respects the community guidelines (`true` indicates good standing).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("communityGuidelinesGoodStanding")]
         public virtual System.Nullable<bool> CommunityGuidelinesGoodStanding { get; set; }
 
-        /// <summary>Whether or not the channel has any unresolved claims.</summary>
+        /// <summary>
+        /// Whether the channel has any unresolved Content ID claims (`true` indicates no unresolved claims). This
+        /// property always returns `true`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentIdClaimsGoodStanding")]
         public virtual System.Nullable<bool> ContentIdClaimsGoodStanding { get; set; }
 
-        /// <summary>Whether or not the channel has any copyright strikes.</summary>
+        /// <summary>Whether the channel has any copyright strikes (`true` indicates no copyright strikes).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("copyrightStrikesGoodStanding")]
         public virtual System.Nullable<bool> CopyrightStrikesGoodStanding { get; set; }
 
@@ -11964,9 +13944,10 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A channel banner returned as the response to a channel_banner.insert call.</summary>
+    /// <summary>A channel banner returned as the response to a `channelBanners.insert` call.</summary>
     public class ChannelBannerResource : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
@@ -12007,12 +13988,26 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Details about the content of a channel.</summary>
     public class ChannelContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Encapsulates information about the playlists associated with the channel, such as its uploaded or liked
+        /// videos. Retrieve playlist metadata with
+        /// [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list) or the
+        /// videos in a playlist with
+        /// [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("relatedPlaylists")]
         public virtual RelatedPlaylistsData RelatedPlaylists { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
 
+        /// <summary>
+        /// Encapsulates information about the playlists associated with the channel, such as its uploaded or liked
+        /// videos. Retrieve playlist metadata with
+        /// [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list) or the
+        /// videos in a playlist with
+        /// [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list).
+        /// </summary>
         public class RelatedPlaylistsData
         {
             /// <summary>
@@ -12026,17 +14021,18 @@ namespace Google.Apis.YouTube.v3.Data
             public virtual string Favorites { get; set; }
 
             /// <summary>
-            /// The ID of the playlist that contains the channel"s liked videos. Use the
+            /// The ID of the playlist that contains the channel's liked videos. Use the
             /// [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert)
             /// and
             /// [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete)
-            /// to add or remove items from that list.
+            /// methods to add or remove items from that list. Populated with `"LL"` only for the channel owner (empty
+            /// string for other callers).
             /// </summary>
             [Newtonsoft.Json.JsonPropertyAttribute("likes")]
             public virtual string Likes { get; set; }
 
             /// <summary>
-            /// The ID of the playlist that contains the channel"s uploaded videos. Use the
+            /// The ID of the playlist that contains the channel's uploaded videos. Use the
             /// [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) method to
             /// upload new videos and the
             /// [`videos.delete`](https://developers.google.com/youtube/data/reference/rest/v3/videos/delete) method to
@@ -12153,6 +14149,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
+        /// <summary>A list of channels that match the request criteria.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<Channel> Items { get; set; }
 
@@ -12174,8 +14171,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual PageInfo PageInfo { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the previous page in the
-        /// result set.
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the
+        /// result set. The `channels.list` method doesn't populate this property.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("prevPageToken")]
         public virtual string PrevPageToken { get; set; }
@@ -12183,19 +14180,19 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("tokenPagination")]
         public virtual TokenPagination TokenPagination { get; set; }
 
-        /// <summary>The visitorId identifies the visitor.</summary>
+        /// <summary>Identifies the visitor.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visitorId")]
         public virtual string VisitorId { get; set; }
     }
 
-    /// <summary>Channel localization setting</summary>
+    /// <summary>Channel localization setting.</summary>
     public class ChannelLocalization : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The localized strings for channel's description.</summary>
+        /// <summary>The localized channel description.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
-        /// <summary>The localized strings for channel's title.</summary>
+        /// <summary>The localized channel title.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
@@ -12217,7 +14214,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
-        /// <summary>The channels's avatar URL.</summary>
+        /// <summary>The channel's avatar URL.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("profileImageUrl")]
         public virtual string ProfileImageUrl { get; set; }
 
@@ -12225,11 +14222,16 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// A `channelSection` resource contains information about a set of videos that a channel has chosen to feature. For
+    /// example, a section can feature a channel's latest uploads, most popular uploads, or videos from one or more
+    /// playlists. A channel can create a maximum of 10 channel sections.
+    /// </summary>
     public class ChannelSection : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The contentDetails object contains details about the channel section content, such as a list of playlists or
-        /// channels featured in the section.
+        /// The `contentDetails` object contains details about the channel section's content, such as a list of
+        /// playlists or channels featured in the section.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
         public virtual ChannelSectionContentDetails ContentDetails { get; set; }
@@ -12243,7 +14245,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#channelSection".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#channelSection"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
@@ -12253,7 +14255,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IDictionary<string, ChannelSectionLocalization> Localizations { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the channel section, such as its type, style and title.
+        /// The `snippet` object contains basic details about the channel section, such as its type, title, and
+        /// position.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual ChannelSectionSnippet Snippet { get; set; }
@@ -12263,16 +14266,22 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual ChannelSectionTargeting Targeting { get; set; }
     }
 
-    /// <summary>Details about a channelsection, including playlists and channels.</summary>
+    /// <summary>Details about a channel section, including featured playlists and channels.</summary>
     public class ChannelSectionContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The channel ids for type multiple_channels.</summary>
+        /// <summary>
+        /// A list of 1 to 100 unique public channel IDs featured in a channel section. Specify this property only when
+        /// `snippet.type` is `multipleChannels`. The API returns `channelsNotExpected` for `singlePlaylist` and
+        /// `multiplePlaylists` sections and ignores the property for other section types.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channels")]
         public virtual System.Collections.Generic.IList<string> Channels { get; set; }
 
         /// <summary>
-        /// The playlist ids for type single_playlist and multiple_playlists. For singlePlaylist, only one playlistId is
-        /// allowed.
+        /// A list of one or more unique public playlist IDs featured in a channel section. Specify this property only
+        /// when `snippet.type` is `singlePlaylist` or `multiplePlaylists`. The API returns `playlistsNotExpected` for
+        /// `multipleChannels` sections and ignores the property for other section types. For `singlePlaylist`, specify
+        /// exactly one playlist ID. For `multiplePlaylists`, specify between 1 and 100 playlist IDs.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("playlists")]
         public virtual System.Collections.Generic.IList<string> Playlists { get; set; }
@@ -12291,12 +14300,12 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>A list of ChannelSections that match the request criteria.</summary>
+        /// <summary>A list of channel sections that match the request criteria.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<ChannelSection> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#channelSectionListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#channelSectionListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
@@ -12317,11 +14326,11 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Basic details about a channel section, including title, style and position.</summary>
+    /// <summary>Basic details about a channel section, including title and position.</summary>
     public class ChannelSectionSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The ID that YouTube uses to uniquely identify the channel that published the channel section.
+        /// Output only. The ID that YouTube uses to uniquely identify the channel that published the channel section.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
@@ -12334,7 +14343,14 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("localized")]
         public virtual ChannelSectionLocalization Localized { get; set; }
 
-        /// <summary>The position of the channel section in the channel.</summary>
+        /// <summary>
+        /// The section's position on the channel page. This property uses a 0-based index, where `0` identifies the
+        /// first section, `1` identifies the second section, and so forth. When omitted in a `channelSections.insert`
+        /// request, the new section is appended to the end of the channel's sections; however, if the channel already
+        /// has sections, the insert response returns the first existing section (`position` `0`) instead of the newly
+        /// created section. When omitted in a `channelSections.update` request, the section keeps its existing
+        /// position.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("position")]
         public virtual System.Nullable<long> Position { get; set; }
 
@@ -12342,11 +14358,18 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("style")]
         public virtual string Style { get; set; }
 
-        /// <summary>The channel section's title for multiple_playlists and multiple_channels.</summary>
+        /// <summary>
+        /// The section's title. This property should be set when `snippet.type` is `multiplePlaylists` or
+        /// `multipleChannels` and has a maximum length of 100 bytes.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
-        /// <summary>The type of the channel section.</summary>
+        /// <summary>
+        /// The channel section's type. `channelsectionTypeUndefined` is returned in read responses for channel section
+        /// types that the API doesn't represent and can't be set in `channelSections.insert` or
+        /// `channelSections.update` requests.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
 
@@ -12376,10 +14399,14 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Branding properties for the channel view.</summary>
     public class ChannelSettings : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The country of the channel.</summary>
+        /// <summary>The country with which the channel is associated.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("country")]
         public virtual string Country { get; set; }
 
+        /// <summary>
+        /// The default language of the channel's title and description. When updating `brandingSettings`, omitting this
+        /// property sets the default language to `"en"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("defaultLanguage")]
         public virtual string DefaultLanguage { get; set; }
 
@@ -12387,7 +14414,9 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("defaultTab")]
         public virtual string DefaultTab { get; set; }
 
-        /// <summary>Specifies the channel description.</summary>
+        /// <summary>
+        /// Specifies the channel description. The property value has a maximum length of 1,000 characters.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
@@ -12399,7 +14428,10 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("featuredChannelsUrls")]
         public virtual System.Collections.Generic.IList<string> FeaturedChannelsUrls { get; set; }
 
-        /// <summary>Lists keywords associated with the channel, comma-separated.</summary>
+        /// <summary>
+        /// Lists keywords associated with the channel, separated by spaces. Use quotation marks around multi-word
+        /// keywords. The property value has a maximum length of 500 characters.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("keywords")]
         public virtual string Keywords { get; set; }
 
@@ -12422,15 +14454,23 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("showRelatedChannels")]
         public virtual System.Nullable<bool> ShowRelatedChannels { get; set; }
 
-        /// <summary>Specifies the channel title.</summary>
+        /// <summary>
+        /// The channel's title. When updating `brandingSettings`, the API ignores this field; update the title in
+        /// YouTube Studio instead.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
-        /// <summary>The ID for a Google Analytics account to track and measure traffic to the channels.</summary>
+        /// <summary>
+        /// The ID for a [Google Analytics](https://marketingplatform.google.com/about/analytics/) account to track and
+        /// measure traffic to the channel.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("trackingAnalyticsAccountId")]
         public virtual string TrackingAnalyticsAccountId { get; set; }
 
-        /// <summary>The trailer of the channel, for users that are not subscribers.</summary>
+        /// <summary>
+        /// The video ID of the trailer that plays on the channel page for users who aren't subscribed to the channel.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unsubscribedTrailer")]
         public virtual string UnsubscribedTrailer { get; set; }
 
@@ -12441,11 +14481,16 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Basic details about a channel, including title, description and thumbnails.</summary>
     public class ChannelSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The country of the channel.</summary>
+        /// <summary>
+        /// The country with which the channel is associated. Set this value using `brandingSettings.channel.country`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("country")]
         public virtual string Country { get; set; }
 
-        /// <summary>The custom url of the channel.</summary>
+        /// <summary>
+        /// The channel's custom URL (`@handle` or legacy custom URL). The [YouTube Help
+        /// Center](https://support.google.com/youtube/answer/2657968) explains custom URLs and handles.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("customUrl")]
         public virtual string CustomUrl { get; set; }
 
@@ -12453,11 +14498,17 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("defaultLanguage")]
         public virtual string DefaultLanguage { get; set; }
 
-        /// <summary>The description of the channel.</summary>
+        /// <summary>
+        /// The description of the channel. The property value has a maximum length of 1,000 characters.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
-        /// <summary>Localized title and description, read-only.</summary>
+        /// <summary>
+        /// Localized title and description, read-only. This object contains the localized metadata for the language
+        /// requested in the `hl` parameter, or falls back to the channel's `defaultLanguage` if no matching
+        /// localization exists in `localizations`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("localized")]
         public virtual ChannelLocalization Localized { get; set; }
 
@@ -12484,13 +14535,11 @@ namespace Google.Apis.YouTube.v3.Data
 
         /// <summary>
         /// A map of thumbnail images associated with the channel. For each object in the map, the key is the name of
-        /// the thumbnail image, and the value is an object that contains other information about the thumbnail. When
-        /// displaying thumbnails in your application, make sure that your code uses the image URLs exactly as they are
-        /// returned in API responses. For example, your application should not use the http domain instead of the https
-        /// domain in a URL returned in an API response. Beginning in July 2018, channel thumbnail URLs will only be
-        /// available in the https domain, which is how the URLs appear in API responses. After that time, you might see
-        /// broken images in your application if it tries to load YouTube images from the http domain. Thumbnail images
-        /// might be empty for newly created channels and might take up to one day to populate.
+        /// the thumbnail image, and the value is an object that contains other information about the thumbnail. Valid
+        /// key values are `default` (88px wide and 88px tall), `medium` (240px wide and 240px tall), and `high` (800px
+        /// wide and 800px tall). When displaying thumbnails in your application, use the image URLs exactly as returned
+        /// in API responses. Channel thumbnail URLs use the `https` domain; loading them over `http` might fail.
+        /// Thumbnail images might be empty for newly created channels and can take up to one day to populate.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("thumbnails")]
         public virtual ThumbnailDetails Thumbnails { get; set; }
@@ -12506,19 +14555,31 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Statistics about a channel: number of subscribers, number of videos in the channel, etc.</summary>
     public class ChannelStatistics : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The number of comments for the channel.</summary>
+        /// <summary>Deprecated: This property isn't populated.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("commentCount")]
         public virtual System.Nullable<ulong> CommentCount { get; set; }
 
-        /// <summary>Whether or not the number of subscribers is shown for this user.</summary>
+        /// <summary>
+        /// Indicates whether the channel's subscriber count is hidden from public view (`true` means the subscriber
+        /// count is hidden).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("hiddenSubscriberCount")]
         public virtual System.Nullable<bool> HiddenSubscriberCount { get; set; }
 
-        /// <summary>The number of subscribers that the channel has.</summary>
+        /// <summary>
+        /// The number of subscribers that the channel has. This value is rounded down to three significant figures, as
+        /// explained in the [API revision
+        /// history](https://developers.google.com/youtube/data/revision_history#release_notes_09_10_2019) and the
+        /// [YouTube Help Center](https://support.google.com/youtube/answer/6051134). If `hiddenSubscriberCount` is
+        /// `true`, this value is returned only to the channel owner.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subscriberCount")]
         public virtual System.Nullable<ulong> SubscriberCount { get; set; }
 
-        /// <summary>The number of videos uploaded to the channel.</summary>
+        /// <summary>
+        /// The number of public videos uploaded to the channel. Private and unlisted videos aren't included, even when
+        /// requested by the channel owner.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("videoCount")]
         public virtual System.Nullable<ulong> VideoCount { get; set; }
 
@@ -12539,33 +14600,52 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>JSON template for the status part of a channel.</summary>
     public class ChannelStatus : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>
-        /// Whether the channel is considered ypp monetization enabled. See go/yppornot for more details.
-        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isChannelMonetizationEnabled")]
         public virtual System.Nullable<bool> IsChannelMonetizationEnabled { get; set; }
 
         /// <summary>
-        /// If true, then the user is linked to either a YouTube username or G+ account. Otherwise, the user doesn't
-        /// have a public YouTube identity.
+        /// Indicates whether the user is linked to a YouTube channel identity. For existing channels, this property is
+        /// always `true`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isLinked")]
         public virtual System.Nullable<bool> IsLinked { get; set; }
 
         /// <summary>
-        /// The long uploads status of this channel. See https://support.google.com/youtube/answer/71673 for more
-        /// information.
+        /// The long uploads status of this channel, indicating whether it can upload videos longer than 15 minutes. An
+        /// `allowed` channel can upload longer videos. An `eligible` channel can upload longer videos after the owner
+        /// verifies their account at [youtube.com/verify](https://www.youtube.com/verify). A `disallowed` channel isn't
+        /// eligible to upload longer videos and can't unlock the feature through account verification (for example, due
+        /// to account eligibility restrictions or a copyright or [Community
+        /// Guidelines](https://www.youtube.com/t/community_guidelines) strike). Requests not authorized by the channel
+        /// owner always return `longUploadsUnspecified`. See the [YouTube Help
+        /// Center](https://support.google.com/youtube/answer/71673) for details.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("longUploadsStatus")]
         public virtual string LongUploadsStatus { get; set; }
 
+        /// <summary>
+        /// Indicates whether the channel is designated as child-directed, and contains the channel's "made for kids"
+        /// status as determined by the creator's setting (`selfDeclaredMadeForKids`) or YouTube's determination. See
+        /// the [YouTube Help Center](https://support.google.com/youtube/answer/9527654) for details. This property is
+        /// read-only.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("madeForKids")]
         public virtual System.Nullable<bool> MadeForKids { get; set; }
 
-        /// <summary>Privacy status of the channel.</summary>
+        /// <summary>
+        /// Privacy status of the channel. Although the shared enum includes `unlisted`, channels only use `public` and
+        /// `private`. Private channels are returned only to the channel owner or authorized delegates.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("privacyStatus")]
         public virtual string PrivacyStatus { get; set; }
 
+        /// <summary>
+        /// In a `channels.list` response, this property indicates whether the channel owner designated the channel as
+        /// child-directed. In a
+        /// [`channels.update`](https://developers.google.com/youtube/data/reference/rest/v3/channels/update) request,
+        /// set this property to designate the channel as "made for kids" (`true`) or not (`false`). This property is
+        /// writable and is returned only to an authorized owner of the channel.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("selfDeclaredMadeForKids")]
         public virtual System.Nullable<bool> SelfDeclaredMadeForKids { get; set; }
 
@@ -12680,7 +14760,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Freebase topic information related to the channel.</summary>
+    /// <summary>Wikipedia topic information related to the channel.</summary>
     public class ChannelTopicDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>A list of Wikipedia URLs that describe the channel's content.</summary>
@@ -12688,8 +14768,10 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<string> TopicCategories { get; set; }
 
         /// <summary>
-        /// A list of Freebase topic IDs associated with the channel. You can retrieve information about each topic
-        /// using the Freebase Topic API.
+        /// Deprecated: A list of Freebase topic IDs associated with the channel. Freebase topic IDs were deprecated on
+        /// November 10, 2016, as announced in the [API revision
+        /// history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016); use
+        /// `topicCategories` instead.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("topicIds")]
         public virtual System.Collections.Generic.IList<string> TopicIds { get; set; }
@@ -12698,7 +14780,12 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A *comment* represents a single YouTube comment.</summary>
+    /// <summary>
+    /// A `comment` resource contains information about a single YouTube comment on a video or a post. The comment can
+    /// be a top-level comment or a reply to a top-level comment. Comments on posts are in a pilot phase with access
+    /// limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for
+    /// General Availability in 2027.
+    /// </summary>
     public class Comment : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Etag of this resource.</summary>
@@ -12709,11 +14796,11 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#comment".</summary>
+        /// <summary>Identifies what kind of resource this is. Value: the fixed string `"youtube#comment"`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The snippet object contains basic details about the comment.</summary>
+        /// <summary>The `snippet` object contains basic details about the comment.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual CommentSnippet Snippet { get; set; }
     }
@@ -12724,7 +14811,6 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>Serialized EventId of the request which produced this response.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
@@ -12733,13 +14819,13 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<Comment> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#commentListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#commentListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
         /// set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
@@ -12752,7 +14838,6 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("tokenPagination")]
         public virtual TokenPagination TokenPagination { get; set; }
 
-        /// <summary>The visitorId identifies the visitor.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visitorId")]
         public virtual string VisitorId { get; set; }
     }
@@ -12760,14 +14845,15 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Basic details about a comment, such as its author and text.</summary>
     public class CommentSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Encapsulates information about the comment author's YouTube channel, if available.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("authorChannelId")]
         public virtual CommentSnippetAuthorChannelId AuthorChannelId { get; set; }
 
-        /// <summary>Link to the author's YouTube channel, if any.</summary>
+        /// <summary>The URL of the comment author's YouTube channel, if available.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("authorChannelUrl")]
         public virtual string AuthorChannelUrl { get; set; }
 
-        /// <summary>The name of the user who posted the comment.</summary>
+        /// <summary>The display name of the user who posted the comment.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("authorDisplayName")]
         public virtual string AuthorDisplayName { get; set; }
 
@@ -12775,13 +14861,13 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("authorProfileImageUrl")]
         public virtual string AuthorProfileImageUrl { get; set; }
 
-        /// <summary>Whether the current viewer can rate this comment.</summary>
+        /// <summary>Indicates whether the viewer can rate the comment.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("canRate")]
         public virtual System.Nullable<bool> CanRate { get; set; }
 
         /// <summary>
-        /// The id of the corresponding YouTube channel. In case of a channel comment this is the channel the comment
-        /// refers to. In case of a video or post comment it's the video/post's channel.
+        /// The ID of the YouTube channel associated with the comment (the channel that owns the video or post the
+        /// comment refers to).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
@@ -12794,17 +14880,21 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("imageUrl")]
         public virtual string ImageUrl { get; set; }
 
-        /// <summary>The total number of likes this comment has received.</summary>
+        /// <summary>The total number of likes (positive ratings) the comment has received.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("likeCount")]
         public virtual System.Nullable<long> LikeCount { get; set; }
 
         /// <summary>
-        /// The comment's moderation status. Will not be set if the comments were requested through the id filter.
+        /// The comment's moderation status. This property is populated whenever a returned comment is held for review
+        /// (`heldForReview`) or flagged as spam (`likelySpam`), and is omitted for published comments.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("moderationStatus")]
         public virtual string ModerationStatus { get; set; }
 
-        /// <summary>The unique id of the top-level comment, only set for replies.</summary>
+        /// <summary>
+        /// The unique ID of the parent top-level comment. This property is only set if the comment was submitted as a
+        /// reply to another comment.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("parentId")]
         public virtual string ParentId { get; set; }
 
@@ -12830,17 +14920,14 @@ namespace Google.Apis.YouTube.v3.Data
         }
 
         /// <summary>
-        /// The comment's text. The format is either plain text or HTML dependent on what has been requested. Even the
-        /// plain text representation may differ from the text originally posted in that it may replace video links with
-        /// video titles etc.
+        /// The comment's text, formatted as either HTML or plain text depending on the `textFormat` parameter in
+        /// `comments.list` and `commentThreads.list` requests (or plain text in `comments.insert` and `comments.update`
+        /// responses).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("textDisplay")]
         public virtual string TextDisplay { get; set; }
 
-        /// <summary>
-        /// The comment's original raw text as initially posted or last updated. The original text will only be returned
-        /// if it is accessible to the viewer, which is only guaranteed if the viewer is the comment's author.
-        /// </summary>
+        /// <summary>The original, raw text of the comment as initially posted or last updated.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("textOriginal")]
         public virtual string TextOriginal { get; set; }
 
@@ -12865,14 +14952,14 @@ namespace Google.Apis.YouTube.v3.Data
             set => UpdatedAtRaw = Google.Apis.Util.Utilities.GetStringFromDateTime(value);
         }
 
-        /// <summary>The ID of the video the comment refers to, if any.</summary>
+        /// <summary>
+        /// The ID of the video the comment refers to, if any. The API returns this field only for comments in a
+        /// `commentThread` resource, in `snippet.topLevelComment` and `replies.comments[]`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("videoId")]
         public virtual string VideoId { get; set; }
 
-        /// <summary>
-        /// The rating the viewer has given to this comment. For the time being this will never return RATE_TYPE_DISLIKE
-        /// and instead return RATE_TYPE_NONE. This may change in the future.
-        /// </summary>
+        /// <summary>The rating the viewer has given to this comment.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("viewerRating")]
         public virtual string ViewerRating { get; set; }
 
@@ -12880,10 +14967,10 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Contains the id of the author's YouTube channel, if any.</summary>
+    /// <summary>Encapsulates information about the comment author's YouTube channel.</summary>
     public class CommentSnippetAuthorChannelId : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The id of the author's YouTube channel.</summary>
+        /// <summary>The ID of the comment author's YouTube channel, if available.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("value")]
         public virtual string Value { get; set; }
 
@@ -12892,8 +14979,15 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *comment thread* represents information that applies to a top level comment and all its replies. It can also
-    /// include the top level comment itself and some of the replies.
+    /// A `commentThread` resource contains information about a YouTube comment thread, which comprises a top-level
+    /// comment and replies, if any exist, to that comment. A `commentThread` resource represents comments on a video or
+    /// a post. Both the top-level comment and the replies are
+    /// [`comment`](https://developers.google.com/youtube/data/reference/rest/v3/comments) resources nested inside the
+    /// `commentThread` resource. A `commentThread` resource doesn't necessarily contain all replies to a comment; call
+    /// the [`comments.list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/list) method to
+    /// retrieve all replies for a particular comment. Some comments don't have replies. Comments on posts are in a
+    /// pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API
+    /// access is planned for General Availability in 2027.
     /// </summary>
     public class CommentThread : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -12906,20 +15000,22 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#commentThread".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#commentThread"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The replies object contains a limited number of replies (if any) to the top level comment found in the
-        /// snippet.
+        /// The `replies` object contains a limited number of replies, if any exist, to the top-level comment in the
+        /// `snippet` object.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("replies")]
         public virtual CommentThreadReplies Replies { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the comment thread and also the top level comment.
+        /// The `snippet` object contains basic details about the comment thread. It also contains the thread's
+        /// top-level comment, which is a
+        /// [`comment`](https://developers.google.com/youtube/data/reference/rest/v3/comments) resource.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual CommentThreadSnippet Snippet { get; set; }
@@ -12940,19 +15036,23 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<CommentThread> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#commentThreadListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#commentThreadListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
         /// set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
 
-        /// <summary>General pagination information.</summary>
+        /// <summary>
+        /// Encapsulates paging information for the result set. In `commentThreads.list` responses,
+        /// `pageInfo.totalResults` is the number of items in the current response, not the total number of matching
+        /// comment threads, and `pageInfo.resultsPerPage` is the `maxResults` value clamped to the range 1 to 100.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pageInfo")]
         public virtual PageInfo PageInfo { get; set; }
 
@@ -12964,12 +15064,15 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string VisitorId { get; set; }
     }
 
-    /// <summary>Comments written in (direct or indirect) reply to the top level comment.</summary>
+    /// <summary>Comments written in direct or indirect reply to the top-level comment.</summary>
     public class CommentThreadReplies : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// A limited number of replies. Unless the number of replies returned equals total_reply_count in the snippet
-        /// the returned replies are only a subset of the total number of replies.
+        /// A list of one or more replies to the top-level comment. The list contains a limited number of replies (at
+        /// most 5). Unless the number of returned items equals `snippet.totalReplyCount`, the list is only a subset of
+        /// the total replies. To retrieve all replies for the top-level comment, call
+        /// [`comments.list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/list) and set the
+        /// `parentId` parameter to the top-level comment's ID.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("comments")]
         public virtual System.Collections.Generic.IList<Comment> Comments { get; set; }
@@ -12982,28 +15085,34 @@ namespace Google.Apis.YouTube.v3.Data
     public class CommentThreadSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Whether the current viewer of the thread can reply to it. This is viewer specific - other viewers may see a
-        /// different value for this field.
+        /// Indicates whether the viewer can reply to the thread. This value is viewer-specific; other viewers might see
+        /// a different value.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("canReply")]
         public virtual System.Nullable<bool> CanReply { get; set; }
 
         /// <summary>
-        /// The YouTube channel the comments in the thread refer to or the channel with the video the comments refer to.
-        /// If neither video_id nor post_id is set the comments refer to the channel itself.
+        /// The YouTube channel associated with the comments in the thread. The `snippet.videoId` or `snippet.postId`
+        /// property identifies the video or post.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>Whether the thread (and therefore all its comments) is visible to all YouTube users.</summary>
+        /// <summary>
+        /// Indicates whether the thread, including all of its comments and replies, is visible to all YouTube users.
+        /// Always `true`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isPublic")]
         public virtual System.Nullable<bool> IsPublic { get; set; }
 
-        /// <summary>The top level comment of this thread.</summary>
+        /// <summary>The thread's top-level comment.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("topLevelComment")]
         public virtual Comment TopLevelComment { get; set; }
 
-        /// <summary>The total number of replies (not including the top level comment).</summary>
+        /// <summary>
+        /// The total number of replies submitted in response to the top-level comment (excluding the top-level comment
+        /// itself).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("totalReplyCount")]
         public virtual System.Nullable<long> TotalReplyCount { get; set; }
 
@@ -13049,16 +15158,17 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string BmukkRating { get; set; }
 
         /// <summary>
-        /// Rating system for Canadian TV - Canadian TV Classification System The video's rating from the Canadian
-        /// Radio-Television and Telecommunications Commission (CRTC) for Canadian English-language broadcasts. For more
-        /// information, see the Canadian Broadcast Standards Council website.
+        /// The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian
+        /// English-language broadcasts. For more information, see the [Canadian Broadcast Standards
+        /// Council](https://www.cbsc.ca/tools/ratings-classifications) website.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("catvRating")]
         public virtual string CatvRating { get; set; }
 
         /// <summary>
         /// The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian
-        /// French-language broadcasts. For more information, see the Canadian Broadcast Standards Council website.
+        /// French-language broadcasts. For more information, see the [Canadian Broadcast Standards
+        /// Council](https://www.cbsc.ca/fr/les-outils/classifications) website.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("catvfrRating")]
         public virtual string CatvfrRating { get; set; }
@@ -13071,7 +15181,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("cccRating")]
         public virtual string CccRating { get; set; }
 
-        /// <summary>The video's rating from Portugal's Comissão de Classificação de Espect´culos.</summary>
+        /// <summary>The video's rating from Portugal's Comissão de Classificação de Espectáculos.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cceRating")]
         public virtual string CceRating { get; set; }
 
@@ -13091,12 +15201,12 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("cnaRating")]
         public virtual string CnaRating { get; set; }
 
-        /// <summary>Rating system in France - Commission de classification cinematographique</summary>
+        /// <summary>Rating system in France - Commission de classification cinématographique.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cncRating")]
         public virtual string CncRating { get; set; }
 
         /// <summary>
-        /// The video's rating from France's Conseil supérieur de l’audiovisuel, which rates broadcast content.
+        /// The video's rating from France's Conseil supérieur de l'audiovisuel, which rates broadcast content.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("csaRating")]
         public virtual string CsaRating { get; set; }
@@ -13112,17 +15222,17 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string CzfilmRating { get; set; }
 
         /// <summary>
-        /// The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCQT - Brazil) rating.
+        /// The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCTQ - Brazil) rating.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("djctqRating")]
         public virtual string DjctqRating { get; set; }
 
-        /// <summary>Reasons that explain why the video received its DJCQT (Brazil) rating.</summary>
+        /// <summary>Reasons that explain why the video received its DJCTQ (Brazil) rating.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("djctqRatingReasons")]
         public virtual System.Collections.Generic.IList<string> DjctqRatingReasons { get; set; }
 
         /// <summary>
-        /// Rating system in Turkey - Evaluation and Classification Board of the Ministry of Culture and Tourism
+        /// Rating system in Turkey - Evaluation and Classification Board of the Ministry of Culture and Tourism.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ecbmctRating")]
         public virtual string EcbmctRating { get; set; }
@@ -13150,7 +15260,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string FcoRating { get; set; }
 
         /// <summary>
-        /// This property has been deprecated. Use the contentDetails.contentRating.cncRating instead.
+        /// Deprecated: As of November 4, 2015, use `contentDetails.contentRating.cncRating` instead. The video's Centre
+        /// national du cinéma et de l'image animée (French Ministry of Culture) rating.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fmocRating")]
         public virtual string FmocRating { get; set; }
@@ -13178,8 +15289,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string IcaaRating { get; set; }
 
         /// <summary>
-        /// The video's Irish Film Classification Office (IFCO - Ireland) rating. See the IFCO website for more
-        /// information.
+        /// The video's Irish Film Classification Office (IFCO - Ireland) rating. See the [IFCO](https://www.ifco.ie/)
+        /// website for more information.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ifcoRating")]
         public virtual string IfcoRating { get; set; }
@@ -13224,12 +15335,12 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("mccypRating")]
         public virtual string MccypRating { get; set; }
 
-        /// <summary>The video's rating system for Vietnam - MCST</summary>
+        /// <summary>The video's rating system for Vietnam - MCST.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("mcstRating")]
         public virtual string McstRating { get; set; }
 
         /// <summary>
-        /// The video's rating from Singapore's Media Development Authority (MDA) and, specifically, it's Board of Film
+        /// The video's rating from Singapore's Media Development Authority (MDA) and, specifically, its Board of Film
         /// Censors (BFC).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("mdaRating")]
@@ -13245,10 +15356,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("mekuRating")]
         public virtual string MekuRating { get; set; }
 
-        /// <summary>
-        /// The rating system for MENA countries, a clone of MPAA. It is needed to prevent titles go live w/o additional
-        /// QC check, since some of them can be inappropriate for the countries at all. See b/33408548 for more details.
-        /// </summary>
+        /// <summary>The rating system for MENA countries, a clone of MPAA.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("menaMpaaRating")]
         public virtual string MenaMpaaRating { get; set; }
 
@@ -13271,8 +15379,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string MpaaRating { get; set; }
 
         /// <summary>
-        /// The rating system for trailer, DVD, and Ad in the US. See
-        /// http://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html.
+        /// The rating system for trailer, DVD, and Ad in the US. See [US MPAAT
+        /// Ratings](https://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("mpaatRating")]
         public virtual string MpaatRating { get; set; }
@@ -13291,7 +15399,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("nbcplRating")]
         public virtual string NbcplRating { get; set; }
 
-        /// <summary>The video's rating from the Bulgarian National Film Center.</summary>
+        /// <summary>The video's rating from the [Bulgarian National Film Center](https://www.nfc.bg/).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nfrcRating")]
         public virtual string NfrcRating { get; set; }
 
@@ -13299,7 +15407,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("nfvcbRating")]
         public virtual string NfvcbRating { get; set; }
 
-        /// <summary>The video's rating from the Nacionãlais Kino centrs (National Film Centre of Latvia).</summary>
+        /// <summary>The video's rating from the Nacionālais Kino centrs (National Film Centre of Latvia).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nkclvRating")]
         public virtual string NkclvRating { get; set; }
 
@@ -13363,52 +15471,65 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// Note that there may be a 5-second end-point resolution issue. For instance, if a cuepoint comes in for 22:03:27,
-    /// we may stuff the cuepoint into 22:03:25 or 22:03:30, depending. This is an artifact of HLS.
+    /// Represents an ad cuepoint inserted into a live broadcast. Because of HLS segment boundaries, the actual
+    /// insertion point can shift by up to 5 seconds from the requested time.
     /// </summary>
     public class Cuepoint : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad break).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cueType")]
         public virtual string CueType { get; set; }
 
-        /// <summary>The duration of this cuepoint.</summary>
+        /// <summary>
+        /// Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with fixed-duration ad breaks and `60`
+        /// otherwise.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("durationSecs")]
         public virtual System.Nullable<long> DurationSecs { get; set; }
 
+        /// <summary>Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>The identifier for cuepoint resource.</summary>
+        /// <summary>Output only. Unique identifier assigned by YouTube for the inserted cuepoint resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// The time when the cuepoint should be inserted by offset to the broadcast actual start time.
+        /// Non-negative offset in milliseconds from the beginning of the broadcast's monitor stream (including the
+        /// `testing` phase, if applicable) at which to insert the cuepoint; see [Setting time
+        /// offsets](https://developers.google.com/youtube/data/live/getting-started#Setting_Time_Offsets). Setting this
+        /// field (including `0`) requires `enableMonitorStream` to be `true`. Omit both `insertionOffsetTimeMs` and
+        /// `walltimeMs` to insert the cuepoint immediately without requiring a monitor stream. Mutually exclusive with
+        /// `walltimeMs`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("insertionOffsetTimeMs")]
         public virtual System.Nullable<long> InsertionOffsetTimeMs { get; set; }
 
         /// <summary>
-        /// The wall clock time at which the cuepoint should be inserted. Only one of insertion_offset_time_ms and
-        /// walltime_ms may be set at a time.
+        /// Unix epoch time in milliseconds (`&amp;gt; 0`) at which to insert the cuepoint. Mutually exclusive with
+        /// `insertionOffsetTimeMs`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("walltimeMs")]
         public virtual System.Nullable<ulong> WalltimeMs { get; set; }
     }
 
-    /// <summary>Schedule to insert cuepoints into a broadcast by ads automator.</summary>
+    /// <summary>Schedule for inserting automated midroll ad cuepoints into a broadcast.</summary>
     public class CuepointSchedule : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// This field is semantically required. If it is set false or not set, other fields in this message will be
-        /// ignored.
+        /// Whether automated midroll ad insertion is enabled (`false` by default). Required when updating
+        /// `monetizationDetails` with `adsMonetizationStatus` set to `on`, except for pause-only updates that specify
+        /// only `cuepointSchedule.pauseAdsUntil`. If `false`, other `cuepointSchedule` fields must be omitted.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
 
         /// <summary>
-        /// If set, automatic cuepoint insertion is paused until this timestamp ("No Ad Zone"). The value is specified
-        /// in ISO 8601 format.
+        /// Pauses automatic cuepoint insertion until this timestamp, in [ISO 8601](https://www.w3.org/TR/NOTE-datetime)
+        /// format. The timestamp can be at most 10 minutes in the future and is valid only while the broadcast is
+        /// `live` and ads automation is enabled. Setting an empty string or a past timestamp resumes automatic cuepoint
+        /// insertion.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pauseAdsUntil")]
         public virtual string PauseAdsUntil { get; set; }
@@ -13459,7 +15580,14 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>An *i18nLanguage* resource identifies a UI language currently supported by YouTube.</summary>
+    /// <summary>
+    /// An `i18nLanguage` resource identifies an application language that the YouTube website supports. The application
+    /// language can also be referred to as a UI language. For the YouTube website, an application language can be
+    /// automatically selected based on Google Account settings, browser language, or IP location, or manually selected
+    /// from the YouTube site footer. Each `i18nLanguage` resource identifies a language code and a localized name. The
+    /// language code can be used as the value of the `hl` parameter when calling API methods such as
+    /// `videoCategories.list`, `i18nRegions.list`, `videos.list`, and `channels.list`.
+    /// </summary>
     public class I18nLanguage : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Etag of this resource.</summary>
@@ -13492,10 +15620,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>
-        /// A list of supported i18n languages. In this map, the i18n language ID is the map key, and its value is the
-        /// corresponding i18nLanguage resource.
-        /// </summary>
+        /// <summary>A list of supported i18n languages.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<I18nLanguage> Items { get; set; }
 
@@ -13505,7 +15630,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The visitorId identifies the visitor.</summary>
+        /// <summary>Identifies the visitor.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visitorId")]
         public virtual string VisitorId { get; set; }
     }
@@ -13513,11 +15638,16 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Basic details about an i18n language, such as language code and human-readable name.</summary>
     public class I18nLanguageSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>A short BCP-47 code that uniquely identifies a language.</summary>
+        /// <summary>A BCP-47 code that uniquely identifies a language.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("hl")]
         public virtual string Hl { get; set; }
 
-        /// <summary>The human-readable name of the language in the language itself.</summary>
+        /// <summary>
+        /// The human-readable name of the language as written in the language specified by the `i18nLanguages.list`
+        /// method's
+        /// [`hl`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list#body.QUERY_PARAMETERS.hl)
+        /// parameter.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
@@ -13525,7 +15655,14 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A *i18nRegion* resource identifies a region where YouTube is available.</summary>
+    /// <summary>
+    /// An `i18nRegion` resource identifies a geographic area that a YouTube user can select as the preferred content
+    /// region, also called a content locale. On the YouTube website, a content region can be selected automatically
+    /// from heuristics such as the YouTube domain or the user's IP location, or manually from the YouTube site footer.
+    /// Each `i18nRegion` resource identifies a region code and a name. Use the region code as the value of the
+    /// `regionCode` parameter when calling API methods such as `search.list`, `videos.list`, and
+    /// `videoCategories.list`.
+    /// </summary>
     public class I18nRegion : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Etag of this resource.</summary>
@@ -13536,12 +15673,12 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#i18nRegion".</summary>
+        /// <summary>Identifies what kind of resource this is. Value: the fixed string `"youtube#i18nRegion"`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the i18n region, such as region code and human-readable
+        /// The `snippet` object contains basic details about the i18n region, such as region code and human-readable
         /// name.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
@@ -13554,24 +15691,20 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>Serialized EventId of the request which produced this response.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>
-        /// A list of regions where YouTube is available. In this map, the i18n region ID is the map key, and its value
-        /// is the corresponding i18nRegion resource.
-        /// </summary>
+        /// <summary>A list of regions where YouTube is available.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<I18nRegion> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#i18nRegionListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#i18nRegionListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The visitorId identifies the visitor.</summary>
+        /// <summary>Identifies the visitor.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visitorId")]
         public virtual string VisitorId { get; set; }
     }
@@ -13602,7 +15735,9 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual LocalizedProperty BackgroundImageUrl { get; set; }
 
         /// <summary>
-        /// This is generated when a ChannelBanner.Insert request has succeeded for the given channel.
+        /// This value is generated when a
+        /// [`channelBanners.insert`](https://developers.google.com/youtube/data/reference/rest/v3/channelBanners/insert)
+        /// request succeeds for the channel.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("bannerExternalUrl")]
         public virtual string BannerExternalUrl { get; set; }
@@ -13700,40 +15835,43 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Describes information necessary for ingesting an RTMP, HTTP, or SRT stream.</summary>
+    /// <summary>Describes information necessary for ingesting an RTMP, DASH, or HLS stream.</summary>
     public class IngestionInfo : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The backup ingestion URL that you should use to stream video to YouTube. You have the option of
-        /// simultaneously streaming the content that you are sending to the ingestionAddress to this URL.
+        /// Output only. The backup ingestion URL that you should use to stream video to YouTube if you use RTMP, DASH,
+        /// or HLS. You have the option of simultaneously streaming the content that you are sending to
+        /// `ingestionAddress` to this URL.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("backupIngestionAddress")]
         public virtual string BackupIngestionAddress { get; set; }
 
         /// <summary>
-        /// The primary ingestion URL that you should use to stream video to YouTube. You must stream video to this URL.
-        /// Depending on which application or tool you use to encode your video stream, you may need to enter the stream
-        /// URL and stream name separately or you may need to concatenate them in the following format:
-        /// *STREAM_URL/STREAM_NAME*
+        /// Output only. The primary ingestion URL that you should use to stream video to YouTube if you use RTMP, DASH,
+        /// or HLS. You must stream video to this URL. Depending on which application or tool you use to encode your
+        /// video stream, you may need to enter the stream URL and stream name separately or concatenate them in the
+        /// format `STREAM_URL/STREAM_NAME`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ingestionAddress")]
         public virtual string IngestionAddress { get; set; }
 
         /// <summary>
-        /// This ingestion url may be used instead of backupIngestionAddress in order to stream via RTMPS. Not
-        /// applicable to non-RTMP streams.
+        /// Output only. The backup ingestion URL that you should use to stream video to YouTube instead of
+        /// `backupIngestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rtmpsBackupIngestionAddress")]
         public virtual string RtmpsBackupIngestionAddress { get; set; }
 
         /// <summary>
-        /// This ingestion url may be used instead of ingestionAddress in order to stream via RTMPS. Not applicable to
-        /// non-RTMP streams.
+        /// Output only. The primary ingestion URL that you should use to stream video to YouTube instead of
+        /// `ingestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams. Depending on which
+        /// application or tool you use to encode your video stream, you may need to enter the stream URL and stream
+        /// name separately or concatenate them in the format `STREAM_URL/STREAM_NAME`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rtmpsIngestionAddress")]
         public virtual string RtmpsIngestionAddress { get; set; }
 
-        /// <summary>The stream name that YouTube assigns to the video stream.</summary>
+        /// <summary>Output only. The stream name that YouTube assigns to the video stream.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("streamName")]
         public virtual string StreamName { get; set; }
 
@@ -13832,14 +15970,23 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Describes an invideo branding.</summary>
+    /// <summary>
+    /// A `watermark` resource (`InvideoBranding`) identifies an image that displays during playbacks of a channel's
+    /// videos, along with the timing details that control when and how long it appears and an optional target channel
+    /// that it links to.
+    /// </summary>
     public class InvideoBranding : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The bytes the uploaded image. Only used in api to youtube communication.</summary>
+        /// <summary>
+        /// Ignored in API requests. To set a watermark image, upload the image as media content with `watermarks.set`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("imageBytes")]
         public virtual string ImageBytes { get; set; }
 
-        /// <summary>The url of the uploaded image. Only used in apiary to api communication.</summary>
+        /// <summary>
+        /// The URL of the uploaded watermark image. Ignored in `watermarks.set` requests; upload the image as media
+        /// content instead.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("imageUrl")]
         public virtual string ImageUrl { get; set; }
 
@@ -13848,12 +15995,14 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual InvideoPosition Position { get; set; }
 
         /// <summary>
-        /// The channel to which this branding links. If not present it defaults to the current channel.
+        /// The YouTube channel ID of the channel that the watermark image links to. If omitted, the watermark links to
+        /// the channel specified by the `channelId` query parameter. If set to a different channel ID, the
+        /// authenticated user must also have write permission on that target channel.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("targetChannelId")]
         public virtual string TargetChannelId { get; set; }
 
-        /// <summary>The temporal position within the video where watermark will be displayed.</summary>
+        /// <summary>Required. The temporal position within a video where the watermark image displays.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("timing")]
         public virtual InvideoTiming Timing { get; set; }
 
@@ -13879,28 +16028,31 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Describes a temporal position of a visual widget inside a video.</summary>
+    /// <summary>Describes the temporal position of a watermark image during video playback.</summary>
     public class InvideoTiming : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Defines the duration in milliseconds for which the promotion should be displayed. If missing, the client
-        /// should use the default.
+        /// The length of time, in milliseconds, that the watermark image displays. If specified, the value must be at
+        /// least `1000` milliseconds, and when `type` is `offsetFromEnd`, `durationMs` must not exceed `offsetMs`. If
+        /// omitted, the watermark remains visible until the end of the video. If the video has end screens, the
+        /// watermark is hidden before they appear, even when `durationMs` is set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("durationMs")]
         public virtual System.Nullable<ulong> DurationMs { get; set; }
 
         /// <summary>
-        /// Defines the time at which the promotion will appear. Depending on the value of type the value of the
-        /// offsetMs field will represent a time offset from the start or from the end of the video, expressed in
+        /// Required. The time offset, in milliseconds, that determines when the watermark image appears during video
+        /// playback. Depending on `type`, this value represents an offset from the start (`offsetFromStart`) or end
+        /// (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`, `offsetMs` must be at least `1000`
         /// milliseconds.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("offsetMs")]
         public virtual System.Nullable<ulong> OffsetMs { get; set; }
 
         /// <summary>
-        /// Describes a timing type. If the value is offsetFromStart, then the offsetMs field represents an offset from
-        /// the start of the video. If the value is offsetFromEnd, then the offsetMs field represents an offset from the
-        /// end of the video.
+        /// Required. The timing method that determines when the watermark image appears during video playback. If the
+        /// value is `offsetFromStart`, `offsetMs` represents an offset from the start of the video. If the value is
+        /// `offsetFromEnd`, `offsetMs` represents an offset from the end of the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
@@ -13920,7 +16072,7 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LevelDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The name that should be used when referring to this level.</summary>
+        /// <summary>The level's display name.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
@@ -13928,15 +16080,12 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>
-    /// A *liveBroadcast* resource represents an event that will be streamed, via live video, on YouTube.
-    /// </summary>
+    /// <summary>A `liveBroadcast` resource represents an event that is streamed as live video on YouTube.</summary>
     public class LiveBroadcast : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The contentDetails object contains information about the event's video content, such as whether the content
-        /// can be shown in an embedded video player or if it will be archived and therefore available for viewing after
-        /// the event has concluded.
+        /// The `contentDetails` object contains information about the event's video content, such as whether the
+        /// content can play in an embedded player or is recorded so viewers can watch it after the event ends.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
         public virtual LiveBroadcastContentDetails ContentDetails { get; set; }
@@ -13950,33 +16099,33 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#liveBroadcast".
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveBroadcast"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The monetizationDetails object contains information about the event's monetization details.
+        /// The `monetizationDetails` object contains monetization details for the broadcast. This object is available
+        /// only to channels eligible for monetization through the YouTube Partner Program (YPP).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("monetizationDetails")]
         public virtual LiveBroadcastMonetizationDetails MonetizationDetails { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the event, including its title, description, start time, and
-        /// end time.
+        /// The `snippet` object contains basic details about the event, including its title, description, start time,
+        /// and end time.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual LiveBroadcastSnippet Snippet { get; set; }
 
         /// <summary>
-        /// The statistics object contains info about the event's current stats. These include concurrent viewers and
-        /// total chat count. Statistics can change (in either direction) during the lifetime of an event. Statistics
-        /// are only returned while the event is live.
+        /// Output only. The `statistics` object contains snapshot statistics for the broadcast, such as the number of
+        /// concurrent viewers. Statistics can increase or decrease over the lifetime of an event.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("statistics")]
         public virtual LiveBroadcastStatistics Statistics { get; set; }
 
-        /// <summary>The status object contains information about the event's status.</summary>
+        /// <summary>The `status` object contains information about the event's status.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual LiveBroadcastStatus Status { get; set; }
     }
@@ -13985,16 +16134,15 @@ namespace Google.Apis.YouTube.v3.Data
     public class LiveBroadcastContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Optional. The broadcast's availability config. Used to set specific region availability or block specific
-        /// regions It is optional - if not set, it is not enforced.
+        /// Optional. The broadcast's region availability or restriction configuration. If unset, no region restriction
+        /// is enforced. Setting this property requires creator geo-restriction eligibility (`403 forbidden` otherwise).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("availabilityConfig")]
         public virtual AvailabilityConfig AvailabilityConfig { get; set; }
 
         /// <summary>
-        /// This value uniquely identifies the [`live
-        /// stream`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveStreams) bound to the
-        /// broadcast.
+        /// Output only. The unique ID of the [live
+        /// stream](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams) bound to the broadcast.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("boundStreamId")]
         public virtual string BoundStreamId { get; set; }
@@ -14024,94 +16172,128 @@ namespace Google.Apis.YouTube.v3.Data
             set => BoundStreamLastUpdateTimeMsRaw = Google.Apis.Util.Utilities.GetStringFromDateTime(value);
         }
 
+        /// <summary>
+        /// Configures closed captioning for the broadcast. Valid values are `closedCaptionsDisabled` (the default;
+        /// disables closed captions), `closedCaptionsHttpPost` (send captions using HTTP POST to the ingestion URL
+        /// returned on the bound
+        /// [`liveStream`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams#LiveStream.FIELDS.content_details)
+        /// resource), and `closedCaptionsEmbedded` (captions encoded in the video using EIA-608 or CEA-708). This
+        /// property is unsupported with `ultraLow` latency and can't be modified once `testing` or `live` starts.
+        /// Omitting both `closedCaptionsType` and `enableClosedCaptions` in `liveBroadcasts.update` when `part`
+        /// includes `contentDetails` disables captions before testing; once `testing` or `live` starts, omitting them
+        /// fails if captions are enabled on the broadcast and succeeds if captions are already disabled.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("closedCaptionsType")]
         public virtual string ClosedCaptionsType { get; set; }
 
         /// <summary>
-        /// This setting indicates whether auto start is enabled for this broadcast. The default value for this property
-        /// is false. This setting can only be used by Events.
+        /// Whether the broadcast starts automatically when you begin streaming video to the bound live stream,
+        /// transitioning directly to `live` without calling `liveBroadcasts.transition`. The default value is `false`.
+        /// This property can be modified only before `testing` or `live` starts and while the bound ingestion is
+        /// inactive. This setting can be used only for events.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enableAutoStart")]
         public virtual System.Nullable<bool> EnableAutoStart { get; set; }
 
         /// <summary>
-        /// This setting indicates whether auto stop is enabled for this broadcast. The default value for this property
-        /// is false. This setting can only be used by Events.
+        /// Whether the broadcast stops automatically about one minute after you stop streaming video to the bound live
+        /// stream. The default value is `false`. This setting can be used only for events.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enableAutoStop")]
         public virtual System.Nullable<bool> EnableAutoStop { get; set; }
 
         /// <summary>
-        /// This setting indicates whether HTTP POST closed captioning is enabled for this broadcast. The ingestion URL
-        /// of the closed captions is returned through the liveStreams API. This is mutually exclusive with using the
-        /// closed_captions_type property, and is equivalent to setting closed_captions_type to
-        /// CLOSED_CAPTIONS_HTTP_POST.
+        /// Deprecated: Use `closedCaptionsType` instead. Whether HTTP POST closed captioning is enabled for this
+        /// broadcast (`false` corresponds to `closedCaptionsDisabled`, and `true` corresponds to
+        /// `closedCaptionsHttpPost`). When enabled, the captions ingestion URL is returned on the bound
+        /// [`liveStream`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams#LiveStream.FIELDS.content_details)
+        /// resource. Setting this to `true` is mutually exclusive with setting `closedCaptionsType` to
+        /// `closedCaptionsEmbedded`. Omitting both closed-caption properties in `liveBroadcasts.update` when `part`
+        /// includes `contentDetails` disables captions before testing; once `testing` or `live` starts, omitting them
+        /// fails if captions are enabled on the broadcast and succeeds if captions are already disabled.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enableClosedCaptions")]
         public virtual System.Nullable<bool> EnableClosedCaptions { get; set; }
 
         /// <summary>
-        /// This setting indicates whether YouTube should enable content encryption for the broadcast.
+        /// Whether YouTube enables content encryption for the broadcast. Accepted in `liveBroadcasts.insert` and
+        /// returned in responses; ignored in `liveBroadcasts.update`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enableContentEncryption")]
         public virtual System.Nullable<bool> EnableContentEncryption { get; set; }
 
         /// <summary>
-        /// This setting determines whether viewers can access DVR controls while watching the video. DVR controls
-        /// enable the viewer to control the video playback experience by pausing, rewinding, or fast forwarding
-        /// content. The default value for this property is true. *Important:* You must set the value to true and also
-        /// set the enableArchive property's value to true if you want to make playback available immediately after the
-        /// broadcast ends.
+        /// Whether viewers can access DVR controls (pausing, rewinding, or fast forwarding) while watching the video.
+        /// The default value is `true`. Set both `enableDvr` and `recordFromStart` to `true` to make playback available
+        /// immediately after the broadcast ends. Omitting this property in `liveBroadcasts.update` preserves its
+        /// existing value, and it can be updated while the broadcast is live.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enableDvr")]
         public virtual System.Nullable<bool> EnableDvr { get; set; }
 
         /// <summary>
-        /// This setting indicates whether the broadcast video can be played in an embedded player. If you choose to
-        /// archive the video (using the enableArchive property), this setting will also apply to the archived video.
+        /// Whether the broadcast video can play in an embedded player. If you also record the video (using
+        /// `recordFromStart`), this setting applies to the recorded video. The default value is `true`. Omitting this
+        /// property in `liveBroadcasts.update` preserves its existing value. Enabling embedding requires live embedding
+        /// eligibility for the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enableEmbed")]
         public virtual System.Nullable<bool> EnableEmbed { get; set; }
 
-        /// <summary>Indicates whether this broadcast has low latency enabled.</summary>
+        /// <summary>
+        /// Deprecated: Use `latencyPreference` instead. Whether low latency is enabled for this broadcast. Incompatible
+        /// with a nonzero `broadcastStreamDelayMs`. If both `enableLowLatency` and `latencyPreference` are set, they
+        /// must match (`false` matches `normal`, `true` matches `low`, and `ultraLow` requires omitting
+        /// `enableLowLatency`). Can't be modified once `testing` or `live` starts.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enableLowLatency")]
         public virtual System.Nullable<bool> EnableLowLatency { get; set; }
 
         /// <summary>
-        /// If both this and enable_low_latency are set, they must match. LATENCY_NORMAL should match
-        /// enable_low_latency=false LATENCY_LOW should match enable_low_latency=true LATENCY_ULTRA_LOW should have
-        /// enable_low_latency omitted.
+        /// The broadcast latency mode. Valid values are `normal` (best for highest-quality viewer playback and higher
+        /// resolutions), `low` (near real-time interaction with minimal buffering; doesn't support a nonzero
+        /// `broadcastStreamDelayMs`), and `ultraLow` (real-time interaction; doesn't support closed captions, a nonzero
+        /// `broadcastStreamDelayMs`, or resolutions above 1080p such as 1440p and 4K). If both `latencyPreference` and
+        /// the deprecated `enableLowLatency` property are set, they must match (`normal` matches `false`, `low` matches
+        /// `true`, and `ultraLow` requires omitting `enableLowLatency`). Can't be modified once `testing` or `live`
+        /// starts.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("latencyPreference")]
         public virtual string LatencyPreference { get; set; }
 
         /// <summary>
-        /// The mesh for projecting the video if projection is mesh. The mesh value must be a UTF-8 string containing
-        /// the base-64 encoding of 3D mesh data that follows the [Spherical Video V2 RFC
+        /// The projection mesh when `projection` is `mesh`. Required if and only if `projection` is `mesh` when
+        /// creating a broadcast, and can't be modified once `testing` or `live` starts. The value must be a UTF-8
+        /// string containing the base64-encoded 3D mesh data following the [Spherical Video V2 RFC
         /// specification](https://github.com/google/spatial-media/blob/master/docs/spherical-video-v2-rfc.md) for an
-        /// mshp box, excluding the box size and type but including the following four reserved zero bytes for the
+        /// `mshp` box, excluding the box size and type but including the following four reserved zero bytes for the
         /// version and flags.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("mesh")]
         public virtual string Mesh { get; set; }
 
         /// <summary>
-        /// The monitorStream object contains information about the monitor stream, which the broadcaster can use to
+        /// The `monitorStream` object contains information about the monitor stream, which the broadcaster can use to
         /// review the event content before the broadcast stream is shown publicly.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("monitorStream")]
         public virtual MonitorStreamInfo MonitorStream { get; set; }
 
-        /// <summary>The projection format of this broadcast. This defaults to rectangular.</summary>
+        /// <summary>
+        /// The projection format of this broadcast. Valid values are `rectangular` (the default), `360`, and `mesh`.
+        /// Can't be modified once `testing` or `live` starts. When updating `contentDetails` on a `360` broadcast after
+        /// testing starts, continue to include `projection: "360"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("projection")]
         public virtual string Projection { get; set; }
 
         /// <summary>
-        /// Automatically start recording after the event goes live. The default value for this property is true.
-        /// *Important:* You must also set the enableDvr property's value to true if you want the playback to be
-        /// available immediately after the broadcast ends. If you set this property's value to true but do not also set
-        /// the enableDvr property to true, there may be a delay of around one day before the archived video will be
-        /// available for playback.
+        /// Whether YouTube automatically starts recording when the event goes live. The default value is `true`.
+        /// Setting this property to `false` requires permission to modify recording settings (`403 forbidden`
+        /// otherwise), and it can't be modified once the broadcast is `live`. Set both `recordFromStart` and
+        /// `enableDvr` to `true` to make recorded playback available immediately after the broadcast ends; if
+        /// `recordFromStart` is `true` and `enableDvr` is `false`, recorded playback can take up to one day to become
+        /// available.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("recordFromStart")]
         public virtual System.Nullable<bool> RecordFromStart { get; set; }
@@ -14150,13 +16332,13 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<LiveBroadcast> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#liveBroadcastListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#liveBroadcastListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
         /// set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
@@ -14167,7 +16349,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual PageInfo PageInfo { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the previous page in the
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the
         /// result set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("prevPageToken")]
@@ -14184,6 +16366,11 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Monetization settings of a broadcast.</summary>
     public class LiveBroadcastMonetizationDetails : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Automated midroll ad cuepoint schedule for the broadcast. Required when `adsMonetizationStatus` is `on`, and
+        /// must be omitted when `adsMonetizationStatus` is `off`. Pause-only updates can set only
+        /// `cuepointSchedule.pauseAdsUntil` without specifying `adsMonetizationStatus` or `cuepointSchedule.enabled`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cuepointSchedule")]
         public virtual CuepointSchedule CuepointSchedule { get; set; }
 
@@ -14247,31 +16434,42 @@ namespace Google.Apis.YouTube.v3.Data
         /// <summary>
         /// The YouTube [video
         /// category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list) associated with
-        /// the video broadcast.
+        /// the broadcast. If omitted when creating a broadcast, YouTube assigns the Entertainment category.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("categoryId")]
         public virtual string CategoryId { get; set; }
 
         /// <summary>
-        /// The ID that YouTube uses to uniquely identify the channel that is publishing the broadcast.
+        /// Output only. The ID that YouTube uses to uniquely identify the channel that is publishing the broadcast.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
         /// <summary>
-        /// The broadcast's description. As with the title, you can set this field by modifying the broadcast resource
-        /// or by setting the
-        /// [`description`](https://developers.google.com/youtube/data/reference/rest/v3/videos#snippet.description)
+        /// The broadcast's description, up to 5000 characters long. You can set this field by modifying the broadcast
+        /// resource or by setting the
+        /// [`description`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.snippet)
         /// field of the corresponding video resource.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
-        /// <summary>Indicates whether this broadcast is the default broadcast. Internal only.</summary>
+        /// <summary>
+        /// Whether this broadcast is the channel's default broadcast for the deprecated Stream Now workflow. See the
+        /// [YouTube Live Streaming API revision
+        /// history](https://developers.google.com/youtube/data/live/revision_history#release_notes_04_16_2020) for
+        /// details. This field is read-only; setting it to `true` in `liveBroadcasts.insert` or changing it in
+        /// `liveBroadcasts.update` returns an error.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isDefaultBroadcast")]
         public virtual System.Nullable<bool> IsDefaultBroadcast { get; set; }
 
-        /// <summary>The id of the live chat for this broadcast.</summary>
+        /// <summary>
+        /// Output only. The ID of the live chat bound to this broadcast. You can use this value with
+        /// `liveChatMessages`, `liveChatModerators`, and `liveChatBans` methods to manage live chat messages (see the
+        /// [`liveChatMessage`](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages#LiveChatMessage)
+        /// resource).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("liveChatId")]
         public virtual string LiveChatId { get; set; }
 
@@ -14343,18 +16541,18 @@ namespace Google.Apis.YouTube.v3.Data
         }
 
         /// <summary>
-        /// A map of thumbnail images associated with the broadcast. For each nested object in this object, the key is
-        /// the name of the thumbnail image, and the value is an object that contains other information about the
-        /// thumbnail.
+        /// Output only. A map of thumbnail images associated with the broadcast. For each nested object in this object,
+        /// the key is the name of the thumbnail image, and the value is an object that contains other information about
+        /// the thumbnail.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("thumbnails")]
         public virtual ThumbnailDetails Thumbnails { get; set; }
 
         /// <summary>
-        /// The broadcast's title. Note that the broadcast represents exactly one YouTube video. You can set this field
-        /// by modifying the broadcast resource or by setting the
-        /// [`title`](https://developers.google.com/youtube/data/reference/rest/v3/videos#snippet.title) field of the
-        /// corresponding video resource.
+        /// The broadcast's title, up to 100 characters long. Required when creating a broadcast. Each broadcast
+        /// represents one YouTube video, so you can set this field by modifying the broadcast resource or by setting
+        /// the [`title`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.snippet)
+        /// field of the corresponding video resource.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
@@ -14363,18 +16561,13 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>
-    /// Statistics about the live broadcast. These represent a snapshot of the values at the time of the request.
-    /// Statistics are only returned for live broadcasts.
-    /// </summary>
+    /// <summary>Statistics about a live broadcast, representing a snapshot at the time of the request.</summary>
     public class LiveBroadcastStatistics : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The number of viewers currently watching the broadcast. The property and its value will be present if the
-        /// broadcast has current viewers and the broadcast owner has not hidden the viewcount for the video. Note that
-        /// YouTube stops tracking the number of concurrent viewers for a broadcast when the broadcast ends. So, this
-        /// property would not identify the number of viewers watching an archived video of a live broadcast that
-        /// already ended.
+        /// Output only. Number of viewers watching the broadcast. Defaults to `0` when the broadcast isn't live or when
+        /// view counts are hidden or unavailable. YouTube stops tracking concurrent viewers when the broadcast ends, so
+        /// this property doesn't reflect viewers watching an archived replay.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("concurrentViewers")]
         public virtual System.Nullable<ulong> ConcurrentViewers { get; set; }
@@ -14387,9 +16580,12 @@ namespace Google.Apis.YouTube.v3.Data
     public class LiveBroadcastStatus : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The broadcast's status. The status can be updated using the API's
-        /// [`liveBroadcasts.transition`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts/transition)
-        /// method.
+        /// Output only. The broadcast's status, updated using the
+        /// [`liveBroadcasts.transition`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts/transition)
+        /// method. Valid values are `complete` (the broadcast is finished), `created` (incomplete settings, but
+        /// otherwise valid), `live` (the broadcast is visible to its audience), `liveStarting` (moving into the `live`
+        /// state), `ready` (complete settings, ready to start), `revoked` (removed by admin action), `testStarting`
+        /// (moving into the `testing` state), and `testing` (visible only to the partner).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("lifeCycleStatus")]
         public virtual string LifeCycleStatus { get; set; }
@@ -14399,28 +16595,34 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string LiveBroadcastPriority { get; set; }
 
         /// <summary>
-        /// Whether the broadcast is made for kids or not, decided by YouTube instead of the creator. This field is read
-        /// only.
+        /// Whether YouTube designates the broadcast as made for kids. This field is read-only; setting it in
+        /// `liveBroadcasts.insert` or changing it in `liveBroadcasts.update` returns an error.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("madeForKids")]
         public virtual System.Nullable<bool> MadeForKids { get; set; }
 
         /// <summary>
-        /// The broadcast's privacy status. Note that the broadcast represents exactly one YouTube video, so the privacy
-        /// settings are identical to those supported for videos. In addition, you can set this field by modifying the
-        /// broadcast resource or by setting the
-        /// [`privacyStatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos#status.privacyStatus)
-        /// field of the corresponding video resource.
+        /// The broadcast's privacy status. Each broadcast represents one YouTube video, so privacy settings match those
+        /// supported for videos. You can set this field by modifying the broadcast resource or by setting the
+        /// [`privacyStatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.status)
+        /// field of the corresponding video resource. Valid values are `private`, `public`, and `unlisted`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("privacyStatus")]
         public virtual string PrivacyStatus { get; set; }
 
-        /// <summary>The broadcast's recording status.</summary>
+        /// <summary>
+        /// Output only. The broadcast's recording status. Valid values are `notRecording` (the recording has not
+        /// started), `recorded` (the recording is complete and can't restart), and `recording` (the recording is
+        /// active).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("recordingStatus")]
         public virtual string RecordingStatus { get; set; }
 
         /// <summary>
-        /// This field will be set to True if the creator declares the broadcast to be kids only: go/live-cw-work.
+        /// Whether the creator declares the broadcast to be made for kids. You can set this value only when creating a
+        /// broadcast with `liveBroadcasts.insert`; it can't be modified in `liveBroadcasts.update`. In
+        /// `liveBroadcasts.list` responses, this property is returned only when the request is authorized by the
+        /// channel owner.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("selfDeclaredMadeForKids")]
         public virtual System.Nullable<bool> SelfDeclaredMadeForKids { get; set; }
@@ -14429,42 +16631,60 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A `__liveChatBan__` resource represents a ban for a YouTube live chat.</summary>
+    /// <summary>
+    /// A `liveChatBan` resource identifies a YouTube user and a YouTube live chat that the user is banned from
+    /// participating in.
+    /// </summary>
     public class LiveChatBan : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Etag of this resource.</summary>
+        /// <summary>Output only. Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>The ID that YouTube assigns to uniquely identify the ban.</summary>
+        /// <summary>Output only. The ID that YouTube assigns to uniquely identify the ban.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatBan"`.
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatBan"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The `snippet` object contains basic details about the ban.</summary>
+        /// <summary>
+        /// Required. The `snippet` object identifies the banned user and contains details about the ban.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual LiveChatBanSnippet Snippet { get; set; }
     }
 
     public class LiveChatBanSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The duration of a ban, only filled if the ban has type TEMPORARY.</summary>
+        /// <summary>
+        /// Optional. Input only. The duration of the ban, in seconds. Set a value for this property only if the ban's
+        /// type is `temporary`; the property is ignored for `permanent` bans. Acceptable values are up to `86400` (24
+        /// hours). The default value is `300` (5 minutes).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("banDurationSeconds")]
         public virtual System.Nullable<ulong> BanDurationSeconds { get; set; }
 
+        /// <summary>
+        /// Required. Identifies the banned user. In `liveChatBans.insert` requests, set only `channelId`; the API
+        /// populates `channelUrl`, `displayName`, and `profileImageUrl` in the response.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("bannedUserDetails")]
         public virtual ChannelProfileDetails BannedUserDetails { get; set; }
 
-        /// <summary>The chat this ban is pertinent to.</summary>
+        /// <summary>
+        /// Required. Input only. The live chat to which the ban applies. The live chat ID associated with a broadcast
+        /// is returned in the
+        /// [`liveBroadcast`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts) resource's
+        /// `snippet.liveChatId` property.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("liveChatId")]
         public virtual string LiveChatId { get; set; }
 
-        /// <summary>The type of ban.</summary>
+        /// <summary>Required. The type of ban.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
 
@@ -14474,15 +16694,15 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatFanFundingEventDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>A rendered string that displays the fund amount and currency to the user.</summary>
+        /// <summary>A rendered string that displays the contribution amount and currency to the user.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("amountDisplayString")]
         public virtual string AmountDisplayString { get; set; }
 
-        /// <summary>The amount of the fund.</summary>
+        /// <summary>The amount of the fan funding contribution, in micros of the contribution currency.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("amountMicros")]
         public virtual System.Nullable<ulong> AmountMicros { get; set; }
 
-        /// <summary>The currency in which the fund was made.</summary>
+        /// <summary>The currency in which the fan funding contribution was made.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("currency")]
         public virtual string Currency { get; set; }
 
@@ -14494,18 +16714,20 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Details about the gift event, this is only set if the type is `giftEvent`.</summary>
+    /// <summary>Details about the gift event. Only set if `snippet.type` is `giftEvent`.</summary>
     public class LiveChatGiftDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The alternative text to be used for accessibility.</summary>
+        /// <summary>The alternative text to use for accessibility.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("altText")]
         public virtual string AltText { get; set; }
 
-        /// <summary>The number of times the gift has been sent in a row.</summary>
+        /// <summary>
+        /// The number of times the gift has been sent in a row. Omitted when the gift is not part of a combo.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("comboCount")]
         public virtual System.Nullable<int> ComboCount { get; set; }
 
-        /// <summary>The duration of the gift.</summary>
+        /// <summary>The duration to display the gift.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("giftDuration")]
         public virtual object GiftDuration { get; set; }
 
@@ -14513,7 +16735,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("giftName")]
         public virtual string GiftName { get; set; }
 
-        /// <summary>The URL of the gift image.</summary>
+        /// <summary>The URL of the gift asset.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("giftUrl")]
         public virtual string GiftUrl { get; set; }
 
@@ -14521,11 +16743,11 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("hasVisualEffect")]
         public virtual System.Nullable<bool> HasVisualEffect { get; set; }
 
-        /// <summary>The value of the gift in jewels.</summary>
+        /// <summary>The number of Jewels redeemed for the gift.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("jewelsAmount")]
         public virtual System.Nullable<int> JewelsAmount { get; set; }
 
-        /// <summary>The BCP-47 language code of the gift.</summary>
+        /// <summary>The BCP-47 language code of `altText` and `giftName`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("language")]
         public virtual string Language { get; set; }
 
@@ -14536,8 +16758,8 @@ namespace Google.Apis.YouTube.v3.Data
     public class LiveChatGiftMembershipReceivedDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The ID of the membership gifting message that is related to this gift membership. This ID will always refer
-        /// to a message whose type is `membershipGiftingEvent`.
+        /// The ID of the membership gifting message that is related to this gift membership. This ID refers to a
+        /// message whose `snippet.type` is `membershipGiftingEvent`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("associatedMembershipGiftingMessageId")]
         public virtual string AssociatedMembershipGiftingMessageId { get; set; }
@@ -14550,10 +16772,10 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string GifterChannelId { get; set; }
 
         /// <summary>
-        /// The name of the Level at which the viewer is a member. This matches the
+        /// The name of the level at which the viewer is a member. This matches the
         /// `snippet.membershipGiftingDetails.giftMembershipsLevelName` of the associated membership gifting message.
-        /// The Level names are defined by the YouTube channel offering the Membership. In some situations this field
-        /// isn't filled.
+        /// Level names are defined by the YouTube channel offering the membership. In some situations this field isn't
+        /// filled.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberLevelName")]
         public virtual string MemberLevelName { get; set; }
@@ -14565,22 +16787,22 @@ namespace Google.Apis.YouTube.v3.Data
     public class LiveChatMemberMilestoneChatDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The name of the Level at which the viever is a member. The Level names are defined by the YouTube channel
-        /// offering the Membership. In some situations this field isn't filled.
+        /// The name of the level at which the viewer is a member. Level names are defined by the YouTube channel
+        /// offering the membership. In some situations this field isn't filled.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberLevelName")]
         public virtual string MemberLevelName { get; set; }
 
         /// <summary>
-        /// The total amount of months (rounded up) the viewer has been a member that granted them this Member Milestone
-        /// Chat. This is the same number of months as is being displayed to YouTube users.
+        /// The total number of months (rounded up) the viewer has been a member that granted them this Member Milestone
+        /// Chat. This is the same number of months displayed to YouTube users.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberMonth")]
         public virtual System.Nullable<long> MemberMonth { get; set; }
 
         /// <summary>
-        /// The comment added by the member to this Member Milestone Chat. This field is empty for messages without a
-        /// comment from the member.
+        /// The comment added by the member to this Member Milestone Chat. Empty for messages without a comment from the
+        /// member.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("userComment")]
         public virtual string UserComment { get; set; }
@@ -14596,8 +16818,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Nullable<int> GiftMembershipsCount { get; set; }
 
         /// <summary>
-        /// The name of the level of the gift memberships purchased by the user. The Level names are defined by the
-        /// YouTube channel offering the Membership. In some situations this field isn't filled.
+        /// The name of the level of the gift memberships purchased by the user. Level names are defined by the YouTube
+        /// channel offering the membership. In some situations this field isn't filled.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("giftMembershipsLevelName")]
         public virtual string GiftMembershipsLevelName { get; set; }
@@ -14606,43 +16828,53 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A *liveChatMessage* resource represents a chat message in a YouTube Live Chat.</summary>
+    /// <summary>
+    /// A `liveChatMessage` resource represents a chat message in a YouTube live chat. The resource can contain details
+    /// about several types of messages, such as text messages, Super Chats, Super Stickers, membership events, live
+    /// polls, and virtual gifts. Live chat is enabled by default for live broadcasts and is available while the live
+    /// broadcast is active. After the broadcast ends, live chat is no longer available for that event.
+    /// </summary>
     public class LiveChatMessage : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The authorDetails object contains basic details about the user that posted this message.</summary>
+        /// <summary>
+        /// Output only. The `authorDetails` object contains basic details about the user that posted this message.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("authorDetails")]
         public virtual LiveChatMessageAuthorDetails AuthorDetails { get; set; }
 
-        /// <summary>Etag of this resource.</summary>
+        /// <summary>Output only. Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>The ID that YouTube assigns to uniquely identify the message.</summary>
+        /// <summary>
+        /// Output only. The ID that YouTube assigns to uniquely identify the message. For `giftEvent` messages, the
+        /// same ID can be reused across combo updates to increment `snippet.giftDetails.comboCount`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatMessage".
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatMessage"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The snippet object contains basic details about the message.</summary>
+        /// <summary>The `snippet` object contains basic details about the message.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual LiveChatMessageSnippet Snippet { get; set; }
     }
 
     public class LiveChatMessageAuthorDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The YouTube channel ID.</summary>
+        /// <summary>The author's YouTube channel ID.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>The channel's URL.</summary>
+        /// <summary>The URL of the author's YouTube channel.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelUrl")]
         public virtual string ChannelUrl { get; set; }
 
-        /// <summary>The channel's display name.</summary>
+        /// <summary>The display name of the author's YouTube channel.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
@@ -14662,7 +16894,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("isVerified")]
         public virtual System.Nullable<bool> IsVerified { get; set; }
 
-        /// <summary>The channels's avatar URL.</summary>
+        /// <summary>The avatar URL of the author's YouTube channel.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("profileImageUrl")]
         public virtual string ProfileImageUrl { get; set; }
 
@@ -14681,11 +16913,14 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatMessageListResponse : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Set when there is an active poll.</summary>
+        /// <summary>
+        /// The active poll, returned as a `liveChatMessage` resource whose `snippet.type` is `pollEvent`. Set when
+        /// there is an active poll; at most one active poll can exist per chat.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("activePollItem")]
         public virtual LiveChatMessage ActivePollItem { get; set; }
 
-        /// <summary>Etag of this resource.</summary>
+        /// <summary>Output only. Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
@@ -14693,15 +16928,21 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
+        /// <summary>A list of messages. Each item is a `liveChatMessage` resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<LiveChatMessage> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatMessageListResponse"`.
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string
+        /// `"youtube#liveChatMessageListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
+        /// <summary>
+        /// The token to pass as the `pageToken` parameter to retrieve the next page of messages, or to reopen
+        /// `liveChatMessages.streamList` after the server closes the stream or your client disconnects.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
 
@@ -14730,7 +16971,10 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("pageInfo")]
         public virtual PageInfo PageInfo { get; set; }
 
-        /// <summary>The amount of time the client should wait before polling again.</summary>
+        /// <summary>
+        /// The amount of time, in milliseconds, that the client should wait before polling again. Returned by
+        /// `liveChatMessages.list` only; omitted by `liveChatMessages.streamList`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pollingIntervalMillis")]
         public virtual System.Nullable<long> PollingIntervalMillis { get; set; }
 
@@ -14751,59 +16995,74 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Next ID: 35</summary>
     public class LiveChatMessageSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The ID of the user that authored this message, this field is not always filled. textMessageEvent - the user
-        /// that wrote the message fanFundingEvent - the user that funded the broadcast newSponsorEvent - the user that
-        /// just became a sponsor memberMilestoneChatEvent - the member that sent the message membershipGiftingEvent -
-        /// the user that made the purchase giftMembershipReceivedEvent - the user that received the gift membership
-        /// messageDeletedEvent - the moderator that took the action. Unused. messageRetractedEvent - the author that
-        /// retracted their message. Unused. userBannedEvent - the moderator that took the action superChatEvent - the
-        /// user that made the purchase superStickerEvent - the user that made the purchase pollEvent - the user that
-        /// created the poll
+        /// Output only. The ID of the user associated with authoring this message. This field is populated based on
+        /// `snippet.type`: * `textMessageEvent`: The user who wrote the message. * `tombstone`: The original author of
+        /// the deleted message. * `sponsorOnlyModeStartedEvent` and `sponsorOnlyModeEndedEvent`: The channel owner. *
+        /// `superChatEvent`: The user who purchased the Super Chat. * `superStickerEvent`: The user who purchased the
+        /// Super Sticker. * `newSponsorEvent`: The user who joined or upgraded a membership. *
+        /// `memberMilestoneChatEvent`: The member who sent the milestone message. * `membershipGiftingEvent`: The user
+        /// who purchased the gift memberships. * `giftMembershipReceivedEvent`: The user who received the gift
+        /// membership. * `userBannedEvent`: The moderator who took the ban or timeout action. * `pollEvent`: The user
+        /// who created the poll. * `giftEvent`: The user who sent the gift. * `fanFundingEvent` (deprecated): The user
+        /// who funded the broadcast.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("authorChannelId")]
         public virtual string AuthorChannelId { get; set; }
 
         /// <summary>
-        /// Contains a string that can be displayed to the user. If this field is not present the message is silent, at
-        /// the moment only messages of type TOMBSTONE and CHAT_ENDED_EVENT are silent.
+        /// Output only. Contains a string that can be displayed to users. Omitted for silent events that have no
+        /// display message, such as `tombstone`, `userBannedEvent`, and `pollEvent`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("displayMessage")]
         public virtual string DisplayMessage { get; set; }
 
-        /// <summary>Details about the funding event, this is only set if the type is `fanFundingEvent`.</summary>
+        /// <summary>
+        /// Output only. Deprecated: As of February 28, 2017, `liveChatMessage` resources no longer return details for
+        /// Fan Funding events. Only set if `snippet.type` is `fanFundingEvent`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fanFundingEventDetails")]
         public virtual LiveChatFanFundingEventDetails FanFundingEventDetails { get; set; }
 
-        /// <summary>Details about the gift event, this is only set if the type is `giftEvent`.</summary>
+        /// <summary>Output only. Details about the gift event. Only set if `snippet.type` is `giftEvent`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("giftDetails")]
         public virtual LiveChatGiftDetails GiftDetails { get; set; }
 
         /// <summary>
-        /// Details about the Gift Membership Received event, this is only set if the type is
+        /// Output only. Details about the Gift Membership Received event. Only set if `snippet.type` is
         /// `giftMembershipReceivedEvent`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("giftMembershipReceivedDetails")]
         public virtual LiveChatGiftMembershipReceivedDetails GiftMembershipReceivedDetails { get; set; }
 
-        /// <summary>Whether the message has display content that should be displayed to users.</summary>
+        /// <summary>Output only. Whether the message has display content that should be displayed to users.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("hasDisplayContent")]
         public virtual System.Nullable<bool> HasDisplayContent { get; set; }
 
+        /// <summary>
+        /// The ID that uniquely identifies the live chat associated with this message. The live chat ID for a broadcast
+        /// appears in the
+        /// [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast)
+        /// resource's `snippet.liveChatId` property or the
+        /// [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details)
+        /// resource's `liveStreamingDetails.activeLiveChatId` property.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("liveChatId")]
         public virtual string LiveChatId { get; set; }
 
         /// <summary>
-        /// Details about the Member Milestone Chat event, this is only set if the type is `memberMilestoneChatEvent`.
+        /// Output only. Details about the [Member Milestone
+        /// Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-updates%2Cmonetization) event. Only
+        /// set if `snippet.type` is `memberMilestoneChatEvent`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberMilestoneChatDetails")]
         public virtual LiveChatMemberMilestoneChatDetails MemberMilestoneChatDetails { get; set; }
 
         /// <summary>
-        /// Details about the Membership Gifting event, this is only set if the type is `membershipGiftingEvent`.
+        /// Output only. Details about the Membership Gifting event. Only set if `snippet.type` is
+        /// `membershipGiftingEvent`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("membershipGiftingDetails")]
         public virtual LiveChatMembershipGiftingDetails MembershipGiftingDetails { get; set; }
@@ -14815,13 +17074,13 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual LiveChatMessageRetractedDetails MessageRetractedDetails { get; set; }
 
         /// <summary>
-        /// Details about the New Member Announcement event, this is only set if the type is `newSponsorEvent`. The term
-        /// "member" replaces "sponsor".
+        /// Output only. Details about the New Member Announcement event. Only set if `snippet.type` is
+        /// `newSponsorEvent`. The term "member" replaces "sponsor".
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("newSponsorDetails")]
         public virtual LiveChatNewSponsorDetails NewSponsorDetails { get; set; }
 
-        /// <summary>Details about the poll event, this is only set if the type is `pollEvent`.</summary>
+        /// <summary>Details about the poll event. Only set if `snippet.type` is `pollEvent`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pollDetails")]
         public virtual LiveChatPollDetails PollDetails { get; set; }
 
@@ -14846,27 +17105,52 @@ namespace Google.Apis.YouTube.v3.Data
             set => PublishedAtRaw = Google.Apis.Util.Utilities.GetStringFromDateTime(value);
         }
 
-        /// <summary>Details about the Super Chat event, this is only set if the type is `superChatEvent`.</summary>
+        /// <summary>
+        /// Output only. Details about the Super Chat event. Only set if `snippet.type` is `superChatEvent`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("superChatDetails")]
         public virtual LiveChatSuperChatDetails SuperChatDetails { get; set; }
 
         /// <summary>
-        /// Details about the Super Sticker event, this is only set if the type is `superStickerEvent`.
+        /// Output only. Details about the Super Sticker event. Only set if `snippet.type` is `superStickerEvent`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("superStickerDetails")]
         public virtual LiveChatSuperStickerDetails SuperStickerDetails { get; set; }
 
-        /// <summary>Details about the text message, this is only set if the type is `textMessageEvent`.</summary>
+        /// <summary>Details about the text message. Only set if `snippet.type` is `textMessageEvent`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("textMessageDetails")]
         public virtual LiveChatTextMessageDetails TextMessageDetails { get; set; }
 
         /// <summary>
-        /// The type of message, this will always be present, it determines the contents of the message as well as which
-        /// fields will be present.
+        /// The type of message. This property is always present and determines the contents of the message and which
+        /// fields appear in the resource. * `textMessageEvent`: A user sent a text message. * `tombstone`: Signifies
+        /// that a message used to exist with this ID and publish time, but has since been deleted. Only
+        /// `snippet.liveChatId`, `snippet.type`, `snippet.authorChannelId`, and `snippet.publishedAt` are populated.
+        /// Removed `superChatEvent`, `superStickerEvent`, `newSponsorEvent`, `membershipGiftingEvent`,
+        /// `giftMembershipReceivedEvent`, and `giftEvent` messages are omitted instead of returning tombstones; removed
+        /// `memberMilestoneChatEvent` messages return tombstones. * `fanFundingEvent`: Deprecated. As of February 28,
+        /// 2017, `liveChatMessage` resources no longer return Fan Funding events. * `chatEndedEvent`: Legacy event type
+        /// no longer emitted by the API. Once a live chat ends, requests return HTTP 403 `liveChatEnded`. *
+        /// `sponsorOnlyModeStartedEvent`: The chat entered members-only mode, restricting new messages to channel
+        /// members. Includes localized text in `snippet.displayMessage`. * `sponsorOnlyModeEndedEvent`: The chat exited
+        /// members-only mode, allowing non-members to send messages. Includes localized text in
+        /// `snippet.displayMessage`. * `newSponsorEvent`: A viewer joined or upgraded a channel membership.
+        /// `snippet.authorChannelId` and `authorDetails` identify the member. * `memberMilestoneChatEvent`: A channel
+        /// member sent a [Member Milestone
+        /// Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-updates%2Cmonetization). *
+        /// `membershipGiftingEvent`: A user purchased gift memberships for other viewers. *
+        /// `giftMembershipReceivedEvent`: A viewer received a gift membership. * `userBannedEvent`: A moderator banned
+        /// or timed out a user. `snippet.authorChannelId` and `authorDetails` identify the moderator. *
+        /// `superChatEvent`: A user purchased a Super Chat. * `superStickerEvent`: A user purchased a Super Sticker. *
+        /// `pollEvent`: A live poll was created or closed. * `giftEvent`: A user redeemed Jewels for a virtual gift.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
 
+        /// <summary>
+        /// Output only. Details about a user banned or timed out from the live chat and details about the ban. Only set
+        /// if `snippet.type` is `userBannedEvent`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("userBannedDetails")]
         public virtual LiveChatUserBannedMessageDetails UserBannedDetails { get; set; }
 
@@ -14876,25 +17160,28 @@ namespace Google.Apis.YouTube.v3.Data
 
     /// <summary>
     /// A *liveChatModerator* resource represents a moderator for a YouTube live chat. A chat moderator has the ability
-    /// to ban/unban users from a chat, remove message, etc.
+    /// to ban or unban users from a chat, remove messages, and perform other administrative actions for the live chat.
     /// </summary>
     public class LiveChatModerator : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Etag of this resource.</summary>
+        /// <summary>Output only. Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>The ID that YouTube assigns to uniquely identify the moderator.</summary>
+        /// <summary>
+        /// Output only. The ID that YouTube assigns to uniquely identify the moderator for a specific live chat. Pass
+        /// this value to `liveChatModerators.delete`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatModerator".
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatModerator".
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The snippet object contains basic details about the moderator.</summary>
+        /// <summary>Required. The snippet object contains basic details about the moderator.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual LiveChatModeratorSnippet Snippet { get; set; }
     }
@@ -14947,11 +17234,21 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatModeratorSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The ID of the live chat this moderator can act on.</summary>
+        /// <summary>
+        /// Required. Input only. The ID of a live chat on the channel that the moderator has privileges to administer.
+        /// The moderator role applies to all live chats on that channel. The live chat ID associated with a broadcast
+        /// is returned in the
+        /// [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast)
+        /// resource's `snippet.liveChatId` property. Specify this property in `liveChatModerators.insert` requests. API
+        /// responses don't populate this property.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("liveChatId")]
         public virtual string LiveChatId { get; set; }
 
-        /// <summary>Details about the moderator.</summary>
+        /// <summary>
+        /// Required. Details about the moderator. In `liveChatModerators.insert` requests, set only `channelId`; the
+        /// API populates `channelUrl`, `displayName`, and `profileImageUrl` in the response.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("moderatorDetails")]
         public virtual ChannelProfileDetails ModeratorDetails { get; set; }
 
@@ -14962,15 +17259,15 @@ namespace Google.Apis.YouTube.v3.Data
     public class LiveChatNewSponsorDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// If the viewer just had upgraded from a lower level. For viewers that were not members at the time of
-        /// purchase, this field is false.
+        /// Whether the viewer upgraded from a lower membership level. Set to `true` on upgrades; omitted or `false`
+        /// when the viewer wasn't a member at the time of purchase.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isUpgrade")]
         public virtual System.Nullable<bool> IsUpgrade { get; set; }
 
         /// <summary>
-        /// The name of the Level that the viewer just had joined. The Level names are defined by the YouTube channel
-        /// offering the Membership. In some situations this field isn't filled.
+        /// The name of the level that the viewer joined. Level names are defined by the YouTube channel offering the
+        /// membership. In some situations this field isn't filled.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberLevelName")]
         public virtual string MemberLevelName { get; set; }
@@ -14981,9 +17278,14 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatPollDetails : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Metadata for the live poll, including the question and options.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("metadata")]
         public virtual LiveChatPollDetailsPollMetadata Metadata { get; set; }
 
+        /// <summary>
+        /// Output only. The poll's lifecycle status: `active` while open for voting, or `closed` once ended. Do not set
+        /// this field when creating a poll.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual string Status { get; set; }
 
@@ -14993,10 +17295,13 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatPollDetailsPollMetadata : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The options will be returned in the order that is displayed in 1P</summary>
+        /// <summary>
+        /// The list of poll choices, returned in display order. When creating a poll, provide between 2 and 4 options.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("options")]
         public virtual System.Collections.Generic.IList<LiveChatPollDetailsPollMetadataPollOption> Options { get; set; }
 
+        /// <summary>The question text for the live poll. Maximum length is 100 characters.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("questionText")]
         public virtual string QuestionText { get; set; }
 
@@ -15006,9 +17311,15 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatPollDetailsPollMetadataPollOption : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>The text displayed for this poll choice. Maximum length is 35 characters.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("optionText")]
         public virtual string OptionText { get; set; }
 
+        /// <summary>
+        /// Output only. The vote count for this poll option. For an active poll, present only when the request is
+        /// authorized by the channel owner or a user who has voted; for a closed poll, present with the final vote
+        /// count. Do not set this field when creating a poll.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tally")]
         public virtual System.Nullable<long> Tally { get; set; }
 
@@ -15018,20 +17329,31 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatSuperChatDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>A rendered string that displays the fund amount and currency to the user.</summary>
+        /// <summary>
+        /// A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the user.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("amountDisplayString")]
         public virtual string AmountDisplayString { get; set; }
 
-        /// <summary>The amount purchased by the user, in micros (1,750,000 micros = 1.75).</summary>
+        /// <summary>
+        /// The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("amountMicros")]
         public virtual System.Nullable<ulong> AmountMicros { get; set; }
 
-        /// <summary>The currency in which the purchase was made.</summary>
+        /// <summary>
+        /// The currency in which the purchase was made, specified as an [ISO
+        /// 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("currency")]
         public virtual string Currency { get; set; }
 
         /// <summary>
-        /// The tier in which the amount belongs. Lower amounts belong to lower tiers. The lowest tier is `1`.
+        /// The tier for the paid message, matching the `snippet.messageType` property in a
+        /// [superChatEvent](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents#SuperChatEvent)
+        /// resource. The tier is based on the purchase amount and determines the highlight color in the live chat UI,
+        /// maximum message length, and ticker pin duration. Super Chat tiers are documented in the [YouTube Help
+        /// Center](https://support.google.com/youtube/answer/7277005); the lowest purchase amount is tier `1`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tier")]
         public virtual System.Nullable<long> Tier { get; set; }
@@ -15046,15 +17368,22 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatSuperStickerDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>A rendered string that displays the fund amount and currency to the user.</summary>
+        /// <summary>
+        /// A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the user.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("amountDisplayString")]
         public virtual string AmountDisplayString { get; set; }
 
-        /// <summary>The amount purchased by the user, in micros (1,750,000 micros = 1.75).</summary>
+        /// <summary>
+        /// The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("amountMicros")]
         public virtual System.Nullable<ulong> AmountMicros { get; set; }
 
-        /// <summary>The currency in which the purchase was made.</summary>
+        /// <summary>
+        /// The currency in which the purchase was made, specified as an [ISO
+        /// 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("currency")]
         public virtual string Currency { get; set; }
 
@@ -15063,7 +17392,12 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual SuperStickerMetadata SuperStickerMetadata { get; set; }
 
         /// <summary>
-        /// The tier in which the amount belongs. Lower amounts belong to lower tiers. The lowest tier is `1`.
+        /// The tier for the paid message, matching the `snippet.messageType` property in a
+        /// [superChatEvent](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents#SuperChatEvent)
+        /// resource. The tier is based on the purchase amount and determines the highlight color in the live chat UI,
+        /// maximum message length, and ticker pin duration. Super Chat tiers, which also cover Super Stickers, are
+        /// documented in the [YouTube Help Center](https://support.google.com/youtube/answer/7277005); the lowest
+        /// purchase amount is tier `1`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tier")]
         public virtual System.Nullable<long> Tier { get; set; }
@@ -15084,11 +17418,13 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveChatUserBannedMessageDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The duration of the ban. This property is only present if the `banType` is `temporary`.</summary>
+        /// <summary>
+        /// The duration of the ban, in seconds. This property is only present if `banType` is `temporary`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("banDurationSeconds")]
         public virtual System.Nullable<ulong> BanDurationSeconds { get; set; }
 
-        /// <summary>The type of ban.</summary>
+        /// <summary>The type of ban. Valid values are `permanent` and `temporary`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("banType")]
         public virtual string BanType { get; set; }
 
@@ -15100,24 +17436,29 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A live stream describes a live ingestion point.</summary>
+    /// <summary>
+    /// A `liveStream` resource contains information about the video stream that you are transmitting to YouTube. The
+    /// stream provides the content that is broadcast to YouTube users. Once created, a `liveStream` resource can be
+    /// bound to one or more
+    /// [`liveBroadcast`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts) resources.
+    /// </summary>
     public class LiveStream : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The cdn object defines the live stream's content delivery network (CDN) settings. These settings provide
+        /// The `cdn` object defines the live stream's content delivery network (CDN) settings. These settings provide
         /// details about the manner in which you stream your content to YouTube.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cdn")]
         public virtual CdnSettings Cdn { get; set; }
 
         /// <summary>
-        /// The content_details object contains information about the stream, including the closed captions ingestion
+        /// The `contentDetails` object contains information about the stream, including the closed captions ingestion
         /// URL.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
         public virtual LiveStreamContentDetails ContentDetails { get; set; }
 
-        /// <summary>Etag of this resource.</summary>
+        /// <summary>Output only. Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
@@ -15125,36 +17466,56 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#liveStream".</summary>
+        /// <summary>
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveStream"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the stream, including its channel, title, and description.
+        /// The `snippet` object contains basic details about the stream, including its channel, title, and description.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual LiveStreamSnippet Snippet { get; set; }
 
-        /// <summary>The status object contains information about live stream's status.</summary>
+        /// <summary>The `status` object contains information about the live stream's status.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual LiveStreamStatus Status { get; set; }
     }
 
     public class LiveStreamConfigurationIssue : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The long-form description of the issue and how to resolve it.</summary>
+        /// <summary>
+        /// Output only. A detailed description of the issue and, when possible, how to resolve it. See [Configuration
+        /// Issues for LiveStream
+        /// Resources](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_messages)
+        /// for details.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
-        /// <summary>The short-form reason for this issue.</summary>
+        /// <summary>
+        /// Output only. A short description of the issue. See [Configuration Issues for LiveStream
+        /// Resources](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_messages)
+        /// for the reason associated with each issue type.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("reason")]
         public virtual string Reason { get; set; }
 
-        /// <summary>How severe this issue is to the stream.</summary>
+        /// <summary>
+        /// Output only. Indicates how severe the issue is to the stream. `info` means the video is broadcast to viewers
+        /// with no adverse effect on performance; `warning` means the video is broadcast to viewers, but performance
+        /// isn't optimal; `error` means the video can't be broadcast to viewers.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("severity")]
         public virtual string Severity { get; set; }
 
-        /// <summary>The kind of error happening.</summary>
+        /// <summary>
+        /// Output only. Identifies the type of configuration issue affecting the stream. See [Configuration Issues for
+        /// LiveStream
+        /// Resources](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_messages)
+        /// for issue details. The `videoResolutionSuboptimal` enum value isn't emitted.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
 
@@ -15165,21 +17526,22 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Detailed settings of a stream.</summary>
     public class LiveStreamContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The ingestion URL where the closed captions of this stream are sent.</summary>
+        /// <summary>Output only. The ingestion URL where the closed captions of this stream are sent.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("closedCaptionsIngestionUrl")]
         public virtual string ClosedCaptionsIngestionUrl { get; set; }
 
         /// <summary>
         /// Indicates whether the stream is reusable, which means that it can be bound to multiple broadcasts. It is
         /// common for broadcasters to reuse the same stream for many different broadcasts if those broadcasts occur at
-        /// different times. If you set this value to false, then the stream will not be reusable, which means that it
-        /// can only be bound to one broadcast. Non-reusable streams differ from reusable streams in the following ways:
-        /// * A non-reusable stream can only be bound to one broadcast. * A non-reusable stream might be deleted by an
-        /// automated process after the broadcast ends. * The
-        /// [`liveStreams.list`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveStreams/list)
-        /// method does not list non-reusable streams if you call the method and set the mine parameter to true. The
-        /// only way to use that method to retrieve the resource for a non-reusable stream is to use the id parameter to
-        /// identify the stream.
+        /// different times. The default value is `true`, and this property can't be changed after the stream is
+        /// created. If you set this value to `false`, the stream isn't reusable, which means that it can only be bound
+        /// to one broadcast. Non-reusable streams differ from reusable streams in the following ways: * A non-reusable
+        /// stream can only be bound to one broadcast. * A non-reusable stream might be deleted by an automated process
+        /// after the broadcast ends. * The
+        /// [`liveStreams.list`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/list) method
+        /// doesn't list non-reusable streams if you call the method and set the `mine` parameter to `true`. The only
+        /// way to retrieve the resource for a non-reusable stream using that method is to specify the stream's `id`
+        /// parameter.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isReusable")]
         public virtual System.Nullable<bool> IsReusable { get; set; }
@@ -15190,15 +17552,25 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class LiveStreamHealthStatus : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The configurations issues on this stream</summary>
+        /// <summary>Output only. A list of configuration issues affecting the stream.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("configurationIssues")]
         public virtual System.Collections.Generic.IList<LiveStreamConfigurationIssue> ConfigurationIssues { get; set; }
 
-        /// <summary>The last time this status was updated (in seconds)</summary>
+        /// <summary>
+        /// Output only. The last time that the stream's health status was updated, as a UNIX timestamp in seconds. The
+        /// API doesn't populate this field.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("lastUpdateTimeSeconds")]
         public virtual System.Nullable<ulong> LastUpdateTimeSeconds { get; set; }
 
-        /// <summary>The status code of this stream</summary>
+        /// <summary>
+        /// Output only. The health status code of the stream. Live health data is populated only when
+        /// `status.streamStatus` is `active`; otherwise the value is `noData`. Valid values: `good` (no configuration
+        /// issues with severity `warning` or worse), `ok` (one or more configuration issues with severity `warning`,
+        /// and none with severity `error`), `bad` (one or more configuration issues with severity `error`), and
+        /// `noData` (YouTube's live streaming servers have no health information for the stream). The `revoked` enum
+        /// value isn't returned.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual string Status { get; set; }
 
@@ -15233,6 +17605,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
 
+        /// <summary>Encapsulates paging information for the result set.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pageInfo")]
         public virtual PageInfo PageInfo { get; set; }
 
@@ -15254,15 +17627,22 @@ namespace Google.Apis.YouTube.v3.Data
     public class LiveStreamSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The ID that YouTube uses to uniquely identify the channel that is transmitting the stream.
+        /// Output only. The ID that YouTube uses to uniquely identify the channel that is transmitting the stream.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>The stream's description. The value cannot be longer than 10000 characters.</summary>
+        /// <summary>
+        /// The stream's description. The value can't exceed 10,000 bytes (UTF-8 encoded) and can't contain `&amp;lt;`
+        /// or `&amp;gt;` characters. Leading and trailing whitespace is trimmed.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
+        /// <summary>
+        /// Output only. Deprecated: Indicates whether this stream is the channel's default stream. YouTube stopped
+        /// creating default streams in October 2020, so this value is `false` for streams created after that time.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isDefaultStream")]
         public virtual System.Nullable<bool> IsDefaultStream { get; set; }
 
@@ -15287,7 +17667,10 @@ namespace Google.Apis.YouTube.v3.Data
             set => PublishedAtRaw = Google.Apis.Util.Utilities.GetStringFromDateTime(value);
         }
 
-        /// <summary>The stream's title. The value must be between 1 and 128 characters long.</summary>
+        /// <summary>
+        /// The stream's title. The value must be between 1 and 128 characters long and can't contain `&amp;lt;` or
+        /// `&amp;gt;` characters. Leading and trailing whitespace is trimmed.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
@@ -15298,10 +17681,19 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Brief description of the live stream status.</summary>
     public class LiveStreamStatus : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The health status of the stream.</summary>
+        /// <summary>
+        /// Output only. Contains information about the live stream's health status, which helps identify, diagnose, and
+        /// resolve streaming problems.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("healthStatus")]
         public virtual LiveStreamHealthStatus HealthStatus { get; set; }
 
+        /// <summary>
+        /// Output only. The stream's status. The API returns `ready` (the stream has valid CDN settings), `active`
+        /// (YouTube is receiving data on the stream), or `inactive` (YouTube isn't receiving data on the stream).
+        /// Legacy enum values `created` (stream created without valid CDN settings) and `error` (an error condition
+        /// exists on the stream) aren't returned.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("streamStatus")]
         public virtual string StreamStatus { get; set; }
 
@@ -15338,8 +17730,12 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *member* resource represents a member for a YouTube channel. A member provides recurring monetary support to a
-    /// creator and receives special benefits.
+    /// A `member` resource represents a channel member for a YouTube channel. A member provides recurring monetary
+    /// support to a creator and receives special benefits. For example, members can chat when the creator turns on
+    /// members-only mode for a chat. The following access restrictions apply: * Access to the `members` endpoint is
+    /// limited to YouTube creators who have a dedicated YouTube Partner Manager. * Access requires allowlisting through
+    /// your YouTube Partner Manager. Because of this allowlisting process, the `youtube.channel-memberships.creator`
+    /// OAuth scope doesn't go through the standard Google Cloud OAuth verification process.
     /// </summary>
     public class Member : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -15347,11 +17743,11 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#member".</summary>
+        /// <summary>Identifies what kind of resource this is. Value: the fixed string `"youtube#member"`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The snippet object contains basic details about the member.</summary>
+        /// <summary>The `snippet` object contains basic details about the member.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual MemberSnippet Snippet { get; set; }
     }
@@ -15371,18 +17767,20 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<Member> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#memberListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#memberListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
-        /// set.
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
+        /// set. Tokens expire after a limited time and return HTTP 400 `invalidPageToken` if reused after expiration.
+        /// If a token expires, discard it and call the API without `pageToken` to start a new request.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
 
+        /// <summary>The `pageInfo` object encapsulates paging information for the result set.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pageInfo")]
         public virtual PageInfo PageInfo { get; set; }
 
@@ -15396,15 +17794,22 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class MemberSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The id of the channel that's offering memberships.</summary>
+        /// <summary>The YouTube channel ID of the creator that offers memberships.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("creatorChannelId")]
         public virtual string CreatorChannelId { get; set; }
 
-        /// <summary>Details about the member.</summary>
+        /// <summary>
+        /// Profile data about the YouTube channel paying for the membership. A channel can have members whose profile
+        /// data is unavailable (for example, members who deleted their channels while still paying for memberships).
+        /// API responses include `member` resources for those members to keep counts accurate, omitting `memberDetails`
+        /// (so `channelId` isn't available as a unique identifier) while still populating `membershipsDetails`. When
+        /// populated, `memberDetails.displayName` returns the member channel's `@handle`, and `memberDetails.channelId`
+        /// uniquely identifies the member.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberDetails")]
         public virtual ChannelProfileDetails MemberDetails { get; set; }
 
-        /// <summary>Details about the user's membership.</summary>
+        /// <summary>Membership details for the member channel.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("membershipsDetails")]
         public virtual MembershipsDetails MembershipsDetails { get; set; }
 
@@ -15415,25 +17820,48 @@ namespace Google.Apis.YouTube.v3.Data
     public class MembershipsDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Ids of all levels that the user has access to. This includes the currently active level and all other levels
-        /// that are included because of a higher purchase.
+        /// IDs of all membership levels that the member can access, including the active level and all lower levels
+        /// included through that membership.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("accessibleLevels")]
         public virtual System.Collections.Generic.IList<string> AccessibleLevels { get; set; }
 
-        /// <summary>Id of the highest level that the user has access to at the moment.</summary>
+        /// <summary>
+        /// The ID of the highest membership level that the member channel can access. Corresponds to the
+        /// [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id)
+        /// property of a `membershipsLevel` resource.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("highestAccessibleLevel")]
         public virtual string HighestAccessibleLevel { get; set; }
 
-        /// <summary>Display name for the highest level that the user has access to at the moment.</summary>
+        /// <summary>
+        /// The display name of the highest membership level that the member channel can access. Corresponds to the
+        /// `snippet.levelDetails.displayName` property of a
+        /// [`membershipsLevel`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels)
+        /// resource. Omitted if the level isn't publicly available (for example, if it was rejected or removed).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("highestAccessibleLevelDisplayName")]
         public virtual string HighestAccessibleLevelDisplayName { get; set; }
 
-        /// <summary>Data about memberships duration without taking into consideration pricing levels.</summary>
+        /// <summary>
+        /// Information about the overall duration of the member's membership without regard to pricing levels. The
+        /// `membershipsDurationAtLevels` array contains duration details for each individual level the member can
+        /// access. For example, suppose a member joins at level 1 in January through March, has no membership in April
+        /// and May, restarts at level 1 in June, and upgrades to level 2 in August. An API call in October returns:
+        /// ```
+        /// json "membershipsDetails": { "membershipsDuration": { "memberSince": "2020-06-01T12:00:00.000000Z",
+        /// "memberTotalDurationMonths": 7 }, "membershipsDurationAtLevels": [ { "level": "level_1_ID", "memberSince":
+        /// "2020-06-01T12:00:00.000000Z", "memberTotalDurationMonths": 7 }, { "level": "level_2_ID", "memberSince":
+        /// "2020-08-01T12:00:00.000000Z", "memberTotalDurationMonths": 2 } ] }
+        /// ```
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("membershipsDuration")]
         public virtual MembershipsDuration MembershipsDuration { get; set; }
 
-        /// <summary>Data about memberships duration on particular pricing levels.</summary>
+        /// <summary>
+        /// Duration details for each membership level that the member can access. Each item covers a level included in
+        /// `accessibleLevels` for which a duration summary is available.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("membershipsDurationAtLevels")]
         public virtual System.Collections.Generic.IList<MembershipsDurationAtLevel> MembershipsDurationAtLevels { get; set; }
 
@@ -15443,13 +17871,18 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class MembershipsDuration : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The date and time when the user became a continuous member across all levels.</summary>
+        /// <summary>
+        /// The date and time when the member's continuous active membership started across all levels, formatted in UTC
+        /// ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of that continuous membership might have been
+        /// spent at different levels.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberSince")]
         public virtual string MemberSince { get; set; }
 
         /// <summary>
-        /// The cumulative time the user has been a member across all levels in complete months (the time is rounded
-        /// down to the nearest integer).
+        /// The cumulative number of complete months (rounded down to the nearest integer) that the user has been a
+        /// member across all levels. This total doesn't imply that the membership was continuous for that entire
+        /// duration.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberTotalDurationMonths")]
         public virtual System.Nullable<int> MemberTotalDurationMonths { get; set; }
@@ -15460,17 +17893,26 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class MembershipsDurationAtLevel : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Pricing level ID.</summary>
+        /// <summary>
+        /// The membership level ID. Corresponds to the
+        /// [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id)
+        /// property of a `membershipsLevel` resource.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("level")]
         public virtual string Level { get; set; }
 
-        /// <summary>The date and time when the user became a continuous member for the given level.</summary>
+        /// <summary>
+        /// The date and time from which the member has continuously had access to the specified level, formatted in UTC
+        /// ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of access might have been spent at higher
+        /// levels.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberSince")]
         public virtual string MemberSince { get; set; }
 
         /// <summary>
-        /// The cumulative time the user has been a member for the given level in complete months (the time is rounded
-        /// down to the nearest integer).
+        /// The cumulative number of complete months (rounded down to the nearest integer) that the user has had access
+        /// to the specified level, including time spent at higher levels. This total doesn't imply continuous access
+        /// for that entire duration.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memberTotalDurationMonths")]
         public virtual System.Nullable<int> MemberTotalDurationMonths { get; set; }
@@ -15480,9 +17922,10 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *membershipsLevel* resource represents an offer made by YouTube creators for their fans. Users can become
-    /// members of the channel by joining one of the available levels. They will provide recurring monetary support and
-    /// receives special benefits.
+    /// A `membershipsLevel` resource identifies a pricing level managed by a YouTube creator for channel memberships.
+    /// Users can become channel members by joining an available level to provide recurring monetary support and receive
+    /// perks. This resource is available only for the channel-memberships-enabled YouTube channel that authorized the
+    /// API request.
     /// </summary>
     public class MembershipsLevel : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -15490,17 +17933,20 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>The ID that YouTube assigns to uniquely identify the memberships level.</summary>
+        /// <summary>
+        /// The ID that YouTube assigns to uniquely identify the membership level. This value doesn't change even if the
+        /// level's display name changes.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#membershipsLevelListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#membershipsLevel"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The snippet object contains basic details about the level.</summary>
+        /// <summary>The `snippet` object contains basic details about the membership level.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual MembershipsLevelSnippet Snippet { get; set; }
     }
@@ -15515,24 +17961,26 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>A list of pricing levels offered by a creator to the fans.</summary>
+        /// <summary>
+        /// A list of `membershipsLevel` resources owned by the channel that authorized the API request.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<MembershipsLevel> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#membershipsLevelListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#membershipsLevelListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The visitorId identifies the visitor.</summary>
+        /// <summary>Identifies the visitor.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visitorId")]
         public virtual string VisitorId { get; set; }
     }
 
     public class MembershipsLevelSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The id of the channel that's offering channel memberships.</summary>
+        /// <summary>The YouTube channel ID of the creator that owns the pricing level.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("creatorChannelId")]
         public virtual string CreatorChannelId { get; set; }
 
@@ -15544,28 +17992,31 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Settings and Info of the monitor stream</summary>
+    /// <summary>Settings and details of the monitor stream.</summary>
     public class MonitorStreamInfo : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// If you have set the
-        /// [`enableMonitorStream`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts#contentDetails.monitorStream.enableMonitorStream)
-        /// property to true, then this property determines the length of the live broadcast delay.
+        /// Length of the live broadcast delay in milliseconds when `enableMonitorStream` is `true`. The default value
+        /// is `0`. Nonzero delays aren't supported with `low` or `ultraLow` latency. This property is required in
+        /// `liveBroadcasts.update` when `part` includes `contentDetails` and `enableMonitorStream` is `true`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("broadcastStreamDelayMs")]
         public virtual System.Nullable<long> BroadcastStreamDelayMs { get; set; }
 
-        /// <summary>HTML code that embeds a player that plays the monitor stream.</summary>
+        /// <summary>
+        /// Output only. HTML code that embeds a player for the monitor stream, populated when `enableMonitorStream` is
+        /// `true`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("embedHtml")]
         public virtual string EmbedHtml { get; set; }
 
         /// <summary>
-        /// This value determines whether the monitor stream is enabled for the broadcast. If the monitor stream is
-        /// enabled, then YouTube will broadcast the event content on a special stream intended only for the
-        /// broadcaster's consumption. The broadcaster can use the stream to review the event content and also to
-        /// identify the optimal times to insert cuepoints. You need to set this value to true if you intend to have a
-        /// broadcast delay for your event. *Note:* This property cannot be updated once the broadcast is in the testing
-        /// or live state.
+        /// Whether the monitor stream is enabled for the broadcast. When `true` (the default), YouTube streams event
+        /// content to a special stream visible only to the broadcaster so you can review the video before going live,
+        /// and you must change the broadcast status to `testing` before moving to `live`. Set this to `true` to use
+        /// `broadcastStreamDelayMs`. When `false`, you can move directly to `live`. This property is required in
+        /// `liveBroadcasts.update` when `part` includes `contentDetails`, and can't be modified once `testing` or
+        /// `live` starts.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enableMonitorStream")]
         public virtual System.Nullable<bool> EnableMonitorStream { get; set; }
@@ -15593,24 +18044,24 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *playlist* resource represents a YouTube playlist. A playlist is a collection of videos that can be viewed
-    /// sequentially and shared with other users. A playlist can contain up to 200 videos, and YouTube does not limit
-    /// the number of playlists that each user creates. By default, playlists are publicly visible to other users, but
-    /// playlists can be public or private. YouTube also uses playlists to identify special collections of videos for a
-    /// channel, such as: * uploaded videos * favorite videos * positively rated (liked) videos * watch history * watch
-    /// later To be more specific, these lists are associated with a channel, which is a collection of a person, group,
-    /// or company's videos, playlists, and other YouTube information. You can retrieve the playlist IDs for each of
-    /// these lists from the [`channel resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels)
-    /// for a given channel. You can then use the
-    /// [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list) method
-    /// to retrieve any of those lists. You can also add or remove items from those lists by calling the
-    /// [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and
-    /// [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete)
-    /// methods.
+    /// A `playlist` resource represents a YouTube playlist. A playlist is a collection of videos that can be viewed
+    /// sequentially and shared with other users. Playlists can be `public`, `private`, or `unlisted`; playlists created
+    /// with the API default to `private`. YouTube also uses playlists to identify special collections of videos for a
+    /// channel, such as uploaded videos and positively rated (liked) videos. These lists are associated with a channel,
+    /// and you can retrieve their playlist IDs from the [channel
+    /// resource](https://developers.google.com/youtube/data/reference/rest/v3/channels). You can call
+    /// [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list) to
+    /// retrieve any of those lists, and
+    /// [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) or
+    /// [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to
+    /// add or remove items from supported lists.
     /// </summary>
     public class Playlist : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The contentDetails object contains information like video count.</summary>
+        /// <summary>
+        /// Output only. The `contentDetails` object contains information about the playlist content, including the
+        /// number of videos in the playlist.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
         public virtual PlaylistContentDetails ContentDetails { get; set; }
 
@@ -15622,34 +18073,42 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#playlist".</summary>
+        /// <summary>
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#playlist"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>Localizations for different languages</summary>
+        /// <summary>
+        /// The `localizations` object encapsulates translations of the playlist's metadata. Each map key is a
+        /// [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code identifying the language of the localized
+        /// title and description. Read responses include this object only when the playlist has a `defaultLanguage` or
+        /// translations set.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("localizations")]
         public virtual System.Collections.Generic.IDictionary<string, PlaylistLocalization> Localizations { get; set; }
 
         /// <summary>
-        /// The player object contains information that you would use to play the playlist in an embedded player.
+        /// Output only. The `player` object contains information that you use to play the playlist in an embedded
+        /// player.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("player")]
         public virtual PlaylistPlayer Player { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the playlist, such as its title and description.
+        /// The `snippet` object contains basic details about the playlist, such as its title and description.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual PlaylistSnippet Snippet { get; set; }
 
-        /// <summary>The status object contains status information for the playlist.</summary>
+        /// <summary>The `status` object contains status information for the playlist.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual PlaylistStatus Status { get; set; }
     }
 
     public class PlaylistContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The number of videos in the playlist.</summary>
+        /// <summary>Output only. The number of videos in the playlist.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("itemCount")]
         public virtual System.Nullable<long> ItemCount { get; set; }
 
@@ -15657,18 +18116,25 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A `playlistImage` resource identifies a thumbnail image associated with a playlist.</summary>
     public class PlaylistImage : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Identifies this resource (playlist id and image type).</summary>
+        /// <summary>
+        /// The ID that YouTube uses to uniquely identify the playlist image (combines the playlist ID and image type).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#playlistImages".
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistImage"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
+        /// <summary>
+        /// The `snippet` object contains basic details about the playlist image, such as its associated playlist, type,
+        /// and dimensions.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual PlaylistImageSnippet Snippet { get; set; }
 
@@ -15678,17 +18144,18 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class PlaylistImageListResponse : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>A list of playlist images that match the request criteria.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<PlaylistImage> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#playlistImageListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistImageListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
         /// set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
@@ -15699,7 +18166,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual PageInfo PageInfo { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the previous page in the
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the
         /// result set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("prevPageToken")]
@@ -15710,37 +18177,29 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *playlistImage* resource identifies another resource, such as a image, that is associated with a playlist. In
-    /// addition, the playlistImage resource contains details about the included resource that pertain specifically to
-    /// how that resource is used in that playlist. YouTube uses playlists to identify special collections of videos for
-    /// a channel, such as: * uploaded videos * favorite videos * positively rated (liked) videos * watch history To be
-    /// more specific, these lists are associated with a channel, which is a collection of a person, group, or company's
-    /// videos, playlists, and other YouTube information. You can retrieve the playlist IDs for each of these lists from
-    /// the [`channel resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given
-    /// channel. You can then use the
-    /// [`playlistImages.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/list) method
-    /// to retrieve image data for any of those playlists. You can also add or remove images from those lists by calling
-    /// the
-    /// [`playlistImages.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/insert)
-    /// and
-    /// [`playlistImages.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/delete)
-    /// methods.
+    /// Basic details about a playlist image, including its associated playlist, type, and dimensions.
     /// </summary>
     public class PlaylistImageSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The image height.</summary>
+        /// <summary>
+        /// Read-only. The image height, in pixels. The server computes this value from the uploaded image and rejects
+        /// requests that specify it on insert or update.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("height")]
         public virtual System.Nullable<int> Height { get; set; }
 
-        /// <summary>The Playlist ID of the playlist this image is associated with.</summary>
+        /// <summary>The ID of the playlist that this image is associated with.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("playlistId")]
         public virtual string PlaylistId { get; set; }
 
-        /// <summary>The image type.</summary>
+        /// <summary>The image type. `hero` identifies the main custom thumbnail image for the playlist.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
 
-        /// <summary>The image width.</summary>
+        /// <summary>
+        /// Read-only. The image width, in pixels. The server computes this value from the uploaded image and rejects
+        /// requests that specify it on insert or update.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("width")]
         public virtual System.Nullable<int> Width { get; set; }
 
@@ -15749,26 +18208,20 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *playlistItem* resource identifies another resource, such as a video, that is included in a playlist. In
-    /// addition, the playlistItem resource contains details about the included resource that pertain specifically to
-    /// how that resource is used in that playlist. YouTube uses playlists to identify special collections of videos for
-    /// a channel, such as: * uploaded videos * favorite videos * positively rated (liked) videos * watch history *
-    /// watch later To be more specific, these lists are associated with a channel, which is a collection of a person,
-    /// group, or company's videos, playlists, and other YouTube information. You can retrieve the playlist IDs for each
-    /// of these lists from the [`channel
-    /// resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given channel. You can
-    /// then use the
+    /// A `playlistItem` resource identifies another resource, such as a video, that is included in a playlist. In
+    /// addition, the `playlistItem` resource contains details about the included resource that pertain specifically to
+    /// how that resource is used in that playlist. YouTube also uses a playlist to identify a channel's list of
+    /// uploaded videos, with each `playlistItem` in that list representing one uploaded video. You can retrieve the
+    /// playlist ID for that list from the
+    /// [`channel`](https://developers.google.com/youtube/data/reference/rest/v3/channels) resource for a given channel,
+    /// and then call the
     /// [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list) method
-    /// to retrieve any of those lists. You can also add or remove items from those lists by calling the
-    /// [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and
-    /// [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete)
-    /// methods. For example, if a user gives a positive rating to a video, you would insert that video into the liked
-    /// videos playlist for that user's channel.
+    /// to retrieve the list.
     /// </summary>
     public class PlaylistItem : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The contentDetails object is included in the resource if the included item is a YouTube video. The object
+        /// The `contentDetails` object is included in the resource if the included item is a YouTube video. The object
         /// contains additional information about the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
@@ -15782,48 +18235,45 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItem".</summary>
+        /// <summary>
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistItem"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the playlist item, such as its title and position in the
+        /// The `snippet` object contains basic details about the playlist item, such as its title and position in the
         /// playlist.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual PlaylistItemSnippet Snippet { get; set; }
 
-        /// <summary>The status object contains information about the playlist item's privacy status.</summary>
+        /// <summary>The `status` object contains information about the playlist item's privacy status.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual PlaylistItemStatus Status { get; set; }
     }
 
     public class PlaylistItemContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>
-        /// The time, measured in seconds from the start of the video, when the video should stop playing. (The playlist
-        /// owner can specify the times when the video should start and stop playing when the video is played in the
-        /// context of the playlist.) By default, assume that the video.endTime is the end of the video.
-        /// </summary>
+        /// <summary>Deprecated: This property is ignored if set.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("endAt")]
         public virtual string EndAt { get; set; }
 
-        /// <summary>A user-generated note for this item.</summary>
+        /// <summary>
+        /// A user-generated note for this item. The property value has a maximum length of 280 characters. Set this
+        /// property using `playlistItems.update`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("note")]
         public virtual string Note { get; set; }
 
-        /// <summary>
-        /// The time, measured in seconds from the start of the video, when the video should start playing. (The
-        /// playlist owner can specify the times when the video should start and stop playing when the video is played
-        /// in the context of the playlist.) The default value is 0.
-        /// </summary>
+        /// <summary>Deprecated: This property is ignored if set.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("startAt")]
         public virtual string StartAt { get; set; }
 
         /// <summary>
-        /// The ID that YouTube uses to uniquely identify a video. To [retrieve the `video`
-        /// resource](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), set the id query
-        /// parameter to this value in your API request.
+        /// Output only. The ID that YouTube uses to uniquely identify a video. To retrieve the
+        /// [`video`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) resource, set the `id`
+        /// query parameter to this value in your API request.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("videoId")]
         public virtual string VideoId { get; set; }
@@ -15857,6 +18307,7 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class PlaylistItemListResponse : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
@@ -15869,13 +18320,13 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<PlaylistItem> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItemListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistItemListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
         /// set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
@@ -15886,7 +18337,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual PageInfo PageInfo { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the previous page in the
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the
         /// result set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("prevPageToken")]
@@ -15901,32 +18352,34 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// Basic details about a playlist, including title, description and thumbnails. Basic details of a YouTube Playlist
-    /// item provided by the author. Next ID: 15
+    /// Basic details about a playlist item, including its title, description, thumbnails, and position in the playlist.
     /// </summary>
     public class PlaylistItemSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The ID that YouTube uses to uniquely identify the user that added the item to the playlist.
+        /// Output only. The ID that YouTube uses to uniquely identify the channel that owns the playlist item.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>Channel title for the channel that the playlist item belongs to.</summary>
+        /// <summary>Output only. The channel title of the channel that the playlist item belongs to.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelTitle")]
         public virtual string ChannelTitle { get; set; }
 
-        /// <summary>The item's description.</summary>
+        /// <summary>
+        /// Output only. The item's description. For private videos that aren't accessible to the caller, this value is
+        /// `"This video is private."`; for deleted videos, it is `"This video is unavailable."`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
-        /// <summary>The ID that YouTube uses to uniquely identify thGe playlist that the playlist item is in.</summary>
+        /// <summary>The ID that YouTube uses to uniquely identify the playlist that the playlist item is in.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("playlistId")]
         public virtual string PlaylistId { get; set; }
 
         /// <summary>
         /// The order in which the item appears in the playlist. The value uses a zero-based index, so the first item
-        /// has a position of 0, the second item has a position of 1, and so forth.
+        /// has a position of `0`, the second item has a position of `1`, and so forth.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("position")]
         public virtual System.Nullable<long> Position { get; set; }
@@ -15953,28 +18406,39 @@ namespace Google.Apis.YouTube.v3.Data
         }
 
         /// <summary>
-        /// The id object contains information that can be used to uniquely identify the resource that is included in
-        /// the playlist as the playlist item.
+        /// The `resourceId` object contains information that can be used to uniquely identify the resource that is
+        /// included in the playlist as the playlist item. For playlist items, `kind` must be `youtube#video` and
+        /// `videoId` identifies the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("resourceId")]
         public virtual ResourceId ResourceId { get; set; }
 
         /// <summary>
-        /// A map of thumbnail images associated with the playlist item. For each object in the map, the key is the name
-        /// of the thumbnail image, and the value is an object that contains other information about the thumbnail.
+        /// Output only. A map of thumbnail images associated with the playlist item. For each object in the map, the
+        /// key is the name of the thumbnail image, and the value is an object that contains other information about the
+        /// thumbnail.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("thumbnails")]
         public virtual ThumbnailDetails Thumbnails { get; set; }
 
-        /// <summary>The item's title.</summary>
+        /// <summary>
+        /// Output only. The item's title. For private videos that aren't accessible to the caller, this value is
+        /// `"Private video"`; for deleted videos, it is `"Deleted video"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
-        /// <summary>Channel id for the channel this video belongs to.</summary>
+        /// <summary>
+        /// Output only. The channel ID of the channel that uploaded this video. Omitted for private or deleted videos
+        /// that aren't accessible to the caller.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("videoOwnerChannelId")]
         public virtual string VideoOwnerChannelId { get; set; }
 
-        /// <summary>Channel title for the channel this video belongs to.</summary>
+        /// <summary>
+        /// Output only. The channel title of the channel that uploaded this video. Omitted for private or deleted
+        /// videos that aren't accessible to the caller.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("videoOwnerChannelTitle")]
         public virtual string VideoOwnerChannelTitle { get; set; }
 
@@ -15985,7 +18449,12 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Information about the playlist item's privacy status.</summary>
     public class PlaylistItemStatus : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>This resource's privacy status.</summary>
+        /// <summary>
+        /// Output only. The playlist item's privacy status. The channel that uploaded the video that the playlist item
+        /// represents can set this value using either the
+        /// [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) or
+        /// [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) method.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("privacyStatus")]
         public virtual string PrivacyStatus { get; set; }
 
@@ -16003,29 +18472,29 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>A list of playlists that match the request criteria</summary>
+        /// <summary>A list of playlists that match the request criteria.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<Playlist> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#playlistListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
         /// set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
 
-        /// <summary>General pagination information.</summary>
+        /// <summary>Encapsulates paging information for the result set.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pageInfo")]
         public virtual PageInfo PageInfo { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the previous page in the
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the
         /// result set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("prevPageToken")]
@@ -16034,7 +18503,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("tokenPagination")]
         public virtual TokenPagination TokenPagination { get; set; }
 
-        /// <summary>The visitorId identifies the visitor.</summary>
+        /// <summary>Identifies the visitor.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visitorId")]
         public virtual string VisitorId { get; set; }
     }
@@ -16042,11 +18511,11 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Playlist localization setting</summary>
     public class PlaylistLocalization : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The localized strings for playlist's description.</summary>
+        /// <summary>The localized playlist description.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
-        /// <summary>The localized strings for playlist's title.</summary>
+        /// <summary>The localized playlist title.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
@@ -16056,7 +18525,7 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class PlaylistPlayer : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>An &lt;iframe&gt; tag that embeds a player that will play the playlist.</summary>
+        /// <summary>Output only. An `` tag that embeds a player that plays the playlist.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("embedHtml")]
         public virtual string EmbedHtml { get; set; }
 
@@ -16067,23 +18536,37 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Basic details about a playlist, including title, description and thumbnails.</summary>
     public class PlaylistSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The ID that YouTube uses to uniquely identify the channel that published the playlist.</summary>
+        /// <summary>
+        /// Output only. The ID that YouTube uses to uniquely identify the channel that published the playlist.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>The channel title of the channel that the video belongs to.</summary>
+        /// <summary>Output only. The channel title of the channel that the playlist belongs to.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelTitle")]
         public virtual string ChannelTitle { get; set; }
 
-        /// <summary>The language of the playlist's default title and description.</summary>
+        /// <summary>
+        /// The language of the text in the `playlist` resource's `snippet.title` and `snippet.description` properties,
+        /// specified as a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code. Required whenever
+        /// `localizations` is included in the `part` parameter on `playlists.insert` and `playlists.update` requests.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("defaultLanguage")]
         public virtual string DefaultLanguage { get; set; }
 
-        /// <summary>The playlist's description.</summary>
+        /// <summary>
+        /// The playlist's description. The description can be up to 5,000 characters long and can't contain HTML tags.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
-        /// <summary>Localized title and description, read-only.</summary>
+        /// <summary>
+        /// Output only. Contains either a localized title and description for the playlist or the title and description
+        /// in the playlist's default language. Localized text is returned when a
+        /// [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list) request
+        /// specifies the `hl` parameter and localized text is available in that language. Otherwise, metadata for the
+        /// default language is returned. Use the `localizations` object to add, update, or delete localized metadata.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("localized")]
         public virtual PlaylistLocalization Localized { get; set; }
 
@@ -16108,7 +18591,9 @@ namespace Google.Apis.YouTube.v3.Data
             set => PublishedAtRaw = Google.Apis.Util.Utilities.GetStringFromDateTime(value);
         }
 
-        /// <summary>Keyword tags associated with the playlist.</summary>
+        /// <summary>
+        /// Deprecated: Keyword tags associated with the playlist. YouTube no longer supports playlist keyword tags.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tags")]
         public virtual System.Collections.Generic.IList<string> Tags { get; set; }
 
@@ -16123,13 +18608,16 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ThumbnailVideoId { get; set; }
 
         /// <summary>
-        /// A map of thumbnail images associated with the playlist. For each object in the map, the key is the name of
-        /// the thumbnail image, and the value is an object that contains other information about the thumbnail.
+        /// Output only. A map of thumbnail images associated with the playlist. For each object in the map, the key is
+        /// the name of the thumbnail image, and the value is an object that contains other information about the
+        /// thumbnail.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("thumbnails")]
         public virtual ThumbnailDetails Thumbnails { get; set; }
 
-        /// <summary>The playlist's title.</summary>
+        /// <summary>
+        /// The playlist's title. The title must be 1 to 150 characters long and can't contain HTML tags.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
@@ -16139,11 +18627,20 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class PlaylistStatus : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The playlist's podcast status.</summary>
+        /// <summary>
+        /// The playlist's podcast status. When set to `enabled`, the playlist is marked as a podcast show. This
+        /// property is writable only in
+        /// [`playlists.update`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/update)
+        /// requests. Before setting `podcastStatus` to `enabled`, the playlist must have a square [playlist
+        /// image](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/insert) (aspect ratio
+        /// within 5% of 1:1), or the API returns `400 failedPrecondition`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("podcastStatus")]
         public virtual string PodcastStatus { get; set; }
 
-        /// <summary>The playlist's privacy status.</summary>
+        /// <summary>
+        /// The playlist's privacy status. Defaults to `private` when omitted in a `playlists.insert` request.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("privacyStatus")]
         public virtual string PrivacyStatus { get; set; }
 
@@ -16217,7 +18714,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>Pagination information for token pagination.</summary>
+        /// <summary>A list of search results that match the search criteria.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<SearchResult> Items { get; set; }
 
@@ -16352,52 +18849,66 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *subscription* resource contains information about a YouTube user subscription. A subscription notifies a user
+    /// A `subscription` resource contains information about a YouTube user subscription. A subscription notifies a user
     /// when new videos are added to a channel or when another user takes one of several actions on YouTube, such as
     /// uploading a video, rating a video, or commenting on a video.
     /// </summary>
     public class Subscription : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The contentDetails object contains basic statistics about the subscription.</summary>
+        /// <summary>The `contentDetails` object contains basic statistics about the subscription.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
         public virtual SubscriptionContentDetails ContentDetails { get; set; }
 
-        /// <summary>Etag of this resource.</summary>
+        /// <summary>Output only. Etag of this resource.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>The ID that YouTube uses to uniquely identify the subscription.</summary>
+        /// <summary>Output only. The ID that YouTube uses to uniquely identify the subscription.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#subscription".</summary>
+        /// <summary>
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#subscription"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the subscription, including its title and the channel that
+        /// The `snippet` object contains basic details about the subscription, including its title and the channel that
         /// the user subscribed to.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual SubscriptionSnippet Snippet { get; set; }
 
-        /// <summary>The subscriberSnippet object contains basic details about the subscriber.</summary>
+        /// <summary>
+        /// Output only. The `subscriberSnippet` object contains basic details about the subscriber. This object is
+        /// empty (`{}`) if the subscriber doesn't have a YouTube channel.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subscriberSnippet")]
         public virtual SubscriptionSubscriberSnippet SubscriberSnippet { get; set; }
     }
 
-    /// <summary>Details about the content to witch a subscription refers.</summary>
+    /// <summary>Details about the content to which a subscription refers.</summary>
     public class SubscriptionContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The type of activity this subscription is for (only uploads, everything).</summary>
+        /// <summary>
+        /// The type of activity this subscription is for: `all` for all public activity or `uploads` for uploads only.
+        /// `subscriptions.insert` always creates subscriptions with all public activity enabled; passing `uploads` only
+        /// changes the immediate response.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("activityType")]
         public virtual string ActivityType { get; set; }
 
-        /// <summary>The number of new items in the subscription since its content was last read.</summary>
+        /// <summary>
+        /// Output only. The number of new items in the subscription since its content was last read.
+        /// `subscriptions.list` returns `0` or `1` to indicate whether new content is available when listing the
+        /// authenticated user's own subscriptions (`mine=true`, or `channelId` matching the caller), and `0` for
+        /// `subscriptions.insert` and other `subscriptions.list` filters.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("newItemCount")]
         public virtual System.Nullable<long> NewItemCount { get; set; }
 
-        /// <summary>The approximate number of items that the subscription points to.</summary>
+        /// <summary>Output only. The approximate number of items that the subscription points to.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("totalItemCount")]
         public virtual System.Nullable<long> TotalItemCount { get; set; }
 
@@ -16420,23 +18931,24 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<Subscription> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#subscriptionListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#SubscriptionListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
         /// set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
 
+        /// <summary>General pagination information for the result set.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pageInfo")]
         public virtual PageInfo PageInfo { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the previous page in the
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the
         /// result set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("prevPageToken")]
@@ -16451,15 +18963,19 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// Basic details about a subscription, including title, description and thumbnails of the subscribed item.
+    /// Basic details about a subscription, including title, description, and thumbnails of the subscribed channel.
     /// </summary>
     public class SubscriptionSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The ID that YouTube uses to uniquely identify the subscriber's channel.</summary>
+        /// <summary>
+        /// The ID that YouTube uses to uniquely identify the subscriber's channel. The `snippet.resourceId` object
+        /// identifies the channel that the user subscribed to. In `subscriptions.insert` requests, if this property is
+        /// specified, it must match the authenticated user's channel ID.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>The subscription's details.</summary>
+        /// <summary>Output only. The subscription's details.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
@@ -16484,18 +19000,25 @@ namespace Google.Apis.YouTube.v3.Data
             set => PublishedAtRaw = Google.Apis.Util.Utilities.GetStringFromDateTime(value);
         }
 
-        /// <summary>The id object contains information about the channel that the user subscribed to.</summary>
+        /// <summary>
+        /// The `resourceId` object contains information about the channel that the user subscribed to. For
+        /// subscriptions, `resourceId.kind` is always `"youtube#channel"` and `resourceId.channelId` identifies the
+        /// subscribed channel (`videoId` and `playlistId` aren't used). In `subscriptions.insert` requests,
+        /// `snippet.resourceId.channelId` is required.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("resourceId")]
         public virtual ResourceId ResourceId { get; set; }
 
         /// <summary>
-        /// A map of thumbnail images associated with the video. For each object in the map, the key is the name of the
-        /// thumbnail image, and the value is an object that contains other information about the thumbnail.
+        /// Output only. A map of thumbnail images associated with the subscribed channel. For each object in the map,
+        /// the key is the name of the thumbnail image, and the value is an object that contains the image URL.
+        /// Subscriptions populate only the `default` (88x88 px), `medium` (240x240 px), and `high` (800x800 px) `url`
+        /// fields without `width` or `height` values.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("thumbnails")]
         public virtual ThumbnailDetails Thumbnails { get; set; }
 
-        /// <summary>The subscription's title.</summary>
+        /// <summary>Output only. The subscription's title.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
@@ -16504,23 +19027,26 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// Basic details about a subscription's subscriber including title, description, channel ID and thumbnails.
+    /// Basic details about a subscription's subscriber, including title, description, channel ID, and thumbnails.
     /// </summary>
     public class SubscriptionSubscriberSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The channel ID of the subscriber.</summary>
+        /// <summary>Output only. The ID that YouTube assigns to uniquely identify the subscriber's channel.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>The description of the subscriber.</summary>
+        /// <summary>Output only. The description of the subscriber's channel.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
-        /// <summary>Thumbnails for this subscriber.</summary>
+        /// <summary>
+        /// Output only. Thumbnail images for the subscriber's channel. Subscriptions populate only the `default` (88x88
+        /// px), `medium` (240x240 px), and `high` (800x800 px) `url` fields without `width` or `height` values.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("thumbnails")]
         public virtual ThumbnailDetails Thumbnails { get; set; }
 
-        /// <summary>The title of the subscriber.</summary>
+        /// <summary>Output only. The title of the subscriber's channel.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
@@ -16528,7 +19054,13 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A `__superChatEvent__` resource represents a Super Chat purchase on a YouTube channel.</summary>
+    /// <summary>
+    /// A `superChatEvent` resource represents a Super Chat or Super Sticker purchase during a YouTube live stream. In
+    /// live chat, Super Chats stand out from other messages in two ways: * Super Chats are highlighted with a color. *
+    /// Super Chats stay pinned in the ticker for a set period of time. The highlight color, pin duration, and maximum
+    /// message length depend on the purchase amount. See the [YouTube Help
+    /// Center](https://support.google.com/youtube/answer/9178268) to learn more about Super Chats and Super Stickers.
+    /// </summary>
     public class SuperChatEvent : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Etag of this resource.</summary>
@@ -16556,34 +19088,37 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>Serialized EventId of the request which produced this response.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>A list of Super Chat purchases that match the request criteria.</summary>
+        /// <summary>A list of Super Chat and Super Sticker purchases that match the request criteria.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<SuperChatEvent> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#superChatEventListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#superChatEventListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
+        /// The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result
         /// set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
 
+        /// <summary>
+        /// The `pageInfo` object encapsulates paging information for the result set. `totalResults` counts at most the
+        /// 50 most recent matching events, and both `totalResults` and `resultsPerPage` include removed events and
+        /// events from blocked users that are omitted from `items`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pageInfo")]
         public virtual PageInfo PageInfo { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("tokenPagination")]
         public virtual TokenPagination TokenPagination { get; set; }
 
-        /// <summary>The visitorId identifies the visitor.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visitorId")]
         public virtual string VisitorId { get; set; }
     }
@@ -16591,16 +19126,22 @@ namespace Google.Apis.YouTube.v3.Data
     public class SuperChatEventSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The purchase amount, in micros of the purchase currency. e.g., 1 is represented as 1000000.
+        /// The purchase amount, in micros of the purchase currency. For example, if the purchase amount is one dollar,
+        /// the `snippet.amountMicros` property value is `1000000`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("amountMicros")]
         public virtual System.Nullable<ulong> AmountMicros { get; set; }
 
-        /// <summary>Channel id where the event occurred.</summary>
+        /// <summary>
+        /// The YouTube channel ID that identifies the channel that broadcast the live stream associated with the Super
+        /// Chat event.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>The text contents of the comment left by the user.</summary>
+        /// <summary>
+        /// The text content of the supporter's comment. This property is omitted for Super Sticker events.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("commentText")]
         public virtual string CommentText { get; set; }
 
@@ -16625,34 +19166,53 @@ namespace Google.Apis.YouTube.v3.Data
             set => CreatedAtRaw = Google.Apis.Util.Utilities.GetStringFromDateTime(value);
         }
 
-        /// <summary>The currency in which the purchase was made. ISO 4217.</summary>
+        /// <summary>
+        /// The currency in which the purchase was made. The value is an [ISO
+        /// 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("currency")]
         public virtual string Currency { get; set; }
 
         /// <summary>
-        /// A rendered string that displays the purchase amount and currency (e.g., "$1.00"). The string is rendered for
-        /// the given language.
+        /// A string, such as `$1.00`, that displays the purchase amount and currency. The string is rendered using the
+        /// conventions for the language specified by the
+        /// [`hl`](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents/list#body.QUERY_PARAMETERS.hl)
+        /// request parameter. By default, display strings use English (`en-US`) formatting (for example, `$1.00` rather
+        /// than `1,00 $`).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("displayString")]
         public virtual string DisplayString { get; set; }
 
-        /// <summary>True if this event is a Super Sticker event.</summary>
+        /// <summary>
+        /// Indicates whether the resource represents a Super Sticker, which is a Super Chat purchase with an associated
+        /// sticker image. This property is set to `true` for Super Sticker events and omitted for Super Chat events;
+        /// treat a missing value as `false`. When `true`, `snippet.superStickerMetadata` contains metadata describing
+        /// the Super Sticker.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("isSuperStickerEvent")]
         public virtual System.Nullable<bool> IsSuperStickerEvent { get; set; }
 
         /// <summary>
-        /// The tier for the paid message, which is based on the amount of money spent to purchase the message.
+        /// The tier for the paid message, based on the purchase amount. In a
+        /// [`liveChatMessage`](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages) resource,
+        /// this value appears in `snippet.superChatDetails.tier` (for Super Chats) or
+        /// `snippet.superStickerDetails.tier` (for Super Stickers). The tier determines the highlight color in live
+        /// chat, the maximum message length, and how long the message stays pinned in the ticker. For tier details, see
+        /// the [YouTube Help Center](https://support.google.com/youtube/answer/9178268).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("messageType")]
         public virtual System.Nullable<long> MessageType { get; set; }
 
         /// <summary>
-        /// If this event is a Super Sticker event, this field will contain metadata about the Super Sticker.
+        /// Metadata about the Super Sticker. This object is only returned when `snippet.isSuperStickerEvent` is `true`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("superStickerMetadata")]
         public virtual SuperStickerMetadata SuperStickerMetadata { get; set; }
 
-        /// <summary>Details about the supporter.</summary>
+        /// <summary>
+        /// Details about the supporter's channel. In `superChatEvent` resources, `channelUrl` is returned as a relative
+        /// path (for example, `/channel/`).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("supporterDetails")]
         public virtual ChannelProfileDetails SupporterDetails { get; set; }
 
@@ -16663,18 +19223,25 @@ namespace Google.Apis.YouTube.v3.Data
     public class SuperStickerMetadata : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Internationalized alt text that describes the sticker image and any animation associated with it.
+        /// Internationalized alt text that describes the sticker image and any animation associated with it. The
+        /// `altTextLanguage` field identifies the language of this text. Set the `hl` request parameter to retrieve the
+        /// text in a specific language.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("altText")]
         public virtual string AltText { get; set; }
 
-        /// <summary>Specifies the localization language in which the alt text is returned.</summary>
+        /// <summary>
+        /// Specifies the localization language in which `altText` is returned. The value is derived from the `hl`
+        /// request parameter.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("altTextLanguage")]
         public virtual string AltTextLanguage { get; set; }
 
         /// <summary>
-        /// Unique identifier of the Super Sticker. This is a shorter form of the alt_text that includes pack name and a
-        /// recognizable characteristic of the sticker.
+        /// Unique identifier of the Super Sticker. This is a shorter form of `altText` that includes the pack name and
+        /// a recognizable characteristic of the sticker. The sticker image is displayed in YouTube live chat, and the
+        /// image URL isn't available through the API. For reference, see the [Super Sticker ID to URL mapping
+        /// CSV](https://youtube.googleapis.com/super_stickers/sticker_ids_to_urls.csv).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("stickerId")]
         public virtual string StickerId { get; set; }
@@ -16786,10 +19353,10 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A thumbnail is an image representing a YouTube resource.</summary>
+    /// <summary>A thumbnail image representing a YouTube resource.</summary>
     public class Thumbnail : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>(Optional) Height of the thumbnail image.</summary>
+        /// <summary>The thumbnail image's height in pixels.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("height")]
         public virtual System.Nullable<long> Height { get; set; }
 
@@ -16797,7 +19364,7 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("url")]
         public virtual string Url { get; set; }
 
-        /// <summary>(Optional) Width of the thumbnail image.</summary>
+        /// <summary>The thumbnail image's width in pixels.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("width")]
         public virtual System.Nullable<long> Width { get; set; }
 
@@ -16805,42 +19372,89 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Internal representation of thumbnails for a YouTube resource.</summary>
+    /// <summary>
+    /// Identifies different thumbnail image sizes associated with a YouTube resource. * A resource's
+    /// `snippet.thumbnails` property contains the thumbnail images available for that resource, keyed by image size
+    /// (`default`, `medium`, `high`, and so on). * Different resource types support different thumbnail sizes and
+    /// define different dimensions for the same size name. For example, the `default` thumbnail is 120px wide and 90px
+    /// tall for a video resource, and 88px wide and 88px tall for a channel resource. * Resources of the same type can
+    /// expose different thumbnail sizes depending on the resolution of the original image or video. For example, higher
+    /// resolution videos or custom thumbnails can support `standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each
+    /// thumbnail object has `width` and `height` properties, though these dimensions might not be returned for every
+    /// resource (for example, channel search results return only `url`). * If an uploaded thumbnail image doesn't match
+    /// the required dimensions, YouTube resizes it without changing its aspect ratio. For standard videos, the image
+    /// isn't cropped and might include black bars to fill the frame. For YouTube Shorts, custom thumbnail images are
+    /// center-cropped to a 9:16 portrait aspect ratio (up to 2160px wide and 3840px tall).
+    /// </summary>
     public class ThumbnailDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The default image for this resource.</summary>
+        /// <summary>
+        /// The default thumbnail image. For a video (or a resource that refers to a video, such as a playlist item or
+        /// search result), this image is 120px wide and 90px tall. For a channel, this image is 88px wide and 88px
+        /// tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("default")]
         public virtual Thumbnail Default__ { get; set; }
 
-        /// <summary>The full high definition (1080p) quality image for this resource.</summary>
+        /// <summary>
+        /// The full high definition (1080p) version of the thumbnail image. This image size is available for some
+        /// non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the highest resolution
+        /// the source image supports. This image is 1920px wide and 1080px tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fhd")]
         public virtual Thumbnail Fhd { get; set; }
 
-        /// <summary>The high quality image for this resource.</summary>
+        /// <summary>
+        /// A high resolution version of the thumbnail image. For a video (or a resource that refers to a video), this
+        /// image is 480px wide and 360px tall. For a channel, this image is 800px wide and 800px tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("high")]
         public virtual Thumbnail High { get; set; }
 
-        /// <summary>The maximum resolution quality image for this resource.</summary>
+        /// <summary>
+        /// A high resolution (720p) version of the thumbnail image. This image size is available for some videos and
+        /// other resources that refer to videos, such as playlist items or search results. This image is 1280px wide
+        /// and 720px tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("maxres")]
         public virtual Thumbnail Maxres { get; set; }
 
-        /// <summary>The medium quality image for this resource.</summary>
+        /// <summary>
+        /// A higher resolution version of the thumbnail image. For a video (or a resource that refers to a video), this
+        /// image is 320px wide and 180px tall. For a channel, this image is 240px wide and 240px tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("medium")]
         public virtual Thumbnail Medium { get; set; }
 
-        /// <summary>The quad high definition (1440p / 2K) quality image for this resource.</summary>
+        /// <summary>
+        /// The quad high definition (1440p / 2K) version of the thumbnail image. This image size is available for some
+        /// non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the highest resolution
+        /// the source image supports. This image is 2560px wide and 1440px tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("qhd")]
         public virtual Thumbnail Qhd { get; set; }
 
-        /// <summary>The Shorts aspect ratio (9:16) image for this resource.</summary>
+        /// <summary>
+        /// The Shorts aspect ratio (9:16) version of the thumbnail image. This image size is available for YouTube
+        /// Shorts that have a custom thumbnail set. Its dimensions depend on the uploaded image, up to 2160px wide and
+        /// 3840px tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("shortsAspectRatio")]
         public virtual Thumbnail ShortsAspectRatio { get; set; }
 
-        /// <summary>The standard quality image for this resource.</summary>
+        /// <summary>
+        /// A higher resolution version of the thumbnail image than the `high` resolution image. This image size is
+        /// available for some videos and other resources that refer to videos, such as playlist items or search
+        /// results. This image is 640px wide and 480px tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("standard")]
         public virtual Thumbnail Standard { get; set; }
 
-        /// <summary>The ultra-high resolution (4K) quality image for this resource.</summary>
+        /// <summary>
+        /// The ultra-high resolution (4K) version of the thumbnail image. This image size is available for some
+        /// non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the highest resolution
+        /// the source image supports. This image is 3840px wide and 2160px tall.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("uhd")]
         public virtual Thumbnail Uhd { get; set; }
 
@@ -16863,7 +19477,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<ThumbnailDetails> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#thumbnailSetResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#thumbnailSetResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
@@ -16880,7 +19494,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A *video* resource represents a YouTube video.</summary>
+    /// <summary>A `video` resource represents a YouTube video.</summary>
     public class Video : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -16889,12 +19503,17 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("ageGating")]
         public virtual VideoAgeGating AgeGating { get; set; }
 
+        /// <summary>
+        /// The `brandPartner` object contains details about the brand partner linked to the video for Creator Initiated
+        /// Brand Partner Access (CI BPA). Linking a brand partner automatically sets
+        /// `paidProductPlacementDetails.hasPaidProductPlacement` to `true`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("brandPartner")]
         public virtual BrandPartner BrandPartner { get; set; }
 
         /// <summary>
-        /// The contentDetails object contains information about the video content, including the length of the video
-        /// and its aspect ratio.
+        /// The `contentDetails` object contains information about the video content, including the length of the video
+        /// and an indication of whether captions are available for the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
         public virtual VideoContentDetails ContentDetails { get; set; }
@@ -16904,9 +19523,11 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
 
         /// <summary>
-        /// The fileDetails object encapsulates information about the video file that was uploaded to YouTube, including
-        /// the file's resolution, duration, audio and video codecs, stream bitrates, and more. This data can only be
-        /// retrieved by the video owner.
+        /// The `fileDetails` object encapsulates information about the video file that was uploaded to YouTube,
+        /// including the file's resolution, duration, audio and video codecs, stream bitrates, and more. This data can
+        /// only be retrieved by the video owner. Full file details are returned only when
+        /// `processingDetails.fileDetailsAvailability` is `available` (basic fields such as `fileName` and `fileSize`
+        /// can still appear from upload metadata).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fileDetails")]
         public virtual VideoFileDetails FileDetails { get; set; }
@@ -16915,94 +19536,98 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Identifies what kind of resource this is. Value: the fixed string "youtube#video".</summary>
+        /// <summary>Identifies what kind of resource this is. Value: the fixed string `"youtube#video"`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The liveStreamingDetails object contains metadata about a live video broadcast. The object will only be
-        /// present in a video resource if the video is an upcoming, live, or completed live broadcast.
+        /// The `liveStreamingDetails` object contains metadata about a live video broadcast. The object is only present
+        /// in a `video` resource if the video is an upcoming, live, or completed live broadcast.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("liveStreamingDetails")]
         public virtual VideoLiveStreamingDetails LiveStreamingDetails { get; set; }
 
         /// <summary>
-        /// The localizations object contains localized versions of the basic details about the video, such as its title
-        /// and description.
+        /// The `localizations` object contains localized versions of the basic details about the video, such as its
+        /// title and description. Each key is a [BCP-47](https://tools.ietf.org/html/bcp47) language code, and its
+        /// value contains localized `title` and `description` properties. Setting non-empty `localizations` requires
+        /// `snippet.defaultLanguage` (or an existing default language on update). On update, a non-empty
+        /// `localizations` map replaces existing non-default localizations.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("localizations")]
         public virtual System.Collections.Generic.IDictionary<string, VideoLocalization> Localizations { get; set; }
 
         /// <summary>
-        /// The monetizationDetails object encapsulates information about the monetization status of the video.
+        /// The `monetizationDetails` object encapsulates information about the monetization status of the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("monetizationDetails")]
         public virtual VideoMonetizationDetails MonetizationDetails { get; set; }
 
+        /// <summary>
+        /// The `paidProductPlacementDetails` object contains information about paid product placement in the video.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("paidProductPlacementDetails")]
         public virtual VideoPaidProductPlacementDetails PaidProductPlacementDetails { get; set; }
 
         /// <summary>
-        /// The player object contains information that you would use to play the video in an embedded player.
+        /// The `player` object contains information that you would use to play the video in an embedded player.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("player")]
         public virtual VideoPlayer Player { get; set; }
 
         /// <summary>
-        /// The processingDetails object encapsulates information about YouTube's progress in processing the uploaded
-        /// video file. The properties in the object identify the current processing status and an estimate of the time
+        /// The `processingDetails` object encapsulates information about YouTube's progress in processing the uploaded
+        /// video file. The properties in the object identify the processing status and an estimate of the time
         /// remaining until YouTube finishes processing the video. This part also indicates whether different types of
         /// data or content, such as file details or thumbnail images, are available for the video. The
-        /// processingProgress object is designed to be polled so that the video uploaded can track the progress that
+        /// `processingProgress` object is designed to be polled so that the video uploader can track the progress that
         /// YouTube has made in processing the uploaded video file. This data can only be retrieved by the video owner.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("processingDetails")]
         public virtual VideoProcessingDetails ProcessingDetails { get; set; }
 
         /// <summary>
-        /// The projectDetails object contains information about the project specific video metadata. b/157517979: This
-        /// part was never populated after it was added. However, it sees non-zero traffic because there is generated
-        /// client code in the wild that refers to it [1]. We keep this field and do NOT remove it because otherwise V3
-        /// would return an error when this part gets requested [2]. [1]
-        /// https://developers.google.com/resources/api-libraries/documentation/youtube/v3/csharp/latest/classGoogle_1_1Apis_1_1YouTube_1_1v3_1_1Data_1_1VideoProjectDetails.html
-        /// [2] http://google3/video/youtube/src/python/servers/data_api/common.py?l=1565-1569&amp;amp;rcl=344141677
+        /// Deprecated: This part is never populated. The `projectDetails` object contains information about the project
+        /// specific video metadata.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("projectDetails")]
         public virtual VideoProjectDetails ProjectDetails { get; set; }
 
         /// <summary>
-        /// The recordingDetails object encapsulates information about the location, date and address where the video
+        /// The `recordingDetails` object encapsulates information about the location, date, and address where the video
         /// was recorded.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("recordingDetails")]
         public virtual VideoRecordingDetails RecordingDetails { get; set; }
 
         /// <summary>
-        /// The snippet object contains basic details about the video, such as its title, description, and category.
+        /// The `snippet` object contains basic details about the video, such as its title, description, and category.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual VideoSnippet Snippet { get; set; }
 
-        /// <summary>The statistics object contains statistics about the video.</summary>
+        /// <summary>The `statistics` object contains statistics about the video.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("statistics")]
         public virtual VideoStatistics Statistics { get; set; }
 
         /// <summary>
-        /// The status object contains information about the video's uploading, processing, and privacy statuses.
+        /// The `status` object contains information about the video's uploading, processing, and privacy statuses.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual VideoStatus Status { get; set; }
 
         /// <summary>
-        /// The suggestions object encapsulates suggestions that identify opportunities to improve the video quality or
-        /// the metadata for the uploaded video. This data can only be retrieved by the video owner.
+        /// The `suggestions` object encapsulates suggestions that identify opportunities to improve the video quality
+        /// or the metadata for the uploaded video. This data can only be retrieved by the video owner. The
+        /// `suggestions` object is returned when processing issues, tag suggestions, or editor suggestions are
+        /// available (`processingDetails.processingIssuesAvailability`, `processingDetails.tagSuggestionsAvailability`,
+        /// or `processingDetails.editorSuggestionsAvailability` is `available`).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("suggestions")]
         public virtual VideoSuggestions Suggestions { get; set; }
 
         /// <summary>
-        /// The topicDetails object encapsulates information about [Freebase](http://www.freebase.com) topics associated
-        /// with the video.
+        /// The `topicDetails` object encapsulates information about topics associated with the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("topicDetails")]
         public virtual VideoTopicDetails TopicDetails { get; set; }
@@ -17014,24 +19639,34 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("comments")]
         public virtual string Comments { get; set; }
 
-        /// <summary>The language that the content was viewed in.</summary>
+        /// <summary>
+        /// Identifies a language spoken by the reporter (for example, `en-US`) or the language in which the content was
+        /// viewed.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("language")]
         public virtual string Language { get; set; }
 
         /// <summary>
-        /// The high-level, or primary, reason that the content is abusive. The value is an abuse report reason ID.
+        /// Required. The high-level, or primary, reason that the content is abusive. The value is an abuse report
+        /// reason ID from the `id` property of a resource returned by
+        /// [`videoAbuseReportReasons.list`](https://developers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("reasonId")]
         public virtual string ReasonId { get; set; }
 
         /// <summary>
-        /// The specific, or secondary, reason that this content is abusive (if available). The value is an abuse report
-        /// reason ID that is a valid secondary reason for the primary reason.
+        /// The specific, or secondary, reason that this content is abusive (if available). The value is a
+        /// `snippet.secondaryReasons[].id` value returned by
+        /// [`videoAbuseReportReasons.list`](https://developers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list)
+        /// that is a valid secondary reason for the primary reason.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("secondaryReasonId")]
         public virtual string SecondaryReasonId { get; set; }
 
-        /// <summary>The ID that YouTube uses to uniquely identify the video.</summary>
+        /// <summary>
+        /// Required. The ID that YouTube uses to uniquely identify the video being reported for containing abusive
+        /// content.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("videoId")]
         public virtual string VideoId { get; set; }
 
@@ -17040,8 +19675,11 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A `__videoAbuseReportReason__` resource identifies a reason that a video could be reported as abusive. Video
-    /// abuse report reasons are used with `video.ReportAbuse`.
+    /// A `videoAbuseReportReason` resource contains information about a reason that a video can be reported for
+    /// containing abusive content. When your application calls the
+    /// [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method
+    /// to report an abusive video, the request uses the information from a `videoAbuseReportReason` resource to
+    /// identify the reason that the video is being reported.
     /// </summary>
     public class VideoAbuseReportReason : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -17049,7 +19687,11 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
-        /// <summary>The ID of this abuse report reason.</summary>
+        /// <summary>
+        /// The ID that YouTube uses to identify the reason. When calling the
+        /// [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse)
+        /// method, use this value to set the `reasonId` property.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
@@ -17074,7 +19716,11 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>A list of valid abuse reasons that are used with `video.ReportAbuse`.</summary>
+        /// <summary>
+        /// A list of `videoAbuseReportReason` resources that identify valid reasons for reporting abusive videos with
+        /// the [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse)
+        /// method.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<VideoAbuseReportReason> Items { get; set; }
 
@@ -17090,7 +19736,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string VisitorId { get; set; }
     }
 
-    /// <summary>Basic details about a video category, such as its localized title.</summary>
+    /// <summary>Basic details about an abuse report reason.</summary>
     public class VideoAbuseReportReasonSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>The localized label belonging to this abuse report reason.</summary>
@@ -17109,7 +19755,11 @@ namespace Google.Apis.YouTube.v3.Data
 
     public class VideoAbuseReportSecondaryReason : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The ID of this abuse report secondary reason.</summary>
+        /// <summary>
+        /// The ID that YouTube uses to identify the secondary reason. When calling the
+        /// [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse)
+        /// method, use this value to set the `secondaryReasonId` property.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
@@ -17147,7 +19797,7 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// A *videoCategory* resource identifies a category that has been or could be associated with uploaded videos.
+    /// A `videoCategory` resource identifies a category that has been or could be associated with uploaded videos.
     /// </summary>
     public class VideoCategory : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -17160,12 +19810,14 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#videoCategory".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#videoCategory"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
-        /// <summary>The snippet object contains basic details about the video category, including its title.</summary>
+        /// <summary>
+        /// The `snippet` object contains basic details about the video category, including its title.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual VideoCategorySnippet Snippet { get; set; }
     }
@@ -17180,15 +19832,12 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
-        /// <summary>
-        /// A list of video categories that can be associated with YouTube videos. In this map, the video category ID is
-        /// the map key, and its value is the corresponding videoCategory resource.
-        /// </summary>
+        /// <summary>A list of video categories that can be associated with YouTube videos.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<VideoCategory> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#videoCategoryListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#videoCategoryListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
@@ -17222,10 +19871,13 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Basic details about a video category, such as its localized title.</summary>
     public class VideoCategorySnippet : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Indicates whether videos can be associated with the category.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("assignable")]
         public virtual System.Nullable<bool> Assignable { get; set; }
 
-        /// <summary>The YouTube channel that created the video category.</summary>
+        /// <summary>
+        /// The YouTube channel that created the video category. Value: the fixed string `"UCBR8-60-B28hp2BmDPdntcQ"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
@@ -17240,7 +19892,7 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Details about the content of a YouTube Video.</summary>
     public class VideoContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The value of captions indicates whether the video has captions or not.</summary>
+        /// <summary>Indicates whether captions are available for the video.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("caption")]
         public virtual string Caption { get; set; }
 
@@ -17249,29 +19901,30 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual ContentRating ContentRating { get; set; }
 
         /// <summary>
-        /// The countryRestriction object contains information about the countries where a video is (or is not)
+        /// The `countryRestriction` object contains information about the countries where a video is (or is not)
         /// viewable.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("countryRestriction")]
         public virtual AccessPolicy CountryRestriction { get; set; }
 
         /// <summary>
-        /// The value of definition indicates whether the video is available in high definition or only in standard
-        /// definition.
+        /// Indicates whether the video is available in high definition (`hd`) or only in standard definition (`sd`).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("definition")]
         public virtual string Definition { get; set; }
 
-        /// <summary>The value of dimension indicates whether the video is available in 3D or in 2D.</summary>
+        /// <summary>Indicates whether the video is available in 3D or in 2D. Valid values are `2d` and `3d`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dimension")]
         public virtual string Dimension { get; set; }
 
         /// <summary>
-        /// The length of the video. The tag value is an ISO 8601 duration in the format PT#M#S, in which the letters PT
-        /// indicate that the value specifies a period of time, and the letters M and S refer to length in minutes and
-        /// seconds, respectively. The # characters preceding the M and S letters are both integers that specify the
-        /// number of minutes (or seconds) of the video. For example, a value of PT15M51S indicates that the video is 15
-        /// minutes and 51 seconds long.
+        /// The length of the video. The value is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations)
+        /// duration. For a video at least one minute long and less than one hour long, the duration is formatted as
+        /// `PT#M#S` (`PT` indicates a period of time, and `M` and `S` specify minutes and seconds; for example,
+        /// `PT15M51S`). For videos at least one hour long, the format is `PT#H#M#S`. For videos at least one day long,
+        /// the format is `P#DT#H#M#S` (or `P#D` for exact whole days). Live broadcasts with zero duration return `P0D`,
+        /// and upcoming or active live premieres omit this property. The returned duration might differ slightly (for
+        /// example, by 1 second) from the actual playback duration due to transcoding and encoding differences.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("duration")]
         public virtual string Duration { get; set; }
@@ -17283,7 +19936,10 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("hasCustomThumbnail")]
         public virtual System.Nullable<bool> HasCustomThumbnail { get; set; }
 
-        /// <summary>The value of is_license_content indicates whether the video is licensed content.</summary>
+        /// <summary>
+        /// Indicates whether the video represents licensed content, meaning that the content was uploaded to a channel
+        /// linked to a YouTube content partner and then claimed by that partner.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("licensedContent")]
         public virtual System.Nullable<bool> LicensedContent { get; set; }
 
@@ -17292,9 +19948,9 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Projection { get; set; }
 
         /// <summary>
-        /// The regionRestriction object contains information about the countries where a video is (or is not) viewable.
-        /// The object will contain either the contentDetails.regionRestriction.allowed property or the
-        /// contentDetails.regionRestriction.blocked property.
+        /// The `regionRestriction` object contains information about the countries where a video is (or is not)
+        /// viewable. The object contains either `contentDetails.regionRestriction.allowed` or
+        /// `contentDetails.regionRestriction.blocked`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("regionRestriction")]
         public virtual VideoContentDetailsRegionRestriction RegionRestriction { get; set; }
@@ -17303,7 +19959,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>DEPRECATED Region restriction of the video.</summary>
+    /// <summary>Region restriction of the video.</summary>
     public class VideoContentDetailsRegionRestriction : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -17348,9 +20004,9 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Container { get; set; }
 
         /// <summary>
-        /// The date and time when the uploaded video file was created. The value is specified in ISO 8601 format.
-        /// Currently, the following ISO 8601 formats are supported: - Date only: YYYY-MM-DD - Naive time:
-        /// YYYY-MM-DDTHH:MM:SS - Time with timezone: YYYY-MM-DDTHH:MM:SS+HH:MM
+        /// The date and time when the uploaded video file was created. The value is specified in [ISO
+        /// 8601](https://www.w3.org/TR/NOTE-datetime) format. The following ISO 8601 formats are supported: * Date
+        /// only: `YYYY-MM-DD` * Naive time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone: `YYYY-MM-DDTHH:MM:SS+HH:MM`
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("creationTime")]
         public virtual string CreationTime { get; set; }
@@ -17373,8 +20029,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Nullable<ulong> FileSize { get; set; }
 
         /// <summary>
-        /// The uploaded file's type as detected by YouTube's video processing engine. Currently, YouTube only processes
-        /// video files, but this field is present whether a video file or another type of file was uploaded.
+        /// The uploaded file's type as detected by YouTube's video processing engine. YouTube only processes video
+        /// files, though this field is present whether a video file or another type of file was uploaded.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fileType")]
         public virtual string FileType { get; set; }
@@ -17406,7 +20062,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Codec { get; set; }
 
         /// <summary>
-        /// A value that uniquely identifies a video vendor. Typically, the value is a four-letter vendor code.
+        /// A value that uniquely identifies an audio vendor. Typically, the value is a four-letter vendor code.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("vendor")]
         public virtual string Vendor { get; set; }
@@ -17455,7 +20111,7 @@ namespace Google.Apis.YouTube.v3.Data
 
         /// <summary>
         /// The encoded video content's width in pixels. You can calculate the video's encoding aspect ratio as
-        /// width_pixels / height_pixels.
+        /// `widthPixels` / `heightPixels`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("widthPixels")]
         public virtual System.Nullable<long> WidthPixels { get; set; }
@@ -17479,7 +20135,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<VideoRating> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#videoGetRatingResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#videoGetRatingResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
@@ -17499,18 +20155,18 @@ namespace Google.Apis.YouTube.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
 
+        /// <summary>A list of videos that match the request criteria.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<Video> Items { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#videoListResponse".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#videoListResponse"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the next page in the result
-        /// set.
+        /// The token that can be used as the value of `pageToken` to retrieve the next page in the result set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
@@ -17520,8 +20176,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual PageInfo PageInfo { get; set; }
 
         /// <summary>
-        /// The token that can be used as the value of the pageToken parameter to retrieve the previous page in the
-        /// result set.
+        /// The token that can be used as the value of `pageToken` to retrieve the previous page in the result set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("prevPageToken")]
         public virtual string PrevPageToken { get; set; }
@@ -17538,10 +20193,10 @@ namespace Google.Apis.YouTube.v3.Data
     public class VideoLiveStreamingDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The ID of the currently active live chat attached to this video. This field is filled only if the video is a
-        /// currently live broadcast that has live chat. Once the broadcast transitions to complete this field will be
-        /// removed and the live chat closed down. For persistent broadcasts that live chat id will no longer be tied to
-        /// this video but rather to the new video being displayed at the persistent page.
+        /// The ID of the active live chat attached to this video. This field is populated only if the video is an
+        /// active live broadcast with live chat enabled. Once the broadcast transitions to complete, this field is
+        /// removed and the live chat closes. For persistent broadcasts, the live chat ID is no longer tied to this
+        /// video, and instead moves to the new video displayed on the persistent page.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("activeLiveChatId")]
         public virtual string ActiveLiveChatId { get; set; }
@@ -17596,12 +20251,11 @@ namespace Google.Apis.YouTube.v3.Data
 
         /// <summary>
         /// The number of viewers watching the broadcast at the time of the request. This count includes co-viewers when
-        /// multiple people watch together on a television screen. The property and its value will be present if the
-        /// broadcast has current viewers and the broadcast owner has not hidden the viewcount for the video. Note that
-        /// YouTube stops tracking the number of concurrent viewers for a broadcast when the broadcast ends. So, this
-        /// property would not identify the number of viewers watching an archived video of a live broadcast that
-        /// already ended. The concurrent viewer counts that the YouTube Data API returns might differ from the
-        /// processed, despammed concurrent viewer counts available through YouTube Analytics. Learn more about live
+        /// multiple people watch together on a television screen. The property and its value are present if the
+        /// broadcast has active viewers and the broadcast owner hasn't hidden the viewcount for the video. YouTube
+        /// stops tracking concurrent viewers when a broadcast ends, so this property isn't present for archived videos
+        /// of completed broadcasts. The concurrent viewer counts that the YouTube Data API returns might differ from
+        /// the processed, despammed concurrent viewer counts available through YouTube Analytics. Learn more about live
         /// streaming metrics in the [YouTube Help Center](https://support.google.com/youtube/answer/2853833).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("concurrentViewers")]
@@ -17660,7 +20314,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Localized versions of certain video properties (e.g. title).</summary>
+    /// <summary>Localized versions of certain video properties (such as title).</summary>
     public class VideoLocalization : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Localized version of the video's description.</summary>
@@ -17687,14 +20341,17 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// Details about paid content, such as paid product placement, sponsorships or endorsement, contained in a YouTube
-    /// video and a method to inform viewers of paid promotion. This data can only be retrieved by the video owner.
+    /// Details about paid content, such as paid product placement, sponsorships, or endorsement, contained in a YouTube
+    /// video and a method to inform viewers of paid promotion.
     /// </summary>
     public class VideoPaidProductPlacementDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// This boolean represents whether the video contains Paid Product Placement, Studio equivalent:
-        /// https://screenshot.googleplex.com/4Me79DE6AfT2ktp.png
+        /// Set to `true` if the content uses paid product placement. Set to `false` if the content doesn't use paid
+        /// product placement. Omitting the `paidProductPlacementDetails` object leaves the declaration unset on
+        /// `videos.insert` and unchanged on `videos.update`; sending `paidProductPlacementDetails` without this
+        /// property sets the declaration to `false`. Linking a `brandPartner` on insert or update automatically sets
+        /// this property to `true`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("hasPaidProductPlacement")]
         public virtual System.Nullable<bool> HasPaidProductPlacement { get; set; }
@@ -17706,14 +20363,37 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Player to be used for a video playback.</summary>
     public class VideoPlayer : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// The height of the embedded player returned in `player.embedHtml`. Returned only if the request specifies
+        /// [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height)
+        /// or
+        /// [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width)
+        /// in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and the video's
+        /// aspect ratio is known.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("embedHeight")]
         public virtual System.Nullable<long> EmbedHeight { get; set; }
 
-        /// <summary>An &lt;iframe&gt; tag that embeds a player that will play the video.</summary>
+        /// <summary>
+        /// An `` tag that embeds a player that plays the video. * If the request specifies
+        /// [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height)
+        /// or
+        /// [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width)
+        /// in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), the embedded
+        /// player scales proportionally to fit within those dimensions. * If the video's aspect ratio is unknown, the
+        /// embedded player defaults to a 4:3 format.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("embedHtml")]
         public virtual string EmbedHtml { get; set; }
 
-        /// <summary>The embed width</summary>
+        /// <summary>
+        /// The width of the embedded player returned in `player.embedHtml`. Returned only if the request specifies
+        /// [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height)
+        /// or
+        /// [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width)
+        /// in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and the video's
+        /// aspect ratio is known.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("embedWidth")]
         public virtual System.Nullable<long> EmbedWidth { get; set; }
 
@@ -17725,39 +20405,41 @@ namespace Google.Apis.YouTube.v3.Data
     public class VideoProcessingDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// This value indicates whether video editing suggestions, which might improve video quality or the playback
-        /// experience, are available for the video. You can retrieve these suggestions by requesting the suggestions
-        /// part in your videos.list() request.
+        /// Indicates whether video editing suggestions, which might improve video quality or the playback experience,
+        /// are available for the video. Valid values are `available` and `inProgress` (omitted if `processingStatus` is
+        /// `terminated`). You can retrieve these suggestions by requesting the `suggestions` part in your `videos.list`
+        /// request.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("editorSuggestionsAvailability")]
         public virtual string EditorSuggestionsAvailability { get; set; }
 
         /// <summary>
-        /// This value indicates whether file details are available for the uploaded video. You can retrieve a video's
-        /// file details by requesting the fileDetails part in your videos.list() request.
+        /// Indicates whether file details are available for the uploaded video. Valid values are `available` and
+        /// `inProgress` (omitted if `processingStatus` is `terminated`). You can retrieve a video's file details by
+        /// requesting the `fileDetails` part in your `videos.list` request.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fileDetailsAvailability")]
         public virtual string FileDetailsAvailability { get; set; }
 
         /// <summary>
-        /// The reason that YouTube failed to process the video. This property will only have a value if the
-        /// processingStatus property's value is failed.
+        /// The reason that YouTube failed to process the video. This property has a value only if the
+        /// `processingStatus` property's value is `failed`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("processingFailureReason")]
         public virtual string ProcessingFailureReason { get; set; }
 
         /// <summary>
-        /// This value indicates whether the video processing engine has generated suggestions that might improve
-        /// YouTube's ability to process the the video, warnings that explain video processing problems, or errors that
-        /// cause video processing problems. You can retrieve these suggestions by requesting the suggestions part in
-        /// your videos.list() request.
+        /// Indicates whether the video processing engine has generated suggestions that might improve YouTube's ability
+        /// to process the video, warnings that explain video processing problems, or errors that cause video processing
+        /// problems. Valid values are `available` and `inProgress` (omitted if `processingStatus` is `terminated`). You
+        /// can retrieve these suggestions by requesting the `suggestions` part in your `videos.list` request.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("processingIssuesAvailability")]
         public virtual string ProcessingIssuesAvailability { get; set; }
 
         /// <summary>
-        /// The processingProgress object contains information about the progress YouTube has made in processing the
-        /// video. The values are really only relevant if the video's processing status is processing.
+        /// The `processingProgress` object contains information about the progress YouTube has made in processing the
+        /// video. The values are relevant only if the video's processing status is `processing`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("processingProgress")]
         public virtual VideoProcessingDetailsProcessingProgress ProcessingProgress { get; set; }
@@ -17770,14 +20452,18 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ProcessingStatus { get; set; }
 
         /// <summary>
-        /// This value indicates whether keyword (tag) suggestions are available for the video. Tags can be added to a
-        /// video's metadata to make it easier for other users to find the video. You can retrieve these suggestions by
-        /// requesting the suggestions part in your videos.list() request.
+        /// Indicates whether keyword (tag) suggestions are available for the video. Valid values are `available` and
+        /// `inProgress` (omitted if `processingStatus` is `terminated`). Tags can be added to a video's metadata to
+        /// make it easier for other users to find the video. You can retrieve these suggestions by requesting the
+        /// `suggestions` part in your `videos.list` request.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tagSuggestionsAvailability")]
         public virtual string TagSuggestionsAvailability { get; set; }
 
-        /// <summary>This value indicates whether thumbnail images have been generated for the video.</summary>
+        /// <summary>
+        /// Indicates whether thumbnail images have been generated for the video. Valid values are `available`,
+        /// `inProgress`, and `notAvailable`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("thumbnailsAvailability")]
         public virtual string ThumbnailsAvailability { get; set; }
 
@@ -17790,10 +20476,9 @@ namespace Google.Apis.YouTube.v3.Data
     {
         /// <summary>
         /// The number of parts of the video that YouTube has already processed. You can estimate the percentage of the
-        /// video that YouTube has already processed by calculating: 100 * parts_processed / parts_total Note that since
-        /// the estimated number of parts could increase without a corresponding increase in the number of parts that
-        /// have already been processed, it is possible that the calculated progress could periodically decrease while
-        /// YouTube processes a video.
+        /// video that YouTube has already processed by calculating `100 * partsProcessed / partsTotal`. Since the
+        /// estimated number of parts could increase without a corresponding increase in the number of parts that have
+        /// already been processed, the calculated progress could periodically decrease while YouTube processes a video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("partsProcessed")]
         public virtual System.Nullable<ulong> PartsProcessed { get; set; }
@@ -17806,7 +20491,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Nullable<ulong> PartsTotal { get; set; }
 
         /// <summary>
-        /// An estimate of the amount of time, in millseconds, that YouTube needs to finish processing the video.
+        /// An estimate of the amount of time, in milliseconds, that YouTube needs to finish processing the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("timeLeftMs")]
         public virtual System.Nullable<ulong> TimeLeftMs { get; set; }
@@ -17831,7 +20516,10 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Basic details about rating of a video.</summary>
     public class VideoRating : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Rating of a video.</summary>
+        /// <summary>
+        /// The rating that the authorized user gave to the video. A value of `none` indicates the user hasn't rated the
+        /// video or removed a previous rating.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rating")]
         public virtual string Rating { get; set; }
 
@@ -17846,11 +20534,23 @@ namespace Google.Apis.YouTube.v3.Data
     /// <summary>Recording information associated with the video.</summary>
     public class VideoRecordingDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The geolocation information associated with the video.</summary>
+        /// <summary>
+        /// Deprecated: Effective June 1, 2017 (`latitude` and `longitude`) and July 9, 2018 (`altitude`). See the [June
+        /// 1, 2017](https://developers.google.com/youtube/data/revision_history#release_notes_06_01_2017) and [July 9,
+        /// 2018](https://developers.google.com/youtube/data/revision_history#release_notes_07_09_2018) deprecation
+        /// announcements for details. This field is cleared on `videos.insert` and `videos.update` requests, though
+        /// legacy coordinates (with `altitude` set to `0`) can still appear in `videos.list` responses. The geolocation
+        /// information associated with the video.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("location")]
         public virtual GeoPoint Location { get; set; }
 
-        /// <summary>The text description of the location where the video was recorded.</summary>
+        /// <summary>
+        /// Deprecated: Effective June 1, 2017. See the [deprecation
+        /// announcement](https://developers.google.com/youtube/data/revision_history#release_notes_06_01_2017) for
+        /// details. This field is cleared on `videos.insert` and `videos.update` requests, though legacy values can
+        /// still appear in `videos.list` responses. The text description of the location where the video was recorded.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("locationDescription")]
         public virtual string LocationDescription { get; set; }
 
@@ -17885,43 +20585,60 @@ namespace Google.Apis.YouTube.v3.Data
         /// <summary>
         /// The YouTube [video
         /// category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list) associated with
-        /// the video.
+        /// the video. You must set a value for this property if you call
+        /// [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) and are
+        /// updating the `snippet` part of a `video` resource.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("categoryId")]
         public virtual string CategoryId { get; set; }
 
-        /// <summary>The ID that YouTube uses to uniquely identify the channel that the video was uploaded to.</summary>
+        /// <summary>
+        /// Output only. The ID that YouTube uses to uniquely identify the channel that the video was uploaded to. This
+        /// value can change over time, such as when a video is reassigned to a different channel (for example, a topic
+        /// channel or artist channel).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
-        /// <summary>Channel title for the channel that the video belongs to.</summary>
+        /// <summary>Output only. Channel title for the channel that the video belongs to.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelTitle")]
         public virtual string ChannelTitle { get; set; }
 
-        /// <summary>
-        /// The default_audio_language property specifies the language spoken in the video's default audio track.
-        /// </summary>
+        /// <summary>The language spoken in the video's default audio track.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("defaultAudioLanguage")]
         public virtual string DefaultAudioLanguage { get; set; }
 
-        /// <summary>The language of the videos's default snippet.</summary>
+        /// <summary>
+        /// The language of the text in the `video` resource's `snippet.title` and `snippet.description` properties.
+        /// This property is required when setting `localizations` on insert, or on update if the video doesn't already
+        /// have a default language.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("defaultLanguage")]
         public virtual string DefaultLanguage { get; set; }
 
-        /// <summary>The video's description. @mutable youtube.videos.insert youtube.videos.update</summary>
+        /// <summary>
+        /// The video's description. The value has a maximum length of 5,000 characters and can contain any valid UTF-8
+        /// characters except `&amp;lt;` and `&amp;gt;`. For URLs in the description to render as clickable links in
+        /// YouTube UIs, the channel must meet platform-level requirements, such as channel verification or having
+        /// Advanced Features enabled. You can create video chapters by including formatted timestamps (starting at
+        /// `00:00`) in the description text.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
         /// <summary>
-        /// Indicates if the video is an upcoming/active live broadcast. Or it's "none" if the video is not an
-        /// upcoming/active live broadcast.
+        /// Output only. Indicates if the video is an upcoming or active live broadcast, or `none` if the video is not
+        /// an upcoming or active live broadcast. For `video` resources, valid returned values are `live`, `none`, and
+        /// `upcoming` (`completed` is not returned).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("liveBroadcastContent")]
         public virtual string LiveBroadcastContent { get; set; }
 
         /// <summary>
-        /// Localized snippet selected with the hl parameter. If no such localization exists, this field is populated
-        /// with the default snippet. (Read-only)
+        /// Output only. Localized snippet selected with the `hl` parameter, containing either a localized title and
+        /// description or the default-language metadata. Localized text is returned if the `videos.list` request
+        /// specifies a supported `hl` value and localization is available in that language. Otherwise, default-language
+        /// metadata is returned. Use the `localizations` object to add, update, or delete localized metadata.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("localized")]
         public virtual VideoLocalization Localized { get; set; }
@@ -17947,18 +20664,29 @@ namespace Google.Apis.YouTube.v3.Data
             set => PublishedAtRaw = Google.Apis.Util.Utilities.GetStringFromDateTime(value);
         }
 
-        /// <summary>A list of keyword tags associated with the video. Tags may contain spaces.</summary>
+        /// <summary>
+        /// A list of keyword tags associated with the video. Tags can contain spaces. The value has a maximum total
+        /// length of 500 characters, checked before filtering (each single-space separator between tags counts toward
+        /// the limit, and tags containing spaces count as wrapped in quotation marks, adding 2 characters). Within the
+        /// 500-character total limit, tags longer than 100 characters, single-character ASCII or Latin-1 tags, and
+        /// duplicates are silently dropped without returning an error.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tags")]
         public virtual System.Collections.Generic.IList<string> Tags { get; set; }
 
         /// <summary>
-        /// A map of thumbnail images associated with the video. For each object in the map, the key is the name of the
-        /// thumbnail image, and the value is an object that contains other information about the thumbnail.
+        /// Output only. A map of thumbnail images associated with the video. For each object in the map, the key is the
+        /// name of the thumbnail image, and the value is an object that contains other information about the thumbnail.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("thumbnails")]
         public virtual ThumbnailDetails Thumbnails { get; set; }
 
-        /// <summary>The video's title. @mutable youtube.videos.insert youtube.videos.update</summary>
+        /// <summary>
+        /// The video's title. The value has a maximum length of 100 characters and can contain any valid UTF-8
+        /// characters except `&amp;lt;` and `&amp;gt;`. You must set a value for this property if you call
+        /// [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) and are
+        /// updating the `snippet` part of a `video` resource.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
@@ -17966,12 +20694,12 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>A *VideoStat* resource represents a YouTube video's stats.</summary>
+    /// <summary>A `VideoStat` resource represents a YouTube video's stats.</summary>
     public class VideoStat : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Output only. The VideoStatsContentDetails object contains information about the video content, including the
-        /// length of the video.
+        /// Output only. The `VideoStatsContentDetails` object contains information about the video content, including
+        /// the length of the video.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contentDetails")]
         public virtual VideoStatsContentDetails ContentDetails { get; set; }
@@ -17985,18 +20713,18 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Output only. Identifies what kind of resource this is. Value: the fixed string "youtube#videoStats".
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#videoStats"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// Output only. The VideoStatsSnippet object contains basic details about the video, such publish time.
+        /// Output only. The `VideoStatsSnippet` object contains basic details about the video, such as publish time.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippet")]
         public virtual VideoStatsSnippet Snippet { get; set; }
 
-        /// <summary>Output only. The VideoStatsStatistics object contains statistics about the video.</summary>
+        /// <summary>Output only. The `VideoStatsStatistics` object contains statistics about the video.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("statistics")]
         public virtual VideoStatsStatistics Statistics { get; set; }
     }
@@ -18009,12 +20737,15 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Nullable<ulong> CommentCount { get; set; }
 
         /// <summary>
-        /// The number of users who have indicated that they disliked the video by giving it a negative rating.
+        /// The number of users who have indicated that they disliked the video by giving it a negative rating. The
+        /// `statistics.dislikeCount` property was made private as of December 13, 2021. This property is included in an
+        /// API response only if the API request is authenticated by the video owner. See the [revision
+        /// history](https://developers.google.com/youtube/data/revision_history#release_notes_12_15_2021) for details.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dislikeCount")]
         public virtual System.Nullable<ulong> DislikeCount { get; set; }
 
-        /// <summary>The number of users who currently have the video marked as a favorite video.</summary>
+        /// <summary>Deprecated: Effective August 28, 2015, the property value is always `0`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("favoriteCount")]
         public virtual System.Nullable<ulong> FavoriteCount { get; set; }
 
@@ -18038,16 +20769,11 @@ namespace Google.Apis.YouTube.v3.Data
     }
 
     /// <summary>
-    /// Details about the content of a YouTube Video. This is a subset of the information in VideoContentDetails
-    /// specifically for the Videos.stats API.
+    /// Details about the content of a YouTube video. This is a subset of the information in VideoContentDetails.
     /// </summary>
     public class VideoStatsContentDetails : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>
-        /// Output only. The length of the video. The property value is a
-        /// [`google.protobuf.Duration`](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#duration)
-        /// object.
-        /// </summary>
+        /// <summary>Output only. The length of the video.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("duration")]
         public virtual object Duration { get; set; }
 
@@ -18055,10 +20781,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>
-    /// Basic details about a video. This is a subset of the information in VideoSnippet specifically for the
-    /// Videos.stats API.
-    /// </summary>
+    /// <summary>Basic details about a video. This is a subset of the information in VideoSnippet.</summary>
     public class VideoStatsSnippet : Google.Apis.Requests.IDirectResponseSchema
     {
         private string _publishTimeRaw;
@@ -18066,9 +20789,7 @@ namespace Google.Apis.YouTube.v3.Data
         private object _publishTime;
 
         /// <summary>
-        /// Output only. The date and time that the video was uploaded. The property value is a
-        /// [`google.protobuf.Timestamp`](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#timestamp)
-        /// object.
+        /// Output only. The date and time that the video was published (or uploaded, if never published).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("publishTime")]
         public virtual string PublishTimeRaw
@@ -18131,46 +20852,64 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Basic details about a video category, such as its localized title. Next Id: 20</summary>
+    /// <summary>Basic details about a video's upload, processing, and privacy statuses.</summary>
     public class VideoStatus : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Indicates if the video contains altered or synthetic media.</summary>
+        /// <summary>
+        /// In a [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) or
+        /// [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) request,
+        /// allows the channel owner to disclose that a video contains realistic **Altered or Synthetic** (A/S) content
+        /// (echoed in write responses, not returned by
+        /// [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list)). Learn more about
+        /// [YouTube policies related to A/S
+        /// content](https://blog.youtube/inside-youtube/our-approach-to-responsible-ai-innovation/). Examples of A/S
+        /// content include videos that: * Make a real person appear to say or do something they didn't actually say or
+        /// do * Alter footage of a real event or place * Generate a realistic-looking scene that did not actually occur
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("containsSyntheticMedia")]
         public virtual System.Nullable<bool> ContainsSyntheticMedia { get; set; }
 
         /// <summary>
-        /// This value indicates if the video can be embedded on another website. @mutable youtube.videos.insert
-        /// youtube.videos.update
+        /// Indicates if the video can be embedded on another website. Defaults to `true` on upload; if omitted in a
+        /// `videos.update` request with `part` including `status`, resets to `false`. Even if uploader settings allow
+        /// embedding, videos can still be blocked from playback in embedded players due to platform policies or
+        /// third-party claims (such as Content ID).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("embeddable")]
         public virtual System.Nullable<bool> Embeddable { get; set; }
 
         /// <summary>
-        /// This value explains why a video failed to upload. This property is only present if the `uploadStatus`
-        /// property indicates that the upload failed.
+        /// Output only. This value explains why a video failed to upload. This property is only present if the
+        /// `uploadStatus` property indicates that the upload failed.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("failureReason")]
         public virtual string FailureReason { get; set; }
 
-        /// <summary>The video's license. @mutable youtube.videos.insert youtube.videos.update</summary>
+        /// <summary>The video's license.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("license")]
         public virtual string License { get; set; }
 
+        /// <summary>
+        /// Output only. Indicates whether the video is designated as child-directed ("made for kids"). For example,
+        /// this status can reflect `selfDeclaredMadeForKids`. See the [YouTube Help
+        /// Center](https://support.google.com/youtube/answer/9527654) for details on setting audience designations.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("madeForKids")]
         public virtual System.Nullable<bool> MadeForKids { get; set; }
 
         /// <summary>
-        /// The video's privacy status. In a `videos.insert` request, if you don't specify a value for this property,
-        /// the uploaded video's privacy status defaults to `public`. Videos uploaded from unverified API projects are
-        /// not restricted to private viewing mode.
+        /// The video's privacy status. In a
+        /// [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) request, if
+        /// you don't specify a value for this property, the uploaded video's privacy status defaults to `public`.
+        /// Videos uploaded from unverified API projects are not restricted to private viewing mode.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("privacyStatus")]
         public virtual string PrivacyStatus { get; set; }
 
         /// <summary>
-        /// This value indicates if the extended video statistics on the watch page can be viewed by everyone. Note that
-        /// the view count, likes, etc will still be visible if this is disabled. @mutable youtube.videos.insert
-        /// youtube.videos.update
+        /// Indicates if the extended video statistics on the watch page can be viewed by everyone. Defaults to `true`
+        /// on upload; if omitted in a `videos.update` request with `part` including `status`, resets to `false`.
+        /// Statistics such as view counts and ratings remain publicly visible even if this property is set to `false`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("publicStatsViewable")]
         public virtual System.Nullable<bool> PublicStatsViewable { get; set; }
@@ -18200,16 +20939,23 @@ namespace Google.Apis.YouTube.v3.Data
         }
 
         /// <summary>
-        /// This value explains why YouTube rejected an uploaded video. This property is only present if the
-        /// `uploadStatus` property indicates that the upload was rejected.
+        /// Output only. This value explains why YouTube rejected an uploaded video. This property is only present if
+        /// the `uploadStatus` property indicates that the upload was rejected.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rejectionReason")]
         public virtual string RejectionReason { get; set; }
 
+        /// <summary>
+        /// In a [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) or
+        /// [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) request,
+        /// allows the channel owner to designate the video as child-directed. In a
+        /// [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) request, this
+        /// property is returned only if the channel owner authorized the request.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("selfDeclaredMadeForKids")]
         public virtual System.Nullable<bool> SelfDeclaredMadeForKids { get; set; }
 
-        /// <summary>The status of the uploaded video.</summary>
+        /// <summary>Output only. The status of the uploaded video.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("uploadStatus")]
         public virtual string UploadStatus { get; set; }
 
@@ -18231,9 +20977,9 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<string> EditorSuggestions { get; set; }
 
         /// <summary>
-        /// A list of errors that will prevent YouTube from successfully processing the uploaded video video. These
-        /// errors indicate that, regardless of the video's current processing status, eventually, that status will
-        /// almost certainly be failed.
+        /// A list of errors that will prevent YouTube from successfully processing the uploaded video. These errors
+        /// indicate that, regardless of the video's `processingDetails.processingStatus` value, that status will almost
+        /// certainly become `failed`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("processingErrors")]
         public virtual System.Collections.Generic.IList<string> ProcessingErrors { get; set; }
@@ -18243,10 +20989,10 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<string> ProcessingHints { get; set; }
 
         /// <summary>
-        /// A list of reasons why YouTube may have difficulty transcoding the uploaded video or that might result in an
-        /// erroneous transcoding. These warnings are generated before YouTube actually processes the uploaded video
-        /// file. In addition, they identify issues that are unlikely to cause the video processing to fail but that
-        /// might cause problems such as sync issues, video artifacts, or a missing audio track.
+        /// A list of reasons why YouTube might have difficulty transcoding the uploaded video or that might result in
+        /// an erroneous transcoding. These warnings are generated before YouTube processes the uploaded video file, and
+        /// identify issues that don't necessarily indicate that video processing will fail, though they might cause
+        /// problems such as sync issues, video artifacts, or a missing audio track.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("processingWarnings")]
         public virtual System.Collections.Generic.IList<string> ProcessingWarnings { get; set; }
@@ -18266,9 +21012,10 @@ namespace Google.Apis.YouTube.v3.Data
     public class VideoSuggestionsTagSuggestion : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// A set of video categories for which the tag is relevant. You can use this information to display appropriate
-        /// tag suggestions based on the video category that the video uploader associates with the video. By default,
-        /// tag suggestions are relevant for all categories if there are no restricts defined for the keyword.
+        /// A set of category name strings (such as `MUSIC` or `GAMING`) for which the tag is relevant. You can use this
+        /// information to display appropriate tag suggestions based on the video category that the video uploader
+        /// associates with the video. By default, tag suggestions are relevant for all categories if there are no
+        /// restricts defined for the keyword.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("categoryRestricts")]
         public virtual System.Collections.Generic.IList<string> CategoryRestricts { get; set; }
@@ -18281,13 +21028,12 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Freebase topic information related to the video.</summary>
+    /// <summary>Topic information related to the video.</summary>
     public class VideoTopicDetails : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Similar to topic_id, except that these topics are merely relevant to the video. These are topics that may be
-        /// mentioned in, or appear in the video. You can retrieve information about each topic using Freebase Topic
-        /// API.
+        /// Deprecated: Announced November 10, 2016, and supported until November 10, 2017. The API no longer returns
+        /// values for this property; use `topicDetails.topicCategories` instead.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("relevantTopicIds")]
         public virtual System.Collections.Generic.IList<string> RelevantTopicIds { get; set; }
@@ -18297,10 +21043,8 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual System.Collections.Generic.IList<string> TopicCategories { get; set; }
 
         /// <summary>
-        /// A list of Freebase topic IDs that are centrally associated with the video. These are topics that are
-        /// centrally featured in the video, and it can be said that the video is mainly about each of these. You can
-        /// retrieve information about each topic using the &amp;lt; a
-        /// href="http://wiki.freebase.com/wiki/Topic_API"&amp;gt;Freebase Topic API.
+        /// Deprecated: Announced November 10, 2016; the API stopped returning values for this property after February
+        /// 10, 2017. Use `topicDetails.topicCategories` instead.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("topicIds")]
         public virtual System.Collections.Generic.IList<string> TopicIds { get; set; }
@@ -18309,7 +21053,7 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Specifies who is allowed to train on the video.</summary>
+    /// <summary>Specifies who is allowed to train AI models on a YouTube video.</summary>
     public class VideoTrainability : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Etag of this resource.</summary>
@@ -18317,14 +21061,17 @@ namespace Google.Apis.YouTube.v3.Data
         public virtual string ETag { get; set; }
 
         /// <summary>
-        /// Identifies what kind of resource this is. Value: the fixed string "youtube#videoTrainability".
+        /// Identifies what kind of resource this is. Value: the fixed string `"youtube#videoTrainability"`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
-        /// Specifies who is allowed to train on the video. Valid values are: - a single string "all" - a single string
-        /// "none" - a list of allowed parties
+        /// Specifies who is allowed to train AI models on the video. Valid values are: * A single string `"All"`,
+        /// indicating that any third party can use the video for training. * A single string `"None"`, indicating that
+        /// the video isn't permitted for training. The API also returns `["None"]` when a video has no third-party
+        /// training setting enabled (the default), isn't found, or isn't accessible. * A list of allowed third-party
+        /// company names (for example, `"Amazon"`, `"Meta"`, or `"OpenAI"`).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("permitted")]
         public virtual System.Collections.Generic.IList<string> Permitted { get; set; }
