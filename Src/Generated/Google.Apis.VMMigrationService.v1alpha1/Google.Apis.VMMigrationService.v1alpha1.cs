@@ -6751,7 +6751,10 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("secureBoot")]
         public virtual System.Nullable<bool> SecureBoot { get; set; }
 
-        /// <summary>Optional. The service account to associate the VM with.</summary>
+        /// <summary>
+        /// Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs`
+        /// permission on this service account.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serviceAccount")]
         public virtual string ServiceAccount { get; set; }
 
@@ -6886,7 +6889,10 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("secureBoot")]
         public virtual System.Nullable<bool> SecureBoot { get; set; }
 
-        /// <summary>The service account to associate the VM with.</summary>
+        /// <summary>
+        /// The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs`
+        /// permission on this service account.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serviceAccount")]
         public virtual string ServiceAccount { get; set; }
 
@@ -7945,7 +7951,10 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("secureBoot")]
         public virtual System.Nullable<bool> SecureBoot { get; set; }
 
-        /// <summary>Optional. The service account to associate the VM with.</summary>
+        /// <summary>
+        /// Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs`
+        /// permission on this service account.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serviceAccount")]
         public virtual string ServiceAccount { get; set; }
 
@@ -9060,7 +9069,10 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("osAdaptationParameters")]
         public virtual ImageImportOsAdaptationParameters OsAdaptationParameters { get; set; }
 
-        /// <summary>Optional. The service account to assign to the instance created by the machine image.</summary>
+        /// <summary>
+        /// Optional. The service account to assign to the instance created by the machine image. The caller must have
+        /// the `iam.serviceAccounts.actAs` permission on this service account.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serviceAccount")]
         public virtual ServiceAccount ServiceAccount { get; set; }
 
@@ -10426,7 +10438,10 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("secureBoot")]
         public virtual System.Nullable<bool> SecureBoot { get; set; }
 
-        /// <summary>The service account to associate the VM with.</summary>
+        /// <summary>
+        /// The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs`
+        /// permission on this service account.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serviceAccount")]
         public virtual string ServiceAccount { get; set; }
 
