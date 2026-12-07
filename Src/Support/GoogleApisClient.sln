@@ -19,6 +19,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Google.Apis.Auth.AspNetCore
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Google.Apis.Auth.AspNetCore3.IntegrationTests", "Google.Apis.Auth.AspNetCore3.IntegrationTests\Google.Apis.Auth.AspNetCore3.IntegrationTests.csproj", "{41B4BF5A-BBA5-4FEF-9D37-15ED9B009724}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Google.Apis.Auth.AspNetCore3.Tests", "Google.Apis.Auth.AspNetCore3.Tests\Google.Apis.Auth.AspNetCore3.Tests.csproj", "{A6FFB48F-2A65-4BAF-9AFB-0ECE9582ECF0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,6 +59,10 @@ Global
 		{41B4BF5A-BBA5-4FEF-9D37-15ED9B009724}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{41B4BF5A-BBA5-4FEF-9D37-15ED9B009724}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{41B4BF5A-BBA5-4FEF-9D37-15ED9B009724}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6FFB48F-2A65-4BAF-9AFB-0ECE9582ECF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6FFB48F-2A65-4BAF-9AFB-0ECE9582ECF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6FFB48F-2A65-4BAF-9AFB-0ECE9582ECF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6FFB48F-2A65-4BAF-9AFB-0ECE9582ECF0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
