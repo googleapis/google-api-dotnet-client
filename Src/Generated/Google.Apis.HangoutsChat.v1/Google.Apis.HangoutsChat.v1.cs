@@ -1317,6 +1317,7 @@ namespace Google.Apis.HangoutsChat.v1
             MessagePins = new MessagePinsResource(service);
             Messages = new MessagesResource(service);
             SpaceEvents = new SpaceEventsResource(service);
+            Threads = new ThreadsResource(service);
         }
 
         /// <summary>Gets the Members resource.</summary>
@@ -4088,6 +4089,263 @@ namespace Google.Apis.HangoutsChat.v1
                     RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                     {
                         Name = "pageToken",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                }
+            }
+        }
+
+        /// <summary>Gets the Threads resource.</summary>
+        public virtual ThreadsResource Threads { get; }
+
+        /// <summary>The "threads" collection of methods.</summary>
+        public class ThreadsResource
+        {
+            private const string Resource = "threads";
+
+            /// <summary>The service which this resource belongs to.</summary>
+            private readonly Google.Apis.Services.IClientService service;
+
+            /// <summary>Constructs a new resource.</summary>
+            public ThreadsResource(Google.Apis.Services.IClientService service)
+            {
+                this.service = service;
+            }
+
+            /// <summary>
+            /// Gets details about a thread in a 1:1 App DM space. Supports the following types of
+            /// [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces.
+            /// Calls in other space types or using user authentication will return an error.
+            /// </summary>
+            /// <param name="name">
+            /// Required. Resource name of the thread to retrieve. Format: `spaces/{space}/threads/{thread}`
+            /// </param>
+            public virtual GetRequest Get(string name)
+            {
+                return new GetRequest(this.service, name);
+            }
+
+            /// <summary>
+            /// Gets details about a thread in a 1:1 App DM space. Supports the following types of
+            /// [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces.
+            /// Calls in other space types or using user authentication will return an error.
+            /// </summary>
+            public class GetRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.Thread>
+            {
+                /// <summary>Constructs a new Get request.</summary>
+                public GetRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                {
+                    Name = name;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. Resource name of the thread to retrieve. Format: `spaces/{space}/threads/{thread}`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "get";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "GET";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}";
+
+                /// <summary>Initializes Get parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^spaces/[^/]+/threads/[^/]+$",
+                    });
+                }
+            }
+
+            /// <summary>
+            /// Lists threads in a 1:1 App DM space. Supports the following types of
+            /// [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces.
+            /// Calls in other space types or using user authentication will return an error.
+            /// </summary>
+            /// <param name="parent">
+            /// Required. The resource name of the space to list threads from. Format: `spaces/{space}`
+            /// </param>
+            public virtual ListRequest List(string parent)
+            {
+                return new ListRequest(this.service, parent);
+            }
+
+            /// <summary>
+            /// Lists threads in a 1:1 App DM space. Supports the following types of
+            /// [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces.
+            /// Calls in other space types or using user authentication will return an error.
+            /// </summary>
+            public class ListRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.ListThreadsResponse>
+            {
+                /// <summary>Constructs a new List request.</summary>
+                public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                {
+                    Parent = parent;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. The resource name of the space to list threads from. Format: `spaces/{space}`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Parent { get; private set; }
+
+                /// <summary>
+                /// Optional. The maximum number of threads to return. The service may return fewer than this value. If
+                /// unspecified, at most 50 threads will be returned. The maximum value is 1000; values above 1000 will
+                /// be coerced to 1000.
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual System.Nullable<int> PageSize { get; set; }
+
+                /// <summary>
+                /// Optional. A page token received from a previous `ListThreads` call. Provide this to retrieve the
+                /// subsequent page.
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual string PageToken { get; set; }
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "list";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "GET";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+parent}/threads";
+
+                /// <summary>Initializes List parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "parent",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^spaces/[^/]+$",
+                    });
+                    RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "pageSize",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                    RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "pageToken",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                }
+            }
+
+            /// <summary>
+            /// Updates a thread in a 1:1 App DM space. Supports the following types of
+            /// [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces.
+            /// Calls in other space types or using user authentication will return an error.
+            /// </summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="name">
+            /// Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}`
+            /// </param>
+            public virtual PatchRequest Patch(Google.Apis.HangoutsChat.v1.Data.Thread body, string name)
+            {
+                return new PatchRequest(this.service, body, name);
+            }
+
+            /// <summary>
+            /// Updates a thread in a 1:1 App DM space. Supports the following types of
+            /// [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces.
+            /// Calls in other space types or using user authentication will return an error.
+            /// </summary>
+            public class PatchRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.Thread>
+            {
+                /// <summary>Constructs a new Patch request.</summary>
+                public PatchRequest(Google.Apis.Services.IClientService service, Google.Apis.HangoutsChat.v1.Data.Thread body, string name) : base(service)
+                {
+                    Name = name;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>
+                /// Required. The list of fields to update. Specifying `*` or `thread_metadata` replaces all
+                /// `thread_metadata` fields, so the request must include both `title` and `icon`. To update a single
+                /// field, specify `thread_metadata.title` or `thread_metadata.icon`. Currently supported field paths: -
+                /// `thread_metadata` - `thread_metadata.title` - `thread_metadata.icon`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual object UpdateMask { get; set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.HangoutsChat.v1.Data.Thread Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "patch";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "PATCH";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}";
+
+                /// <summary>Initializes Patch parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^spaces/[^/]+/threads/[^/]+$",
+                    });
+                    RequestParameters.Add("updateMask", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "updateMask",
                         IsRequired = false,
                         ParameterType = "query",
                         DefaultValue = null,
@@ -7651,13 +7909,16 @@ namespace Google.Apis.HangoutsChat.v1.Data
         /// [`actionParameters`](https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1#google.apps.card.v1.Action.ActionParameter)
         /// or
         /// [`Action.setParameters()`](https://developers.google.com/apps-script/reference/card-service/action#setparametersparameters).
-        /// **Developer Preview:** For [add-ons that extend Google
-        /// Chat](https://developers.google.com/workspace/add-ons/chat), to suggest items based on what the users type
-        /// in multiselect menus, use the value of the `"autocomplete_widget_query"` key
-        /// (`event.commonEventObject.parameters["autocomplete_widget_query"]`). You can use this value to query a
-        /// database and suggest selectable items to users as they type. For details, see [Collect and process
-        /// information from Google Chat
-        /// users](https://developers.google.com/workspace/add-ons/chat/collect-information).
+        /// In addition to developer-supplied parameters, the system populates the following keys for specific widget
+        /// interactions: * `autocomplete_widget_query`: **Developer Preview:** For [add-ons that extend Google
+        /// Chat](https://developers.google.com/workspace/add-ons/chat), when users type in a `SelectionInput`
+        /// configured with an `external_data_source`, the value of
+        /// `event.commonEventObject.parameters["autocomplete_widget_query"]` contains the user's query string. You can
+        /// use this value to query a database and suggest selectable items to users as they type. For details, see
+        /// [Collect and process information from Google Chat
+        /// users](https://developers.google.com/workspace/add-ons/chat/collect-information). * `grid_item_identifier`:
+        /// When a user clicks a `GridItem` inside a `Grid` widget that has an `on_click` callback, the clicked item's
+        /// `GridItem.id` is passed in `event.commonEventObject.parameters["grid_item_identifier"]`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("parameters")]
         public virtual System.Collections.Generic.IDictionary<string, string> Parameters { get; set; }
@@ -9254,7 +9515,8 @@ namespace Google.Apis.HangoutsChat.v1.Data
     {
         /// <summary>
         /// A user-specified identifier for this grid item. This identifier is returned in the parent grid's `onClick`
-        /// callback parameters.
+        /// callback parameters under the key `"grid_item_identifier"`
+        /// (`CommonEventObject.parameters["grid_item_identifier"]`).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
@@ -9713,7 +9975,10 @@ namespace Google.Apis.HangoutsChat.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("dataSourceConfigs")]
         public virtual System.Collections.Generic.IList<GoogleAppsCardV1DataSourceConfig> DataSourceConfigs { get; set; }
 
-        /// <summary>An external data source, such as a relational database.</summary>
+        /// <summary>
+        /// An external data source, such as a relational database. When users type in the widget, the query string is
+        /// passed to this action in `CommonEventObject.parameters["autocomplete_widget_query"]`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("externalDataSource")]
         public virtual GoogleAppsCardV1Action ExternalDataSource { get; set; }
 
@@ -10335,6 +10600,29 @@ namespace Google.Apis.HangoutsChat.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An icon displayed in a prompt or thread.</summary>
+    public class GoogleChatV1Icon : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The alternative text of this icon that's used for accessibility.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("altText")]
+        public virtual string AltText { get; set; }
+
+        /// <summary>
+        /// Displays one of the [Google Material Icons](https://fonts.google.com/icons). For example, to display a
+        /// [checkbox
+        /// icon](https://fonts.google.com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048),
+        /// use
+        /// ```
+        /// "material_icon": { "name": "check_box" }
+        /// ```
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("materialIcon")]
+        public virtual GoogleAppsCardV1MaterialIcon MaterialIcon { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// Represents a [section](https://support.google.com/chat/answer/16059854) in Google Chat. Sections help users
     /// organize their spaces. There are two types of sections: 1. **System Sections:** These are predefined sections
@@ -10723,6 +11011,26 @@ namespace Google.Apis.HangoutsChat.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("spaces")]
         public virtual System.Collections.Generic.IList<Space> Spaces { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for ListThreads.</summary>
+    public class ListThreadsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// A token that can be sent as `pageToken` to retrieve the next page of results. If empty, there are no
+        /// subsequent pages.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>
+        /// List of threads. Ordered in reverse chronological order based on the thread creation timestamp.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("threads")]
+        public virtual System.Collections.Generic.IList<Thread> Threads { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -12570,6 +12878,52 @@ namespace Google.Apis.HangoutsChat.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("predefinedPermissionSettings")]
         public virtual string PredefinedPermissionSettings { get; set; }
 
+        private string _sessionEnableTimeRaw;
+
+        private object _sessionEnableTime;
+
+        /// <summary>
+        /// Output only. Timestamp at which the space's session support status becomes supported. Unset if the space
+        /// does not have session support enabled.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sessionEnableTime")]
+        public virtual string SessionEnableTimeRaw
+        {
+            get => _sessionEnableTimeRaw;
+            set
+            {
+                _sessionEnableTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _sessionEnableTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="SessionEnableTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use SessionEnableTimeDateTimeOffset instead.")]
+        public virtual object SessionEnableTime
+        {
+            get => _sessionEnableTime;
+            set
+            {
+                _sessionEnableTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _sessionEnableTime = value;
+            }
+        }
+
+        /// <summary>
+        /// <seealso cref="System.DateTimeOffset"/> representation of <see cref="SessionEnableTimeRaw"/>.
+        /// </summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? SessionEnableTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(SessionEnableTimeRaw);
+            set => SessionEnableTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. Session state of the space.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sessionState")]
+        public virtual string SessionState { get; set; }
+
         /// <summary>Optional. Whether the space is a DM between a Chat app and a single human.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("singleUserBotDm")]
         public virtual System.Nullable<bool> SingleUserBotDm { get; set; }
@@ -13025,6 +13379,38 @@ namespace Google.Apis.HangoutsChat.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("threadKey")]
         public virtual string ThreadKey { get; set; }
+
+        /// <summary>
+        /// Optional. Thread metadata for rendering and managing this thread as a session. For details, see [Organize
+        /// conversations into sessions](https://developers.google.com/workspace/chat/sessions).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("threadMetadata")]
+        public virtual ThreadMetadata ThreadMetadata { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Thread metadata used to render and manage a session in Google Chat. Only applicable to agentic features enabled
+    /// apps.
+    /// </summary>
+    public class ThreadMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Icon of the thread. An icon displayed next to the session title. Only material icons are
+        /// supported. If not specified, it defaults to the
+        /// [Notes](https://fonts.google.com/icons?selected=Material+Symbols+Outlined:notes) Material Icon.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("icon")]
+        public virtual GoogleChatV1Icon Icon { get; set; }
+
+        /// <summary>
+        /// Optional. Title of the thread. A title describing the session's topic. The maximum length is 1024
+        /// characters. If not specified, it defaults to the first message in the session.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
