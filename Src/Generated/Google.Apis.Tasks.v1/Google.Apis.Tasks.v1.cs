@@ -1392,7 +1392,7 @@ namespace Google.Apis.Tasks.v1.Data
 
         /// <summary>
         /// Output only. Resource key required to access files shared via a shared link. Not required for all files. See
-        /// also developers.google.com/drive/api/guides/resource-keys.
+        /// also https://developers.google.com/drive/api/guides/resource-keys.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("resourceKey")]
         public virtual string ResourceKey { get; set; }
@@ -1414,6 +1414,7 @@ namespace Google.Apis.Tasks.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A task in a task list.</summary>
     public class Task : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -1533,6 +1534,7 @@ namespace Google.Apis.Tasks.v1.Data
         }
     }
 
+    /// <summary>A list of tasks.</summary>
     public class TaskList : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>ETag of the resource.</summary>
@@ -1565,6 +1567,7 @@ namespace Google.Apis.Tasks.v1.Data
         public virtual string Updated { get; set; }
     }
 
+    /// <summary>A page of task lists.</summary>
     public class TaskLists : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>ETag of the resource.</summary>
@@ -1584,6 +1587,7 @@ namespace Google.Apis.Tasks.v1.Data
         public virtual string NextPageToken { get; set; }
     }
 
+    /// <summary>A page of tasks.</summary>
     public class Tasks : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>ETag of the resource.</summary>
