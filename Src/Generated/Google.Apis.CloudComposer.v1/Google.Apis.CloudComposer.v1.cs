@@ -2537,6 +2537,54 @@ namespace Google.Apis.CloudComposer.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A binding for identities to a specific Airflow role.</summary>
+    public class AirflowRbacBinding : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Specifies the identities to which the role is granted. Each identity has one of the following
+        /// forms: * `user:{email}`: the email address of a user account. For example, `user:alice@example.com`. *
+        /// `group:{email}`: the email address of a group. For example, `group:admins@example.com`. *
+        /// `serviceAccount:{email}`: the email address of a service account. For example,
+        /// `serviceAccount:my-sa@my-project.iam.gserviceaccount.com`. *
+        /// `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`:
+        /// a single identity in a workforce identity pool. Each `user:`, `group:`, or `serviceAccount:` identity must
+        /// exist when it is added, and its prefix must match its type. All bindings together can list at most 1000
+        /// members, counting repetitions, and at most 50 distinct groups.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("members")]
+        public virtual System.Collections.Generic.IList<string> Members { get; set; }
+
+        /// <summary>Required. Specifies the name of the Airflow role.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("role")]
+        public virtual string Role { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Declarative configuration for Airflow RBAC. The following example:
+    /// ```
+    /// { "bindings": [ { "role":"Admin",
+    /// "members": ["group:example-group@example.com"] }, { "role":"Viewer", "members":
+    /// ["user:example-user@example.com", "group:example-group@example.com"] } ] }
+    /// ```
+    /// would define an Airflow RBAC
+    /// configuration with 2 bindings.
+    /// </summary>
+    public class AirflowRbacConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Binds the identities (users, groups, service accounts, and workforce identity pool principals) to
+        /// the Airflow roles. Must contain at least one binding.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("bindings")]
+        public virtual System.Collections.Generic.IList<AirflowRbacBinding> Bindings { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Allowed IP range with user-provided description.</summary>
     public class AllowedIpRange : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3461,6 +3509,12 @@ namespace Google.Apis.CloudComposer.v1.Data
         public virtual System.Nullable<bool> SkipAirflowOverridesSetting { get; set; }
 
         /// <summary>
+        /// Optional. Whether or not to skip setting Airflow RBAC configuration when loading the environment's state.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("skipAirflowRbacConfigSetting")]
+        public virtual System.Nullable<bool> SkipAirflowRbacConfigSetting { get; set; }
+
+        /// <summary>
         /// Whether or not to skip setting environment variables when loading the environment's state.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("skipEnvironmentVariablesSetting")]
@@ -4174,6 +4228,10 @@ namespace Google.Apis.CloudComposer.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("airflowConfigOverrides")]
         public virtual System.Collections.Generic.IDictionary<string, string> AirflowConfigOverrides { get; set; }
+
+        /// <summary>Optional. The Airflow Role-Based Access Control (RBAC) configuration.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("airflowRbacConfig")]
+        public virtual AirflowRbacConfig AirflowRbacConfig { get; set; }
 
         /// <summary>
         /// Optional. The selected mode of audit logs replication. This field is supported for Cloud Composer
