@@ -951,7 +951,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -979,8 +980,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -1221,7 +1225,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -1239,8 +1244,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -1408,7 +1416,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -1436,8 +1445,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -1862,7 +1874,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -1880,8 +1893,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -2641,7 +2657,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -2669,8 +2686,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -3091,7 +3111,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -3109,8 +3130,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -3656,7 +3680,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -3684,8 +3709,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -4236,7 +4264,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -4254,8 +4283,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -4394,7 +4426,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -4412,8 +4445,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -5073,7 +5109,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -5101,8 +5138,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -5788,7 +5828,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -5806,8 +5847,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -5954,7 +5998,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -5972,8 +6017,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -6620,7 +6668,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -6760,7 +6808,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -6870,7 +6918,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -6888,8 +6937,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -7015,7 +7067,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -7145,7 +7197,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -7313,7 +7365,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -7425,7 +7477,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -7443,8 +7496,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -7584,7 +7640,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -7985,7 +8041,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -8013,8 +8070,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -8255,7 +8315,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -8273,8 +8334,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -8549,7 +8613,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -8577,8 +8642,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -9432,7 +9500,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -9450,8 +9519,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -10835,7 +10907,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -10853,8 +10926,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -11873,7 +11949,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -11891,8 +11968,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -12982,7 +13062,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -13000,8 +13081,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -13416,7 +13500,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -13444,8 +13529,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -13898,7 +13986,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -13916,8 +14005,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -14487,7 +14579,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -14515,8 +14608,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -15040,7 +15136,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -15058,8 +15155,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -15549,7 +15649,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -15567,8 +15668,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -16190,7 +16294,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -16208,8 +16313,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -17247,7 +17355,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -17265,8 +17374,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -17417,7 +17529,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -17435,8 +17548,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -17604,7 +17720,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -17632,8 +17749,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -17913,7 +18033,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -17931,8 +18052,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -18277,7 +18401,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -18295,8 +18420,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -18671,7 +18799,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -18689,8 +18818,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -18943,7 +19075,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -18971,8 +19104,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -19365,7 +19501,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -19383,8 +19520,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -19631,7 +19771,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -19659,8 +19800,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -20037,7 +20181,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -20055,8 +20200,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -20696,7 +20844,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -20714,8 +20863,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -21100,7 +21252,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -21118,8 +21271,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -21739,7 +21895,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -21757,8 +21914,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -22336,7 +22496,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -22354,8 +22515,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -22989,7 +23153,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -23007,8 +23172,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -23106,7 +23274,7 @@ namespace Google.Apis.Compute.beta
 
         /// <summary>
         /// Patches the specified image with the data included in the request. Only the following fields can be
-        /// modified: family, description, deprecation status.
+        /// modified: family, description, and architecture.
         /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="project">Project ID for this request.</param>
@@ -23118,7 +23286,7 @@ namespace Google.Apis.Compute.beta
 
         /// <summary>
         /// Patches the specified image with the data included in the request. Only the following fields can be
-        /// modified: family, description, deprecation status.
+        /// modified: family, description, and architecture.
         /// </summary>
         public class PatchRequest : ComputeBaseServiceRequest<Google.Apis.Compute.beta.Data.Operation>
         {
@@ -23958,7 +24126,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -23976,8 +24145,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -24272,7 +24444,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -24300,8 +24473,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -25375,7 +25551,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -25393,8 +25570,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -25569,7 +25749,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -25587,8 +25768,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -25769,7 +25953,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -25787,8 +25972,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -25967,7 +26155,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -25985,8 +26174,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -28038,7 +28230,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -28066,8 +28259,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -28512,7 +28708,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -28530,8 +28727,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -28704,7 +28904,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -28722,8 +28923,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -29371,7 +29575,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -29399,8 +29604,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -29890,7 +30098,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -29908,8 +30117,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -30564,7 +30776,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -30592,8 +30805,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -31266,7 +31482,10 @@ namespace Google.Apis.Compute.beta
             }
         }
 
-        /// <summary>Detaches a disk from an instance.</summary>
+        /// <summary>
+        /// Detaches a disk from an instance. To prevent issues on subsequent reboots of the instance, you must remove
+        /// or comment out the disk's entry from the `/etc/fstab` file, if one exists, after detaching the disk.
+        /// </summary>
         /// <param name="project">Project ID for this request.</param>
         /// <param name="zone">The name of the zone for this request.</param>
         /// <param name="instance">Instance name for this request.</param>
@@ -31279,7 +31498,10 @@ namespace Google.Apis.Compute.beta
             return new DetachDiskRequest(this.service, project, zone, instance, deviceName);
         }
 
-        /// <summary>Detaches a disk from an instance.</summary>
+        /// <summary>
+        /// Detaches a disk from an instance. To prevent issues on subsequent reboots of the instance, you must remove
+        /// or comment out the disk's entry from the `/etc/fstab` file, if one exists, after detaching the disk.
+        /// </summary>
         public class DetachDiskRequest : ComputeBaseServiceRequest<Google.Apis.Compute.beta.Data.Operation>
         {
             /// <summary>Constructs a new DetachDisk request.</summary>
@@ -32439,7 +32661,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -32457,8 +32680,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -32659,7 +32885,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -32677,8 +32904,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -32845,7 +33075,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -32863,8 +33094,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -36959,7 +37193,6 @@ namespace Google.Apis.Compute.beta
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
 
-            /// <summary>begin_interface: MixerMutationRequestBuilder</summary>
             [Google.Apis.Util.RequestParameterAttribute("sourceConsistencyGroup", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string SourceConsistencyGroup { get; set; }
 
@@ -37078,7 +37311,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -37096,8 +37330,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -37427,7 +37664,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -37455,8 +37693,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -37976,7 +38217,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -37994,8 +38236,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -38407,7 +38652,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -38687,7 +38932,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -38785,7 +39030,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -38803,8 +39049,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -38930,7 +39179,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -39203,7 +39452,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -39231,8 +39481,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -39669,7 +39922,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -39687,8 +39941,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -40191,7 +40448,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -40465,7 +40722,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -40563,7 +40820,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -40581,8 +40839,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -40708,7 +40969,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -41040,7 +41301,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -41058,8 +41320,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -41278,7 +41543,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -41296,8 +41562,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -41794,7 +42063,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -41812,8 +42082,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -42908,7 +43181,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -42926,8 +43200,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -43642,7 +43919,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -43660,8 +43938,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -44026,7 +44307,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -44054,8 +44336,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -44296,7 +44581,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -44314,8 +44600,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -44536,7 +44825,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -44554,8 +44844,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -44715,7 +45008,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -44743,8 +45037,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -44891,7 +45188,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -45148,7 +45445,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -45260,7 +45557,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -45278,8 +45576,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -45419,7 +45720,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -45716,7 +46017,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -45744,8 +46046,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -46317,7 +46622,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -46345,8 +46651,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -47033,7 +47342,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -47051,8 +47361,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -47223,7 +47536,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -47241,8 +47555,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -47843,7 +48160,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -47871,8 +48189,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -48624,7 +48945,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -48642,8 +48964,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -49548,7 +49873,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -49566,8 +49892,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -50171,7 +50500,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -50189,8 +50519,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -50351,7 +50684,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -50369,8 +50703,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -51184,7 +51521,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -51212,8 +51550,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -51854,7 +52195,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -51872,8 +52214,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -52032,7 +52377,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -52050,8 +52396,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -52795,7 +53144,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -52823,8 +53173,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -53338,7 +53691,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -53356,8 +53710,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -53687,7 +54044,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -53715,8 +54073,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -53957,7 +54318,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -53975,8 +54337,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -54349,7 +54714,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -54367,8 +54733,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -54846,7 +55215,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -54864,8 +55234,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -55813,7 +56186,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -55831,8 +56205,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -56020,7 +56397,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -56038,8 +56416,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -56789,7 +57170,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -56817,8 +57199,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -57249,7 +57634,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -57267,8 +57653,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -57677,7 +58066,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -57695,8 +58085,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -58419,7 +58812,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -58437,8 +58831,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -58579,7 +58976,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -58597,8 +58995,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -59625,7 +60026,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -59643,8 +60045,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -59978,7 +60383,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -60006,8 +60412,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -60533,7 +60942,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -60551,8 +60961,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -61139,7 +61552,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -61157,8 +61571,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -61802,7 +62219,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -61820,8 +62238,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -62247,20 +62668,13 @@ namespace Google.Apis.Compute.beta
             public virtual string BackendBucket { get; private set; }
 
             /// <summary>
-            /// Force delete the backend bucket even if it is still in use by other resources. It's intended to be used
-            /// internally only for requests from wipeout.
-            /// </summary>
-            [Google.Apis.Util.RequestParameterAttribute("forceDelete", Google.Apis.Util.RequestParameterType.Query)]
-            public virtual System.Nullable<bool> ForceDelete { get; set; }
-
-            /// <summary>
             /// An optional request ID to identify requests. Specify a unique request ID so that if you must retry your
             /// request, the server will know to ignore the request if it has already been completed.  For example,
             /// consider a situation where you make an initial request and the request times out. If you make the
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -62301,14 +62715,6 @@ namespace Google.Apis.Compute.beta
                     ParameterType = "path",
                     DefaultValue = null,
                     Pattern = @"[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}",
-                });
-                RequestParameters.Add("forceDelete", new Google.Apis.Discovery.Parameter
-                {
-                    Name = "forceDelete",
-                    IsRequired = false,
-                    ParameterType = "query",
-                    DefaultValue = null,
-                    Pattern = null,
                 });
                 RequestParameters.Add("requestId", new Google.Apis.Discovery.Parameter
                 {
@@ -62641,7 +63047,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -62659,8 +63066,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -62821,7 +63231,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -62839,8 +63250,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -62980,7 +63394,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -63711,7 +64125,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -63729,8 +64144,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -63895,7 +64313,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -63913,8 +64332,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -64573,7 +64995,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -64601,8 +65024,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -64930,7 +65356,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -64948,8 +65375,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -65433,7 +65863,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -65461,8 +65892,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -65962,7 +66396,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -65980,8 +66415,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -66588,7 +67026,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -66606,8 +67045,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -67444,7 +67886,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -67462,8 +67905,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -68628,7 +69074,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -68656,8 +69103,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -69084,7 +69534,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -69102,8 +69553,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -69465,7 +69919,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -69493,8 +69948,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -69937,7 +70395,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -69955,8 +70414,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -70574,7 +71036,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -70592,8 +71055,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -71054,7 +71520,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -71082,8 +71549,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -71583,7 +72053,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -71601,8 +72072,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -72416,7 +72890,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -72434,8 +72909,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -73547,7 +74025,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -73565,8 +74044,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -73737,7 +74219,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -73755,8 +74238,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -73933,7 +74419,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -73951,8 +74438,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -74127,7 +74617,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -74145,8 +74636,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -76143,7 +76637,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -76161,8 +76656,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -76333,7 +76831,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -76351,8 +76850,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -77013,7 +77515,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -77031,8 +77534,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -77569,7 +78075,6 @@ namespace Google.Apis.Compute.beta
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
 
-            /// <summary>begin_interface: MixerMutationRequestBuilder</summary>
             [Google.Apis.Util.RequestParameterAttribute("sourceConsistencyGroup", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string SourceConsistencyGroup { get; set; }
 
@@ -77692,7 +78197,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -77710,8 +78216,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -78393,7 +78902,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -78411,8 +78921,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -78948,7 +79461,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -78966,8 +79480,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -79396,7 +79913,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -79414,8 +79932,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -79791,7 +80312,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -80104,7 +80625,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -80122,8 +80644,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -80292,7 +80817,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -80310,8 +80836,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -81445,7 +81974,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -81463,8 +81993,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -82521,7 +83054,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -82549,8 +83083,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -83145,7 +83682,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -83163,8 +83701,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -83759,7 +84300,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -83787,8 +84329,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -84215,7 +84760,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -84233,8 +84779,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -84629,7 +85178,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -84647,8 +85197,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -85350,7 +85903,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -85368,8 +85922,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -86496,7 +87053,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -86514,8 +87072,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -87324,7 +87885,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -87342,8 +87904,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -87956,7 +88521,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -87974,8 +88540,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -88128,7 +88697,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -88146,8 +88716,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -88845,7 +89418,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -88863,8 +89437,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -89477,7 +90054,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -89495,8 +90073,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -90319,7 +90900,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -90337,8 +90919,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -90559,7 +91144,7 @@ namespace Google.Apis.Compute.beta
             [Google.Apis.Util.RequestParameterAttribute("urlMap", Google.Apis.Util.RequestParameterType.Path)]
             public virtual string UrlMap { get; private set; }
 
-            /// <summary>begin_interface: MixerMutationRequestBuilder Request ID to support idempotency.</summary>
+            /// <summary>Request ID to support idempotency.</summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
 
@@ -90717,7 +91302,7 @@ namespace Google.Apis.Compute.beta
             [Google.Apis.Util.RequestParameterAttribute("region", Google.Apis.Util.RequestParameterType.Path)]
             public virtual string Region { get; private set; }
 
-            /// <summary>begin_interface: MixerMutationRequestBuilder Request ID to support idempotency.</summary>
+            /// <summary>Request ID to support idempotency.</summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
 
@@ -90808,7 +91393,7 @@ namespace Google.Apis.Compute.beta
             [Google.Apis.Util.RequestParameterAttribute("urlMap", Google.Apis.Util.RequestParameterType.Path)]
             public virtual string UrlMap { get; private set; }
 
-            /// <summary>begin_interface: MixerMutationRequestBuilder Request ID to support idempotency.</summary>
+            /// <summary>Request ID to support idempotency.</summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
 
@@ -90931,7 +91516,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -90949,8 +91535,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -91083,7 +91672,7 @@ namespace Google.Apis.Compute.beta
             [Google.Apis.Util.RequestParameterAttribute("urlMap", Google.Apis.Util.RequestParameterType.Path)]
             public virtual string UrlMap { get; private set; }
 
-            /// <summary>begin_interface: MixerMutationRequestBuilder Request ID to support idempotency.</summary>
+            /// <summary>Request ID to support idempotency.</summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
 
@@ -91257,7 +91846,7 @@ namespace Google.Apis.Compute.beta
             [Google.Apis.Util.RequestParameterAttribute("urlMap", Google.Apis.Util.RequestParameterType.Path)]
             public virtual string UrlMap { get; private set; }
 
-            /// <summary>begin_interface: MixerMutationRequestBuilder Request ID to support idempotency.</summary>
+            /// <summary>Request ID to support idempotency.</summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
 
@@ -91482,7 +92071,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -91500,8 +92090,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -91766,7 +92359,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -91784,8 +92378,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -91998,7 +92595,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -92016,8 +92614,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -92409,7 +93010,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -92427,8 +93029,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -93252,7 +93857,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -93270,8 +93876,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -93919,7 +94528,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -93937,8 +94547,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -94546,7 +95159,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -94574,8 +95188,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -95089,7 +95706,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -95107,8 +95725,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -95772,7 +96393,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -95800,8 +96422,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -96315,7 +96940,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -96333,8 +96959,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -96982,7 +97611,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -97000,8 +97630,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -97479,7 +98112,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -97497,8 +98131,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -97846,7 +98483,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -97874,8 +98512,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -98624,7 +99265,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -98649,8 +99291,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -99072,7 +99717,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -99090,8 +99736,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -99274,7 +99923,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -99292,8 +99942,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -99532,7 +100185,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -99550,8 +100204,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -99718,7 +100375,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -99736,8 +100394,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -100906,7 +101567,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -100924,8 +101586,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -101231,7 +101896,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -101259,8 +101925,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -101716,7 +102385,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -101734,8 +102404,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -101874,7 +102547,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -101892,8 +102566,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -102478,7 +103155,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -102506,8 +103184,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -103035,7 +103716,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -103053,8 +103735,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -103777,7 +104462,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -103795,8 +104481,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -104368,7 +105057,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -104396,8 +105086,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -104928,7 +105621,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -104946,8 +105640,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -105403,7 +106100,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -105431,8 +106129,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -105809,7 +106510,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -105827,8 +106529,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -106055,7 +106760,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -106083,8 +106789,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -106546,7 +107255,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -106564,8 +107274,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -106704,7 +107417,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -106722,8 +107436,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -107108,7 +107825,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -107136,8 +107854,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -107378,7 +108099,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -107396,8 +108118,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -107565,7 +108290,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -107593,8 +108319,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -108116,7 +108845,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -108134,8 +108864,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -108294,7 +109027,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -108312,8 +109046,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -108772,7 +109509,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -108800,8 +109538,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -109502,7 +110243,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -109520,8 +110262,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -109713,7 +110458,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -109731,8 +110477,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -110515,7 +111264,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -110533,8 +111283,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -110854,7 +111607,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -110882,8 +111636,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -111260,7 +112017,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -111278,8 +112036,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -111686,7 +112447,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -111714,8 +112476,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -112092,7 +112857,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -112110,8 +112876,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -112894,7 +113663,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -112922,8 +113692,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -113348,7 +114121,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -113366,8 +114140,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -113931,7 +114708,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -113959,8 +114737,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -114472,7 +115253,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -114490,8 +115272,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -115377,7 +116162,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -115395,8 +116181,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -116082,7 +116871,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -116110,8 +116900,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -116488,7 +117281,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -116506,8 +117300,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -116910,7 +117707,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -116938,8 +117736,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -117364,7 +118165,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -117382,8 +118184,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -117737,7 +118542,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -117765,8 +118571,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -118236,7 +119045,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -118254,8 +119064,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -118735,7 +119548,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -118763,8 +119577,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -119262,7 +120079,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -119280,8 +120098,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -119635,7 +120456,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -119663,8 +120485,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -120089,7 +120914,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -120107,8 +120933,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -120440,7 +121269,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -120606,7 +121435,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -120729,7 +121558,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -120747,8 +121577,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -120887,7 +121720,7 @@ namespace Google.Apis.Compute.beta
             /// request again with the same request ID, the server can check if original operation with the same request
             /// ID was received, and if so, will ignore the second request. This prevents clients from accidentally
             /// creating duplicate commitments.  The request ID must be a valid UUID with the exception that zero UUID
-            /// is not supported (00000000-0000-0000-0000-000000000000). end_interface: MixerMutationRequestBuilder
+            /// is not supported (00000000-0000-0000-0000-000000000000).
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string RequestId { get; set; }
@@ -121192,7 +122025,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -121210,8 +122044,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -121721,7 +122558,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -121739,8 +122577,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -122062,7 +122903,8 @@ namespace Google.Apis.Compute.beta
             /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
             /// The literal value must match the entire field.  For example, to filter for instances that do not end
             /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
-            /// fields using regular expressions.
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string Filter { get; set; }
@@ -122080,8 +122922,11 @@ namespace Google.Apis.Compute.beta
             /// the resource name.  You can also sort results in descending order based on the creation timestamp using
             /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
             /// chronological order (newest result first). Use this to sort resources like operations so that the newest
-            /// operation is returned first.  Currently, only sorting by `name` or `creationTimestamp desc` is
-            /// supported.
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string OrderBy { get; set; }
@@ -123875,9 +124720,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -128291,8 +129134,9 @@ namespace Google.Apis.Compute.beta.Data
         /// one of the following:ACCELERATOR_OPTIMIZED,
         /// ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
         /// COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4,
-        /// GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4,
-        /// GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED,
+        /// GENERAL_PURPOSE_E2,GENERAL_PURPOSE_E4A, GENERAL_PURPOSE_N2,GENERAL_PURPOSE_N2D,
+        /// GENERAL_PURPOSE_N4,GENERAL_PURPOSE_T2D,
+        /// GRAPHICS_OPTIMIZED,GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED,
         /// MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS,
         /// STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For example, type MEMORY_OPTIMIZED
         /// specifies a commitment that applies only to eligible resources of memory optimized M1 and M2 machine series.
@@ -129132,9 +129976,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -129675,9 +130517,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -130047,8 +130887,8 @@ namespace Google.Apis.Compute.beta.Data
         /// <summary>
         /// The machine image to create the disk from. You can provide this as a partial or full URL to the resource.
         /// For example, the following are valid values:              -
-        /// https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage     -
-        /// projects/project/global/machineImages/machineImage      - global/machineImages/machineImage
+        /// `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`      -
+        /// `projects/{project}/global/machineImages/{machineImage}`      - `global/machineImages/{machineImage}`
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sourceMachineImage")]
         public virtual string SourceMachineImage { get; set; }
@@ -136973,7 +137813,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>Unreachable resources. end_interface: MixerListResponseWithEtagBuilder</summary>
+        /// <summary>Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -137602,7 +138442,7 @@ namespace Google.Apis.Compute.beta.Data
         /// <summary>
         /// Image optimization policy for this URL Map's route. Available only for Global EXTERNAL_MANAGED load balancer
         /// schemes. Either Cloud CDN must be enabled on the backend service or backend bucket serving the route, or
-        /// cache policy must be configured on the same route
+        /// cache policy must be configured on the same route.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("imageOptimizationPolicy")]
         public virtual ImageOptimizationPolicy ImageOptimizationPolicy { get; set; }
@@ -144717,9 +145557,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -145716,9 +146554,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -146654,7 +147490,6 @@ namespace Google.Apis.Compute.beta.Data
     /// <summary>Response for the InterconnectsGetMacsecConfigRequest.</summary>
     public class InterconnectsGetMacsecConfigResponse : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>end_interface: MixerGetResponseWithEtagBuilder</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
@@ -147186,9 +148021,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -147271,9 +148104,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -152067,9 +152898,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -152962,7 +153791,7 @@ namespace Google.Apis.Compute.beta.Data
         /// <summary>
         /// Sets the binding properties for the physical server. Valid values include:        - *[Default]*
         /// RESTART_NODE_ON_ANY_SERVER:    Restarts VMs on any available    physical server    -
-        /// RESTART_NODE_ON_MINIMAL_SERVER: Restarts VMs on the same    physical server whenever possible    See
+        /// RESTART_NODE_ON_MINIMAL_SERVERS: Restarts VMs on the same    physical server whenever possible    See
         /// Sole-tenant node options for more information.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serverBinding")]
@@ -154387,9 +155216,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -155552,9 +156379,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -156704,9 +157529,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -157619,7 +158442,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>Output only. Unreachable resources. end_interface: MixerListResponseWithEtagBuilder</summary>
+        /// <summary>Output only. Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -158458,9 +159281,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -161090,9 +161911,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -161309,9 +162128,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -163001,7 +163818,6 @@ namespace Google.Apis.Compute.beta.Data
 
     public class RoutersGetNamedSetResponse : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>end_interface: MixerGetResponseWithEtagBuilder</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
 
@@ -165293,13 +166109,11 @@ namespace Google.Apis.Compute.beta.Data
         public virtual string ProducerForwardingRule { get; set; }
 
         /// <summary>
-        /// The number of consumer spokes that connected Private Service Connect endpoints can be propagated to through
-        /// Network Connectivity Center. This limit lets the service producer limit how many propagated Private Service
-        /// Connect connections can be established to this service attachment from a single consumer.  If the connection
-        /// preference of the service attachment is ACCEPT_MANUAL, the limit applies to each project or network that is
-        /// listed in the consumer accept list. If the connection preference of the service attachment is
-        /// ACCEPT_AUTOMATIC, the limit applies to each project that contains a connected endpoint.  If unspecified, the
-        /// default propagated connection limit is 250.
+        /// The maximum number of propagated Private Service Connect connections that can be established to this service
+        /// attachment from the following resources:              - If the connection preference is ACCEPT_MANUAL, the
+        /// limit     applies to each project, network, or endpoint that is listed in the     consumer accept list.
+        /// - If the connection preference is ACCEPT_AUTOMATIC, the     limit applies to each project that contains a
+        /// connected endpoint.    If unspecified, the default propagated connection limit is 250.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("propagatedConnectionLimit")]
         public virtual System.Nullable<long> PropagatedConnectionLimit { get; set; }
@@ -168021,9 +168835,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -168108,9 +168920,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
@@ -168902,6 +169712,16 @@ namespace Google.Apis.Compute.beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("utilizationDetails")]
         public virtual SubnetworkUtilizationDetails UtilizationDetails { get; set; }
+
+        /// <summary>
+        /// Immutable. URL of the zone to which the Subnetwork is restricted. This field can be set only at resource
+        /// creation time and only when purpose is set toCUSTOM_HARDWARE_LINK. Use one of the following formats to
+        /// specify the zone: Full resource URL, as in
+        /// https://www.googleapis.com/compute/v1/projects/projectId/zones/zone Partial URL: Two options are available:
+        /// projects/projectId/zones/zone zones/zone
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("zoneRestriction")]
+        public virtual string ZoneRestriction { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -170225,9 +171045,9 @@ namespace Google.Apis.Compute.beta.Data
         /// or Classic Application Load Balancer, use certificate_map instead.  Currently, you may specify up to 15
         /// Classic SSL Certificates or up to 100 Certificate Manager Certificates.  Certificate Manager Certificates
         /// accepted formats are:        -
-        /// //certificatemanager.googleapis.com/projects/{project}/locations/{location}/certificates/{resourceName}.
-        /// -
-        /// https://certificatemanager.{universeDomain}/v1alpha1/projects/{project}/locations/{location}/certificates/{resourceName}.
+        /// `//certificatemanager.googleapis.com/projects/{project}/locations/{location}/certificates/{resourceName}`.
+        ///  -
+        /// `https://certificatemanager.{universeDomain}/v1alpha1/projects/{project}/locations/{location}/certificates/{resourceName}`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sslCertificates")]
         public virtual System.Collections.Generic.IList<string> SslCertificates { get; set; }
@@ -174785,9 +175605,7 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>
-        /// Output only. [Output Only] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
-        /// </summary>
+        /// <summary>Output only. [Output Only] Unreachable resources.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachables")]
         public virtual System.Collections.Generic.IList<string> Unreachables { get; set; }
 
