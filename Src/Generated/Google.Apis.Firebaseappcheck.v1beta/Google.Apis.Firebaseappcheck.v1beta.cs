@@ -5109,6 +5109,14 @@ namespace Google.Apis.Firebaseappcheck.v1beta.Data
     public class GoogleFirebaseAppcheckV1betaAppAttestConfig : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
+        /// This checksum is computed by the server based on the value of other fields, and may be sent on update and
+        /// delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly
+        /// validated as defined by RFC 7232.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("etag")]
+        public virtual string ETag { get; set; }
+
+        /// <summary>
         /// Required. The relative resource name of the App Attest configuration object, in the format:
         /// ```
         /// projects/{project_number}/apps/{app_id}/appAttestConfig
@@ -5123,9 +5131,6 @@ namespace Google.Apis.Firebaseappcheck.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tokenTtl")]
         public virtual object TokenTtl { get; set; }
-
-        /// <summary>The ETag of the item.</summary>
-        public virtual string ETag { get; set; }
     }
 
     /// <summary>
@@ -5505,9 +5510,9 @@ namespace Google.Apis.Firebaseappcheck.v1beta.Data
         public virtual string DisplayName { get; set; }
 
         /// <summary>
-        /// Optional. This checksum is computed by the server based on the value of other fields, and may be sent on
-        /// update and delete requests to ensure the client has an up-to-date value before proceeding. This etag is
-        /// strongly validated as defined by RFC 7232.
+        /// This checksum is computed by the server based on the value of other fields, and may be sent on update and
+        /// delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly
+        /// validated as defined by RFC 7232.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("etag")]
         public virtual string ETag { get; set; }
