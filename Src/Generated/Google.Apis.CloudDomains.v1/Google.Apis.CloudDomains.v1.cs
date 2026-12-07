@@ -2920,8 +2920,11 @@ namespace Google.Apis.CloudDomains.v1.Data
         /// The primary geo routing configuration. If there are multiple items with the same location, an error is
         /// returned instead.
         /// </summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("item")]
-        public virtual System.Collections.Generic.IList<GeoPolicyItem> Item { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("items")]
+        public virtual System.Collections.Generic.IList<GeoPolicyItem> Items { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -2937,6 +2940,9 @@ namespace Google.Apis.CloudDomains.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("healthCheckedTargets")]
         public virtual HealthCheckTargets HealthCheckedTargets { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
+
         /// <summary>
         /// The geo-location granularity is a GCP region. This location string should correspond to a GCP region. e.g.
         /// "us-east1", "southamerica-east1", "asia-east1", etc.
@@ -2944,15 +2950,15 @@ namespace Google.Apis.CloudDomains.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("location")]
         public virtual string Location { get; set; }
 
-        [Newtonsoft.Json.JsonPropertyAttribute("rrdata")]
-        public virtual System.Collections.Generic.IList<string> Rrdata { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("rrdatas")]
+        public virtual System.Collections.Generic.IList<string> Rrdatas { get; set; }
 
         /// <summary>
         /// DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for
         /// DNSSEC-enabled zones, you can only use at most one health-checked IP address per item.
         /// </summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("signatureRrdata")]
-        public virtual System.Collections.Generic.IList<string> SignatureRrdata { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("signatureRrdatas")]
+        public virtual System.Collections.Generic.IList<string> SignatureRrdatas { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -3036,8 +3042,8 @@ namespace Google.Apis.CloudDomains.v1.Data
         public virtual System.Collections.Generic.IList<string> ExternalEndpoints { get; set; }
 
         /// <summary>Configuration for internal load balancers to be health checked.</summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("internalLoadBalancer")]
-        public virtual System.Collections.Generic.IList<LoadBalancerTarget> InternalLoadBalancer { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("internalLoadBalancers")]
+        public virtual System.Collections.Generic.IList<LoadBalancerTarget> InternalLoadBalancers { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -3146,6 +3152,9 @@ namespace Google.Apis.CloudDomains.v1.Data
         /// <summary>The protocol of the load balancer to health check.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ipProtocol")]
         public virtual string IpProtocol { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
 
         /// <summary>
         /// The type of load balancer specified by this target. This value must match the configuration of the load
@@ -3623,6 +3632,9 @@ namespace Google.Apis.CloudDomains.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("backupGeoTargets")]
         public virtual GeoPolicy BackupGeoTargets { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
+
         /// <summary>
         /// Endpoints that are health checked before making the routing decision. Unhealthy endpoints are omitted from
         /// the results. If all endpoints are unhealthy, we serve a response based on the `backup_geo_targets`.
@@ -3660,6 +3672,9 @@ namespace Google.Apis.CloudDomains.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("healthCheck")]
         public virtual string HealthCheck { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("primaryBackup")]
         public virtual PrimaryBackupPolicy PrimaryBackup { get; set; }
@@ -3952,6 +3967,9 @@ namespace Google.Apis.CloudDomains.v1.Data
     /// <summary>A unit of data that is returned by the DNS servers.</summary>
     public class ResourceRecordSet : Google.Apis.Requests.IDirectResponseSchema
     {
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
+
         /// <summary>For example, www.example.com.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
@@ -3965,12 +3983,11 @@ namespace Google.Apis.CloudDomains.v1.Data
         public virtual RRSetRoutingPolicy RoutingPolicy { get; set; }
 
         /// <summary>As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.</summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("rrdata")]
-        public virtual System.Collections.Generic.IList<string> Rrdata { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("rrdatas")]
+        public virtual System.Collections.Generic.IList<string> Rrdatas { get; set; }
 
-        /// <summary>As defined in RFC 4034 (section 3.2).</summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("signatureRrdata")]
-        public virtual System.Collections.Generic.IList<string> SignatureRrdata { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("signatureRrdatas")]
+        public virtual System.Collections.Generic.IList<string> SignatureRrdatas { get; set; }
 
         /// <summary>Number of seconds that this `ResourceRecordSet` can be cached by resolvers.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ttl")]
@@ -4248,8 +4265,11 @@ namespace Google.Apis.CloudDomains.v1.Data
     /// <summary>Configures a RRSetRoutingPolicy that routes in a weighted round robin fashion.</summary>
     public class WrrPolicy : Google.Apis.Requests.IDirectResponseSchema
     {
-        [Newtonsoft.Json.JsonPropertyAttribute("item")]
-        public virtual System.Collections.Generic.IList<WrrPolicyItem> Item { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("items")]
+        public virtual System.Collections.Generic.IList<WrrPolicyItem> Items { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -4267,15 +4287,18 @@ namespace Google.Apis.CloudDomains.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("healthCheckedTargets")]
         public virtual HealthCheckTargets HealthCheckedTargets { get; set; }
 
-        [Newtonsoft.Json.JsonPropertyAttribute("rrdata")]
-        public virtual System.Collections.Generic.IList<string> Rrdata { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("rrdatas")]
+        public virtual System.Collections.Generic.IList<string> Rrdatas { get; set; }
 
         /// <summary>
         /// DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for
         /// DNSSEC-enabled zones, you can only use at most one health-checked IP address per item.
         /// </summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("signatureRrdata")]
-        public virtual System.Collections.Generic.IList<string> SignatureRrdata { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("signatureRrdatas")]
+        public virtual System.Collections.Generic.IList<string> SignatureRrdatas { get; set; }
 
         /// <summary>
         /// The weight corresponding to this `WrrPolicyItem` object. When multiple `WrrPolicyItem` objects are
