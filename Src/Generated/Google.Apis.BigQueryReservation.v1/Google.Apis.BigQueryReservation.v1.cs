@@ -1632,7 +1632,10 @@ namespace Google.Apis.BigQueryReservation.v1
                         }
                     }
 
-                    /// <summary>Updates an existing assignment. Only the `priority` field can be updated.</summary>
+                    /// <summary>
+                    /// Updates an existing assignment. You can update only the `scheduling_policy` field on scheduling
+                    /// policy assignments.
+                    /// </summary>
                     /// <param name="body">The body of the request.</param>
                     /// <param name="name">
                     /// Output only. Name of the resource. E.g.:
@@ -1645,7 +1648,10 @@ namespace Google.Apis.BigQueryReservation.v1
                         return new PatchRequest(this.service, body, name);
                     }
 
-                    /// <summary>Updates an existing assignment. Only the `priority` field can be updated.</summary>
+                    /// <summary>
+                    /// Updates an existing assignment. You can update only the `scheduling_policy` field on scheduling
+                    /// policy assignments.
+                    /// </summary>
                     public class PatchRequest : BigQueryReservationBaseServiceRequest<Google.Apis.BigQueryReservation.v1.Data.Assignment>
                     {
                         /// <summary>Constructs a new Patch request.</summary>
@@ -3400,6 +3406,22 @@ namespace Google.Apis.BigQueryReservation.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// Describes the most recent failover operation on a reservation, including one that is still in progress.
+    /// </summary>
+    public class FailoverEvent : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. Status of the most recent soft failover. Retained after completion until the next failover
+        /// operation overwrites it.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("softFailoverStatus")]
+        public virtual SoftFailoverStatus SoftFailoverStatus { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>The request for ReservationService.FailoverReservation.</summary>
     public class FailoverReservationRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3803,6 +3825,10 @@ namespace Google.Apis.BigQueryReservation.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("edition")]
         public virtual string Edition { get; set; }
 
+        /// <summary>Output only. Information about the most recent failover operation on this reservation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failoverEvent")]
+        public virtual FailoverEvent FailoverEvent { get; set; }
+
         /// <summary>
         /// Optional. If false, any query or pipeline job using this reservation will use idle slots from other
         /// reservations within the same admin project. If true, a query or pipeline job using this reservation will
@@ -4158,6 +4184,56 @@ namespace Google.Apis.BigQueryReservation.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("updateMask")]
         public virtual object UpdateMask { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Status of a soft failover operation on a reservation.</summary>
+    public class SoftFailoverStatus : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The current stage of the soft failover.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("currentState")]
+        public virtual string CurrentState { get; set; }
+
+        private string _lastStateChangeTimeRaw;
+
+        private object _lastStateChangeTime;
+
+        /// <summary>Output only. The time at which the reservation entered the current stage.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("lastStateChangeTime")]
+        public virtual string LastStateChangeTimeRaw
+        {
+            get => _lastStateChangeTimeRaw;
+            set
+            {
+                _lastStateChangeTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _lastStateChangeTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="LastStateChangeTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use LastStateChangeTimeDateTimeOffset instead.")]
+        public virtual object LastStateChangeTime
+        {
+            get => _lastStateChangeTime;
+            set
+            {
+                _lastStateChangeTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _lastStateChangeTime = value;
+            }
+        }
+
+        /// <summary>
+        /// <seealso cref="System.DateTimeOffset"/> representation of <see cref="LastStateChangeTimeRaw"/>.
+        /// </summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? LastStateChangeTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(LastStateChangeTimeRaw);
+            set => LastStateChangeTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
