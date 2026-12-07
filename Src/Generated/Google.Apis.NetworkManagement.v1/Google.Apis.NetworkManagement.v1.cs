@@ -2381,7 +2381,12 @@ namespace Google.Apis.NetworkManagement.v1
                             BICEP = 3,
                         }
 
-                        /// <summary>Required. The hostname of the MonitoringPoint, e.g. "test-vm"</summary>
+                        /// <summary>
+                        /// Required. The hostname of the MonitoringPoint, for example `test-vm`. Must contain only
+                        /// ASCII letters, digits, and hyphens. When `monitoring_point_type` is `GCE_VM`, it must also
+                        /// be 1-40 characters long, start with a lowercase letter, end with a lowercase letter or
+                        /// digit, and contain no uppercase letters.
+                        /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("hostname", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual string Hostname { get; set; }
 
@@ -4682,6 +4687,13 @@ namespace Google.Apis.NetworkManagement.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("uri")]
         public virtual string Uri { get; set; }
 
+        /// <summary>
+        /// Output only. The URI of the worker pool that the revision belongs to. The format is:
+        /// projects/{project}/locations/{location}/workerPools/{workerPool}. Mutually exclusive with service_uri.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("workerPoolUri")]
+        public virtual string WorkerPoolUri { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -4991,6 +5003,44 @@ namespace Google.Apis.NetworkManagement.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// For display only. Metadata associated with resolving an endpoint supporting direct VPC ingress.
+    /// </summary>
+    public class DirectVpcIngressConnectionInfo : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>URI of the endpoint to which the destination IP address is resolved.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endpointUri")]
+        public virtual string EndpointUri { get; set; }
+
+        /// <summary>
+        /// URI of the VPC network for direct ingress. Format: `projects/{project}/global/networks/{network}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("networkUri")]
+        public virtual string NetworkUri { get; set; }
+
+        /// <summary>Region in which the Direct VPC ingress is deployed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("region")]
+        public virtual string Region { get; set; }
+
+        /// <summary>Selected destination IP address, from the selected IP range.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("selectedIpAddress")]
+        public virtual string SelectedIpAddress { get; set; }
+
+        /// <summary>Selected IP range.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("selectedIpRange")]
+        public virtual string SelectedIpRange { get; set; }
+
+        /// <summary>
+        /// URI of the subnetwork for direct ingress. Format:
+        /// `projects/{project}/regions/{region}/subnetworks/{subnetwork}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("subnetworkUri")]
+        public virtual string SubnetworkUri { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Details of the final state "drop" and associated resource.</summary>
     public class DropInfo : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -5178,8 +5228,9 @@ namespace Google.Apis.NetworkManagement.v1.Data
 
         /// <summary>
         /// A [Cloud Run](https://cloud.google.com/run)
-        /// [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) Applicable only to
-        /// source endpoint.
+        /// [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get). Applicable to
+        /// source endpoints for Cloud Run service and worker pool revisions, and to destination endpoints for Cloud Run
+        /// worker pool revisions.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cloudRunRevision")]
         public virtual CloudRunRevisionEndpoint CloudRunRevision { get; set; }
@@ -7550,6 +7601,38 @@ namespace Google.Apis.NetworkManagement.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>For display only. Metadata associated with ARRIVE_AT_SERVERLESS_ENDPOINT state.</summary>
+    public class ServerlessEndpointInfo : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Type of the serverless endpoint.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endpointType")]
+        public virtual string EndpointType { get; set; }
+
+        /// <summary>IP address of the serverless endpoint.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ipAddress")]
+        public virtual string IpAddress { get; set; }
+
+        /// <summary>
+        /// URI of the serverless endpoint network. Format: `projects/{project}/global/networks/{network}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("networkUri")]
+        public virtual string NetworkUri { get; set; }
+
+        /// <summary>
+        /// URI of the serverless endpoint. Currently only Cloud Run worker pool revisions are supported, in format:
+        /// `projects/{project}/locations/{location}/revisions/{revision}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("uri")]
+        public virtual string Uri { get; set; }
+
+        /// <summary>URI of the worker pool that is parent to the revision (if relevant).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("workerPoolUri")]
+        public virtual string WorkerPoolUri { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>For display only. Metadata associated with a serverless public connection.</summary>
     public class ServerlessExternalConnectionInfo : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -7732,6 +7815,10 @@ namespace Google.Apis.NetworkManagement.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("directVpcEgressConnection")]
         public virtual DirectVpcEgressConnectionInfo DirectVpcEgressConnection { get; set; }
 
+        /// <summary>Display information of a serverless direct VPC ingress connection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("directVpcIngressConnection")]
+        public virtual DirectVpcIngressConnectionInfo DirectVpcIngressConnection { get; set; }
+
         /// <summary>Display information of a DMS Private Connection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dmsPrivateConnection")]
         public virtual PrivateConnectionInfo DmsPrivateConnection { get; set; }
@@ -7838,6 +7925,10 @@ namespace Google.Apis.NetworkManagement.v1.Data
         /// <summary>Display information of a Compute Engine route.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("route")]
         public virtual RouteInfo Route { get; set; }
+
+        /// <summary>Display information of a Serverless endpoint.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("serverlessEndpoint")]
+        public virtual ServerlessEndpointInfo ServerlessEndpoint { get; set; }
 
         /// <summary>Display information of a serverless public (external) connection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serverlessExternalConnection")]
