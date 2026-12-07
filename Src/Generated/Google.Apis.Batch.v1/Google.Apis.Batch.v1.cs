@@ -2536,6 +2536,21 @@ namespace Google.Apis.Batch.v1.Data
     public class InstanceSelection : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
+        /// Optional. Boot disk to be created and attached to instances created from this selection. It overrides the
+        /// boot disk specified in the instance properties. (e.g., overriding `boot` disk type to Hyperdisk for 4th-gen
+        /// machine types)
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("bootDisk")]
+        public virtual Disk BootDisk { get; set; }
+
+        /// <summary>
+        /// Optional. List of disks to be attached to instances created from this selection. They override the disks
+        /// specified in the instance properties.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("disks")]
+        public virtual System.Collections.Generic.IList<AttachedDisk> Disks { get; set; }
+
+        /// <summary>
         /// Required. The Compute Engine machine type IDs. Only the machine type ID is supported, such as
         /// `n1-standard-16`. Full or partial URLs are not accepted. The total maximum number of machine types across
         /// all instance selections is 200. Exceeding this limit results in a validation error with code
