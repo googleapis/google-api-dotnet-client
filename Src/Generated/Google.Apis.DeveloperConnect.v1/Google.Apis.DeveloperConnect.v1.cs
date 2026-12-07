@@ -65,6 +65,17 @@ namespace Google.Apis.DeveloperConnect.v1
             /// Account.
             /// </summary>
             public static string CloudPlatform = "https://www.googleapis.com/auth/cloud-platform";
+
+            /// <summary>
+            /// See your Google Cloud Developer Connect data and the email address of your Google Account
+            /// </summary>
+            public static string DeveloperconnectReadOnly = "https://www.googleapis.com/auth/developerconnect.read-only";
+
+            /// <summary>
+            /// See, edit, configure, and delete your Google Cloud Developer Connect data and see the email address for
+            /// your Google Account
+            /// </summary>
+            public static string DeveloperconnectReadWrite = "https://www.googleapis.com/auth/developerconnect.read-write";
         }
 
         /// <summary>Available OAuth 2.0 scope constants for use with the Developer Connect API.</summary>
@@ -75,6 +86,17 @@ namespace Google.Apis.DeveloperConnect.v1
             /// Account.
             /// </summary>
             public const string CloudPlatform = "https://www.googleapis.com/auth/cloud-platform";
+
+            /// <summary>
+            /// See your Google Cloud Developer Connect data and the email address of your Google Account
+            /// </summary>
+            public const string DeveloperconnectReadOnly = "https://www.googleapis.com/auth/developerconnect.read-only";
+
+            /// <summary>
+            /// See, edit, configure, and delete your Google Cloud Developer Connect data and see the email address for
+            /// your Google Account
+            /// </summary>
+            public const string DeveloperconnectReadWrite = "https://www.googleapis.com/auth/developerconnect.read-write";
         }
 
         /// <summary>Gets the Projects resource.</summary>
@@ -7815,7 +7837,8 @@ namespace Google.Apis.DeveloperConnect.v1.Data
 
         /// <summary>
         /// Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose the commit
-        /// to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.
+        /// to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id` or
+        /// `BatchAddGitRepositoryLinkPullRequestReviewCommentsRequest.commit_id`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("commitId")]
         public virtual string CommitId { get; set; }
@@ -7869,13 +7892,15 @@ namespace Google.Apis.DeveloperConnect.v1.Data
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Required. The last line of the comment range (inclusive). If `first_line` is not specified, the comment
-        /// applies only to this line.
+        /// Optional. The last line of the comment range (inclusive). If `first_line` is not specified, the comment
+        /// applies only to this line. Required when adding a new review comment on a diff.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("lastLine")]
         public virtual System.Nullable<int> LastLine { get; set; }
 
-        /// <summary>Required. The file path to comment on.</summary>
+        /// <summary>
+        /// Optional. The file path to comment on. Required when adding a new review comment on a diff.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("path")]
         public virtual string Path { get; set; }
 
