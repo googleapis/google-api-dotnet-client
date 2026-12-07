@@ -3260,11 +3260,11 @@ namespace Google.Apis.Merchant.products_v1.Data
     /// <summary>The question and answer for the product.</summary>
     public class QuestionAndAnswer : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Required. The answer text.</summary>
+        /// <summary>Required. The [answer](https://support.google.com/merchants/answer/17085211) text.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("answer")]
         public virtual string Answer { get; set; }
 
-        /// <summary>Required. The question text.</summary>
+        /// <summary>Required. The [question](https://support.google.com/merchants/answer/17085211) text.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("question")]
         public virtual string Question { get; set; }
 
@@ -3275,19 +3275,24 @@ namespace Google.Apis.Merchant.products_v1.Data
     /// <summary>Specifies how other products are related to this product.</summary>
     public class RelatedProduct : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Required. The identifier of the related product.</summary>
+        /// <summary>
+        /// Required. The [identifier](https://support.google.com/merchants/answer/17085213) of the related product.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Required. The type of the identifier of the related product. For example,
-        /// [GTIN](https://support.google.com/merchants/answer/6219078) or [product
+        /// Required. The [type of the identifier](https://support.google.com/merchants/answer/17085213) of the related
+        /// product. For example, [GTIN](https://support.google.com/merchants/answer/6219078) or [product
         /// ID](https://support.google.com/merchants/answer/6324405).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("idType")]
         public virtual string IdType { get; set; }
 
-        /// <summary>Required. The type of the relationship between this product and the related product.</summary>
+        /// <summary>
+        /// Required. The [type of the relationship](https://support.google.com/merchants/answer/17085213) between this
+        /// product and the related product.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("relationshipType")]
         public virtual string RelationshipType { get; set; }
 
@@ -3623,11 +3628,17 @@ namespace Google.Apis.Merchant.products_v1.Data
     /// <summary>Additional product variants for the product.</summary>
     public class VariantOption : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Required. The name of the variant. For example, "Color", "Memory", "Size", "Length"</summary>
+        /// <summary>
+        /// Required. The [name of the variant](https://support.google.com/merchants/answer/17085214). For example,
+        /// "Color", "Memory", "Size", "Length"
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
-        /// <summary>Required. The value of the variant. For example, "Red", "128GB", "XL", "100cm"</summary>
+        /// <summary>
+        /// Required. The [value of the variant](https://support.google.com/merchants/answer/17085214). For example,
+        /// "Red", "128GB", "XL", "100cm"
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("value")]
         public virtual string Value { get; set; }
 
