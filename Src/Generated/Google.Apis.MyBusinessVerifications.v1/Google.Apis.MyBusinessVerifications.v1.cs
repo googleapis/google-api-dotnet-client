@@ -779,6 +779,17 @@ namespace Google.Apis.MyBusinessVerifications.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Display data for verifications through offline video.</summary>
+    public class OfflineVideoVerificationData : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. Actionable URL directing the user to the first-party video capture flow.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("videoCaptureUrl")]
+        public virtual string VideoCaptureUrl { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal
     /// service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model
@@ -987,6 +998,10 @@ namespace Google.Apis.MyBusinessVerifications.v1.Data
         /// <summary>Set only if the method is EMAIL.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("emailData")]
         public virtual EmailVerificationData EmailData { get; set; }
+
+        /// <summary>Set only if the method is `OFFLINE_VIDEO`.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("offlineVideoData")]
+        public virtual OfflineVideoVerificationData OfflineVideoData { get; set; }
 
         /// <summary>Set only if the method is PHONE_CALL or SMS. Phone number that the PIN will be sent to.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("phoneNumber")]
