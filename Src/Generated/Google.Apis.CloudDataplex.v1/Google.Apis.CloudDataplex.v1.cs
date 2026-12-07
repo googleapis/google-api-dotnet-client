@@ -7411,6 +7411,109 @@ namespace Google.Apis.CloudDataplex.v1
                         }
                     }
 
+                    /// <summary>Lists Entry Links within an Entry Group.</summary>
+                    /// <param name="parent">
+                    /// Required. The resource name of the EntryGroup, of the form:
+                    /// projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}.
+                    /// </param>
+                    public virtual ListRequest List(string parent)
+                    {
+                        return new ListRequest(this.service, parent);
+                    }
+
+                    /// <summary>Lists Entry Links within an Entry Group.</summary>
+                    public class ListRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1ListEntryLinksResponse>
+                    {
+                        /// <summary>Constructs a new List request.</summary>
+                        public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The resource name of the EntryGroup, of the form:
+                        /// projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>
+                        /// A filter on the entry links to return. Filters are case-sensitive. You can filter the
+                        /// request by the following fields: entry_link_type: Filters all the entry links of the
+                        /// specified entry link type. entry_references.name: Filters all the entry links that have the
+                        /// specified entry as a reference.Example filter expressions:
+                        /// entry_link_type="projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}"
+                        /// entry_references.name="projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}/entries/{entry_id}"Note
+                        /// that filter supports only project number in the filter expression. Project ID is not
+                        /// supported.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual string Filter { get; set; }
+
+                        /// <summary>
+                        /// Maximum number of EntryLinks to return. The service may return fewer than this value. If
+                        /// unspecified, at most 10 EntryLinks will be returned. The maximum value is 1000; values above
+                        /// 1000 will be coerced to 1000.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<int> PageSize { get; set; }
+
+                        /// <summary>
+                        /// Page token received from a previous ListEntryLinks call. Provide this to retrieve the
+                        /// subsequent page.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual string PageToken { get; set; }
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "list";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "GET";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1/{+parent}/entryLinks";
+
+                        /// <summary>Initializes List parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+$",
+                            });
+                            RequestParameters.Add("filter", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "filter",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "pageSize",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "pageToken",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                        }
+                    }
+
                     /// <summary>Updates an Entry Link.</summary>
                     /// <param name="body">The body of the request.</param>
                     /// <param name="name">
@@ -8255,6 +8358,214 @@ namespace Google.Apis.CloudDataplex.v1
                     this.service = service;
                 }
 
+                /// <summary>Creates an EntryLinkType</summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="parent">
+                /// Required. The resource name of the parent Location, of the form:
+                /// projects/{project_number}/locations/{location_id} where location_id refers to a Google Cloud region.
+                /// </param>
+                public virtual CreateRequest Create(Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1EntryLinkType body, string parent)
+                {
+                    return new CreateRequest(this.service, body, parent);
+                }
+
+                /// <summary>Creates an EntryLinkType</summary>
+                public class CreateRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleLongrunningOperation>
+                {
+                    /// <summary>Constructs a new Create request.</summary>
+                    public CreateRequest(Google.Apis.Services.IClientService service, Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1EntryLinkType body, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The resource name of the parent Location, of the form:
+                    /// projects/{project_number}/locations/{location_id} where location_id refers to a Google Cloud
+                    /// region.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>
+                    /// Required. EntryLinkType identifier. * Must contain only lowercase letters, numbers and hyphens.
+                    /// * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a
+                    /// letter. * Must be unique within the Project.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("entryLinkTypeId", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string EntryLinkTypeId { get; set; }
+
+                    /// <summary>
+                    /// Optional. The service validates the request without performing any mutations. The default is
+                    /// false.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("validateOnly", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<bool> ValidateOnly { get; set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1EntryLinkType Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "create";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1/{+parent}/entryLinkTypes";
+
+                    /// <summary>Initializes Create parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                        RequestParameters.Add("entryLinkTypeId", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "entryLinkTypeId",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("validateOnly", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "validateOnly",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>Deletes an EntryLinkType resource.</summary>
+                /// <param name="name">
+                /// Required. The resource name of the EntryLinkType:
+                /// projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}
+                /// </param>
+                public virtual DeleteRequest Delete(string name)
+                {
+                    return new DeleteRequest(this.service, name);
+                }
+
+                /// <summary>Deletes an EntryLinkType resource.</summary>
+                public class DeleteRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleLongrunningOperation>
+                {
+                    /// <summary>Constructs a new Delete request.</summary>
+                    public DeleteRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                    {
+                        Name = name;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The resource name of the EntryLinkType:
+                    /// projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>
+                    /// Optional. If the client provided etag value does not match the current etag value, the
+                    /// DeleteEntryLinkType method returns an ABORTED error response.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("etag", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string Etag { get; set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "delete";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "DELETE";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1/{+name}";
+
+                    /// <summary>Initializes Delete parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$",
+                        });
+                        RequestParameters.Add("etag", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "etag",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>Retrieves an EntryLinkType resource.</summary>
+                /// <param name="name">
+                /// Required. The resource name of the EntryLinkType:
+                /// projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+                /// </param>
+                public virtual GetRequest Get(string name)
+                {
+                    return new GetRequest(this.service, name);
+                }
+
+                /// <summary>Retrieves an EntryLinkType resource.</summary>
+                public class GetRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1EntryLinkType>
+                {
+                    /// <summary>Constructs a new Get request.</summary>
+                    public GetRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                    {
+                        Name = name;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The resource name of the EntryLinkType:
+                    /// projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "get";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1/{+name}";
+
+                    /// <summary>Initializes Get parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$",
+                        });
+                    }
+                }
+
                 /// <summary>
                 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and
                 /// does not have a policy set.
@@ -8325,6 +8636,206 @@ namespace Google.Apis.CloudDataplex.v1
                         RequestParameters.Add("options.requestedPolicyVersion", new Google.Apis.Discovery.Parameter
                         {
                             Name = "options.requestedPolicyVersion",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>Lists EntryLinkType resources in a project and location.</summary>
+                /// <param name="parent">
+                /// Required. The resource name of the EntryLinkType location, of the form:
+                /// projects/{project_number}/locations/{location_id} where location_id refers to a Google Cloud region.
+                /// </param>
+                public virtual ListRequest List(string parent)
+                {
+                    return new ListRequest(this.service, parent);
+                }
+
+                /// <summary>Lists EntryLinkType resources in a project and location.</summary>
+                public class ListRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+                {
+                    /// <summary>Constructs a new List request.</summary>
+                    public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The resource name of the EntryLinkType location, of the form:
+                    /// projects/{project_number}/locations/{location_id} where location_id refers to a Google Cloud
+                    /// region.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>
+                    /// Optional. Filter request. Filters are case-sensitive. The service supports the following
+                    /// formats: labels.key1 = "value1" labels:key1 name = "value"These restrictions can be combined
+                    /// using logical operators AND and OR, and negation operators NOT and -.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string Filter { get; set; }
+
+                    /// <summary>
+                    /// Optional. Orders the result by name or create_time fields. If not specified, the ordering is
+                    /// undefined.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string OrderBy { get; set; }
+
+                    /// <summary>
+                    /// Optional. Maximum number of EntryLinkTypes to return. The service may return fewer than this
+                    /// value. If unspecified, the service returns at most 10 EntryLinkTypes. The maximum value is 1000;
+                    /// values above 1000 will be coerced to 1000.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<int> PageSize { get; set; }
+
+                    /// <summary>
+                    /// Optional. Page token received from a previous ListEntryLinkTypes call. Provide this to retrieve
+                    /// the subsequent page. When paginating, all other parameters you provided to ListEntryLinkTypes
+                    /// must match the call that provided the page token.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string PageToken { get; set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "list";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1/{+parent}/entryLinkTypes";
+
+                    /// <summary>Initializes List parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                        RequestParameters.Add("filter", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "filter",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("orderBy", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "orderBy",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageSize",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageToken",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>Updates an EntryLinkType resource.</summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="name">
+                /// Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form:
+                /// projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+                /// </param>
+                public virtual PatchRequest Patch(Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1EntryLinkType body, string name)
+                {
+                    return new PatchRequest(this.service, body, name);
+                }
+
+                /// <summary>Updates an EntryLinkType resource.</summary>
+                public class PatchRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleLongrunningOperation>
+                {
+                    /// <summary>Constructs a new Patch request.</summary>
+                    public PatchRequest(Google.Apis.Services.IClientService service, Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1EntryLinkType body, string name) : base(service)
+                    {
+                        Name = name;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form:
+                    /// projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Required. Mask of fields to update.</summary>
+                    [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual object UpdateMask { get; set; }
+
+                    /// <summary>
+                    /// Optional. Only validate the request, but do not perform mutations. The default is false.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("validateOnly", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<bool> ValidateOnly { get; set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1EntryLinkType Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "patch";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "PATCH";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1/{+name}";
+
+                    /// <summary>Initializes Patch parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$",
+                        });
+                        RequestParameters.Add("updateMask", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "updateMask",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("validateOnly", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "validateOnly",
                             IsRequired = false,
                             ParameterType = "query",
                             DefaultValue = null,
@@ -16230,7 +16741,12 @@ namespace Google.Apis.CloudDataplex.v1
                 }
             }
 
-            /// <summary>Looks up LLM Context for the specified resources.</summary>
+            /// <summary>
+            /// Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to
+            /// 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields
+            /// by default (when all_schema_fields is false, subject to context_budget). On wide tables with many
+            /// column-level glossary terms, some linked terms may not be returned.
+            /// </summary>
             /// <param name="body">The body of the request.</param>
             /// <param name="name">
             /// Required. The project to which the request should be attributed in the following form:
@@ -16241,7 +16757,12 @@ namespace Google.Apis.CloudDataplex.v1
                 return new LookupContextRequest(this.service, body, name);
             }
 
-            /// <summary>Looks up LLM Context for the specified resources.</summary>
+            /// <summary>
+            /// Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to
+            /// 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields
+            /// by default (when all_schema_fields is false, subject to context_budget). On wide tables with many
+            /// column-level glossary terms, some linked terms may not be returned.
+            /// </summary>
             public class LookupContextRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1LookupContextResponse>
             {
                 /// <summary>Constructs a new LookupContext request.</summary>
@@ -18165,7 +18686,7 @@ namespace Google.Apis.CloudDataplex.v1.Data
     {
         /// <summary>
         /// Optional. The name of the job that created the batch change. For example:
-        /// projects/{project_number}/locations/{location_id}/enrichmentTasks/{enrichment_task_id}/runs/{enrichment_run_id}
+        /// projects/{project_number}/locations/{location_id}/agentTasks/{agent_task_id}/runs/{agent_run_id}
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
@@ -23089,6 +23610,223 @@ namespace Google.Apis.CloudDataplex.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Entry Link Type is a template for creating Entry Links.</summary>
+    public class GoogleCloudDataplexV1EntryLinkType : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Immutable. Authorization defined for this type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("authorization")]
+        public virtual GoogleCloudDataplexV1EntryLinkTypeAuthorization Authorization { get; set; }
+
+        private string _createTimeRaw;
+
+        private object _createTime;
+
+        /// <summary>Output only. The time when the EntryLinkType was created.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("createTime")]
+        public virtual string CreateTimeRaw
+        {
+            get => _createTimeRaw;
+            set
+            {
+                _createTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _createTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use CreateTimeDateTimeOffset instead.")]
+        public virtual object CreateTime
+        {
+            get => _createTime;
+            set
+            {
+                _createTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _createTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? CreateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(CreateTimeRaw);
+            set => CreateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Optional. Description of the EntryLinkType.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Defines the configuration of a directional EntryLinkType.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("directed")]
+        public virtual GoogleCloudDataplexV1EntryLinkTypeDirectedConfig Directed { get; set; }
+
+        /// <summary>Optional. The display name of the EntryLinkType.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
+        public virtual string DisplayName { get; set; }
+
+        /// <summary>
+        /// This checksum is computed by the service, and might be sent on update and delete requests to ensure the
+        /// client has an up-to-date value before proceeding.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("etag")]
+        public virtual string ETag { get; set; }
+
+        /// <summary>Optional. User-defined labels for the EntryLinkType.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("labels")]
+        public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
+
+        /// <summary>
+        /// Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form:
+        /// projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>
+        /// List of AspectInfo containing the resource names of Aspect Types that are considered required for entry
+        /// links of this type. Currently, only a single Dataplex-owned Aspect Type is allowed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requiredAspects")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1EntryLinkTypeAspectInfo> RequiredAspects { get; set; }
+
+        /// <summary>
+        /// Output only. System generated globally unique ID for the EntryLinkType. This ID will be different if the
+        /// EntryLinkType is deleted and re-created with the same name.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("uid")]
+        public virtual string Uid { get; set; }
+
+        /// <summary>Defines the configuration of a non-directional EntryLinkType.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("undirected")]
+        public virtual GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig Undirected { get; set; }
+
+        private string _updateTimeRaw;
+
+        private object _updateTime;
+
+        /// <summary>Output only. The time when the EntryLinkType was last updated.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("updateTime")]
+        public virtual string UpdateTimeRaw
+        {
+            get => _updateTimeRaw;
+            set
+            {
+                _updateTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _updateTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="UpdateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use UpdateTimeDateTimeOffset instead.")]
+        public virtual object UpdateTime
+        {
+            get => _updateTime;
+            set
+            {
+                _updateTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _updateTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="UpdateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? UpdateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(UpdateTimeRaw);
+            set => UpdateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+    }
+
+    /// <summary>Defines the information about an aspect that is required for the entry link type.</summary>
+    public class GoogleCloudDataplexV1EntryLinkTypeAspectInfo : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Resource name of the aspect type that is required for the entry link type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Authorization for an EntryLinkType.</summary>
+    public class GoogleCloudDataplexV1EntryLinkTypeAuthorization : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Immutable. The IAM permission grantable on the EntryGroup to allow access to instantiate
+        /// EntryLinks of Knowledge Catalog owned EntryLinkTypes, only settable for Knowledge Catalog owned Types.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("alternateUsePermission")]
+        public virtual string AlternateUsePermission { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Defines the configuration of a directional EntryLinkType.</summary>
+    public class GoogleCloudDataplexV1EntryLinkTypeDirectedConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Entry configuration for the source entry.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("source")]
+        public virtual GoogleCloudDataplexV1EntryLinkTypeEntryConfig Source { get; set; }
+
+        /// <summary>Required. Entry configuration for the target entry.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("target")]
+        public virtual GoogleCloudDataplexV1EntryLinkTypeEntryConfig Target { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Defines the type of entries that are allowed to be referenced in the entry links.</summary>
+    public class GoogleCloudDataplexV1EntryLinkTypeEntryConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. If true, all Entry Types are allowed. Explicitly setting this to false is not supported.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowAllTypes")]
+        public virtual System.Nullable<bool> AllowAllTypes { get; set; }
+
+        /// <summary>Optional. List of allowed Entry Types.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowedTypes")]
+        public virtual GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList AllowedTypes { get; set; }
+
+        /// <summary>
+        /// Optional. Immutable. If set to true, source system read permission check is skipped on the underlying source
+        /// system resource represented by the Entry when looking up EntryLinks.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("disableAuthorizedRetrieval")]
+        public virtual System.Nullable<bool> DisableAuthorizedRetrieval { get; set; }
+
+        /// <summary>
+        /// Optional. Immutable. If set to true, IAM permission validation on the authorizing target is bypassed when
+        /// creating an EntryLink.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("disablePermissionCheck")]
+        public virtual System.Nullable<bool> DisablePermissionCheck { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>List of Entry Types.</summary>
+    public class GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The list of Entry Types. Must be non-empty on create, with a maximum of 100 elements. Each
+        /// referenced EntryType must be in global or in the same location as the EntryLinkType. Updates are
+        /// additive-only (existing EntryTypes cannot be removed). The EntryTypes must be specified in the format:
+        /// "projects/{project_id_or_number}/locations/{location_id}/entryTypes/{entry_type_id}".
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("names")]
+        public virtual System.Collections.Generic.IList<string> Names { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Payload associated with EntryLinkType related log events.</summary>
     public class GoogleCloudDataplexV1EntryLinkTypeEvent : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -23103,6 +23841,17 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// <summary>The log message.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("message")]
         public virtual string Message { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Defines the configuration of a non-directional EntryLinkType.</summary>
+    public class GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Entry configuration for the referenced entries.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("entries")]
+        public virtual GoogleCloudDataplexV1EntryLinkTypeEntryConfig Entries { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -24638,6 +25387,44 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// <summary>Locations that the service couldn't reach.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachableLocations")]
         public virtual System.Collections.Generic.IList<string> UnreachableLocations { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>List EntryLinkTypes response.</summary>
+    public class GoogleCloudDataplexV1ListEntryLinkTypesResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>EntryLinkTypes under the given parent location.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("entryLinkTypes")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1EntryLinkType> EntryLinkTypes { get; set; }
+
+        /// <summary>
+        /// Token to retrieve the next page of results, or empty if there are no more results in the list.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>Unordered list. Locations that the service couldn't reach.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("unreachableLocations")]
+        public virtual System.Collections.Generic.IList<string> UnreachableLocations { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for ListEntryLinks.</summary>
+    public class GoogleCloudDataplexV1ListEntryLinksResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>List of entry links under the specified parent.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("entryLinks")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1EntryLink> EntryLinks { get; set; }
+
+        /// <summary>
+        /// Token to retrieve the next page of results, or empty if there are no more results in the list.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
