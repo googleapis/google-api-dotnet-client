@@ -278,7 +278,15 @@ namespace Google.Apis.PolicyTroubleshooter.v1
 
         /// <summary>
         /// Checks whether a principal has a specific permission for a specific resource, and explains why the principal
-        /// does or does not have that permission.
+        /// does or does not have that permission. # IAM Permissions To troubleshoot allow policies for a resource, the
+        /// caller requires the following [IAM](https://cloud.google.com/iam/docs/) permission on the target resource
+        /// specified in `access_tuple.full_resource_name` and on its ancestor resources (project, folder, and
+        /// organization), which is included in the Security Reviewer role (`roles/iam.securityReviewer`): -
+        /// `..getIamPolicy` (for example, `resourcemanager.projects.getIamPolicy` or
+        /// `resourcemanager.organizations.getIamPolicy`) If the role binding contains certain elements (such as custom
+        /// roles, conditions, or Google Groups), additional read permissions may be required. For more information, see
+        /// [Required permissions for Policy
+        /// Troubleshooter](https://cloud.google.com/policy-intelligence/docs/troubleshoot-access#required-permissions).
         /// </summary>
         /// <param name="body">The body of the request.</param>
         public virtual TroubleshootRequest Troubleshoot(Google.Apis.PolicyTroubleshooter.v1.Data.GoogleCloudPolicytroubleshooterV1TroubleshootIamPolicyRequest body)
@@ -288,7 +296,15 @@ namespace Google.Apis.PolicyTroubleshooter.v1
 
         /// <summary>
         /// Checks whether a principal has a specific permission for a specific resource, and explains why the principal
-        /// does or does not have that permission.
+        /// does or does not have that permission. # IAM Permissions To troubleshoot allow policies for a resource, the
+        /// caller requires the following [IAM](https://cloud.google.com/iam/docs/) permission on the target resource
+        /// specified in `access_tuple.full_resource_name` and on its ancestor resources (project, folder, and
+        /// organization), which is included in the Security Reviewer role (`roles/iam.securityReviewer`): -
+        /// `..getIamPolicy` (for example, `resourcemanager.projects.getIamPolicy` or
+        /// `resourcemanager.organizations.getIamPolicy`) If the role binding contains certain elements (such as custom
+        /// roles, conditions, or Google Groups), additional read permissions may be required. For more information, see
+        /// [Required permissions for Policy
+        /// Troubleshooter](https://cloud.google.com/policy-intelligence/docs/troubleshoot-access#required-permissions).
         /// </summary>
         public class TroubleshootRequest : PolicyTroubleshooterBaseServiceRequest<Google.Apis.PolicyTroubleshooter.v1.Data.GoogleCloudPolicytroubleshooterV1TroubleshootIamPolicyResponse>
         {
