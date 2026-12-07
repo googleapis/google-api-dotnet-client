@@ -1095,12 +1095,12 @@ namespace Google.Apis.OracleDatabase.v1
                     public virtual string RequestId { get; set; }
 
                     /// <summary>
-                    /// Optional. Field mask is used to specify the fields to be overwritten in the Exadata resource by
-                    /// the update. The fields specified in the `update_mask` are relative to the resource, not the full
-                    /// request. A field will be overwritten if it is in the mask. If the user does not provide a mask
-                    /// then the service treats this as an implied field mask equivalent to all fields that are
-                    /// populated (have a non-empty value). To clear or unset a field, the field must be explicitly
-                    /// specified in the `update_mask`.
+                    /// Optional. Field mask is used to specify the fields to be overwritten in the Autonomous Database
+                    /// resource by the update. The fields specified in the `update_mask` are relative to the resource,
+                    /// not the full request. A field will be overwritten if it is in the mask. If the user does not
+                    /// provide a mask then the service treats this as an implied field mask equivalent to all fields
+                    /// that are populated (have a non-empty value). To clear or unset a field, the field must be
+                    /// explicitly specified in the `update_mask`.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual object UpdateMask { get; set; }
