@@ -6808,9 +6808,15 @@ namespace Google.Apis.AndroidManagement.v1.Data
         public virtual object Ttl { get; set; }
 
         /// <summary>
-        /// Required. Immutable. The user id of the Managed Google Play account on the device, as in the Play EMM API.
-        /// This corresponds to the userId parameter in Play EMM API's Devices.get
-        /// (https://developers.google.com/android/work/play/emm-api/v1/devices/get#parameters) call.
+        /// Required. Immutable. The user ID of the account on the device, as in the Play EMM API. This is either a
+        /// managed Google Play Account
+        /// (https://developers.google.com/android/work/terminology#managed_google_play_account), for devices belonging
+        /// to a managed Google Play Accounts enterprise, or a managed Google Account
+        /// (https://developers.google.com/android/work/terminology#managed_google_account), for devices belonging to a
+        /// managed Google domain. This corresponds to the userId parameter in Play EMM API's Devices.get
+        /// (https://developers.google.com/android/work/play/emm-api/v1/devices/get#parameters) call. For a managed
+        /// Google Account, the user ID can be looked up by email address using Play EMM API's Users.list
+        /// (https://developers.google.com/android/work/play/emm-api/v1/users/list) call.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("userId")]
         public virtual string UserId { get; set; }
