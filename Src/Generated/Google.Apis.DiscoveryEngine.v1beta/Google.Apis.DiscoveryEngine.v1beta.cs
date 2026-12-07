@@ -23413,6 +23413,13 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        /// <summary>
+        /// Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with
+        /// the specific term.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("onewaySynonymsAction")]
+        public virtual GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction OnewaySynonymsAction { get; set; }
+
         /// <summary>Promote certain links based on predefined trigger queries.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("promoteAction")]
         public virtual GoogleCloudDiscoveryengineV1ControlPromoteAction PromoteAction { get; set; }
@@ -23563,6 +23570,31 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("filter")]
         public virtual string Filter { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
+    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
+    /// considered as query with "shoes".
+    /// </summary>
+    public class GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("synonyms")]
+        public virtual System.Collections.Generic.IList<string> Synonyms { get; set; }
+
+        /// <summary>
+        /// Required. Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the
+        /// synonyms. Can specify up to 100 terms.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("terms")]
+        public virtual System.Collections.Generic.IList<string> Terms { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -24062,6 +24094,16 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// <summary>Optional. The connector level alert config.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("alertPolicyConfigs")]
         public virtual System.Collections.Generic.IList<GoogleCloudDiscoveryengineV1AlertPolicyConfig> AlertPolicyConfigs { get; set; }
+
+        /// <summary>
+        /// Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP server instead
+        /// of a Gemini Enterprise-managed provider. Supported only when `data_source` is `"custom_mcp"`. The
+        /// `AuthProvider` must be in the same project and location as the `DataConnector` and in the `ENABLED` state.
+        /// Its lifecycle is owned by the caller; Discovery Engine never mutates or deletes it. Format:
+        /// `projects/{project}/locations/{location}/authProviders/{auth_provider}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("authProvider")]
+        public virtual string AuthProvider { get; set; }
 
         /// <summary>
         /// Optional. Indicates whether the connector is disabled for auto run. It can be used to pause periodical and
@@ -26126,7 +26168,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
-        /// <summary>Optional. Whether the tool is enabled.</summary>
+        /// <summary>
+        /// Optional. Whether the tool is enabled. Because this is a proto3 `bool`, omitting it defaults to `false`
+        /// (disabled), so callers declaring tools must pass `enabled: true` explicitly for the tool to be active.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
 
@@ -26603,7 +26648,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("allowedMembers")]
         public virtual System.Collections.Generic.IList<GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember> AllowedMembers { get; set; }
 
-        /// <summary>Optional. Access for users who match neither list.</summary>
+        /// <summary>
+        /// Optional. Access for users who match neither list. If unset, a policy with `allowed_members` denies everyone
+        /// else, and a policy with only `denied_members` allows everyone else.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("defaultAccess")]
         public virtual string DefaultAccess { get; set; }
 
@@ -32689,6 +32737,13 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        /// <summary>
+        /// Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with
+        /// the specific term.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("onewaySynonymsAction")]
+        public virtual GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction OnewaySynonymsAction { get; set; }
+
         /// <summary>Promote certain links based on predefined trigger queries.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("promoteAction")]
         public virtual GoogleCloudDiscoveryengineV1alphaControlPromoteAction PromoteAction { get; set; }
@@ -32839,6 +32894,31 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("filter")]
         public virtual string Filter { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
+    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
+    /// considered as query with "shoes".
+    /// </summary>
+    public class GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("synonyms")]
+        public virtual System.Collections.Generic.IList<string> Synonyms { get; set; }
+
+        /// <summary>
+        /// Required. Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the
+        /// synonyms. Can specify up to 100 terms.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("terms")]
+        public virtual System.Collections.Generic.IList<string> Terms { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -33367,6 +33447,16 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// <summary>Optional. The connector level alert config.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("alertPolicyConfigs")]
         public virtual System.Collections.Generic.IList<GoogleCloudDiscoveryengineV1alphaAlertPolicyConfig> AlertPolicyConfigs { get; set; }
+
+        /// <summary>
+        /// Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP server instead
+        /// of a Gemini Enterprise-managed provider. Supported only when `data_source` is `"custom_mcp"`. The
+        /// `AuthProvider` must be in the same project and location as the `DataConnector` and in the `ENABLED` state.
+        /// Its lifecycle is owned by the caller; Discovery Engine never mutates or deletes it. Format:
+        /// `projects/{project}/locations/{location}/authProviders/{auth_provider}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("authProvider")]
+        public virtual string AuthProvider { get; set; }
 
         /// <summary>
         /// Optional. Indicates whether the connector is disabled for auto run. It can be used to pause periodical and
@@ -35653,7 +35743,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
-        /// <summary>Optional. Whether the tool is enabled.</summary>
+        /// <summary>
+        /// Optional. Whether the tool is enabled. Because this is a proto3 `bool`, omitting it defaults to `false`
+        /// (disabled), so callers declaring tools must pass `enabled: true` explicitly for the tool to be active.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
 
@@ -36141,7 +36234,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("allowedMembers")]
         public virtual System.Collections.Generic.IList<GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember> AllowedMembers { get; set; }
 
-        /// <summary>Optional. Access for users who match neither list.</summary>
+        /// <summary>
+        /// Optional. Access for users who match neither list. If unset, a policy with `allowed_members` denies everyone
+        /// else, and a policy with only `denied_members` allows everyone else.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("defaultAccess")]
         public virtual string DefaultAccess { get; set; }
 
@@ -38176,6 +38272,24 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
+
+        /// <summary>
+        /// Output only. Obfuscated Cloud Identity customer ID of the organization that owns this project, for example
+        /// `C01abc23d`. This is the `directoryCustomerId` form used by organization policies (distinct from a decimal
+        /// Google Workspace customer ID). Populated on `GetProject` responses; empty if not populated, if the
+        /// organization has none, or if it cannot be resolved.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ownerDirectoryCustomerId")]
+        public virtual string OwnerDirectoryCustomerId { get; set; }
+
+        /// <summary>
+        /// Output only. Numeric ID of the Google Cloud organization that owns this project, for example `123456789012`.
+        /// Administrators of another organization need it to permit this project's principals under the Domain
+        /// Restricted Sharing constraint, as `is:principalSet://iam.googleapis.com/organizations/{id}`. Populated on
+        /// `GetProject` responses; empty if not populated or if the organization cannot be resolved.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ownerOrganizationId")]
+        public virtual string OwnerOrganizationId { get; set; }
 
         private string _provisionCompletionTimeRaw;
 
@@ -40307,6 +40421,13 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("queryExpansionSpec")]
         public virtual GoogleCloudDiscoveryengineV1alphaSearchRequestQueryExpansionSpec QueryExpansionSpec { get; set; }
+
+        /// <summary>
+        /// Optional. Selects the category of KG knowledge used to enhance the query before retrieval. Defaults to
+        /// UNSPECIFIED, which disables enhancement.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("queryKnowledgeEnhancement")]
+        public virtual string QueryKnowledgeEnhancement { get; set; }
 
         /// <summary>
         /// Optional. The ranking expression controls the customized ranking on retrieval documents. This overrides
@@ -43608,6 +43729,13 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         public virtual string Session { get; set; }
 
         /// <summary>
+        /// Optional. Information about the end user. UserInfo.user_id is recorded in Cloud Audit Logs so that callers
+        /// can correlate answer requests with their own user identifiers. It is not used to personalize the answer.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("userInfo")]
+        public virtual GoogleCloudDiscoveryengineV1betaUserInfo UserInfo { get; set; }
+
+        /// <summary>
         /// The user labels applied to a resource must meet the following requirements: * Each resource can have
         /// multiple labels, up to a maximum of 64. * Each label must be a key-value pair. * Keys have a minimum length
         /// of 1 character and a maximum length of 63 characters and cannot be empty. Values can be empty and have a
@@ -43622,10 +43750,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         public virtual System.Collections.Generic.IDictionary<string, string> UserLabels { get; set; }
 
         /// <summary>
-        /// A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which
-        /// should be able to uniquely identify a visitor on a single device. This unique identifier should not change
-        /// if the visitor logs in or out of the website. This field should NOT have a fixed value such as
-        /// `unknown_visitor`. The field must be a UTF-8 encoded string with a length limit of 128 characters.
+        /// Optional. A unique identifier for tracking visitors. For example, this could be implemented with an HTTP
+        /// cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier
+        /// should not change if the visitor logs in or out of the website. This field should NOT have a fixed value
+        /// such as `unknown_visitor`. The field must be a UTF-8 encoded string with a length limit of 128 characters.
         /// Otherwise, an `INVALID_ARGUMENT` error is returned.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("userPseudoId")]
@@ -46449,6 +46577,13 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        /// <summary>
+        /// Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with
+        /// the specific term.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("onewaySynonymsAction")]
+        public virtual GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction OnewaySynonymsAction { get; set; }
+
         /// <summary>Promote certain links based on predefined trigger queries.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("promoteAction")]
         public virtual GoogleCloudDiscoveryengineV1betaControlPromoteAction PromoteAction { get; set; }
@@ -46599,6 +46734,31 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("filter")]
         public virtual string Filter { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
+    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
+    /// considered as query with "shoes".
+    /// </summary>
+    public class GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("synonyms")]
+        public virtual System.Collections.Generic.IList<string> Synonyms { get; set; }
+
+        /// <summary>
+        /// Required. Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the
+        /// synonyms. Can specify up to 100 terms.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("terms")]
+        public virtual System.Collections.Generic.IList<string> Terms { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -49638,7 +49798,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("allowedMembers")]
         public virtual System.Collections.Generic.IList<GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember> AllowedMembers { get; set; }
 
-        /// <summary>Optional. Access for users who match neither list.</summary>
+        /// <summary>
+        /// Optional. Access for users who match neither list. If unset, a policy with `allowed_members` denies everyone
+        /// else, and a policy with only `denied_members` allows everyone else.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("defaultAccess")]
         public virtual string DefaultAccess { get; set; }
 
@@ -52852,13 +53015,15 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         public virtual GoogleCloudDiscoveryengineV1betaIdpConfig IdpConfig { get; set; }
 
         /// <summary>
-        /// Optional. Runs only the common project-level pre-provisioning steps (service agents, agent identity pools,
-        /// project-scoped extension bindings, App Hub registry, Sobi agent default identity, and Sobi default Model
-        /// Armor template) without reading or writing the Customer, Collection, or UserStore tables, CapabilityConfig,
-        /// tenant project, default engine, or trial licenses when `true`. Assumes no customer exists yet.
-        /// Customer-level or non-SOBI fields (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
-        /// `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the returned
-        /// completed `Operation` has an empty response.
+        /// Optional. Runs only the common project-level pre-provisioning steps (agent identity pools, project-scoped
+        /// extension bindings, App Hub registry, and Sobi agent default identity) without reading or writing the
+        /// Customer, Collection, or UserStore tables, CapabilityConfig, tenant project, default engine, or trial
+        /// licenses when `true`. Assumes no customer exists yet unless `provision_intent` is
+        /// `PROVISION_INTENT_AGENT_INFRA`, which also runs when a Customer row already exists and ensures the project's
+        /// `AGENT_MANAGEMENT` `CapabilityConfig`, service agents, and Sobi default Model Armor template. Customer-level
+        /// or non-SOBI fields (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`, and
+        /// `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the returned completed `Operation` has
+        /// an empty response.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("preProvisionMode")]
         public virtual System.Nullable<bool> PreProvisionMode { get; set; }
@@ -54387,6 +54552,13 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         public virtual GoogleCloudDiscoveryengineV1betaSearchRequestQueryExpansionSpec QueryExpansionSpec { get; set; }
 
         /// <summary>
+        /// Optional. Selects the category of KG knowledge used to enhance the query before retrieval. Defaults to
+        /// UNSPECIFIED, which disables enhancement.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("queryKnowledgeEnhancement")]
+        public virtual string QueryKnowledgeEnhancement { get; set; }
+
+        /// <summary>
         /// Optional. The ranking expression controls the customized ranking on retrieval documents. This overrides
         /// ServingConfig.ranking_expression. The syntax and supported features depend on the
         /// `ranking_expression_backend` value. If `ranking_expression_backend` is not provided, it defaults to
@@ -55474,6 +55646,13 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// <summary>Query expansion information for the returned results.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("queryExpansionInfo")]
         public virtual GoogleCloudDiscoveryengineV1betaSearchResponseQueryExpansionInfo QueryExpansionInfo { get; set; }
+
+        /// <summary>
+        /// Output only. Whether the query was enhanced with Google's knowledge graph before retrieval (see
+        /// SearchRequest.query_knowledge_enhancement). True only if enhancement was actually applied to this request.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("queryKnowledgeEnhanced")]
+        public virtual System.Nullable<bool> QueryKnowledgeEnhanced { get; set; }
 
         /// <summary>
         /// The URI of a customer-defined redirect page. If redirect action is triggered, no search is performed, and
