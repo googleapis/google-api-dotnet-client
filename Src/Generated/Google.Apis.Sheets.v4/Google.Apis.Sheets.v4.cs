@@ -5491,6 +5491,24 @@ namespace Google.Apis.Sheets.v4.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A drawing in a sheet.</summary>
+    public class Drawing : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ID of the drawing.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("drawingId")]
+        public virtual System.Nullable<int> DrawingId { get; set; }
+
+        /// <summary>
+        /// The position of the drawing. Note that drawing can be positioned only on existing sheet. Also, width and
+        /// height of drawing can be automatically adjusted to keep it within permitted limits.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("position")]
+        public virtual EmbeddedObjectPosition Position { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Duplicates a particular filter view.</summary>
     public class DuplicateFilterViewRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -5597,6 +5615,21 @@ namespace Google.Apis.Sheets.v4.Data
         /// <summary>The specification of the chart.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("spec")]
         public virtual ChartSpec Spec { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>An image embedded in a sheet. Embedded images appear over the sheet's grid.</summary>
+    public class EmbeddedImage : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ID of the embedded image.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("embeddedImageId")]
+        public virtual System.Nullable<int> EmbeddedImageId { get; set; }
+
+        /// <summary>The position of the embedded image.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("position")]
+        public virtual EmbeddedObjectPosition Position { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -5712,7 +5745,8 @@ namespace Google.Apis.Sheets.v4.Data
         /// <summary>
         /// The background fill color to filter by; only cells with this fill color are shown. This field is mutually
         /// exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color
-        /// is also set, this field takes precedence.
+        /// is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before
+        /// setting based on SpreadsheetTheme.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visibleBackgroundColorStyle")]
         public virtual ColorStyle VisibleBackgroundColorStyle { get; set; }
@@ -5727,7 +5761,8 @@ namespace Google.Apis.Sheets.v4.Data
         /// <summary>
         /// The foreground color to filter by; only cells with this foreground color are shown. This field is mutually
         /// exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color
-        /// is also set, this field takes precedence.
+        /// is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before
+        /// setting based on SpreadsheetTheme.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("visibleForegroundColorStyle")]
         public virtual ColorStyle VisibleForegroundColorStyle { get; set; }
@@ -8061,6 +8096,14 @@ namespace Google.Apis.Sheets.v4.Data
         [Newtonsoft.Json.JsonPropertyAttribute("developerMetadata")]
         public virtual System.Collections.Generic.IList<DeveloperMetadata> DeveloperMetadata { get; set; }
 
+        /// <summary>The drawings on this sheet. This field is read-only.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("drawings")]
+        public virtual System.Collections.Generic.IList<Drawing> Drawings { get; set; }
+
+        /// <summary>The embedded images on this sheet. This field is read-only.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("embeddedImages")]
+        public virtual System.Collections.Generic.IList<EmbeddedImage> EmbeddedImages { get; set; }
+
         /// <summary>The filter views in this sheet.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("filterViews")]
         public virtual System.Collections.Generic.IList<FilterView> FilterViews { get; set; }
@@ -8252,7 +8295,8 @@ namespace Google.Apis.Sheets.v4.Data
         /// <summary>
         /// The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive
         /// with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes
-        /// precedence.
+        /// precedence. Theme colors can be used by converting them to RGB colors before setting based on
+        /// SpreadsheetTheme.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("backgroundColorStyle")]
         public virtual ColorStyle BackgroundColorStyle { get; set; }
@@ -8275,7 +8319,8 @@ namespace Google.Apis.Sheets.v4.Data
         /// <summary>
         /// The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive
         /// with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes
-        /// precedence.
+        /// precedence. Theme colors can be used by converting them to RGB colors before setting based on
+        /// SpreadsheetTheme.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("foregroundColorStyle")]
         public virtual ColorStyle ForegroundColorStyle { get; set; }
