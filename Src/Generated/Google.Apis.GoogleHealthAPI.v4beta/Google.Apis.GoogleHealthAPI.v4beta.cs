@@ -2020,9 +2020,7 @@ namespace Google.Apis.GoogleHealthAPI.v4beta
                 /// be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved
                 /// by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the
                 /// kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the
-                /// `heart_rate` field. The `{data_point}` ID can be client-provided or system-generated. If
-                /// client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers,
-                /// and hyphens.
+                /// `heart_rate` field. The `{data_point}` ID is system-generated.
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.GoogleHealthAPI.v4beta.Data.DataPoint body, string name)
                 {
@@ -2052,9 +2050,7 @@ namespace Google.Apis.GoogleHealthAPI.v4beta
                     /// can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
                     /// retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds
                     /// to the kebab-case version of the field names in the DataPoint data union field, e.g.
-                    /// `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-                    /// system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-                    /// lowercase letters, numbers, and hyphens.
+                    /// `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
@@ -2709,7 +2705,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta
             }
         }
 
-        /// <summary>Updates the user's settings details.</summary>
+        /// <summary>
+        /// Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and
+        /// returns an `INVALID_ARGUMENT` error.
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="name">
         /// Identifier. The resource name of this Settings resource. Format: `users/{user}/settings` Example:
@@ -2722,7 +2721,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta
             return new UpdateSettingsRequest(this.service, body, name);
         }
 
-        /// <summary>Updates the user's settings details.</summary>
+        /// <summary>
+        /// Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and
+        /// returns an `INVALID_ARGUMENT` error.
+        /// </summary>
         public class UpdateSettingsRequest : GoogleHealthAPIBaseServiceRequest<Google.Apis.GoogleHealthAPI.v4beta.Data.Settings>
         {
             /// <summary>Constructs a new UpdateSettings request.</summary>
@@ -3720,6 +3722,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("hydrationLog")]
         public virtual HydrationLogRollupValue HydrationLog { get; set; }
 
+        /// <summary>Returned by default when rolling up data points from the `mindfulness-session` data type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mindfulnessSession")]
+        public virtual MindfulnessSessionRollupValue MindfulnessSession { get; set; }
+
         /// <summary>
         /// Returned by default when rolling up data points from the `nutrition-log` data type, or when requested
         /// explicitly using the `nutrition-log` rollup type identifier.
@@ -3742,11 +3748,25 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         public virtual RunVO2MaxRollupValue RunVo2Max { get; set; }
 
         /// <summary>
+        /// Returned by default when rolling up data points from the `running-vertical-oscillation` data type.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("runningVerticalOscillation")]
+        public virtual RunningVerticalOscillationRollupValue RunningVerticalOscillation { get; set; }
+
+        /// <summary>
         /// Returned by default when rolling up data points from the `sedentary-period` data type, or when requested
         /// explicitly using the `sedentary-period` rollup type identifier.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sedentaryPeriod")]
         public virtual SedentaryPeriodRollupValue SedentaryPeriod { get; set; }
+
+        /// <summary>Returned by default when rolling up data points from the `speed` data type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("speed")]
+        public virtual SpeedRollupValue Speed { get; set; }
+
+        /// <summary>Returned by default when rolling up data points from the `step-cadence` data type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stepCadence")]
+        public virtual StepCadenceRollupValue StepCadence { get; set; }
 
         /// <summary>
         /// Returned by default when rolling up data points from the `steps` data type, or when requested explicitly
@@ -3754,6 +3774,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("steps")]
         public virtual StepsRollupValue Steps { get; set; }
+
+        /// <summary>Returned by default when rolling up data points from the `stride-length` data type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("strideLength")]
+        public virtual StrideLengthRollupValue StrideLength { get; set; }
 
         /// <summary>
         /// Returned by default when rolling up data points from the `swim-lengths-data` data type, or when requested
@@ -3963,6 +3987,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("heartRate")]
         public virtual HeartRate HeartRate { get; set; }
 
+        /// <summary>Optional. Data for points in the `heart-rate-notification` interval data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("heartRateNotification")]
+        public virtual HeartRateNotification HeartRateNotification { get; set; }
+
         /// <summary>Optional. Data for points in the `heart-rate-variability` sample data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("heartRateVariability")]
         public virtual HeartRateVariability HeartRateVariability { get; set; }
@@ -3985,6 +4013,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("menstrualPeriod")]
         public virtual MenstrualPeriod MenstrualPeriod { get; set; }
 
+        /// <summary>Optional. Data for points in the `mindfulness-session` session data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mindfulnessSession")]
+        public virtual MindfulnessSession MindfulnessSession { get; set; }
+
         /// <summary>Optional. Data for points in the `moods` sample data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("moods")]
         public virtual Moods Moods { get; set; }
@@ -3998,8 +4030,7 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         /// either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling
         /// GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the
         /// field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The
-        /// `{data_point}` ID can be client-provided or system-generated. If client-provided, it must be a string of
-        /// 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+        /// `{data_point}` ID is system-generated.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
@@ -4026,6 +4057,12 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("runVo2Max")]
         public virtual RunVO2Max RunVo2Max { get; set; }
 
+        /// <summary>
+        /// Optional. Data for points in the `running-vertical-oscillation` sample data type collection.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("runningVerticalOscillation")]
+        public virtual RunningVerticalOscillation RunningVerticalOscillation { get; set; }
+
         /// <summary>Optional. Data for points in the `sedentary-period` interval data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sedentaryPeriod")]
         public virtual SedentaryPeriod SedentaryPeriod { get; set; }
@@ -4038,9 +4075,21 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("sleep")]
         public virtual Sleep Sleep { get; set; }
 
+        /// <summary>Optional. Data for points in the `speed` sample data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("speed")]
+        public virtual Speed Speed { get; set; }
+
+        /// <summary>Optional. Data for points in the `step-cadence` sample data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stepCadence")]
+        public virtual StepCadence StepCadence { get; set; }
+
         /// <summary>Optional. Data for points in the `steps` interval data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("steps")]
         public virtual Steps Steps { get; set; }
+
+        /// <summary>Optional. Data for points in the `stride-length` sample data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("strideLength")]
+        public virtual StrideLength StrideLength { get; set; }
 
         /// <summary>Optional. Data for points in the `swim-lengths-data` interval data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("swimLengthsData")]
@@ -4932,6 +4981,37 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// A high or low heart rate notification: an alert sent to the user when their heart rate stayed above their high
+    /// threshold or below their low threshold while they were inactive.
+    /// </summary>
+    public class HeartRateNotification : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The start and end time of the heart rate episode that triggered the notification.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("interval")]
+        public virtual ObservationTimeInterval Interval { get; set; }
+
+        /// <summary>Required. Whether the notification was triggered by a high or a low heart rate.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("notificationType")]
+        public virtual string NotificationType { get; set; }
+
+        /// <summary>
+        /// Required. The heart rate threshold, in beats per minute, that the heart rate went above (for a high
+        /// notification) or below (for a low notification).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("thresholdBeatsPerMinute")]
+        public virtual System.Nullable<long> ThresholdBeatsPerMinute { get; set; }
+
+        /// <summary>Required. The heart rate, in beats per minute, that triggered the notification.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("triggerValueBeatsPerMinute")]
+        public virtual System.Nullable<long> TriggerValueBeatsPerMinute { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Represents the result of the rollup of the heart rate data type.</summary>
     public class HeartRateRollupValue : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -4946,6 +5026,25 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         /// <summary>The minimum heart rate value in the interval.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("beatsPerMinuteMin")]
         public virtual System.Nullable<double> BeatsPerMinuteMin { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Heart rate summary for the duration of a mindfulness session.</summary>
+    public class HeartRateSummary : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Average heart rate during the session, in beats per minute.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("averageBeatsPerMinute")]
+        public virtual System.Nullable<long> AverageBeatsPerMinute { get; set; }
+
+        /// <summary>Required. Heart rate at the end of the session, in beats per minute.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endBeatsPerMinute")]
+        public virtual System.Nullable<long> EndBeatsPerMinute { get; set; }
+
+        /// <summary>Required. Heart rate at the start of the session, in beats per minute.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("startBeatsPerMinute")]
+        public virtual System.Nullable<long> StartBeatsPerMinute { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -5570,6 +5669,39 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("totalSwimLengths")]
         public virtual System.Nullable<double> TotalSwimLengths { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A mindfulness session, such as a meditation or a guided breathing exercise.</summary>
+    public class MindfulnessSession : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Heart rate summary for the duration of the session.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("heartRateSummary")]
+        public virtual HeartRateSummary HeartRateSummary { get; set; }
+
+        /// <summary>Required. Observed interval.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("interval")]
+        public virtual SessionTimeInterval Interval { get; set; }
+
+        /// <summary>
+        /// Optional. Time intervals during which the user paused the session. `start_time` is always set. `end_time` is
+        /// unset if the session ended while paused.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pauseIntervals")]
+        public virtual System.Collections.Generic.IList<Interval> PauseIntervals { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents the result of the rollup of the mindfulness session data type.</summary>
+    public class MindfulnessSessionRollupValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Number of mindfulness sessions in the interval.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sessionCount")]
+        public virtual System.Nullable<long> SessionCount { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -6353,8 +6485,7 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         /// either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling
         /// GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the
         /// field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The
-        /// `{data_point}` ID can be client-provided or system-generated. If client-provided, it must be a string of
-        /// 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+        /// `{data_point}` ID is system-generated.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataPointName")]
         public virtual string DataPointName { get; set; }
@@ -6387,6 +6518,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("hydrationLog")]
         public virtual HydrationLog HydrationLog { get; set; }
 
+        /// <summary>Data for points in the `mindfulness-session` session data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mindfulnessSession")]
+        public virtual MindfulnessSession MindfulnessSession { get; set; }
+
         /// <summary>Data for points in the `nutrition-log` session data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nutritionLog")]
         public virtual NutritionLog NutritionLog { get; set; }
@@ -6403,6 +6538,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("runVo2Max")]
         public virtual RunVO2Max RunVo2Max { get; set; }
 
+        /// <summary>Data for points in the `running-vertical-oscillation` sample data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("runningVerticalOscillation")]
+        public virtual RunningVerticalOscillation RunningVerticalOscillation { get; set; }
+
         /// <summary>Data for points in the `sedentary-period` interval data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sedentaryPeriod")]
         public virtual SedentaryPeriod SedentaryPeriod { get; set; }
@@ -6415,9 +6554,21 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("sleep")]
         public virtual Sleep Sleep { get; set; }
 
+        /// <summary>Data for points in the `speed` sample data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("speed")]
+        public virtual Speed Speed { get; set; }
+
+        /// <summary>Data for points in the `step-cadence` sample data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stepCadence")]
+        public virtual StepCadence StepCadence { get; set; }
+
         /// <summary>Data for points in the `steps` interval data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("steps")]
         public virtual Steps Steps { get; set; }
+
+        /// <summary>Data for points in the `stride-length` sample data type collection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("strideLength")]
+        public virtual StrideLength StrideLength { get; set; }
 
         /// <summary>Data for points in the `swim-lengths-data` interval data type collection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("swimLengthsData")]
@@ -6709,6 +6860,10 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("hydrationLog")]
         public virtual HydrationLogRollupValue HydrationLog { get; set; }
 
+        /// <summary>Returned by default when rolling up data points from the `mindfulness-session` data type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mindfulnessSession")]
+        public virtual MindfulnessSessionRollupValue MindfulnessSession { get; set; }
+
         /// <summary>
         /// Returned by default when rolling up data points from the `nutrition-log` data type, or when requested
         /// explicitly using the `nutrition-log` rollup type identifier.
@@ -6724,11 +6879,21 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         public virtual RunVO2MaxRollupValue RunVo2Max { get; set; }
 
         /// <summary>
+        /// Returned by default when rolling up data points from the `running-vertical-oscillation` data type.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("runningVerticalOscillation")]
+        public virtual RunningVerticalOscillationRollupValue RunningVerticalOscillation { get; set; }
+
+        /// <summary>
         /// Returned by default when rolling up data points from the `sedentary-period` data type, or when requested
         /// explicitly using the `sedentary-period` rollup type identifier.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sedentaryPeriod")]
         public virtual SedentaryPeriodRollupValue SedentaryPeriod { get; set; }
+
+        /// <summary>Returned by default when rolling up data points from the `speed` data type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("speed")]
+        public virtual SpeedRollupValue Speed { get; set; }
 
         private string _startTimeRaw;
 
@@ -6767,12 +6932,20 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
             set => StartTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
 
+        /// <summary>Returned by default when rolling up data points from the `step-cadence` data type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stepCadence")]
+        public virtual StepCadenceRollupValue StepCadence { get; set; }
+
         /// <summary>
         /// Returned by default when rolling up data points from the `steps` data type, or when requested explicitly
         /// using the `steps` rollup type identifier.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("steps")]
         public virtual StepsRollupValue Steps { get; set; }
+
+        /// <summary>Returned by default when rolling up data points from the `stride-length` data type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("strideLength")]
+        public virtual StrideLengthRollupValue StrideLength { get; set; }
 
         /// <summary>
         /// Returned by default when rolling up data points from the `swim-lengths-data` data type, or when requested
@@ -6837,6 +7010,35 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         /// <summary>Minimum value of run VO2 max in the interval..</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rateMin")]
         public virtual System.Nullable<double> RateMin { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A measurement of the user's running vertical oscillation, the vertical distance the user's center of mass moves
+    /// with each step while running. A data point can hold the average over a short period, for example one second.
+    /// </summary>
+    public class RunningVerticalOscillation : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Running vertical oscillation in millimeters.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("millimeters")]
+        public virtual System.Nullable<double> Millimeters { get; set; }
+
+        /// <summary>Required. The time at which the running vertical oscillation was measured.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sampleTime")]
+        public virtual ObservationSampleTime SampleTime { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents the result of the rollup of the running vertical oscillation data type.</summary>
+    public class RunningVerticalOscillationRollupValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Average running vertical oscillation in the interval, in millimeters.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("millimetersAvg")]
+        public virtual System.Nullable<double> MillimetersAvg { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -7504,6 +7706,32 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An instantaneous measurement of the user's speed.</summary>
+    public class Speed : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Speed in millimeters per second.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("millimetersPerSecond")]
+        public virtual System.Nullable<long> MillimetersPerSecond { get; set; }
+
+        /// <summary>Required. The time at which the speed was measured.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sampleTime")]
+        public virtual ObservationSampleTime SampleTime { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents the result of the rollup of the speed data type.</summary>
+    public class SpeedRollupValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Average speed in the interval, in millimeters per second.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("millimetersPerSecondAvg")]
+        public virtual System.Nullable<double> MillimetersPerSecondAvg { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// Represents splits or laps recorded within an exercise. Lap events partition a workout into segments based on
     /// criteria like distance, time, or calories.
@@ -7659,6 +7887,32 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An instantaneous measurement of the user's step cadence, the frequency of their foot strikes.</summary>
+    public class StepCadence : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The time at which the step cadence was measured.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sampleTime")]
+        public virtual ObservationSampleTime SampleTime { get; set; }
+
+        /// <summary>Required. Step cadence in steps per minute.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stepsPerMinute")]
+        public virtual System.Nullable<long> StepsPerMinute { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents the result of the rollup of the step cadence data type.</summary>
+    public class StepCadenceRollupValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Average step cadence in the interval, in steps per minute.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stepsPerMinuteAvg")]
+        public virtual System.Nullable<double> StepsPerMinuteAvg { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Step count over the time interval.</summary>
     public class Steps : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -7680,6 +7934,34 @@ namespace Google.Apis.GoogleHealthAPI.v4beta.Data
         /// <summary>Total number of steps in the interval.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("countSum")]
         public virtual System.Nullable<long> CountSum { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// An instantaneous measurement of the user's stride length, the distance covered by a single stride.
+    /// </summary>
+    public class StrideLength : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Stride length in millimeters.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("millimeters")]
+        public virtual System.Nullable<long> Millimeters { get; set; }
+
+        /// <summary>Required. The time at which the stride length was measured.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sampleTime")]
+        public virtual ObservationSampleTime SampleTime { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents the result of the rollup of the stride length data type.</summary>
+    public class StrideLengthRollupValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Average stride length in the interval, in millimeters.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("millimetersAvg")]
+        public virtual System.Nullable<double> MillimetersAvg { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
