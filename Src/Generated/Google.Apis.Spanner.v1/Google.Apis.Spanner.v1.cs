@@ -12377,6 +12377,10 @@ namespace Google.Apis.Spanner.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("location")]
         public virtual string Location { get; set; }
 
+        /// <summary>Optional. The type of replica.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("replicaType")]
+        public virtual string ReplicaType { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
