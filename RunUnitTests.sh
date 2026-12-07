@@ -26,6 +26,7 @@ dotnet build GoogleApisClient.sln
 
 echo "Unit testing support packages"
 dotnet test --no-restore Google.Apis.Auth.Tests
+dotnet test --no-restore Google.Apis.Auth.AspNetCore3.Tests
 dotnet test --no-restore Google.Apis.Tests
 
 echo "Build and unit testing completed"

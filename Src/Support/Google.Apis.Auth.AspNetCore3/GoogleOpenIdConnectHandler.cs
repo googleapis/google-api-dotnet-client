@@ -89,7 +89,8 @@ internal class GoogleOpenIdConnectHandler : OpenIdConnectHandler
         // Merge existing scopes and newly acquired scopes.
         var scope = ctx.Properties.Items.TryGetValue(Consts.ScopeName, out var scope0) ? scope0 : "";
         var scopes = scope.Split(Consts.ScopeSplitter, StringSplitOptions.RemoveEmptyEntries);
-        var newScopes = (ctx.ProtocolMessage.Scope ?? "").Split(Consts.ScopeSplitter, StringSplitOptions.RemoveEmptyEntries);
+        // Read granted scopes from the back-channel token response, not the user-controlled ProtocolMessage.
+        var newScopes = (ctx.TokenEndpointResponse?.Scope ?? "").Split(Consts.ScopeSplitter, StringSplitOptions.RemoveEmptyEntries);
         var mergedScopes = scopes.Concat(newScopes).Distinct();
         ctx.Properties.Items[Consts.ScopeName] = string.Join(" ", mergedScopes);
     }
