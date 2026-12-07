@@ -2271,6 +2271,23 @@ namespace Google.Apis.RecaptchaEnterprise.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        /// <summary>
+        /// Optional. Verification details and confidence tier for the bot's claimed or detected identity.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("verificationInfo")]
+        public virtual GoogleCloudRecaptchaenterpriseV1BotVerificationInfo VerificationInfo { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Verification metadata and trust assessment for a detected bot.</summary>
+    public class GoogleCloudRecaptchaenterpriseV1BotVerificationInfo : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The verification level indicating reCAPTCHA's confidence in the bot's identity.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("verificationLevel")]
+        public virtual string VerificationLevel { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -2310,7 +2327,7 @@ namespace Google.Apis.RecaptchaEnterprise.v1.Data
     /// <summary>A rule to configure the behavior of reCAPTCHA for conditionally presenting a challenge.</summary>
     public class GoogleCloudRecaptchaenterpriseV1ChallengeRule : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Present a challenge to the user.</summary>
+        /// <summary>Indicates that a challenge should be presented to the user.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("challenge")]
         public virtual GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome Challenge { get; set; }
 
@@ -2324,7 +2341,7 @@ namespace Google.Apis.RecaptchaEnterprise.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("condition")]
         public virtual string Condition { get; set; }
 
-        /// <summary>Do not present a challenge to the user.</summary>
+        /// <summary>Indicates that no challenge should be presented to the user.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("noChallenge")]
         public virtual GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome NoChallenge { get; set; }
 
@@ -2332,9 +2349,7 @@ namespace Google.Apis.RecaptchaEnterprise.v1.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>
-    /// An outcome that indicates that a challenge of a specified difficulty should be presented to the user.
-    /// </summary>
+    /// <summary>Indicates that a challenge should be presented to the user.</summary>
     public class GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -2376,7 +2391,7 @@ namespace Google.Apis.RecaptchaEnterprise.v1.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>An outcome that indicates that no challenge should be presented to the user.</summary>
+    /// <summary>Indicates that no challenge should be presented to the user.</summary>
     public class GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>The ETag of the item.</summary>
@@ -3499,6 +3514,14 @@ namespace Google.Apis.RecaptchaEnterprise.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("challenge")]
         public virtual string Challenge { get; set; }
+
+        /// <summary>
+        /// Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in the bot's
+        /// identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no bots are detected, and
+        /// typically contains at most one entry unless multiple bot signatures match the event.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("detectedBots")]
+        public virtual System.Collections.Generic.IList<GoogleCloudRecaptchaenterpriseV1Bot> DetectedBots { get; set; }
 
         /// <summary>
         /// Output only. Additional reasons contributing to the risk analysis verdict. These reasons are available to
