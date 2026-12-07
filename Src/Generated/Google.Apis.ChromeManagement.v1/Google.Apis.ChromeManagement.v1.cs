@@ -6906,7 +6906,11 @@ namespace Google.Apis.ChromeManagement.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("homepageUri")]
         public virtual string HomepageUri { get; set; }
 
-        /// <summary>Output only. A link to an image that can be used as an icon for the product.</summary>
+        /// <summary>
+        /// Output only. A link to an image that can be used as an icon for the product. For Chrome Web Store items, the
+        /// link is temporary and may stop working after some time. Don't store it; get the app details again for a
+        /// current link.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("iconUri")]
         public virtual string IconUri { get; set; }
 
@@ -7622,7 +7626,10 @@ namespace Google.Apis.ChromeManagement.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
-        /// <summary>Output only. A link to an image that can be used as an icon for the product.</summary>
+        /// <summary>
+        /// Output only. A link to an image that can be used as an icon for the product. The link is temporary and may
+        /// stop working after some time. Don't store it; request the data again for a current link.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("iconUri")]
         public virtual string IconUri { get; set; }
 
