@@ -2020,9 +2020,7 @@ namespace Google.Apis.GoogleHealthAPI.v4
                 /// be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved
                 /// by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the
                 /// kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the
-                /// `heart_rate` field. The `{data_point}` ID can be client-provided or system-generated. If
-                /// client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers,
-                /// and hyphens.
+                /// `heart_rate` field. The `{data_point}` ID is system-generated.
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.GoogleHealthAPI.v4.Data.DataPoint body, string name)
                 {
@@ -2052,9 +2050,7 @@ namespace Google.Apis.GoogleHealthAPI.v4
                     /// can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
                     /// retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds
                     /// to the kebab-case version of the field names in the DataPoint data union field, e.g.
-                    /// `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-                    /// system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-                    /// lowercase letters, numbers, and hyphens.
+                    /// `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
@@ -2709,7 +2705,10 @@ namespace Google.Apis.GoogleHealthAPI.v4
             }
         }
 
-        /// <summary>Updates the user's settings details.</summary>
+        /// <summary>
+        /// Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and
+        /// returns an `INVALID_ARGUMENT` error.
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="name">
         /// Identifier. The resource name of this Settings resource. Format: `users/{user}/settings` Example:
@@ -2722,7 +2721,10 @@ namespace Google.Apis.GoogleHealthAPI.v4
             return new UpdateSettingsRequest(this.service, body, name);
         }
 
-        /// <summary>Updates the user's settings details.</summary>
+        /// <summary>
+        /// Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and
+        /// returns an `INVALID_ARGUMENT` error.
+        /// </summary>
         public class UpdateSettingsRequest : GoogleHealthAPIBaseServiceRequest<Google.Apis.GoogleHealthAPI.v4.Data.Settings>
         {
             /// <summary>Constructs a new UpdateSettings request.</summary>
@@ -3998,8 +4000,7 @@ namespace Google.Apis.GoogleHealthAPI.v4.Data
         /// either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling
         /// GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the
         /// field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The
-        /// `{data_point}` ID can be client-provided or system-generated. If client-provided, it must be a string of
-        /// 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+        /// `{data_point}` ID is system-generated.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
@@ -6349,8 +6350,7 @@ namespace Google.Apis.GoogleHealthAPI.v4.Data
         /// either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling
         /// GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the
         /// field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The
-        /// `{data_point}` ID can be client-provided or system-generated. If client-provided, it must be a string of
-        /// 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+        /// `{data_point}` ID is system-generated.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataPointName")]
         public virtual string DataPointName { get; set; }
