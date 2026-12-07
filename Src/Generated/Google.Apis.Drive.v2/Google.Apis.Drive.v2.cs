@@ -8619,7 +8619,7 @@ namespace Google.Apis.Drive.v2
 }
 namespace Google.Apis.Drive.v2.Data
 {
-    /// <summary>An item with user information and settings.</summary>
+    /// <summary>Information about the user, the user's Drive, and system capabilities.</summary>
     public class About : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -8662,7 +8662,7 @@ namespace Google.Apis.Drive.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("features")]
         public virtual System.Collections.Generic.IList<FeaturesData> Features { get; set; }
 
-        /// <summary>The palette of allowable folder colors as RGB hex strings.</summary>
+        /// <summary>The currently supported folder colors as RGB hex strings.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("folderColorPalette")]
         public virtual System.Collections.Generic.IList<string> FolderColorPalette { get; set; }
 
@@ -8676,7 +8676,7 @@ namespace Google.Apis.Drive.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("isCurrentAppInstalled")]
         public virtual System.Nullable<bool> IsCurrentAppInstalled { get; set; }
 
-        /// <summary>This is always `drive#about`.</summary>
+        /// <summary>Identifies what kind of resource this is. Value: the fixed string `"drive#about"`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
@@ -9711,9 +9711,7 @@ namespace Google.Apis.Drive.v2.Data
     public class Drive : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// An image file and cropping parameters from which a background image for this shared drive is set. This is a
-        /// write only field; it can only be set on `drive.drives.update` requests that don't set `themeId`. When
-        /// specified, all fields of the `backgroundImageFile` must be set.
+        /// An image file and cropping parameters from which a background image for a shared drive is set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("backgroundImageFile")]
         public virtual BackgroundImageFileData BackgroundImageFile { get; set; }
@@ -9722,7 +9720,7 @@ namespace Google.Apis.Drive.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("backgroundImageLink")]
         public virtual string BackgroundImageLink { get; set; }
 
-        /// <summary>Output only. Capabilities the current user has on this shared drive.</summary>
+        /// <summary>Capabilities a user has on a shared drive.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("capabilities")]
         public virtual CapabilitiesData Capabilities { get; set; }
 
@@ -9764,7 +9762,9 @@ namespace Google.Apis.Drive.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
-        /// <summary>Output only. This is always `drive#drive`</summary>
+        /// <summary>
+        /// Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#drive"`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
@@ -9779,13 +9779,13 @@ namespace Google.Apis.Drive.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("orgUnitId")]
         public virtual string OrgUnitId { get; set; }
 
-        /// <summary>A set of restrictions that apply to this shared drive or items inside this shared drive.</summary>
+        /// <summary>A set of restrictions that apply to a shared drive or items inside a shared drive.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("restrictions")]
         public virtual RestrictionsData Restrictions { get; set; }
 
         /// <summary>
         /// The ID of the theme from which the background image and color will be set. The set of possible `driveThemes`
-        /// can be retrieved from a `drive.about.get` response. When not specified on a `drive.drives.insert` request, a
+        /// can be retrieved from a `drive.about.get` response. When not specified on a `drive.drives.create` request, a
         /// random theme is chosen from which the background image and color are set. This is a write-only field; it can
         /// only be set on requests that don't set `colorRgb` or `backgroundImageFile`.
         /// </summary>
@@ -9796,9 +9796,7 @@ namespace Google.Apis.Drive.v2.Data
         public virtual string ETag { get; set; }
 
         /// <summary>
-        /// An image file and cropping parameters from which a background image for this shared drive is set. This is a
-        /// write only field; it can only be set on `drive.drives.update` requests that don't set `themeId`. When
-        /// specified, all fields of the `backgroundImageFile` must be set.
+        /// An image file and cropping parameters from which a background image for a shared drive is set.
         /// </summary>
         public class BackgroundImageFileData
         {
@@ -9832,7 +9830,7 @@ namespace Google.Apis.Drive.v2.Data
             public virtual System.Nullable<float> YCoordinate { get; set; }
         }
 
-        /// <summary>Output only. Capabilities the current user has on this shared drive.</summary>
+        /// <summary>Capabilities a user has on a shared drive.</summary>
         public class CapabilitiesData
         {
             /// <summary>
@@ -9949,7 +9947,7 @@ namespace Google.Apis.Drive.v2.Data
             public virtual System.Nullable<bool> CanTrashChildren { get; set; }
         }
 
-        /// <summary>A set of restrictions that apply to this shared drive or items inside this shared drive.</summary>
+        /// <summary>A set of restrictions that apply to a shared drive or items inside a shared drive.</summary>
         public class RestrictionsData
         {
             /// <summary>
@@ -9997,14 +9995,15 @@ namespace Google.Apis.Drive.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("items")]
         public virtual System.Collections.Generic.IList<Drive> Items { get; set; }
 
-        /// <summary>This is always `drive#driveList`</summary>
+        /// <summary>Identifies what kind of resource this is. Value: the fixed string `"drive#driveList"`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
 
         /// <summary>
         /// The page token for the next page of shared drives. This will be absent if the end of the list has been
         /// reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted
-        /// from the first page of results.
+        /// from the first page of results. The page token is typically valid for several hours. However, if new items
+        /// are added or removed, your expected results might differ.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
