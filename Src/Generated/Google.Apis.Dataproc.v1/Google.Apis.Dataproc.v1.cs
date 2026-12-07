@@ -9619,11 +9619,11 @@ namespace Google.Apis.Dataproc.v1
                     /// follows: { "config":{ "workerConfig":{ "numInstances":"5" } } } Similarly, to change the number
                     /// of preemptible workers in a cluster to 5, the update_mask parameter would be
                     /// config.secondary_worker_config.num_instances, and the PATCH request body would be set as
-                    /// follows: { "config":{ "secondaryWorkerConfig":{ "numInstances":"5" } } } *Note:* Currently, only
-                    /// the following fields can be updated: *Mask* *Purpose* *labels* Update labels
-                    /// *config.worker_config.num_instances* Resize primary worker group
-                    /// *config.secondary_worker_config.num_instances* Resize secondary worker group
-                    /// config.autoscaling_config.policy_uri Use, stop using, or change autoscaling policies
+                    /// follows: { "config":{ "secondaryWorkerConfig":{ "numInstances":"5" } } } Wildcard * is not
+                    /// supported. Currently, only the following fields can be updated: labels: Updates labels
+                    /// config.worker_config.num_instances: Resizes primary worker group
+                    /// config.secondary_worker_config.num_instances: Resizes secondary worker group
+                    /// config.autoscaling_config.policy_uri: Uses, stops using, or changes autoscaling policies
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual object UpdateMask { get; set; }
@@ -14772,6 +14772,24 @@ namespace Google.Apis.Dataproc.v1.Data
     }
 
     /// <summary>
+    /// Visibility rules for individual tool parameters (fields). This allows producers to hide specific fields in
+    /// tools/list and tools/call.
+    /// </summary>
+    public class FieldVisibility : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The visibility restriction labels for this field (comma-separated).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("restriction")]
+        public virtual string Restriction { get; set; }
+
+        /// <summary>The name of the parameter in the input_schema or output_schema.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("selector")]
+        public virtual string Selector { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
     /// The configuration for High Obtainability (HO) flexible instance groups. Flexible instance group configs serve as
     /// the single source of truth for desired state.
     /// </summary>
@@ -16829,6 +16847,33 @@ namespace Google.Apis.Dataproc.v1.Data
         /// <summary>Output only. The name of the Instance Template used for the Managed Instance Group.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("instanceTemplateName")]
         public virtual string InstanceTemplateName { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Profile describing the visibility restriction of an MCP tool. Key:
+    /// "google.com/tool.profiles/visibility.restriction"
+    /// </summary>
+    public class McpToolVisibility : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>A list of field-level visibility restrictions.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("fieldVisibility")]
+        public virtual System.Collections.Generic.IList<FieldVisibility> FieldVisibility { get; set; }
+
+        /// <summary>
+        /// The strategy used to enforce visibility restrictions. DO NOT USE. This field is not yet implemented.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("visibilityEnforcementStrategy")]
+        public virtual string VisibilityEnforcementStrategy { get; set; }
+
+        /// <summary>
+        /// The visibility restriction labels for the tool itself (e.g., "PRODUCER_DEFINED_PREVIEW"). Multiple labels
+        /// can be provided as a comma-separated string.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("visibilityRestriction")]
+        public virtual string VisibilityRestriction { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
