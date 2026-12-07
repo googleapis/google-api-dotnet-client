@@ -2564,7 +2564,11 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
     /// <summary>The runtime information and result report of a single on-device execution attempt.</summary>
     public class ExecutionReport : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Output only. The display_name set by users in the ExecutionConfig.</summary>
+        /// <summary>
+        /// Output only. The display name of the execution, e.g. `execution-000` or `execution-001-rerun-000`, which is
+        /// unique within the job. It is based on the shard index and the retry attempt of the execution, and is also
+        /// the name of the execution directory in the output directory if set.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
@@ -3042,7 +3046,11 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
     /// <summary>The runtime information and result report of a job.</summary>
     public class JobReport : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Output only. The display_name set by users in the JobConfig.</summary>
+        /// <summary>
+        /// Output only. The display name of the job, which is unique within the session. It is the display_name set by
+        /// users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the position of the job in the session if
+        /// it is not set.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
