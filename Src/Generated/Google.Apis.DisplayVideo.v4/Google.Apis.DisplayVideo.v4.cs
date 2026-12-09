@@ -11400,6 +11400,34 @@ namespace Google.Apis.DisplayVideo.v4
                 [Google.Apis.Util.RequestParameterAttribute("advertiserId", Google.Apis.Util.RequestParameterType.Path)]
                 public virtual long AdvertiserId { get; private set; }
 
+                /// <summary>
+                /// Optional. The unique identifier of the agency proprietary application. This identifier is generated
+                /// by Google. Reach out to your Google representative to request an `application_id` for each new
+                /// application being integrated.
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("additionalApplicationInfo.applicationId", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual string AdditionalApplicationInfoApplicationId { get; set; }
+
+                /// <summary>Optional. The instance type of the application sending the request.</summary>
+                [Google.Apis.Util.RequestParameterAttribute("additionalApplicationInfo.applicationInstance", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual System.Nullable<AdditionalApplicationInfoApplicationInstanceEnum> AdditionalApplicationInfoApplicationInstance { get; set; }
+
+                /// <summary>Optional. The instance type of the application sending the request.</summary>
+                public enum AdditionalApplicationInfoApplicationInstanceEnum
+                {
+                    /// <summary>Not specified.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_UNSPECIFIED")]
+                    APPLICATIONINSTANCEUNSPECIFIED = 0,
+
+                    /// <summary>The instance is for development and testing purposes.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_DEVELOPMENT_AND_TESTING")]
+                    APPLICATIONINSTANCEDEVELOPMENTANDTESTING = 1,
+
+                    /// <summary>The instance is for production purposes.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_PRODUCTION")]
+                    APPLICATIONINSTANCEPRODUCTION = 2,
+                }
+
                 /// <summary>Gets the method name.</summary>
                 public override string MethodName => "retrievePlannableLocations";
 
@@ -11420,6 +11448,22 @@ namespace Google.Apis.DisplayVideo.v4
                         ParameterType = "path",
                         DefaultValue = null,
                         Pattern = @"^[^/]+$",
+                    });
+                    RequestParameters.Add("additionalApplicationInfo.applicationId", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "additionalApplicationInfo.applicationId",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                    RequestParameters.Add("additionalApplicationInfo.applicationInstance", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "additionalApplicationInfo.applicationInstance",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
                     });
                 }
             }
@@ -11453,6 +11497,34 @@ namespace Google.Apis.DisplayVideo.v4
                 [Google.Apis.Util.RequestParameterAttribute("advertiserId", Google.Apis.Util.RequestParameterType.Path)]
                 public virtual long AdvertiserId { get; private set; }
 
+                /// <summary>
+                /// Optional. The unique identifier of the agency proprietary application. This identifier is generated
+                /// by Google. Reach out to your Google representative to request an `application_id` for each new
+                /// application being integrated.
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("additionalApplicationInfo.applicationId", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual string AdditionalApplicationInfoApplicationId { get; set; }
+
+                /// <summary>Optional. The instance type of the application sending the request.</summary>
+                [Google.Apis.Util.RequestParameterAttribute("additionalApplicationInfo.applicationInstance", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual System.Nullable<AdditionalApplicationInfoApplicationInstanceEnum> AdditionalApplicationInfoApplicationInstance { get; set; }
+
+                /// <summary>Optional. The instance type of the application sending the request.</summary>
+                public enum AdditionalApplicationInfoApplicationInstanceEnum
+                {
+                    /// <summary>Not specified.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_UNSPECIFIED")]
+                    APPLICATIONINSTANCEUNSPECIFIED = 0,
+
+                    /// <summary>The instance is for development and testing purposes.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_DEVELOPMENT_AND_TESTING")]
+                    APPLICATIONINSTANCEDEVELOPMENTANDTESTING = 1,
+
+                    /// <summary>The instance is for production purposes.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_PRODUCTION")]
+                    APPLICATIONINSTANCEPRODUCTION = 2,
+                }
+
                 /// <summary>Required. The ID of the plannable location.</summary>
                 [Google.Apis.Util.RequestParameterAttribute("plannableLocationId", Google.Apis.Util.RequestParameterType.Query)]
                 public virtual string PlannableLocationId { get; set; }
@@ -11477,6 +11549,22 @@ namespace Google.Apis.DisplayVideo.v4
                         ParameterType = "path",
                         DefaultValue = null,
                         Pattern = @"^[^/]+$",
+                    });
+                    RequestParameters.Add("additionalApplicationInfo.applicationId", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "additionalApplicationInfo.applicationId",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                    RequestParameters.Add("additionalApplicationInfo.applicationInstance", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "additionalApplicationInfo.applicationInstance",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
                     });
                     RequestParameters.Add("plannableLocationId", new Google.Apis.Discovery.Parameter
                     {
@@ -11520,6 +11608,34 @@ namespace Google.Apis.DisplayVideo.v4
                 [Google.Apis.Util.RequestParameterAttribute("advertiserId", Google.Apis.Util.RequestParameterType.Path)]
                 public virtual long AdvertiserId { get; private set; }
 
+                /// <summary>
+                /// Optional. The unique identifier of the agency proprietary application. This identifier is generated
+                /// by Google. Reach out to your Google representative to request an `application_id` for each new
+                /// application being integrated.
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("additionalApplicationInfo.applicationId", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual string AdditionalApplicationInfoApplicationId { get; set; }
+
+                /// <summary>Optional. The instance type of the application sending the request.</summary>
+                [Google.Apis.Util.RequestParameterAttribute("additionalApplicationInfo.applicationInstance", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual System.Nullable<AdditionalApplicationInfoApplicationInstanceEnum> AdditionalApplicationInfoApplicationInstance { get; set; }
+
+                /// <summary>Optional. The instance type of the application sending the request.</summary>
+                public enum AdditionalApplicationInfoApplicationInstanceEnum
+                {
+                    /// <summary>Not specified.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_UNSPECIFIED")]
+                    APPLICATIONINSTANCEUNSPECIFIED = 0,
+
+                    /// <summary>The instance is for development and testing purposes.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_DEVELOPMENT_AND_TESTING")]
+                    APPLICATIONINSTANCEDEVELOPMENTANDTESTING = 1,
+
+                    /// <summary>The instance is for production purposes.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_PRODUCTION")]
+                    APPLICATIONINSTANCEPRODUCTION = 2,
+                }
+
                 /// <summary>Required. The product category to retrieve plannable user interests for.</summary>
                 [Google.Apis.Util.RequestParameterAttribute("productCategory", Google.Apis.Util.RequestParameterType.Query)]
                 public virtual System.Nullable<ProductCategoryEnum> ProductCategory { get; set; }
@@ -11560,6 +11676,22 @@ namespace Google.Apis.DisplayVideo.v4
                         ParameterType = "path",
                         DefaultValue = null,
                         Pattern = @"^[^/]+$",
+                    });
+                    RequestParameters.Add("additionalApplicationInfo.applicationId", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "additionalApplicationInfo.applicationId",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                    RequestParameters.Add("additionalApplicationInfo.applicationInstance", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "additionalApplicationInfo.applicationInstance",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
                     });
                     RequestParameters.Add("productCategory", new Google.Apis.Discovery.Parameter
                     {
@@ -11602,6 +11734,34 @@ namespace Google.Apis.DisplayVideo.v4
                 /// <summary>Required. The ID of the advertiser to retrieve plannable user lists for.</summary>
                 [Google.Apis.Util.RequestParameterAttribute("advertiserId", Google.Apis.Util.RequestParameterType.Path)]
                 public virtual long AdvertiserId { get; private set; }
+
+                /// <summary>
+                /// Optional. The unique identifier of the agency proprietary application. This identifier is generated
+                /// by Google. Reach out to your Google representative to request an `application_id` for each new
+                /// application being integrated.
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("additionalApplicationInfo.applicationId", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual string AdditionalApplicationInfoApplicationId { get; set; }
+
+                /// <summary>Optional. The instance type of the application sending the request.</summary>
+                [Google.Apis.Util.RequestParameterAttribute("additionalApplicationInfo.applicationInstance", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual System.Nullable<AdditionalApplicationInfoApplicationInstanceEnum> AdditionalApplicationInfoApplicationInstance { get; set; }
+
+                /// <summary>Optional. The instance type of the application sending the request.</summary>
+                public enum AdditionalApplicationInfoApplicationInstanceEnum
+                {
+                    /// <summary>Not specified.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_UNSPECIFIED")]
+                    APPLICATIONINSTANCEUNSPECIFIED = 0,
+
+                    /// <summary>The instance is for development and testing purposes.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_DEVELOPMENT_AND_TESTING")]
+                    APPLICATIONINSTANCEDEVELOPMENTANDTESTING = 1,
+
+                    /// <summary>The instance is for production purposes.</summary>
+                    [Google.Apis.Util.StringValueAttribute("APPLICATION_INSTANCE_PRODUCTION")]
+                    APPLICATIONINSTANCEPRODUCTION = 2,
+                }
 
                 /// <summary>
                 /// Optional. Allows filtering by plannable user list properties. Supported syntax: * Filter expressions
@@ -11653,6 +11813,22 @@ namespace Google.Apis.DisplayVideo.v4
                         ParameterType = "path",
                         DefaultValue = null,
                         Pattern = @"^[^/]+$",
+                    });
+                    RequestParameters.Add("additionalApplicationInfo.applicationId", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "additionalApplicationInfo.applicationId",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                    RequestParameters.Add("additionalApplicationInfo.applicationInstance", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "additionalApplicationInfo.applicationInstance",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
                     });
                     RequestParameters.Add("filter", new Google.Apis.Discovery.Parameter
                     {
@@ -23437,6 +23613,25 @@ namespace Google.Apis.DisplayVideo.v4.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Additional information about the application/tool issuing the request.</summary>
+    public class AdditionalApplicationInfo : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The unique identifier of the agency proprietary application. This identifier is generated by
+        /// Google. Reach out to your Google representative to request an `application_id` for each new application
+        /// being integrated.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("applicationId")]
+        public virtual string ApplicationId { get; set; }
+
+        /// <summary>Optional. The instance type of the application sending the request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("applicationInstance")]
+        public virtual string ApplicationInstance { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Details of Scope3 (previously known as Adloox) brand safety settings.</summary>
     public class Adloox : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -28914,6 +29109,10 @@ namespace Google.Apis.DisplayVideo.v4.Data
     /// <summary>Request message for ReachForecastService.GenerateReachForecast.</summary>
     public class GenerateReachForecastRequest : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Optional. Information on the identity of the application/tool sending the request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("additionalApplicationInfo")]
+        public virtual AdditionalApplicationInfo AdditionalApplicationInfo { get; set; }
+
         /// <summary>Required. The duration of the planned campaign.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("campaignDuration")]
         public virtual CampaignDuration CampaignDuration { get; set; }
