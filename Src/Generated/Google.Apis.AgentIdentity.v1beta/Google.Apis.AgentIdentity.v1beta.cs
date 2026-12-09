@@ -2433,12 +2433,19 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Configuration for API key authentication.</summary>
+    /// <summary>Provides configuration for API key authentication.</summary>
     public class ApiKeyParams : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Optional. Input only. The API key for this auth provider.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("apiKey")]
         public virtual string ApiKey { get; set; }
+
+        /// <summary>
+        /// Optional. Secret Manager secret version for the API key. This field is mutually exclusive with `api_key`. If
+        /// both are provided, the request will fail.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("apiKeySecretVersion")]
+        public virtual string ApiKeySecretVersion { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -2612,6 +2619,13 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
+
+        /// <summary>
+        /// Output only. The IAM principal identifiers for this auth provider's resource identity, used to represent
+        /// this resource in IAM policies.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("policyMember")]
+        public virtual ResourcePolicyMember PolicyMember { get; set; }
 
         /// <summary>Output only. The state of the auth provider.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("state")]
@@ -2870,7 +2884,7 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Configuration for client ID and client assertion JWT authentication.</summary>
+    /// <summary>Provides configuration for client ID and client assertion JWT authentication.</summary>
     public class ClientAssertionJwtAuth : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Required. The client identifier.</summary>
@@ -2881,7 +2895,7 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Configuration for client ID and client secret authentication.</summary>
+    /// <summary>Provides configuration for client ID and client secret authentication.</summary>
     public class ClientSecretAuth : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Required. The client identifier.</summary>
@@ -2896,7 +2910,7 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Configuration parameters for the Connector Reference auth provider.</summary>
+    /// <summary>Provides configuration parameters for the Connector Reference auth provider.</summary>
     public class ConnectorReferenceAuthProvider : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -2906,7 +2920,11 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("authorizationDetails")]
         public virtual System.Collections.Generic.IList<System.Collections.Generic.IDictionary<string, object>> AuthorizationDetails { get; set; }
 
-        /// <summary>Required. The name of the referenced connector.</summary>
+        /// <summary>
+        /// Required. The name of the referenced connector. For Gemini Enterprise, this is either a Data Connector name
+        /// (`projects/{project}/locations/{location}/collections/{collection}/dataConnector`) or an Authorization name
+        /// (`projects/{project}/locations/{location}/authorizations/{authorization}`).
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("connector")]
         public virtual string Connector { get; set; }
 
@@ -2914,7 +2932,7 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Configuration parameters for the Cross-App Access auth provider.</summary>
+    /// <summary>Provides configuration parameters for the Cross-App Access auth provider.</summary>
     public class CrossAppAccessAuthProvider : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Optional. Additional parameters to be passed to the token endpoint.</summary>
@@ -3064,7 +3082,7 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Configuration for Gemini Enterprise authentication.</summary>
+    /// <summary>Provides configuration for Gemini Enterprise authentication.</summary>
     public class GeminiEnterpriseAuthProviderParams : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>The ETag of the item.</summary>
@@ -3341,6 +3359,31 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Output-only policy member strings of a Google Cloud resource's built-in identity.</summary>
+    public class ResourcePolicyMember : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name
+        /// (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be
+        /// applicable to the new resource. Example:
+        /// `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("iamPolicyNamePrincipal")]
+        public virtual string IamPolicyNamePrincipal { get; set; }
+
+        /// <summary>
+        /// Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique
+        /// identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the
+        /// binding will not be applicable to the new resource Example:
+        /// `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("iamPolicyUidPrincipal")]
+        public virtual string IamPolicyUidPrincipal { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Request message for `RevokeAuthorization`.</summary>
     public class RevokeAuthorizationRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3407,7 +3450,7 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Configuration for 3-legged OAuth (3LO) authentication.</summary>
+    /// <summary>Provides configuration for 3-legged OAuth (3LO) authentication.</summary>
     public class ThreeLeggedOAuth : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -3424,6 +3467,13 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         /// <summary>Optional. Input only. The client secret of the OAuth client.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("clientSecret")]
         public virtual string ClientSecret { get; set; }
+
+        /// <summary>
+        /// Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with
+        /// `client_secret`. If both are provided, the request will fail.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clientSecretSecretVersion")]
+        public virtual string ClientSecretSecretVersion { get; set; }
 
         /// <summary>
         /// Optional. The default continue URI for the 3LO flow, used when no continue URI is provided in the
@@ -3457,7 +3507,7 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Configuration for 2-legged OAuth (2LO) authentication.</summary>
+    /// <summary>Provides configuration for 2-legged OAuth (2LO) authentication.</summary>
     public class TwoLeggedOAuth : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Optional. The client ID of the OAuth client.</summary>
@@ -3467,6 +3517,13 @@ namespace Google.Apis.AgentIdentity.v1beta.Data
         /// <summary>Optional. Input only. The client secret of the OAuth client.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("clientSecret")]
         public virtual string ClientSecret { get; set; }
+
+        /// <summary>
+        /// Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with
+        /// `client_secret`. If both are provided, the request will fail.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clientSecretSecretVersion")]
+        public virtual string ClientSecretSecretVersion { get; set; }
 
         /// <summary>Optional. The token endpoint of the OAuth client.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tokenUrl")]
