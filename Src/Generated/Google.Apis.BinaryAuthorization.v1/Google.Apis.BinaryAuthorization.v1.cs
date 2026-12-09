@@ -1664,7 +1664,7 @@ namespace Google.Apis.BinaryAuthorization.v1
         /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="name">
-        /// Output only. The resource name, in the format `projects/*/policy`. There is at most one policy per project.
+        /// Identifier. The resource name, in the format `projects/*/policy`. There is at most one policy per project.
         /// </param>
         public virtual UpdatePolicyRequest UpdatePolicy(Google.Apis.BinaryAuthorization.v1.Data.Policy body, string name)
         {
@@ -1687,7 +1687,7 @@ namespace Google.Apis.BinaryAuthorization.v1
             }
 
             /// <summary>
-            /// Output only. The resource name, in the format `projects/*/policy`. There is at most one policy per
+            /// Identifier. The resource name, in the format `projects/*/policy`. There is at most one policy per
             /// project.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -2814,7 +2814,7 @@ namespace Google.Apis.BinaryAuthorization.v1.Data
         public virtual System.Collections.Generic.IDictionary<string, AdmissionRule> KubernetesServiceAccountAdmissionRules { get; set; }
 
         /// <summary>
-        /// Output only. The resource name, in the format `projects/*/policy`. There is at most one policy per project.
+        /// Identifier. The resource name, in the format `projects/*/policy`. There is at most one policy per project.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
