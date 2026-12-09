@@ -23577,9 +23577,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
 
     /// <summary>
     /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
-    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
-    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
-    /// considered as query with "shoes".
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term
+    /// "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with
+    /// "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or
+    /// "slides".
     /// </summary>
     public class GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -32901,9 +32902,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
 
     /// <summary>
     /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
-    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
-    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
-    /// considered as query with "shoes".
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term
+    /// "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with
+    /// "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or
+    /// "slides".
     /// </summary>
     public class GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -35952,6 +35954,20 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataStoreIds")]
         public virtual System.Collections.Generic.IList<string> DataStoreIds { get; set; }
+
+        /// <summary>
+        /// Optional. Fully qualified resource names of associated data stores. Data stores may be in different
+        /// collections, but must be in the same project and location as the engine. Supported for SOLUTION_TYPE_SEARCH,
+        /// SOLUTION_TYPE_AI_MODE, and SOLUTION_TYPE_GENERATIVE_CHAT engines. SOLUTION_TYPE_CHAT and
+        /// SOLUTION_TYPE_RECOMMENDATION do not support `data_stores`; use data_store_ids instead. Format:
+        /// `projects/{project_number}/locations/{location}/collections/{collection}/dataStores/{data_store}` A numeric
+        /// `{project_number}` and the full collection-qualified resource name are required; project IDs and
+        /// collection-less `DataStore` names are rejected. Note this field is a superset of data_store_ids. If both
+        /// `data_stores` and `data_store_ids` are set, they are merged and deduplicated, and data stores in
+        /// `default_collection` are also returned in `data_store_ids`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataStores")]
+        public virtual System.Collections.Generic.IList<string> DataStores { get; set; }
 
         /// <summary>
         /// Output only. Whether the project is allowed to set `global_feature_toggle_state` to `DELAYED`.
@@ -46741,9 +46757,10 @@ namespace Google.Apis.DiscoveryEngine.v1beta.Data
 
     /// <summary>
     /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
-    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
-    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
-    /// considered as query with "shoes".
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term
+    /// "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with
+    /// "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or
+    /// "slides".
     /// </summary>
     public class GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
     {
