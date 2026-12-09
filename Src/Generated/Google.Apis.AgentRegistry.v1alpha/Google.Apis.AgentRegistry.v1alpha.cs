@@ -3739,7 +3739,6 @@ namespace Google.Apis.AgentRegistry.v1alpha
                 }
 
                 /// <summary>
-                /// ========================================================================= # Skills Collection APIs
                 /// Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a
                 /// single, atomic CRUD roundtrip.
                 /// </summary>
@@ -3751,7 +3750,6 @@ namespace Google.Apis.AgentRegistry.v1alpha
                 }
 
                 /// <summary>
-                /// ========================================================================= # Skills Collection APIs
                 /// Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a
                 /// single, atomic CRUD roundtrip.
                 /// </summary>
@@ -4659,9 +4657,8 @@ namespace Google.Apis.AgentRegistry.v1alpha
             }
 
             /// <summary>
-            /// ========================================================================= # Skill Encryption Spec
-            /// Service Methods Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific
-            /// project and location.
+            /// Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and
+            /// location.
             /// </summary>
             /// <param name="name">
             /// Required. The name of the SkillEncryptionSpec to retrieve. Format:
@@ -4673,9 +4670,8 @@ namespace Google.Apis.AgentRegistry.v1alpha
             }
 
             /// <summary>
-            /// ========================================================================= # Skill Encryption Spec
-            /// Service Methods Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific
-            /// project and location.
+            /// Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and
+            /// location.
             /// </summary>
             public class GetSkillEncryptionSpecRequest : AgentRegistryBaseServiceRequest<Google.Apis.AgentRegistry.v1alpha.Data.SkillEncryptionSpec>
             {
