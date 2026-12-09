@@ -4808,8 +4808,11 @@ namespace Google.Apis.AccessContextManager.v1.Data
         /// * All Workforce Pools in a Google Cloud organization:
         /// `principalSet://cloudresourcemanager.googleapis.com/organizations/{organization_id}/type/WorkforcePool`
         /// Bindings created for all Workforce Pools in a Google Cloud organization support only
-        /// `scoped_access_settings` with the `restricted_project` client scope and active `session_settings`. No other
-        /// configurations are allowed.
+        /// `scoped_access_settings` with the `restricted_project` or `restricted_client_application` client scope and
+        /// active `session_settings`. A `restricted_project` scope applies to all OAuth apps owned by the specified
+        /// project. For `restricted_client_application`, only supported Google Cloud applications are allowed, and each
+        /// application must be identified by `name` (for example, `Gemini Enterprise Desktop`); `client_id` isn't
+        /// supported. No other configurations are allowed.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("federatedPrincipal")]
         public virtual string FederatedPrincipal { get; set; }
