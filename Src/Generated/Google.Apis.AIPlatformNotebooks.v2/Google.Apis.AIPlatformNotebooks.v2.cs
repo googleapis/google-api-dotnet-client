@@ -71,6 +71,12 @@ namespace Google.Apis.AIPlatformNotebooks.v2
             /// email address for your Google Account
             /// </summary>
             public static string Notebooks = "https://www.googleapis.com/auth/notebooks";
+
+            /// <summary>
+            /// See your Google Cloud Agent Platform Workbench Instances data and the email address of your Google
+            /// Account
+            /// </summary>
+            public static string NotebooksReadonly = "https://www.googleapis.com/auth/notebooks.readonly";
         }
 
         /// <summary>Available OAuth 2.0 scope constants for use with the Notebooks API.</summary>
@@ -87,6 +93,12 @@ namespace Google.Apis.AIPlatformNotebooks.v2
             /// email address for your Google Account
             /// </summary>
             public const string Notebooks = "https://www.googleapis.com/auth/notebooks";
+
+            /// <summary>
+            /// See your Google Cloud Agent Platform Workbench Instances data and the email address of your Google
+            /// Account
+            /// </summary>
+            public const string NotebooksReadonly = "https://www.googleapis.com/auth/notebooks.readonly";
         }
 
         /// <summary>Gets the Projects resource.</summary>
@@ -872,11 +884,7 @@ namespace Google.Apis.AIPlatformNotebooks.v2
                 }
 
                 /// <summary>Lists instances in a given project and location.</summary>
-                /// <param name="parent">
-                /// Required. The parent of the instance. Formats: - `projects/{project_id}/locations/{location}` to
-                /// list instances in a specific zone. - `projects/{project_id}/locations/-` to list instances in all
-                /// locations.
-                /// </param>
+                /// <param name="parent">Required. Format: `parent=projects/{project_id}/locations/{location}`</param>
                 public virtual ListRequest List(string parent)
                 {
                     return new ListRequest(this.service, parent);
@@ -892,11 +900,7 @@ namespace Google.Apis.AIPlatformNotebooks.v2
                         InitParameters();
                     }
 
-                    /// <summary>
-                    /// Required. The parent of the instance. Formats: - `projects/{project_id}/locations/{location}` to
-                    /// list instances in a specific zone. - `projects/{project_id}/locations/-` to list instances in
-                    /// all locations.
-                    /// </summary>
+                    /// <summary>Required. Format: `parent=projects/{project_id}/locations/{location}`</summary>
                     [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Parent { get; private set; }
 
@@ -1128,6 +1132,69 @@ namespace Google.Apis.AIPlatformNotebooks.v2
                     public override string RestPath => "v2/{+name}:reportInfoSystem";
 
                     /// <summary>Initializes ReportInfoSystem parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/instances/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>
+                /// Called by the telemetry agent on Workbench Instances to report usage events, such as notebook file
+                /// actions in JupyterLab. Do not use this method directly. Design doc: go/wbi_telemetry
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="name">
+                /// Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`
+                /// </param>
+                public virtual ReportTelemetryRequest ReportTelemetry(Google.Apis.AIPlatformNotebooks.v2.Data.ReportInstanceTelemetryRequest body, string name)
+                {
+                    return new ReportTelemetryRequest(this.service, body, name);
+                }
+
+                /// <summary>
+                /// Called by the telemetry agent on Workbench Instances to report usage events, such as notebook file
+                /// actions in JupyterLab. Do not use this method directly. Design doc: go/wbi_telemetry
+                /// </summary>
+                public class ReportTelemetryRequest : AIPlatformNotebooksBaseServiceRequest<Google.Apis.AIPlatformNotebooks.v2.Data.ReportInstanceTelemetryResponse>
+                {
+                    /// <summary>Constructs a new ReportTelemetry request.</summary>
+                    public ReportTelemetryRequest(Google.Apis.Services.IClientService service, Google.Apis.AIPlatformNotebooks.v2.Data.ReportInstanceTelemetryRequest body, string name) : base(service)
+                    {
+                        Name = name;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.AIPlatformNotebooks.v2.Data.ReportInstanceTelemetryRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "reportTelemetry";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v2/{+name}:reportTelemetry";
+
+                    /// <summary>Initializes ReportTelemetry parameter list.</summary>
                     protected override void InitParameters()
                     {
                         base.InitParameters();
@@ -2237,6 +2304,71 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An AI agent session started on the instance.</summary>
+    public class AgentSessionStart : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The agent.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("agent")]
+        public virtual string Agent { get; set; }
+
+        /// <summary>Required. Where the user started the session.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("surface")]
+        public virtual string Surface { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A use of a feature of the BigQuery JupyterLab plugin.</summary>
+    public class BigQueryFeatureUse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The feature that was used.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("feature")]
+        public virtual string Feature { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A query that the BigQuery JupyterLab plugin ran.</summary>
+    public class BigQueryJob : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Whether BigQuery answered from its cache of query results.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cacheHit")]
+        public virtual System.Nullable<bool> CacheHit { get; set; }
+
+        /// <summary>Optional. Time from submitting the query until it ended, in milliseconds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("durationMs")]
+        public virtual System.Nullable<long> DurationMs { get; set; }
+
+        /// <summary>Optional. Why the query failed. Set only when it failed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failureReason")]
+        public virtual string FailureReason { get; set; }
+
+        /// <summary>Required. How the query ended.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("outcome")]
+        public virtual string Outcome { get; set; }
+
+        /// <summary>Bytes that BigQuery reported as processed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("processedBytes")]
+        public virtual System.Nullable<long> ProcessedBytes { get; set; }
+
+        /// <summary>Whether the query editor ran only the selected text.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ranSelection")]
+        public virtual System.Nullable<bool> RanSelection { get; set; }
+
+        /// <summary>Optional. The kind of statement. Set whatever the outcome when the kind is known.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("statementKind")]
+        public virtual string StatementKind { get; set; }
+
+        /// <summary>Required. Where in the plugin the query ran.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("surface")]
+        public virtual string Surface { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Associates `members`, or principals, with a `role`.</summary>
     public class Binding : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -2343,6 +2475,21 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
     /// <summary>The request message for Operations.CancelOperation.</summary>
     public class CancelOperationRequest : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A notebook cell finished running.</summary>
+    public class CellExecution : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Tags on the cell that are on a Google-maintained allowlist.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cellTags")]
+        public virtual System.Collections.Generic.IList<string> CellTags { get; set; }
+
+        /// <summary>Optional. Packages that the cell imports and that are on a Google-maintained allowlist.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("importedPackages")]
+        public virtual System.Collections.Generic.IList<string> ImportedPackages { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -2603,6 +2750,17 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A notebook was open in JupyterLab until the user closed it or left it idle.</summary>
+    public class EditingSession : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. How long the notebook was open, in milliseconds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("durationMs")]
+        public virtual System.Nullable<long> DurationMs { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical
     /// example is to use it as the request or the response type of an API method. For instance: service Foo { rpc
@@ -2705,6 +2863,24 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The user used a JupyterLab extension.</summary>
+    public class ExtensionUsage : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. How long the user worked in a panel that the extension adds, in milliseconds. Unset when the use
+        /// was a command.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("durationMs")]
+        public virtual System.Nullable<long> DurationMs { get; set; }
+
+        /// <summary>Optional. Package name of the extension, when it is on a Google-maintained allowlist.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("extensionName")]
+        public virtual string ExtensionName { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -2905,6 +3081,36 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An installed package.</summary>
+    public class InstalledPackage : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The package manager that installed the package.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("manager")]
+        public virtual string Manager { get; set; }
+
+        /// <summary>Optional. The package name.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Optional. The public release version.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("version")]
+        public virtual string Version { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The packages installed in one kernel environment on the instance.</summary>
+    public class InstalledPackages : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Packages whose names are on a Google-maintained allowlist.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("packages")]
+        public virtual System.Collections.Generic.IList<InstalledPackage> Packages { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>The definition of a notebook instance.</summary>
     public class Instance : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3078,6 +3284,21 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A kernel.</summary>
+    public class Kernel : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The kernel's language.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("language")]
+        public virtual string Language { get; set; }
+
+        /// <summary>Optional. Where the kernel spec comes from.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("origin")]
+        public virtual string Origin { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Response for listing notebook instances.</summary>
     public class ListInstancesResponse : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3092,8 +3313,7 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         public virtual string NextPageToken { get; set; }
 
         /// <summary>
-        /// Unordered list. Locations that could not be reached. For example,
-        /// ['projects/{project_id}/locations/us-west1-a', 'projects/{project_id}/locations/us-central1-b']. A
+        /// Unordered list. Locations that could not be reached. For example, ['us-west1-a', 'us-central1-b']. A
         /// ListInstancesResponse will only contain either instances or unreachables,
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachable")]
@@ -3209,6 +3429,28 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subnet")]
         public virtual string Subnet { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A file operation on a notebook (.ipynb) file in JupyterLab.</summary>
+    public class NotebookFileAction : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("action")]
+        public virtual string Action { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Number of notebooks on the instance.</summary>
+    public class NotebookInventory : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Notebook (.ipynb) files under the Jupyter root directory.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("notebookCount")]
+        public virtual System.Nullable<int> NotebookCount { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -3457,6 +3699,35 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request for a Workbench instance to report usage events.</summary>
+    public class ReportInstanceTelemetryRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The events to report, in the order they happened. At most 1,000 per request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("events")]
+        public virtual System.Collections.Generic.IList<UsageEvent> Events { get; set; }
+
+        /// <summary>
+        /// Required. The VM identity token (a JWT) for authenticating the VM.
+        /// https://cloud.google.com/compute/docs/instances/verifying-instance-identity
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("vmId")]
+        public virtual string VmId { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response for a Workbench instance's report of usage events.</summary>
+    public class ReportInstanceTelemetryResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>How long the instance should wait before its next report.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextReportDelay")]
+        public virtual object NextReportDelay { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>A reservation that an instance can consume from.</summary>
     public class ReservationAffinity : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3509,6 +3780,55 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// CPU, GPU and disk use on the instance over a window of time. Percentages are rounded to whole numbers.
+    /// </summary>
+    public class ResourceUsage : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Size of the boot disk's filesystem, in bytes.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("bootDiskTotalBytes")]
+        public virtual System.Nullable<long> BootDiskTotalBytes { get; set; }
+
+        /// <summary>Highest share of the boot disk's space in use, from 0 to 100.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("bootDiskUsedPercent")]
+        public virtual System.Nullable<int> BootDiskUsedPercent { get; set; }
+
+        /// <summary>The highest CPU utilization over a single sample, from 0 to 100.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cpuUtilizationMaxPercent")]
+        public virtual System.Nullable<int> CpuUtilizationMaxPercent { get; set; }
+
+        /// <summary>Share of the time that the vCPUs were busy, from 0 to 100.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cpuUtilizationPercent")]
+        public virtual System.Nullable<int> CpuUtilizationPercent { get; set; }
+
+        /// <summary>Size of the data disk's filesystem, in bytes.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataDiskTotalBytes")]
+        public virtual System.Nullable<long> DataDiskTotalBytes { get; set; }
+
+        /// <summary>Highest share of the data disk's space in use, from 0 to 100.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataDiskUsedPercent")]
+        public virtual System.Nullable<int> DataDiskUsedPercent { get; set; }
+
+        /// <summary>Number of GPUs sampled. Unset when there are none.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("gpuCount")]
+        public virtual System.Nullable<int> GpuCount { get; set; }
+
+        /// <summary>Share of GPU memory in use, from 0 to 100, averaged over the GPUs.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("gpuMemoryUsedPercent")]
+        public virtual System.Nullable<int> GpuMemoryUsedPercent { get; set; }
+
+        /// <summary>GPU utilization, from 0 to 100, averaged over the GPUs.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("gpuUtilizationPercent")]
+        public virtual System.Nullable<int> GpuUtilizationPercent { get; set; }
+
+        /// <summary>Optional. Length of the window, in milliseconds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("windowMs")]
+        public virtual System.Nullable<long> WindowMs { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Request for restoring the notebook instance from a BackupSource.</summary>
     public class RestoreInstanceRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3532,6 +3852,54 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("targetSnapshot")]
         public virtual string TargetSnapshot { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A Jupyter Server session ended.</summary>
+    public class RuntimeSession : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. How long the session lasted, in milliseconds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("durationMs")]
+        public virtual System.Nullable<long> DurationMs { get; set; }
+
+        /// <summary>Optional. Why the session ended.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endReason")]
+        public virtual string EndReason { get; set; }
+
+        /// <summary>Optional. The kernel when the session ended.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("kernel")]
+        public virtual Kernel Kernel { get; set; }
+
+        /// <summary>Optional. What the session connects to the kernel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>JupyterLab tried to save a notebook.</summary>
+    public class SaveAttempt : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Time from the save request until Jupyter Server responded or the request failed, in milliseconds.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("durationMs")]
+        public virtual System.Nullable<long> DurationMs { get; set; }
+
+        /// <summary>Optional. Why the save failed. Set only when it failed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failureReason")]
+        public virtual string FailureReason { get; set; }
+
+        /// <summary>Optional. Where the notebook is stored.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("storageType")]
+        public virtual string StorageType { get; set; }
+
+        /// <summary>Whether the save succeeded.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("succeeded")]
+        public virtual System.Nullable<bool> Succeeded { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -3805,6 +4173,98 @@ namespace Google.Apis.AIPlatformNotebooks.v2.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("vmId")]
         public virtual string VmId { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A usage event from a Workbench instance.</summary>
+    public class UsageEvent : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>An AI agent session started on the instance.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("agentSessionStart")]
+        public virtual AgentSessionStart AgentSessionStart { get; set; }
+
+        /// <summary>The user used a feature of the BigQuery JupyterLab plugin.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("bigqueryFeatureUse")]
+        public virtual BigQueryFeatureUse BigqueryFeatureUse { get; set; }
+
+        /// <summary>The BigQuery JupyterLab plugin ran a query.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("bigqueryJob")]
+        public virtual BigQueryJob BigqueryJob { get; set; }
+
+        /// <summary>A notebook cell finished running.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cellExecution")]
+        public virtual CellExecution CellExecution { get; set; }
+
+        /// <summary>A notebook was open in JupyterLab.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("editingSession")]
+        public virtual EditingSession EditingSession { get; set; }
+
+        private string _eventTimeRaw;
+
+        private object _eventTime;
+
+        /// <summary>Required. When the event happened on the instance.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("eventTime")]
+        public virtual string EventTimeRaw
+        {
+            get => _eventTimeRaw;
+            set
+            {
+                _eventTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _eventTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="EventTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use EventTimeDateTimeOffset instead.")]
+        public virtual object EventTime
+        {
+            get => _eventTime;
+            set
+            {
+                _eventTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _eventTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="EventTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? EventTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(EventTimeRaw);
+            set => EventTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>The user used a JupyterLab extension.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("extensionUsage")]
+        public virtual ExtensionUsage ExtensionUsage { get; set; }
+
+        /// <summary>The packages installed in one kernel environment.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("installedPackages")]
+        public virtual InstalledPackages InstalledPackages { get; set; }
+
+        /// <summary>A file operation on a notebook.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("notebookFileAction")]
+        public virtual NotebookFileAction NotebookFileAction { get; set; }
+
+        /// <summary>Number of notebooks on the instance.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("notebookInventory")]
+        public virtual NotebookInventory NotebookInventory { get; set; }
+
+        /// <summary>CPU, GPU and disk use on the instance over a window of time.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resourceUsage")]
+        public virtual ResourceUsage ResourceUsage { get; set; }
+
+        /// <summary>A Jupyter Server session ended.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("runtimeSession")]
+        public virtual RuntimeSession RuntimeSession { get; set; }
+
+        /// <summary>JupyterLab tried to save a notebook.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("saveAttempt")]
+        public virtual SaveAttempt SaveAttempt { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
