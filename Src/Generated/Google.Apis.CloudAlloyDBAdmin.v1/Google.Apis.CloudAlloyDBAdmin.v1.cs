@@ -594,7 +594,11 @@ namespace Google.Apis.CloudAlloyDBAdmin.v1
                 }
 
                 /// <summary>Lists Backups in a given project and location.</summary>
-                /// <param name="parent">Required. Parent value for ListBackupsRequest</param>
+                /// <param name="parent">
+                /// Required. The name of the parent resource. For the required format, see the comment on the
+                /// `Backup.name` field. Additionally, you can perform an aggregated list operation by specifying a
+                /// value with the following format: * `projects/{project}/locations/-`
+                /// </param>
                 public virtual ListRequest List(string parent)
                 {
                     return new ListRequest(this.service, parent);
@@ -610,7 +614,11 @@ namespace Google.Apis.CloudAlloyDBAdmin.v1
                         InitParameters();
                     }
 
-                    /// <summary>Required. Parent value for ListBackupsRequest</summary>
+                    /// <summary>
+                    /// Required. The name of the parent resource. For the required format, see the comment on the
+                    /// `Backup.name` field. Additionally, you can perform an aggregated list operation by specifying a
+                    /// value with the following format: * `projects/{project}/locations/-`
+                    /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Parent { get; private set; }
 
@@ -3991,7 +3999,10 @@ namespace Google.Apis.CloudAlloyDBAdmin.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("backupWindow")]
         public virtual object BackupWindow { get; set; }
 
-        /// <summary>Whether automated automated backups are enabled. If not set, defaults to true.</summary>
+        /// <summary>
+        /// Whether automated backups are enabled. Automated backups are disabled by default; if not set, defaults to
+        /// false. Must be explicitly set to true to enable automated backups.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
 
@@ -4684,10 +4695,11 @@ namespace Google.Apis.CloudAlloyDBAdmin.v1.Data
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
 
         /// <summary>
-        /// The automated backup policy for this cluster. If no policy is provided then the default policy will be used.
-        /// If backups are supported for the cluster, the default policy takes one backup a day, has a backup window of
-        /// 1 hour, and retains backups for 14 days. For more information on the defaults, consult the documentation for
-        /// the message type.
+        /// The automated backup policy for this cluster. Automated backups are disabled by default and must be
+        /// explicitly enabled by setting `enabled` to true. If no policy is provided then the default policy (with
+        /// `enabled` set to false) will be used. When enabled with default settings on a supported cluster, the policy
+        /// takes one backup a day, has a backup window of 1 hour, and retains backups for 14 days. For more information
+        /// on the defaults, consult the documentation for the message type.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("automatedBackupPolicy")]
         public virtual AutomatedBackupPolicy AutomatedBackupPolicy { get; set; }
@@ -6428,7 +6440,7 @@ namespace Google.Apis.CloudAlloyDBAdmin.v1.Data
 
         /// <summary>
         /// Number of query execution plans captured by Insights per minute for all queries combined. The default value
-        /// is 200. Any integer between 0 to 200 is considered valid.
+        /// is 20. Any integer between 0 to 200 is considered valid.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("queryPlansPerMinute")]
         public virtual System.Nullable<int> QueryPlansPerMinute { get; set; }
@@ -9146,15 +9158,17 @@ namespace Google.Apis.CloudAlloyDBAdmin.v1.Data
     public class WeeklySchedule : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The days of the week to perform a backup. If this field is left empty, the default of every day of the week
-        /// is used.
+        /// The days of the week to perform a backup. At least one day of the week is required when automated backups
+        /// are enabled and `weekly_schedule` is set. Every day of the week is used by default only when
+        /// `weekly_schedule` is omitted.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("daysOfWeek")]
         public virtual System.Collections.Generic.IList<string> DaysOfWeek { get; set; }
 
         /// <summary>
         /// The times during the day to start a backup. The start times are assumed to be in UTC and to be an exact hour
-        /// (e.g., 04:00:00). If no start times are provided, a single fixed start time is chosen arbitrarily.
+        /// (e.g., 04:00:00). At least one start time is required when automated backups are enabled and
+        /// `weekly_schedule` is set. An arbitrary start time is chosen only when `weekly_schedule` is omitted.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("startTimes")]
         public virtual System.Collections.Generic.IList<GoogleTypeTimeOfDay> StartTimes { get; set; }
