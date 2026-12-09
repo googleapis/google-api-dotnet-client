@@ -668,9 +668,7 @@ namespace Google.Apis.Merchant.products_v1
             /// `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like `/`,
             /// `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct parsing,
             /// especially those containing special characters. The presence of tilde (`~`) characters in the
-            /// `{product}` segment is used to differentiate between the two formats. Note: For calls to the v1beta
-            /// version, the plain format is `channel~content_language~feed_label~offer_id`, for example:
-            /// `accounts/123/products/online~en~US~sku123`.
+            /// `{product}` segment is used to differentiate between the two formats.
             /// </param>
             public virtual GetRequest Get(string name)
             {
@@ -708,9 +706,7 @@ namespace Google.Apis.Merchant.products_v1
                 /// `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like `/`,
                 /// `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct
                 /// parsing, especially those containing special characters. The presence of tilde (`~`) characters in
-                /// the `{product}` segment is used to differentiate between the two formats. Note: For calls to the
-                /// v1beta version, the plain format is `channel~content_language~feed_label~offer_id`, for example:
-                /// `accounts/123/products/online~en~US~sku123`.
+                /// the `{product}` segment is used to differentiate between the two formats.
                 /// </summary>
                 [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                 public virtual string Name { get; private set; }
@@ -1618,9 +1614,7 @@ namespace Google.Apis.Merchant.products_v1.Data
         /// The name of the product. Format: `accounts/{account}/products/{product}` where the last section `product`
         /// consists of: `content_language~feed_label~offer_id` example for product name is
         /// `accounts/123/products/en~US~sku123`. A legacy local product name would be
-        /// `accounts/123/products/local~en~US~sku123`. Note: For calls to the v1beta version, the `product` section
-        /// consists of: `channel~content_language~feed_label~offer_id`, for example:
-        /// `accounts/123/products/online~en~US~sku123`.
+        /// `accounts/123/products/local~en~US~sku123`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
