@@ -10367,9 +10367,8 @@ namespace Google.Apis.NetworkServices.v1beta1.Data
         }
 
         /// <summary>
-        /// Optional. The format of communication supported by the callout extension. This field is supported only for
-        /// regional `AuthzExtension` resources. If not specified, the default value `EXT_PROC_GRPC` is used. Global
-        /// `AuthzExtension` resources use the `EXT_PROC_GRPC` wire format.
+        /// Optional. The format of communication supported by the callout extension. If not specified, the default
+        /// value `EXT_PROC_GRPC` is used.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("wireFormat")]
         public virtual string WireFormat { get; set; }
