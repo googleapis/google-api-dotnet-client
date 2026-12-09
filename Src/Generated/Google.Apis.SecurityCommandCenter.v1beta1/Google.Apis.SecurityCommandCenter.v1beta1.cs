@@ -1991,6 +1991,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("targetResource")]
+        public virtual string TargetResource { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -2000,6 +2003,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("targetResource")]
+        public virtual string TargetResource { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -2008,6 +2014,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
     {
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("targetResource")]
+        public virtual string TargetResource { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -3226,6 +3235,15 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    public class Dataproc : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("clusters")]
+        public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV1DataprocCluster> Clusters { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class Dataset : Google.Apis.Requests.IDirectResponseSchema
     {
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
@@ -3494,6 +3512,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("backendService")]
         public virtual string BackendService { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("detector")]
+        public virtual string Detector { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("exposedApplication")]
         public virtual string ExposedApplication { get; set; }
 
@@ -3502,6 +3523,33 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("exposedService")]
         public virtual string ExposedService { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallDirection")]
+        public virtual string FirewallDirection { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallPolicyPriority")]
+        public virtual System.Nullable<int> FirewallPolicyPriority { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallPriority")]
+        public virtual System.Nullable<int> FirewallPriority { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallRuleType")]
+        public virtual string FirewallRuleType { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallSecureTargetTags")]
+        public virtual System.Collections.Generic.IList<string> FirewallSecureTargetTags { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallServiceAccount")]
+        public virtual string FirewallServiceAccount { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallSourceRanges")]
+        public virtual System.Collections.Generic.IList<string> FirewallSourceRanges { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallTargetTags")]
+        public virtual System.Collections.Generic.IList<string> FirewallTargetTags { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallTargetType")]
+        public virtual string FirewallTargetType { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("forwardingRule")]
         public virtual string ForwardingRule { get; set; }
@@ -3512,6 +3560,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("httpResponse")]
         public virtual System.Collections.Generic.IList<HttpResponse> HttpResponse { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("iapEnabled")]
+        public virtual System.Nullable<bool> IapEnabled { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("instanceGroup")]
         public virtual string InstanceGroup { get; set; }
 
@@ -3521,8 +3572,14 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("loadBalancerFirewallPolicy")]
         public virtual string LoadBalancerFirewallPolicy { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("loadBalancerType")]
+        public virtual string LoadBalancerType { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("networkEndpointGroup")]
         public virtual string NetworkEndpointGroup { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("networkEndpointGroupType")]
+        public virtual string NetworkEndpointGroupType { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("networkIngressFirewallPolicy")]
         public virtual string NetworkIngressFirewallPolicy { get; set; }
@@ -3753,6 +3810,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("database")]
         public virtual Database Database { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("dataproc")]
+        public virtual Dataproc Dataproc { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
@@ -4201,6 +4261,15 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    public class GoogleCloudSecuritycenterV1DataprocCluster : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule : Google.Apis.Requests.IDirectResponseSchema
     {
         [Newtonsoft.Json.JsonPropertyAttribute("cloudProvider")]
@@ -4413,6 +4482,15 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("role")]
         public virtual string Role { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class GoogleCloudSecuritycenterV1KubernetesCluster : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -5302,6 +5380,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("targetResource")]
+        public virtual string TargetResource { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -5311,6 +5392,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("targetResource")]
+        public virtual string TargetResource { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -5319,6 +5403,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
     {
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("targetResource")]
+        public virtual string TargetResource { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -6507,6 +6594,24 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    public class GoogleCloudSecuritycenterV2Dataproc : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("clusters")]
+        public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV2DataprocCluster> Clusters { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class GoogleCloudSecuritycenterV2DataprocCluster : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class GoogleCloudSecuritycenterV2Dataset : Google.Apis.Requests.IDirectResponseSchema
     {
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
@@ -6698,6 +6803,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("backendService")]
         public virtual string BackendService { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("detector")]
+        public virtual string Detector { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("exposedApplication")]
         public virtual string ExposedApplication { get; set; }
 
@@ -6706,6 +6814,33 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("exposedService")]
         public virtual string ExposedService { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallDirection")]
+        public virtual string FirewallDirection { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallPolicyPriority")]
+        public virtual System.Nullable<int> FirewallPolicyPriority { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallPriority")]
+        public virtual System.Nullable<int> FirewallPriority { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallRuleType")]
+        public virtual string FirewallRuleType { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallSecureTargetTags")]
+        public virtual System.Collections.Generic.IList<string> FirewallSecureTargetTags { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallServiceAccount")]
+        public virtual string FirewallServiceAccount { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallSourceRanges")]
+        public virtual System.Collections.Generic.IList<string> FirewallSourceRanges { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallTargetTags")]
+        public virtual System.Collections.Generic.IList<string> FirewallTargetTags { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("firewallTargetType")]
+        public virtual string FirewallTargetType { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("forwardingRule")]
         public virtual string ForwardingRule { get; set; }
@@ -6716,6 +6851,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("httpResponse")]
         public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV2HttpResponse> HttpResponse { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("iapEnabled")]
+        public virtual System.Nullable<bool> IapEnabled { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("instanceGroup")]
         public virtual string InstanceGroup { get; set; }
 
@@ -6725,8 +6863,14 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("loadBalancerFirewallPolicy")]
         public virtual string LoadBalancerFirewallPolicy { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("loadBalancerType")]
+        public virtual string LoadBalancerType { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("networkEndpointGroup")]
         public virtual string NetworkEndpointGroup { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("networkEndpointGroupType")]
+        public virtual string NetworkEndpointGroupType { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("networkIngressFirewallPolicy")]
         public virtual string NetworkIngressFirewallPolicy { get; set; }
@@ -7135,6 +7279,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("database")]
         public virtual GoogleCloudSecuritycenterV2Database Database { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("dataproc")]
+        public virtual GoogleCloudSecuritycenterV2Dataproc Dataproc { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
@@ -8051,6 +8198,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("bindings")]
         public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV2Binding> Bindings { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("clusters")]
+        public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV2KubernetesCluster> Clusters { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("nodePools")]
         public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV2NodePool> NodePools { get; set; }
 
@@ -8065,6 +8215,15 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("roles")]
         public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV2Role> Roles { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class GoogleCloudSecuritycenterV2KubernetesCluster : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -9728,6 +9887,9 @@ namespace Google.Apis.SecurityCommandCenter.v1beta1.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("bindings")]
         public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV1Binding> Bindings { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("clusters")]
+        public virtual System.Collections.Generic.IList<GoogleCloudSecuritycenterV1KubernetesCluster> Clusters { get; set; }
 
         [Newtonsoft.Json.JsonPropertyAttribute("nodePools")]
         public virtual System.Collections.Generic.IList<NodePool> NodePools { get; set; }
