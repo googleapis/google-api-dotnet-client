@@ -27909,9 +27909,10 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
 
     /// <summary>
     /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
-    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
-    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
-    /// considered as query with "shoes".
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term
+    /// "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with
+    /// "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or
+    /// "slides".
     /// </summary>
     public class GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -40305,6 +40306,15 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("resolvedModels")]
         public virtual System.Collections.Generic.IList<GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModel> ResolvedModels { get; set; }
 
+        /// <summary>
+        /// Output only. Virtual models available in the selector, in display order. Kept separate from
+        /// `resolved_models` for backward compatibility with clients that only send concrete model ids. Populated only
+        /// on Sobi surfaces when a virtual model entry is offered and resolves to a concrete `model_id` present in
+        /// `resolved_models`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("virtualModels")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel> VirtualModels { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -40415,6 +40425,45 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
         /// <summary>Output only. Regions where this model is launched.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("regions")]
         public virtual System.Collections.Generic.IList<string> Regions { get; set; }
+
+        /// <summary>
+        /// Output only. Whether this model's prompts and responses may be logged for abuse monitoring.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sensitivePromptLogging")]
+        public virtual System.Nullable<bool> SensitivePromptLogging { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A virtual model entry whose concrete backing model is resolved server-side. Kept separate from `resolved_models`
+    /// so clients that do not recognize virtual entries only see concrete models.
+    /// </summary>
+    public class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. Display metadata and virtual identifier of the model (e.g. `gemini-flash-next`,
+        /// `gemini-pro-next`).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("model")]
+        public virtual GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModel Model { get; set; }
+
+        /// <summary>
+        /// Output only. The `ModelSelectionMode` enum value name to pass on Sobi Task API requests when this virtual
+        /// entry is selected (e.g. `GEMINI_FLASH_NEXT`, `GEMINI_PRO_NEXT`). Valid values are the enum value names of
+        /// `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API . Clients should ignore virtual models
+        /// whose `sobi_model_selection_mode` is unrecognized.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sobiModelSelectionMode")]
+        public virtual string SobiModelSelectionMode { get; set; }
+
+        /// <summary>
+        /// Output only. The concrete `model_id` from `resolved_models` that the client sends as the task's model when
+        /// this virtual entry is selected.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("targetModelId")]
+        public virtual string TargetModelId { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -43278,9 +43327,10 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
 
     /// <summary>
     /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
-    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
-    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
-    /// considered as query with "shoes".
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term
+    /// "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with
+    /// "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or
+    /// "slides".
     /// </summary>
     public class GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -46329,6 +46379,20 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataStoreIds")]
         public virtual System.Collections.Generic.IList<string> DataStoreIds { get; set; }
+
+        /// <summary>
+        /// Optional. Fully qualified resource names of associated data stores. Data stores may be in different
+        /// collections, but must be in the same project and location as the engine. Supported for SOLUTION_TYPE_SEARCH,
+        /// SOLUTION_TYPE_AI_MODE, and SOLUTION_TYPE_GENERATIVE_CHAT engines. SOLUTION_TYPE_CHAT and
+        /// SOLUTION_TYPE_RECOMMENDATION do not support `data_stores`; use data_store_ids instead. Format:
+        /// `projects/{project_number}/locations/{location}/collections/{collection}/dataStores/{data_store}` A numeric
+        /// `{project_number}` and the full collection-qualified resource name are required; project IDs and
+        /// collection-less `DataStore` names are rejected. Note this field is a superset of data_store_ids. If both
+        /// `data_stores` and `data_store_ids` are set, they are merged and deduplicated, and data stores in
+        /// `default_collection` are also returned in `data_store_ids`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataStores")]
+        public virtual System.Collections.Generic.IList<string> DataStores { get; set; }
 
         /// <summary>
         /// Output only. Whether the project is allowed to set `global_feature_toggle_state` to `DELAYED`.
@@ -53972,9 +54036,10 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
 
     /// <summary>
     /// Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for
-    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query
-    /// with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be
-    /// considered as query with "shoes".
+    /// each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term
+    /// "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with
+    /// "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or
+    /// "slides".
     /// </summary>
     public class GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction : Google.Apis.Requests.IDirectResponseSchema
     {
