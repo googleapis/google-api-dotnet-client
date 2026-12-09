@@ -9297,6 +9297,10 @@ namespace Google.Apis.GKEOnPrem.v1.Data
         /// <summary>The worker node pool upgrade policy.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("upgradePolicy")]
         public virtual BareMetalNodePoolUpgradePolicy UpgradePolicy { get; set; }
+
+        /// <summary>Output only. The validation check for the node pool.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("validationCheck")]
+        public virtual ValidationCheck ValidationCheck { get; set; }
     }
 
     /// <summary>
