@@ -323,6 +323,7 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                     this.service = service;
                     Agents = new AgentsResource(service);
                     AssistantSessions = new AssistantSessionsResource(service);
+                    Branches = new BranchesResource(service);
                     Changelogs = new ChangelogsResource(service);
                     Conversations = new ConversationsResource(service);
                     Deployments = new DeploymentsResource(service);
@@ -333,6 +334,7 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                     Examples = new ExamplesResource(service);
                     Guardrails = new GuardrailsResource(service);
                     Message = new MessageResource(service);
+                    PullRequests = new PullRequestsResource(service);
                     ScheduledEvaluationRuns = new ScheduledEvaluationRunsResource(service);
                     Sessions = new SessionsResource(service);
                     Tools = new ToolsResource(service);
@@ -1063,6 +1065,80 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                         }
                     }
 
+                    /// <summary>Updates the specified assistant session.</summary>
+                    /// <param name="body">The body of the request.</param>
+                    /// <param name="name">
+                    /// Required. Identifier. The unique identifier of the session. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`
+                    /// </param>
+                    public virtual PatchRequest Patch(Google.Apis.CustomerEngagementSuite.v1beta.Data.AssistantSession body, string name)
+                    {
+                        return new PatchRequest(this.service, body, name);
+                    }
+
+                    /// <summary>Updates the specified assistant session.</summary>
+                    public class PatchRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.AssistantSession>
+                    {
+                        /// <summary>Constructs a new Patch request.</summary>
+                        public PatchRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.AssistantSession body, string name) : base(service)
+                        {
+                            Name = name;
+                            Body = body;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. Identifier. The unique identifier of the session. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Name { get; private set; }
+
+                        /// <summary>
+                        /// Optional. Field mask is used to control which fields get updated. If the mask is not
+                        /// present, all mutable fields (`display_name`, `pinned`) will be updated.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual object UpdateMask { get; set; }
+
+                        /// <summary>Gets or sets the body of this request.</summary>
+                        Google.Apis.CustomerEngagementSuite.v1beta.Data.AssistantSession Body { get; set; }
+
+                        /// <summary>Returns the body of the request.</summary>
+                        protected override object GetBody() => Body;
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "patch";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "PATCH";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+name}";
+
+                        /// <summary>Initializes Patch parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "name",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+/assistantSessions/[^/]+$",
+                            });
+                            RequestParameters.Add("updateMask", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "updateMask",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                        }
+                    }
+
                     /// <summary>
                     /// Runs Arc, the AI assistant, for the specified assistant session in a streaming fashion.
                     /// </summary>
@@ -1122,6 +1198,267 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                                 ParameterType = "path",
                                 DefaultValue = null,
                                 Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+/assistantSessions/[^/]+$",
+                            });
+                        }
+                    }
+                }
+
+                /// <summary>Gets the Branches resource.</summary>
+                public virtual BranchesResource Branches { get; }
+
+                /// <summary>The "branches" collection of methods.</summary>
+                public class BranchesResource
+                {
+                    private const string Resource = "branches";
+
+                    /// <summary>The service which this resource belongs to.</summary>
+                    private readonly Google.Apis.Services.IClientService service;
+
+                    /// <summary>Constructs a new resource.</summary>
+                    public BranchesResource(Google.Apis.Services.IClientService service)
+                    {
+                        this.service = service;
+                    }
+
+                    /// <summary>Creates a Branch for SCM integration.</summary>
+                    /// <param name="body">The body of the request.</param>
+                    /// <param name="parent">
+                    /// Required. The parent resource where this branch will be created. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}`
+                    /// </param>
+                    public virtual CreateRequest Create(Google.Apis.CustomerEngagementSuite.v1beta.Data.CreateBranchRequest body, string parent)
+                    {
+                        return new CreateRequest(this.service, body, parent);
+                    }
+
+                    /// <summary>Creates a Branch for SCM integration.</summary>
+                    public class CreateRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.Branch>
+                    {
+                        /// <summary>Constructs a new Create request.</summary>
+                        public CreateRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.CreateBranchRequest body, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            Body = body;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The parent resource where this branch will be created. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>Gets or sets the body of this request.</summary>
+                        Google.Apis.CustomerEngagementSuite.v1beta.Data.CreateBranchRequest Body { get; set; }
+
+                        /// <summary>Returns the body of the request.</summary>
+                        protected override object GetBody() => Body;
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "create";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "POST";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+parent}/branches";
+
+                        /// <summary>Initializes Create parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                            });
+                        }
+                    }
+
+                    /// <summary>Deletes a Branch for SCM integration.</summary>
+                    /// <param name="name">
+                    /// Required. The name of the branch to delete. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+                    /// </param>
+                    public virtual DeleteRequest Delete(string name)
+                    {
+                        return new DeleteRequest(this.service, name);
+                    }
+
+                    /// <summary>Deletes a Branch for SCM integration.</summary>
+                    public class DeleteRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.Empty>
+                    {
+                        /// <summary>Constructs a new Delete request.</summary>
+                        public DeleteRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                        {
+                            Name = name;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The name of the branch to delete. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Name { get; private set; }
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "delete";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "DELETE";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+name}";
+
+                        /// <summary>Initializes Delete parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "name",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$",
+                            });
+                        }
+                    }
+
+                    /// <summary>Gets a Branch for SCM integration.</summary>
+                    /// <param name="name">
+                    /// Required. The name of the branch resource to retrieve. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+                    /// </param>
+                    public virtual GetRequest Get(string name)
+                    {
+                        return new GetRequest(this.service, name);
+                    }
+
+                    /// <summary>Gets a Branch for SCM integration.</summary>
+                    public class GetRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.Branch>
+                    {
+                        /// <summary>Constructs a new Get request.</summary>
+                        public GetRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                        {
+                            Name = name;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The name of the branch resource to retrieve. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Name { get; private set; }
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "get";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "GET";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+name}";
+
+                        /// <summary>Initializes Get parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "name",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$",
+                            });
+                        }
+                    }
+
+                    /// <summary>Lists Branches for SCM integration.</summary>
+                    /// <param name="parent">
+                    /// Required. The parent resource, which owns this collection of branches. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}`
+                    /// </param>
+                    public virtual ListRequest List(string parent)
+                    {
+                        return new ListRequest(this.service, parent);
+                    }
+
+                    /// <summary>Lists Branches for SCM integration.</summary>
+                    public class ListRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.ListBranchesResponse>
+                    {
+                        /// <summary>Constructs a new List request.</summary>
+                        public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The parent resource, which owns this collection of branches. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>
+                        /// Optional. Requested page size. The server may return fewer results than requested. If
+                        /// unspecified, the server will pick an appropriate default.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<int> PageSize { get; set; }
+
+                        /// <summary>
+                        /// Optional. A token identifying a page of results the server should return. Typically, this is
+                        /// the value of ListBranchesResponse.next_page_token returned from the previous call to
+                        /// `ListBranches` method.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual string PageToken { get; set; }
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "list";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "GET";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+parent}/branches";
+
+                        /// <summary>Initializes List parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                            });
+                            RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "pageSize",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "pageToken",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
                             });
                         }
                     }
@@ -1245,6 +1582,32 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                         [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual string PageToken { get; set; }
 
+                        /// <summary>
+                        /// Optional. Specifies whether response should include all fields or just the metadata.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("view", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<ViewEnum> View { get; set; }
+
+                        /// <summary>
+                        /// Optional. Specifies whether response should include all fields or just the metadata.
+                        /// </summary>
+                        public enum ViewEnum
+                        {
+                            /// <summary>Not specified. Treated as BASIC.</summary>
+                            [Google.Apis.Util.StringValueAttribute("VIEW_UNSPECIFIED")]
+                            VIEWUNSPECIFIED = 0,
+
+                            /// <summary>
+                            /// Excludes large fields (original_resource, new_resource, dependent_resources).
+                            /// </summary>
+                            [Google.Apis.Util.StringValueAttribute("BASIC")]
+                            BASIC = 1,
+
+                            /// <summary>Includes all fields.</summary>
+                            [Google.Apis.Util.StringValueAttribute("FULL")]
+                            FULL = 2,
+                        }
+
                         /// <summary>Gets the method name.</summary>
                         public override string MethodName => "list";
 
@@ -1293,6 +1656,14 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                             RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                             {
                                 Name = "pageToken",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("view", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "view",
                                 IsRequired = false,
                                 ParameterType = "query",
                                 DefaultValue = null,
@@ -5239,6 +5610,299 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                     }
                 }
 
+                /// <summary>Gets the PullRequests resource.</summary>
+                public virtual PullRequestsResource PullRequests { get; }
+
+                /// <summary>The "pullRequests" collection of methods.</summary>
+                public class PullRequestsResource
+                {
+                    private const string Resource = "pullRequests";
+
+                    /// <summary>The service which this resource belongs to.</summary>
+                    private readonly Google.Apis.Services.IClientService service;
+
+                    /// <summary>Constructs a new resource.</summary>
+                    public PullRequestsResource(Google.Apis.Services.IClientService service)
+                    {
+                        this.service = service;
+                    }
+
+                    /// <summary>Creates a Pull Request (PR) for SCM integration.</summary>
+                    /// <param name="body">The body of the request.</param>
+                    /// <param name="parent">
+                    /// Required. The parent resource where this pull request will be created. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}`
+                    /// </param>
+                    public virtual CreateRequest Create(Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest body, string parent)
+                    {
+                        return new CreateRequest(this.service, body, parent);
+                    }
+
+                    /// <summary>Creates a Pull Request (PR) for SCM integration.</summary>
+                    public class CreateRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest>
+                    {
+                        /// <summary>Constructs a new Create request.</summary>
+                        public CreateRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest body, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            Body = body;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The parent resource where this pull request will be created. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>Gets or sets the body of this request.</summary>
+                        Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest Body { get; set; }
+
+                        /// <summary>Returns the body of the request.</summary>
+                        protected override object GetBody() => Body;
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "create";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "POST";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+parent}/pullRequests";
+
+                        /// <summary>Initializes Create parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                            });
+                        }
+                    }
+
+                    /// <summary>Gets a Pull Request (PR) for SCM integration.</summary>
+                    /// <param name="name">
+                    /// Required. The name of the pull request resource to retrieve. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+                    /// </param>
+                    public virtual GetRequest Get(string name)
+                    {
+                        return new GetRequest(this.service, name);
+                    }
+
+                    /// <summary>Gets a Pull Request (PR) for SCM integration.</summary>
+                    public class GetRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest>
+                    {
+                        /// <summary>Constructs a new Get request.</summary>
+                        public GetRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                        {
+                            Name = name;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The name of the pull request resource to retrieve. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Name { get; private set; }
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "get";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "GET";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+name}";
+
+                        /// <summary>Initializes Get parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "name",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$",
+                            });
+                        }
+                    }
+
+                    /// <summary>Lists Pull Requests (PRs) for SCM integration.</summary>
+                    /// <param name="parent">
+                    /// Required. The parent resource, which owns this collection of pull requests. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}`
+                    /// </param>
+                    public virtual ListRequest List(string parent)
+                    {
+                        return new ListRequest(this.service, parent);
+                    }
+
+                    /// <summary>Lists Pull Requests (PRs) for SCM integration.</summary>
+                    public class ListRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.ListPullRequestsResponse>
+                    {
+                        /// <summary>Constructs a new List request.</summary>
+                        public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The parent resource, which owns this collection of pull requests. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>Optional. A filter to apply to the list. E.g. state=OPEN or state=CLOSED.</summary>
+                        [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual string Filter { get; set; }
+
+                        /// <summary>
+                        /// Optional. Requested page size. The server may return fewer results than requested. If
+                        /// unspecified, the server will pick an appropriate default.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<int> PageSize { get; set; }
+
+                        /// <summary>
+                        /// Optional. A token identifying a page of results the server should return. Typically, this is
+                        /// the value of ListPullRequestsResponse.next_page_token returned from the previous call to
+                        /// `ListPullRequests` method.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual string PageToken { get; set; }
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "list";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "GET";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+parent}/pullRequests";
+
+                        /// <summary>Initializes List parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                            });
+                            RequestParameters.Add("filter", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "filter",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "pageSize",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "pageToken",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                        }
+                    }
+
+                    /// <summary>Updates a Pull Request (PR) for SCM integration.</summary>
+                    /// <param name="body">The body of the request.</param>
+                    /// <param name="name">
+                    /// Identifier. The unique identifier of the pull request. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+                    /// </param>
+                    public virtual PatchRequest Patch(Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest body, string name)
+                    {
+                        return new PatchRequest(this.service, body, name);
+                    }
+
+                    /// <summary>Updates a Pull Request (PR) for SCM integration.</summary>
+                    public class PatchRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest>
+                    {
+                        /// <summary>Constructs a new Patch request.</summary>
+                        public PatchRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest body, string name) : base(service)
+                        {
+                            Name = name;
+                            Body = body;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Identifier. The unique identifier of the pull request. Format:
+                        /// `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Name { get; private set; }
+
+                        /// <summary>Optional. The list of fields to update.</summary>
+                        [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual object UpdateMask { get; set; }
+
+                        /// <summary>Gets or sets the body of this request.</summary>
+                        Google.Apis.CustomerEngagementSuite.v1beta.Data.PullRequest Body { get; set; }
+
+                        /// <summary>Returns the body of the request.</summary>
+                        protected override object GetBody() => Body;
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "patch";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "PATCH";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1beta/{+name}";
+
+                        /// <summary>Initializes Patch parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "name",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$",
+                            });
+                            RequestParameters.Add("updateMask", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "updateMask",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                        }
+                    }
+                }
+
                 /// <summary>Gets the ScheduledEvaluationRuns resource.</summary>
                 public virtual ScheduledEvaluationRunsResource ScheduledEvaluationRuns { get; }
 
@@ -7363,6 +8027,124 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                     }
                 }
 
+                /// <summary>Commits local console changes and pushes them to the remote Git repository.</summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="name">
+                /// Required. The resource name of the app to commit and push. Format:
+                /// projects/{project}/locations/{location}/apps/{app}
+                /// </param>
+                public virtual CommitAndPushAppConfigRequest CommitAndPushAppConfig(Google.Apis.CustomerEngagementSuite.v1beta.Data.CommitAndPushAppConfigRequest body, string name)
+                {
+                    return new CommitAndPushAppConfigRequest(this.service, body, name);
+                }
+
+                /// <summary>Commits local console changes and pushes them to the remote Git repository.</summary>
+                public class CommitAndPushAppConfigRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.Operation>
+                {
+                    /// <summary>Constructs a new CommitAndPushAppConfig request.</summary>
+                    public CommitAndPushAppConfigRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.CommitAndPushAppConfigRequest body, string name) : base(service)
+                    {
+                        Name = name;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The resource name of the app to commit and push. Format:
+                    /// projects/{project}/locations/{location}/apps/{app}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CustomerEngagementSuite.v1beta.Data.CommitAndPushAppConfigRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "commitAndPushAppConfig";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+name}:commitAndPushAppConfig";
+
+                    /// <summary>Initializes CommitAndPushAppConfig parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>Copies an existing app.</summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="name">
+                /// Required. The resource name of the source app to copy. Format:
+                /// projects/{project}/locations/{location}/apps/{app}
+                /// </param>
+                public virtual CopyAppRequest CopyApp(Google.Apis.CustomerEngagementSuite.v1beta.Data.CopyAppRequest body, string name)
+                {
+                    return new CopyAppRequest(this.service, body, name);
+                }
+
+                /// <summary>Copies an existing app.</summary>
+                public class CopyAppRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.Operation>
+                {
+                    /// <summary>Constructs a new CopyApp request.</summary>
+                    public CopyAppRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.CopyAppRequest body, string name) : base(service)
+                    {
+                        Name = name;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The resource name of the source app to copy. Format:
+                    /// projects/{project}/locations/{location}/apps/{app}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CustomerEngagementSuite.v1beta.Data.CopyAppRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "copyApp";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+name}:copyApp";
+
+                    /// <summary>Initializes CopyApp parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                        });
+                    }
+                }
+
                 /// <summary>Creates a new app in the given project and location.</summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="parent">Required. The resource name of the location to create an app in.</param>
@@ -7590,6 +8372,51 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                     public override string RestPath => "v1beta/{+name}:exportApp";
 
                     /// <summary>Initializes ExportApp parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>Fetches the Git status of the app configuration.</summary>
+                /// <param name="name">Required. The resource name of the app.</param>
+                public virtual FetchGitStatusRequest FetchGitStatus(string name)
+                {
+                    return new FetchGitStatusRequest(this.service, name);
+                }
+
+                /// <summary>Fetches the Git status of the app configuration.</summary>
+                public class FetchGitStatusRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.FetchGitStatusResponse>
+                {
+                    /// <summary>Constructs a new FetchGitStatus request.</summary>
+                    public FetchGitStatusRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                    {
+                        Name = name;
+                        InitParameters();
+                    }
+
+                    /// <summary>Required. The resource name of the app.</summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "fetchGitStatus";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+name}:fetchGitStatus";
+
+                    /// <summary>Initializes FetchGitStatus parameter list.</summary>
                     protected override void InitParameters()
                     {
                         base.InitParameters();
@@ -8115,6 +8942,71 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                 }
 
                 /// <summary>
+                /// Resolves SCM conflicts by transactionally applying merged configurations to Spanner and re-anchoring
+                /// baseline commit pointers.
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="name">
+                /// Required. The resource name of the app to resolve conflicts for. Format:
+                /// projects/{project}/locations/{location}/apps/{app}
+                /// </param>
+                public virtual ResolveGitOpsConflictsRequest ResolveGitOpsConflicts(Google.Apis.CustomerEngagementSuite.v1beta.Data.ResolveGitOpsConflictsRequest body, string name)
+                {
+                    return new ResolveGitOpsConflictsRequest(this.service, body, name);
+                }
+
+                /// <summary>
+                /// Resolves SCM conflicts by transactionally applying merged configurations to Spanner and re-anchoring
+                /// baseline commit pointers.
+                /// </summary>
+                public class ResolveGitOpsConflictsRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.ResolveGitOpsConflictsResponse>
+                {
+                    /// <summary>Constructs a new ResolveGitOpsConflicts request.</summary>
+                    public ResolveGitOpsConflictsRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.ResolveGitOpsConflictsRequest body, string name) : base(service)
+                    {
+                        Name = name;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The resource name of the app to resolve conflicts for. Format:
+                    /// projects/{project}/locations/{location}/apps/{app}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CustomerEngagementSuite.v1beta.Data.ResolveGitOpsConflictsRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "resolveGitOpsConflicts";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+name}:resolveGitOpsConflicts";
+
+                    /// <summary>Initializes ResolveGitOpsConflicts parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>
                 /// Retrieve the schema of the given tool. The schema is computed on the fly for the given instance of
                 /// the tool.
                 /// </summary>
@@ -8286,6 +9178,63 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                         RequestParameters.Add("app", new Google.Apis.Discovery.Parameter
                         {
                             Name = "app",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>
+                /// Pulls the latest changes from the remote Git repository and applies them to the console.
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="name">Required. The resource name of the app to sync.</param>
+                public virtual SyncAppConfigRequest SyncAppConfig(Google.Apis.CustomerEngagementSuite.v1beta.Data.SyncAppConfigRequest body, string name)
+                {
+                    return new SyncAppConfigRequest(this.service, body, name);
+                }
+
+                /// <summary>
+                /// Pulls the latest changes from the remote Git repository and applies them to the console.
+                /// </summary>
+                public class SyncAppConfigRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.Operation>
+                {
+                    /// <summary>Constructs a new SyncAppConfig request.</summary>
+                    public SyncAppConfigRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.SyncAppConfigRequest body, string name) : base(service)
+                    {
+                        Name = name;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>Required. The resource name of the app to sync.</summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CustomerEngagementSuite.v1beta.Data.SyncAppConfigRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "syncAppConfig";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+name}:syncAppConfig";
+
+                    /// <summary>Initializes SyncAppConfig parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
                             IsRequired = true,
                             ParameterType = "path",
                             DefaultValue = null,
@@ -9190,6 +10139,12 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("childAgents")]
         public virtual System.Collections.Generic.IList<string> ChildAgents { get; set; }
 
+        /// <summary>
+        /// Optional. The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-cx/commerce-agents).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commerceAgent")]
+        public virtual AgentCommerceAgent CommerceAgent { get; set; }
+
         private string _createTimeRaw;
 
         private object _createTime;
@@ -9396,6 +10351,19 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Required. The version of the agent.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("version")]
         public virtual string Version { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-cx/commerce-agents).
+    /// </summary>
+    public class AgentCommerceAgent : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The client ID presents the brand of the merchant.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clientId")]
+        public virtual string ClientId { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -10028,6 +10996,10 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("rootAgent")]
         public virtual string RootAgent { get; set; }
 
+        /// <summary>Optional. Multi-lateral GitOps settings for the app.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scmSettings")]
+        public virtual ScmSettings ScmSettings { get; set; }
+
         /// <summary>Optional. TimeZone settings of the app.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("timeZoneSettings")]
         public virtual TimeZoneSettings TimeZoneSettings { get; set; }
@@ -10657,6 +11629,10 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
+        /// <summary>Optional. Indicates whether the assistant session is pinned as a favorite by the user.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pinned")]
+        public virtual System.Nullable<bool> Pinned { get; set; }
+
         /// <summary>Output only. The user who initiated the session.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("requestor")]
         public virtual string Requestor { get; set; }
@@ -11021,6 +11997,24 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A virtual SCM Branch resource associated with a CES App.</summary>
+    public class Branch : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The commit SHA that the branch points to.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commitSha")]
+        public virtual string CommitSha { get; set; }
+
+        /// <summary>
+        /// Identifier. The unique identifier of the branch. Format:
+        /// `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>A callback defines the custom logic to be executed at various stages of agent interaction.</summary>
     public class Callback : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -11149,6 +12143,10 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
+        /// <summary>Output only. Git metadata associated with this changelog.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("gitMetadata")]
+        public virtual ChangelogGitMetadata GitMetadata { get; set; }
+
         /// <summary>
         /// Identifier. The unique identifier of the changelog. Format:
         /// `projects/{project}/locations/{location}/apps/{app}/changelogs/{changelog}`
@@ -11180,6 +12178,33 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Metadata correlating a Changelog entry with a Git operation.</summary>
+    public class ChangelogGitMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The base commit SHA at the time of branching or merging.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("baseCommitSha")]
+        public virtual string BaseCommitSha { get; set; }
+
+        /// <summary>Output only. App-relative file paths pushed, pulled, or resolved in this Git operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("changedFilePaths")]
+        public virtual System.Collections.Generic.IList<string> ChangedFilePaths { get; set; }
+
+        /// <summary>Output only. The Git commit SHA associated with this change.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commitSha")]
+        public virtual string CommitSha { get; set; }
+
+        /// <summary>Output only. The source or base Git branch when branching or pulling across branches.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sourceBranch")]
+        public virtual string SourceBranch { get; set; }
+
+        /// <summary>Output only. The target Git branch for the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("targetBranch")]
+        public virtual string TargetBranch { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// A ChannelProfile configures the agent's behavior for a specific communication channel, such as web UI or
     /// telephony.
@@ -11201,6 +12226,10 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Optional. Whether to disable DTMF (dual-tone multi-frequency).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("disableDtmf")]
         public virtual System.Nullable<bool> DisableDtmf { get; set; }
+
+        /// <summary>Optional. Configuration specific to Google Telephony Platform deployments.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("googleTelephonyConfig")]
+        public virtual ChannelProfileGoogleTelephonyConfig GoogleTelephonyConfig { get; set; }
 
         /// <summary>Optional. Configuration specific to Instagram deployments.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("instagramConfig")]
@@ -11228,6 +12257,59 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Optional. Configuration specific to WhatsApp deployments.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("whatsappConfig")]
         public virtual ChannelProfileWhatsAppConfig WhatsappConfig { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration specific to Google Telephony Platform deployments.</summary>
+    public class ChannelProfileGoogleTelephonyConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The ITU country calling code for PSTN phone numbers (e.g. `1` for US). Defaults to `1` if unset.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("countryCode")]
+        public virtual System.Nullable<int> CountryCode { get; set; }
+
+        /// <summary>Output only. The provisioned Dialogflow phone number details.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("phoneNumber")]
+        public virtual ChannelProfileGoogleTelephonyConfigPhoneNumber PhoneNumber { get; set; }
+
+        /// <summary>Required. The type of phone number to provision.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("phoneNumberType")]
+        public virtual string PhoneNumberType { get; set; }
+
+        /// <summary>
+        /// Optional. The GCP region to provision the telephony resources in (e.g. `europe-west1`). Defaults to the
+        /// deployment's location if unset.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("region")]
+        public virtual string Region { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Provisioned Dialogflow phone number details.</summary>
+    public class ChannelProfileGoogleTelephonyConfigPhoneNumber : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The Dialogflow ConversationProfile resource name linked to the provisioned phone number.
+        /// Format: `projects/{project}/locations/{location}/conversationProfiles/{conversation_profile}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversationProfile")]
+        public virtual string ConversationProfile { get; set; }
+
+        /// <summary>
+        /// Output only. The Dialogflow PhoneNumber resource name. Format:
+        /// `projects/{project}/locations/{location}/phoneNumbers/{phone_number}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Output only. The provisioned phone number in E.164 format.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("phoneNumber")]
+        public virtual string PhoneNumber { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -11647,6 +12729,70 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request message for AgentService.CommitAndPushAppConfig.</summary>
+    public class CommitAndPushAppConfigRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The target branch to push to. If not specified, the active branch configured in ScmSettings will
+        /// be used.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("branch")]
+        public virtual string Branch { get; set; }
+
+        /// <summary>Optional. The commit message. Required unless validate_only is set to `true`.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commitMessage")]
+        public virtual string CommitMessage { get; set; }
+
+        /// <summary>
+        /// Optional. If set to `true`, the request is validated and the file diffs are computed in
+        /// CommitAndPushAppConfigResponse.file_diffs without committing or pushing to the remote repository or
+        /// modifying the local sync state.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("validateOnly")]
+        public virtual System.Nullable<bool> ValidateOnly { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for AgentService.CommitAndPushAppConfig.</summary>
+    public class CommitAndPushAppConfigResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The commit SHA of the pushed commit.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commitSha")]
+        public virtual string CommitSha { get; set; }
+
+        /// <summary>The list of file diffs between the remote branch and local console state.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("fileDiffs")]
+        public virtual System.Collections.Generic.IList<CommitAndPushAppConfigResponseFileDiff> FileDiffs { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents the diff of a single file between the remote branch and local console state.</summary>
+    public class CommitAndPushAppConfigResponseFileDiff : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The type of change.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("changeType")]
+        public virtual string ChangeType { get; set; }
+
+        /// <summary>Relative file path (e.g. "agents/support_agent.json").</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("filePath")]
+        public virtual string FilePath { get; set; }
+
+        /// <summary>The local console content of the file to be pushed. Empty for DELETED.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("localContent")]
+        public virtual string LocalContent { get; set; }
+
+        /// <summary>The content of the file on the remote branch. Empty for CREATED.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("remoteContent")]
+        public virtual string RemoteContent { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// A ConnectorTool allows connections to different integrations. See:
     /// https://cloud.google.com/integration-connectors/docs/overview.
@@ -11900,6 +13046,82 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request message for AgentService.CopyApp.</summary>
+    public class CopyAppRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The ID to use for the target app, which will become the final component of the app's resource
+        /// name. * If not specified, a unique ID will be automatically assigned for the app. * Otherwise, the target
+        /// app will use this ID. If an app with the same ID already exists at the specified location in the project,
+        /// the content of the existing app will be replaced. The ID must start with an alphanumeric character and can
+        /// contain only alphanumeric characters, hyphens, and underscores. It must be between 5 and 36 characters long.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("appId")]
+        public virtual string AppId { get; set; }
+
+        /// <summary>
+        /// Optional. If set to true, the copy process will ignore the app lock of the target app. If the target app is
+        /// locked and this is not set to true, the operation will fail.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("appLockIgnored")]
+        public virtual System.Nullable<bool> AppLockIgnored { get; set; }
+
+        /// <summary>
+        /// Optional. The display name of the target app. * If the app is created, and the display name is specified,
+        /// the app will use this display name. If a conflict is detected with an existing app, a timestamp will be
+        /// appended to the display name to make it unique. * If the app is overwritten, this field should not be set.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
+        public virtual string DisplayName { get; set; }
+
+        /// <summary>
+        /// Required. The parent resource name where the target app will be created. Format:
+        /// projects/{project}/locations/{location}
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("parent")]
+        public virtual string Parent { get; set; }
+
+        /// <summary>Optional. SCM options for the copied app.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scmOptions")]
+        public virtual CopyAppRequestScmOptions ScmOptions { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration options for SCM settings when copying an app.</summary>
+    public class CopyAppRequestScmOptions : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The branch name for the new remote feature branch when preserve_scm_settings is true. If not
+        /// specified, defaults to the target app ID.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("branch")]
+        public virtual string Branch { get; set; }
+
+        /// <summary>
+        /// Optional. If set to true, preserves SCM settings from the source app. A new remote feature branch will be
+        /// created for the copied app. If false or not specified, all SCM settings and GitOps information are stripped,
+        /// except `scm_settings.parent_app` which always points to the source app.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("preserveScmSettings")]
+        public virtual System.Nullable<bool> PreserveScmSettings { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for AgentService.CopyApp.</summary>
+    public class CopyAppResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The resource name of the app that was copied.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Request message for AssistantService.CreateAssistantSession.</summary>
     public class CreateAssistantSessionRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -11914,6 +13136,21 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Optional. The messages to seed the assistant session with.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("assistantSessionMessages")]
         public virtual System.Collections.Generic.IList<AssistantMessage> AssistantSessionMessages { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for AgentService.CreateBranch.</summary>
+    public class CreateBranchRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The branch ID (e.g. branch name) to create.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("branchId")]
+        public virtual string BranchId { get; set; }
+
+        /// <summary>Required. The starting ref (commit SHA, branch, or tag) to branch from.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ref")]
+        public virtual string Ref__ { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -12594,6 +13831,10 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
             get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(UpdateTimeRaw);
             set => UpdateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
+
+        /// <summary>Output only. Email of the user who last created or updated the deployment.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("updater")]
+        public virtual string Updater { get; set; }
 
         /// <summary>
         /// Optional. Input only. Ephemeral WhatsApp credentials required when configuring a WhatsApp channel profile.
@@ -14773,6 +16014,13 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("agentResponse")]
         public virtual Message AgentResponse { get; set; }
 
+        /// <summary>
+        /// Optional. The comparison type to use for the agent response expectation check. Only CONTAINS and
+        /// CONTAINS_ANY are supported for scenario expectations; defaults to CONTAINS when unspecified.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("comparisonType")]
+        public virtual string ComparisonType { get; set; }
+
         /// <summary>Optional. The tool call and response pair to be evaluated.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("toolExpectation")]
         public virtual EvaluationScenarioExpectationToolExpectation ToolExpectation { get; set; }
@@ -15385,6 +16633,37 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Response message for AgentService.FetchGitStatus.</summary>
+    public class FetchGitStatusResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. Whether the connected remote repository is configured to delete the source branch after a
+        /// pull/merge request is merged by default (for example, GitLab's project-level
+        /// `remove_source_branch_after_merge` setting).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("defaultDeleteBranchOnMerge")]
+        public virtual System.Nullable<bool> DefaultDeleteBranchOnMerge { get; set; }
+
+        /// <summary>Output only. The latest commit SHA that local is synced to.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("localCommitSha")]
+        public virtual string LocalCommitSha { get; set; }
+
+        /// <summary>Output only. The comparison state relative to the remote main branch.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mainBranchState")]
+        public virtual ScmSettingsGitStateMainBranchState MainBranchState { get; set; }
+
+        /// <summary>Output only. The head commit SHA on the remote branch.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("remoteHeadCommitSha")]
+        public virtual string RemoteHeadCommitSha { get; set; }
+
+        /// <summary>Output only. The synchronization state.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("state")]
+        public virtual string State { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Files to be used as context. Files can be provided as raw bytes.</summary>
     public class FileContext : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -15925,6 +17204,40 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Detailed error payload returned when AgentService.SyncAppConfig detects conflicts.</summary>
+    public class GitOpsSyncConflictDetails : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The list of conflicting components.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conflicts")]
+        public virtual System.Collections.Generic.IList<GitOpsSyncConflictDetailsConflict> Conflicts { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents a single conflicting file.</summary>
+    public class GitOpsSyncConflictDetailsConflict : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Original content of the component at the base commit SHA.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("baseContent")]
+        public virtual string BaseContent { get; set; }
+
+        /// <summary>Relative file path (e.g. "agents/support_agent.json").</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("filePath")]
+        public virtual string FilePath { get; set; }
+
+        /// <summary>The unpushed console content of the component.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("localContent")]
+        public virtual string LocalContent { get; set; }
+
+        /// <summary>The remote SCM content of the component.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("remoteContent")]
+        public virtual string RemoteContent { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Search suggestions from Google Search Tool.</summary>
     public class GoogleSearchSuggestions : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -16407,6 +17720,14 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("appId")]
         public virtual string AppId { get; set; }
 
+        /// <summary>Optional. The directory path within the repository where the app configuration is stored.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("basePath")]
+        public virtual string BasePath { get; set; }
+
+        /// <summary>Optional. The Git branch name to import from when using a Git repository.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("branch")]
+        public virtual string Branch { get; set; }
+
         /// <summary>
         /// Optional. The display name of the app to import. * If the app is created on import, and the display name is
         /// specified, the imported app will use this display name. If a conflict is detected with an existing app, a
@@ -16417,11 +17738,25 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string DisplayName { get; set; }
 
         /// <summary>
+        /// Optional. The relative path within the repository to a declarative environment overlay file (e.g.
+        /// `environments/dev.json`) to apply on top of the base app configuration during Git import.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("environmentOverlayPath")]
+        public virtual string EnvironmentOverlayPath { get; set; }
+
+        /// <summary>
         /// The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI from which to import app. The format
         /// of this URI must be `gs:///`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("gcsUri")]
         public virtual string GcsUri { get; set; }
+
+        /// <summary>
+        /// The Developer Connect Git repository link from which to import the app. The format of this link must be
+        /// `projects//locations//connections//gitRepositoryLinks/`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("gitRepositoryLink")]
+        public virtual string GitRepositoryLink { get; set; }
 
         /// <summary>
         /// Optional. Flag for overriding the app lock during import. If set to true, the import process will ignore the
@@ -16441,6 +17776,13 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Optional. A Cloud Storage URI pointing to a JSON file containing the patches.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("jsonPatchGcsUri")]
         public virtual string JsonPatchGcsUri { get; set; }
+
+        /// <summary>
+        /// Optional. The resource name of the parent app (main branch app). Format:
+        /// projects/{project}/locations/{location}/apps/{app}
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("parentApp")]
+        public virtual string ParentApp { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -17921,6 +19263,24 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Response message for AgentService.ListBranches.</summary>
+    public class ListBranchesResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The list of Branches.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("branches")]
+        public virtual System.Collections.Generic.IList<Branch> Branches { get; set; }
+
+        /// <summary>
+        /// A token to retrieve next page of results. Pass this value in the ListBranchesRequest.page_token in the
+        /// subsequent call to `ListBranches` method to retrieve the next page of results.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Response message for AgentService.ListChangelogs.</summary>
     public class ListChangelogsResponse : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -18134,6 +19494,24 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("unreachable")]
         public virtual System.Collections.Generic.IList<string> Unreachable { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for AgentService.ListPullRequests.</summary>
+    public class ListPullRequestsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// A token to retrieve next page of results. Pass this value in the ListPullRequestsRequest.page_token in the
+        /// subsequent call to `ListPullRequests` method to retrieve the next page of results.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>The list of PullRequests.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pullRequests")]
+        public virtual System.Collections.Generic.IList<PullRequest> PullRequests { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -19054,6 +20432,209 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A prebuilt tool provided by the platform.</summary>
+    public class PrebuiltTool : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Authentication information required by the API.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("apiAuthentication")]
+        public virtual ApiAuthentication ApiAuthentication { get; set; }
+
+        /// <summary>Optional. Built-in implementation provided by the service.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("builtinTool")]
+        public virtual PrebuiltToolBuiltinTool BuiltinTool { get; set; }
+
+        /// <summary>Optional. Configuration specific to the PRODUCT_DETAIL tool.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("productDetailConfig")]
+        public virtual PrebuiltToolProductDetailConfig ProductDetailConfig { get; set; }
+
+        /// <summary>Optional. Configuration specific to the PRODUCT_SEARCH tool.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("productSearchConfig")]
+        public virtual PrebuiltToolProductSearchConfig ProductSearchConfig { get; set; }
+
+        /// <summary>Optional. The Python code containing the `execute` function.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pythonCode")]
+        public virtual string PythonCode { get; set; }
+
+        /// <summary>Required. The identifier of the prebuilt tool type (e.g. "ORDER_HISTORY").</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>Optional. VAISC (Vertex AI Search for Commerce) tool configuration for product search.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("vaiscTool")]
+        public virtual VaiscTool VaiscTool { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Built-in implementation of a prebuilt tool, provided by the service.</summary>
+    public class PrebuiltToolBuiltinTool : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration specific to the PRODUCT_DETAIL tool.</summary>
+    public class PrebuiltToolProductDetailConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Whether to exclude unavailable products from the tool output.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("excludeUnavailableProducts")]
+        public virtual System.Nullable<bool> ExcludeUnavailableProducts { get; set; }
+
+        /// <summary>Optional. Whether to normalize product IDs (e.g. strip leading zeros) for this tool.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("normalizeProductIds")]
+        public virtual System.Nullable<bool> NormalizeProductIds { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration specific to the PRODUCT_SEARCH tool.</summary>
+    public class PrebuiltToolProductSearchConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Whether to expose `max_results_per_input` in the tool schema so the LLM can dynamically request
+        /// more or fewer results.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enableDynamicResultLimits")]
+        public virtual System.Nullable<bool> EnableDynamicResultLimits { get; set; }
+
+        /// <summary>
+        /// Optional. Whether to instruct the model in the tool and field descriptions to send at most one product
+        /// category per search input.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enforceSingleCategoryPerInput")]
+        public virtual System.Nullable<bool> EnforceSingleCategoryPerInput { get; set; }
+
+        /// <summary>
+        /// Optional. Configuration for structured filters. When unset or empty, the `filters` field is hidden from the
+        /// tool input schema.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("filterConfig")]
+        public virtual PrebuiltToolProductSearchConfigFilterConfig FilterConfig { get; set; }
+
+        /// <summary>
+        /// Optional. Field names of `ProductSearchInput` to hide from the tool parameter schema exposed to the model
+        /// (e.g. "zip_code", "store_id").
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hiddenInputFields")]
+        public virtual System.Collections.Generic.IList<string> HiddenInputFields { get; set; }
+
+        /// <summary>Optional. Instructions for formatting the output when no results are found.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("noResultsFormatInstruction")]
+        public virtual string NoResultsFormatInstruction { get; set; }
+
+        /// <summary>Optional. Instructions for formatting the output when this tool returns products.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("productSearchProgressiveFormatInstruction")]
+        public virtual string ProductSearchProgressiveFormatInstruction { get; set; }
+
+        /// <summary>
+        /// Optional. Whether to expose `return_facets` in the tool input schema and preserve it during request
+        /// sanitization and output post-processing.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("returnFacets")]
+        public virtual System.Nullable<bool> ReturnFacets { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Configuration for a single filterable attribute. Each filter passed by the model at runtime consists of `(key,
+    /// filter_operator, values)`. This configuration specifies which operators and (optionally) which values are valid
+    /// for a given `key`.
+    /// </summary>
+    public class PrebuiltToolProductSearchConfigFilterAttributeConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Comparison operators that the model is allowed to use with this attribute key when constructing a
+        /// filter `(key, filter_operator, values)`. Any filter submitted with an operator not in this list is ignored.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowedOperators")]
+        public virtual System.Collections.Generic.IList<string> AllowedOperators { get; set; }
+
+        /// <summary>
+        /// Optional. Optional closed set of value strings that the model is allowed to pass in `values` for this
+        /// attribute key (e.g. `["Men's", "Women's", "Unisex"]` with `allowed_operators = [EQUALS]`). When set, any
+        /// filter value not in this list is stripped. Leave empty for open-ended text or numeric attributes (e.g.
+        /// `brand` with `[EQUALS, CONTAINS]` or `price` with `[EQUALS, GREATER, LESS]`) where any value string is
+        /// accepted as long as the operator is in `allowed_operators`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowedValues")]
+        public virtual System.Collections.Generic.IList<string> AllowedValues { get; set; }
+
+        /// <summary>Optional. Human-readable description of the attribute for the LLM.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Optional. The attribute key used in filter expressions (e.g. "brand", "gender", "price").</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("key")]
+        public virtual string Key { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration for structured filters in product search.</summary>
+    public class PrebuiltToolProductSearchConfigFilterConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The list of attributes that can be used for filtering.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("supportedAttributes")]
+        public virtual System.Collections.Generic.IList<PrebuiltToolProductSearchConfigFilterAttributeConfig> SupportedAttributes { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A virtual SCM Pull Request resource associated with a CES App.</summary>
+    public class PullRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The body/description of the pull request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("body")]
+        public virtual string Body { get; set; }
+
+        /// <summary>
+        /// Identifier. The unique identifier of the pull request. Format:
+        /// `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Output only. The SCM-assigned pull request number (e.g., 123 on GitHub).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pullRequestNumber")]
+        public virtual System.Nullable<long> PullRequestNumber { get; set; }
+
+        /// <summary>
+        /// Optional. Whether to delete the source branch after the pull/merge request is merged. Supported by GitLab
+        /// and Bitbucket.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("removeSourceBranch")]
+        public virtual System.Nullable<bool> RemoveSourceBranch { get; set; }
+
+        /// <summary>Required. The source branch (head) being merged.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sourceBranch")]
+        public virtual string SourceBranch { get; set; }
+
+        /// <summary>Optional. The state of the pull request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("state")]
+        public virtual string State { get; set; }
+
+        /// <summary>Required. The target branch (base) being merged into.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("targetBranch")]
+        public virtual string TargetBranch { get; set; }
+
+        /// <summary>Required. The title of the pull request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
+
+        /// <summary>Output only. The HTML URL of the pull request on the SCM provider.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("url")]
+        public virtual string Url { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Python code block to evaluate the condition.</summary>
     public class PythonCodeCondition : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -19262,6 +20843,32 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("statefulAgent")]
         public virtual System.Nullable<bool> StatefulAgent { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for AgentService.ResolveGitOpsConflicts.</summary>
+    public class ResolveGitOpsConflictsRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Maps relative file paths to the finalized contents chosen by the user.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resolvedFiles")]
+        public virtual System.Collections.Generic.IDictionary<string, string> ResolvedFiles { get; set; }
+
+        /// <summary>Required. The remote commit SHA that we are merging against (to prevent race conditions).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("targetCommitSha")]
+        public virtual string TargetCommitSha { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for AgentService.ResolveGitOpsConflicts.</summary>
+    public class ResolveGitOpsConflictsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The latest SCM settings GitState after resolving conflicts.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("gitState")]
+        public virtual ScmSettingsGitState GitState { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -19512,6 +21119,26 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Outputs for the session.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("outputs")]
         public virtual System.Collections.Generic.IList<SessionOutput> Outputs { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Restricts the email domains that scheduled action reports can be sent to.</summary>
+    public class ScheduledActionPolicy : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Email domains that scheduled action reports can be sent to (in addition to the action
+        /// creator/updater's own address). For example, "example.com" allows reports to be sent to "*@example.com"
+        /// addresses. This setting only restricts destination email domains; it does not control who can create or edit
+        /// scheduled actions (that is governed by IAM). Unauthorized recipient addresses outside these domains are
+        /// rejected when a scheduled action is created or updated, and are skipped when a report is sent. Each value
+        /// must be a lowercase domain without surrounding whitespace; duplicates are rejected. At most 50 domains.
+        /// Consumer email domains (for example, "gmail.com") are rejected. When empty, the Google-managed default
+        /// applies.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowedRecipientDomains")]
+        public virtual System.Collections.Generic.IList<string> AllowedRecipientDomains { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -19844,6 +21471,235 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Multi-lateral GitOps settings for the app.</summary>
+    public class ScmSettings : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Optional: The directory path within the repository where configuration is stored.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("basePath")]
+        public virtual string BasePath { get; set; }
+
+        /// <summary>Optional. Configuration for Developer Connect.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("developerConnectConfig")]
+        public virtual ScmSettingsDeveloperConnectConfig DeveloperConnectConfig { get; set; }
+
+        /// <summary>Optional. Whether SCM integration is enabled.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
+        public virtual System.Nullable<bool> Enabled { get; set; }
+
+        /// <summary>
+        /// Optional. The relative path within the repository to a declarative environment overlay file (e.g.
+        /// `environments/dev.json`) whose fields override the base application and resource manifests during Git import
+        /// and sync.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("environmentOverlayPath")]
+        public virtual string EnvironmentOverlayPath { get; set; }
+
+        /// <summary>Optional. Git synchronization state.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("gitState")]
+        public virtual ScmSettingsGitState GitState { get; set; }
+
+        /// <summary>
+        /// Optional. The resource name of the parent app. Format: projects/{project}/locations/{location}/apps/{app}
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("parentApp")]
+        public virtual string ParentApp { get; set; }
+
+        /// <summary>
+        /// Optional. Indicates whether the branch is protected. If the branch is protected, modifications to the app
+        /// resources will be rejected (read-only branch).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("protectedBranch")]
+        public virtual System.Nullable<bool> ProtectedBranch { get; set; }
+
+        /// <summary>Optional. The SCM provider type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("providerType")]
+        public virtual string ProviderType { get; set; }
+
+        /// <summary>Optional. Static repository configuration settings</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("repositoryUri")]
+        public virtual string RepositoryUri { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration for Developer Connect.</summary>
+    public class ScmSettingsDeveloperConnectConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The GCP resource name of the GitRepositoryLink. Format:
+        /// projects/{project}/locations/{location}/connections/{connection}/gitRepositoryLinks/{link} Difference from
+        /// ScmSettings.repository_uri: - ScmSettings.repository_uri is the raw SCM clone URL (e.g.,
+        /// https://github.com/user/repo.git). - git_repository_link is the GCP resource identifier used to call
+        /// DevConnect APIs.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("gitRepositoryLink")]
+        public virtual string GitRepositoryLink { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Dynamic Git synchronization state</summary>
+    public class ScmSettingsGitState : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. JSON field paths in `app.json` that were automatically stripped during the most recent Git
+        /// import/pull due to environment validation errors and should be preserved from the remote Git baseline on
+        /// subsequent Git pushes unless explicitly reconfigured locally.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("autoStrippedPaths")]
+        public virtual System.Collections.Generic.IList<string> AutoStrippedPaths { get; set; }
+
+        /// <summary>
+        /// Output only. The raw content of the `.cesignore` file detected and applied during the most recent Git import
+        /// or sync, if present in the repository.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cesignoreContent")]
+        public virtual string CesignoreContent { get; set; }
+
+        /// <summary>
+        /// Output only. The raw content of the declarative environment overlay file (e.g. `environment.json` or
+        /// configured `environment_overlay_path`) detected and applied during the most recent Git import or sync, if
+        /// present in the repository.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("environmentJsonContent")]
+        public virtual string EnvironmentJsonContent { get; set; }
+
+        /// <summary>Optional. Comparison state relative to the remote feature branch.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("featureBranchState")]
+        public virtual ScmSettingsGitStateFeatureBranchState FeatureBranchState { get; set; }
+
+        /// <summary>Output only. Comparison state relative to the remote main branch.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mainBranchState")]
+        public virtual ScmSettingsGitStateMainBranchState MainBranchState { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Synchronization and comparison state relative to the remote feature branch.</summary>
+    public class ScmSettingsGitStateFeatureBranchState : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The name of the active feature branch.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("branch")]
+        public virtual string Branch { get; set; }
+
+        private string _lastSyncTimeRaw;
+
+        private object _lastSyncTime;
+
+        /// <summary>Output only. The last time the console was synced with the remote repository.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("lastSyncTime")]
+        public virtual string LastSyncTimeRaw
+        {
+            get => _lastSyncTimeRaw;
+            set
+            {
+                _lastSyncTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _lastSyncTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="LastSyncTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use LastSyncTimeDateTimeOffset instead.")]
+        public virtual object LastSyncTime
+        {
+            get => _lastSyncTime;
+            set
+            {
+                _lastSyncTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _lastSyncTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="LastSyncTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? LastSyncTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(LastSyncTimeRaw);
+            set => LastSyncTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. The latest commit SHA synced on the feature branch.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("latestCommitSha")]
+        public virtual string LatestCommitSha { get; set; }
+
+        /// <summary>Output only. Number of local Console changes pending push to the remote feature branch.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pendingChangesCount")]
+        public virtual System.Nullable<int> PendingChangesCount { get; set; }
+
+        /// <summary>
+        /// Output only. The synchronization state of the console relative to the remote feature branch.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("syncState")]
+        public virtual string SyncState { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Synchronization and comparison state relative to the remote main branch.</summary>
+    public class ScmSettingsGitStateMainBranchState : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The commit SHA on main from which this branch branched off or last merged with.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("baseCommitSha")]
+        public virtual string BaseCommitSha { get; set; }
+
+        private string _checkTimeRaw;
+
+        private object _checkTime;
+
+        /// <summary>Output only. The last time the main branch status was evaluated.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("checkTime")]
+        public virtual string CheckTimeRaw
+        {
+            get => _checkTimeRaw;
+            set
+            {
+                _checkTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _checkTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="CheckTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use CheckTimeDateTimeOffset instead.")]
+        public virtual object CheckTime
+        {
+            get => _checkTime;
+            set
+            {
+                _checkTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _checkTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="CheckTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? CheckTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(CheckTimeRaw);
+            set => CheckTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. The latest commit SHA on remote main.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("latestCommitSha")]
+        public virtual string LatestCommitSha { get; set; }
+
+        /// <summary>Output only. The synchronization state relative to main.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("syncState")]
+        public virtual string SyncState { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Project/Location level security settings for CES.</summary>
     public class SecuritySettings : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -19898,6 +21754,10 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
+
+        /// <summary>Optional. Controls which email domains scheduled action reports can be sent to.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scheduledActionPolicy")]
+        public virtual ScheduledActionPolicy ScheduledActionPolicy { get; set; }
 
         private string _updateTimeRaw;
 
@@ -20585,6 +22445,39 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request message for AgentService.SyncAppConfig.</summary>
+    public class SyncAppConfigRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The target branch to pull from. If not specified, the active branch configured in ScmSettings will
+        /// be used.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("branch")]
+        public virtual string Branch { get; set; }
+
+        /// <summary>Optional. Conflict resolution strategy. Reuses the strategy from ImportAppRequest.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conflictResolutionStrategy")]
+        public virtual string ConflictResolutionStrategy { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for AgentService.SyncAppConfig.</summary>
+    public class SyncAppConfigResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The commit SHA that was synced to.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commitSha")]
+        public virtual string CommitSha { get; set; }
+
+        /// <summary>Warnings encountered during sync.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("warnings")]
+        public virtual System.Collections.Generic.IList<string> Warnings { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Configuration for how the agent response should be synthesized.</summary>
     public class SynthesizeSpeechConfig : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -20821,6 +22714,10 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Optional. The open API tool.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("openApiTool")]
         public virtual OpenApiTool OpenApiTool { get; set; }
+
+        /// <summary>Optional. The prebuilt tool.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("prebuiltTool")]
+        public virtual PrebuiltTool PrebuiltTool { get; set; }
 
         /// <summary>Optional. The python function tool.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pythonFunction")]
@@ -21566,6 +23463,13 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("suggestions")]
         public virtual System.Collections.Generic.IList<string> Suggestions { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents a tool to search products using Vertex AI Search for Commerce (VAISC).</summary>
+    public class VaiscTool : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
