@@ -16453,7 +16453,7 @@ namespace Google.Apis.Contactcenterinsights.v1.Data
         public virtual System.Nullable<bool> Active { get; set; }
 
         /// <summary>
-        /// Optional. A cel expression (go/cel) to be evaluated as a boolean value. Two variables conversation_a and
+        /// Optional. A cel expression to be evaluated as a boolean value. Two variables conversation_a and
         /// conversation_b will be available for evaluation. This expression should evaluate to true if conversation_a
         /// and conversation_b should be joined. This is used as an extra constraint on top of the join_key_expression
         /// to further refine the group of conversations that are joined together and will be evaluated in both
@@ -16464,8 +16464,8 @@ namespace Google.Apis.Contactcenterinsights.v1.Data
         public virtual string ConstraintExpression { get; set; }
 
         /// <summary>
-        /// Optional. A cel expression (go/cel) to be evaluated as a string value. This string value will be used as the
-        /// join key for the correlation.
+        /// Optional. A cel expression to be evaluated as a string value. This string value will be used as the join key
+        /// for the correlation.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("joinKeyExpression")]
         public virtual string JoinKeyExpression { get; set; }
@@ -23062,8 +23062,8 @@ namespace Google.Apis.Contactcenterinsights.v1.Data
     public class GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionRequest : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Required. Filter for selecting the feedback labels that needs to be used for training. This filter can be
-        /// used to limit the feedback labels used for tuning to a feedback labels created or updated for a specific
+        /// Optional. Filter for selecting the feedback labels that need to be used for training. This filter can be
+        /// used to limit the feedback labels used for tuning to feedback labels created or updated for a specific
         /// time-window etc.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("filter")]
