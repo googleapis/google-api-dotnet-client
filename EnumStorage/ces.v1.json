@@ -8,6 +8,11 @@
     "1",
     "2"
   ],
+  "Google.Apis.CustomerEngagementSuite.v1.ProjectsResource+LocationsResource+AppsResource+ChangelogsResource+ListRequest.ViewEnum": [
+    "VIEW_UNSPECIFIED",
+    "BASIC",
+    "FULL"
+  ],
   "Google.Apis.CustomerEngagementSuite.v1.ProjectsResource+LocationsResource+AppsResource+ConversationsResource+DeleteRequest.SourceEnum": [
     "SOURCE_UNSPECIFIED",
     "LIVE",

@@ -983,6 +983,32 @@ namespace Google.Apis.CustomerEngagementSuite.v1
                         [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual string PageToken { get; set; }
 
+                        /// <summary>
+                        /// Optional. Specifies whether response should include all fields or just the metadata.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("view", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<ViewEnum> View { get; set; }
+
+                        /// <summary>
+                        /// Optional. Specifies whether response should include all fields or just the metadata.
+                        /// </summary>
+                        public enum ViewEnum
+                        {
+                            /// <summary>Not specified. Treated as BASIC.</summary>
+                            [Google.Apis.Util.StringValueAttribute("VIEW_UNSPECIFIED")]
+                            VIEWUNSPECIFIED = 0,
+
+                            /// <summary>
+                            /// Excludes large fields (original_resource, new_resource, dependent_resources).
+                            /// </summary>
+                            [Google.Apis.Util.StringValueAttribute("BASIC")]
+                            BASIC = 1,
+
+                            /// <summary>Includes all fields.</summary>
+                            [Google.Apis.Util.StringValueAttribute("FULL")]
+                            FULL = 2,
+                        }
+
                         /// <summary>Gets the method name.</summary>
                         public override string MethodName => "list";
 
@@ -1031,6 +1057,14 @@ namespace Google.Apis.CustomerEngagementSuite.v1
                             RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                             {
                                 Name = "pageToken",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("view", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "view",
                                 IsRequired = false,
                                 ParameterType = "query",
                                 DefaultValue = null,
@@ -7409,6 +7443,10 @@ namespace Google.Apis.CustomerEngagementSuite.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("disableDtmf")]
         public virtual System.Nullable<bool> DisableDtmf { get; set; }
 
+        /// <summary>Optional. Configuration specific to Google Telephony Platform deployments.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("googleTelephonyConfig")]
+        public virtual ChannelProfileGoogleTelephonyConfig GoogleTelephonyConfig { get; set; }
+
         /// <summary>Optional. Configuration specific to Instagram deployments.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("instagramConfig")]
         public virtual ChannelProfileInstagramConfig InstagramConfig { get; set; }
@@ -7435,6 +7473,59 @@ namespace Google.Apis.CustomerEngagementSuite.v1.Data
         /// <summary>Optional. Configuration specific to WhatsApp deployments.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("whatsappConfig")]
         public virtual ChannelProfileWhatsAppConfig WhatsappConfig { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration specific to Google Telephony Platform deployments.</summary>
+    public class ChannelProfileGoogleTelephonyConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The ITU country calling code for PSTN phone numbers (e.g. `1` for US). Defaults to `1` if unset.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("countryCode")]
+        public virtual System.Nullable<int> CountryCode { get; set; }
+
+        /// <summary>Output only. The provisioned Dialogflow phone number details.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("phoneNumber")]
+        public virtual ChannelProfileGoogleTelephonyConfigPhoneNumber PhoneNumber { get; set; }
+
+        /// <summary>Required. The type of phone number to provision.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("phoneNumberType")]
+        public virtual string PhoneNumberType { get; set; }
+
+        /// <summary>
+        /// Optional. The GCP region to provision the telephony resources in (e.g. `europe-west1`). Defaults to the
+        /// deployment's location if unset.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("region")]
+        public virtual string Region { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Provisioned Dialogflow phone number details.</summary>
+    public class ChannelProfileGoogleTelephonyConfigPhoneNumber : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The Dialogflow ConversationProfile resource name linked to the provisioned phone number.
+        /// Format: `projects/{project}/locations/{location}/conversationProfiles/{conversation_profile}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversationProfile")]
+        public virtual string ConversationProfile { get; set; }
+
+        /// <summary>
+        /// Output only. The Dialogflow PhoneNumber resource name. Format:
+        /// `projects/{project}/locations/{location}/phoneNumbers/{phone_number}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Output only. The provisioned phone number in E.164 format.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("phoneNumber")]
+        public virtual string PhoneNumber { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
