@@ -4843,7 +4843,8 @@ namespace Google.Apis.Config.v1.Data
         /// <summary>
         /// Required. The resource name of the source Deployment to import the output from. Format:
         /// projects/{project}/locations/{location}/deployments/{deployment} The source deployment must be in the same
-        /// project and location.
+        /// project and location. A request that sets or applies this reference requires the `config.deployments.get`
+        /// and `config.revisions.get` IAM permissions on the source deployment.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("deployment")]
         public virtual string Deployment { get; set; }
