@@ -1303,6 +1303,17 @@ namespace Google.Apis.AlertCenter.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>* Event occurred when password was reset for admin in customer's account.</summary>
+    public class AdminPasswordResetEvent : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>email of person whose password was reset</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("userEmail")]
+        public virtual string UserEmail { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>An alert affecting a customer.</summary>
     public class Alert : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -2951,6 +2962,10 @@ namespace Google.Apis.AlertCenter.v1beta1.Data
         /// <summary>Email of person who performed the action</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("actorEmail")]
         public virtual string ActorEmail { get; set; }
+
+        /// <summary>Event occurred when password was reset for admin in customer's account</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("adminPasswordResetEvent")]
+        public virtual AdminPasswordResetEvent AdminPasswordResetEvent { get; set; }
 
         private string _eventTimeRaw;
 
