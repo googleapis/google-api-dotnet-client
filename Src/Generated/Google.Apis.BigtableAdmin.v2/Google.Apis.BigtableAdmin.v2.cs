@@ -5232,7 +5232,7 @@ namespace Google.Apis.BigtableAdmin.v2
                 /// <summary>
                 /// Generates a consistency token for a Table, which can be used in CheckConsistency to check whether
                 /// mutations to the table that finished before this call started have been replicated. The tokens will
-                /// be available for 90 days.
+                /// be available for 30 days.
                 /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
@@ -5247,7 +5247,7 @@ namespace Google.Apis.BigtableAdmin.v2
                 /// <summary>
                 /// Generates a consistency token for a Table, which can be used in CheckConsistency to check whether
                 /// mutations to the table that finished before this call started have been replicated. The tokens will
-                /// be available for 90 days.
+                /// be available for 30 days.
                 /// </summary>
                 public class GenerateConsistencyTokenRequest : BigtableAdminBaseServiceRequest<Google.Apis.BigtableAdmin.v2.Data.GenerateConsistencyTokenResponse>
                 {
@@ -5701,7 +5701,14 @@ namespace Google.Apis.BigtableAdmin.v2
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
 
-                    /// <summary>Optional. If true, ignore safety checks when updating the table.</summary>
+                    /// <summary>
+                    /// Optional. If true, ignore the following safety checks when updating the table: * Clearing
+                    /// `row_key_schema` on the table, which might be a backward-incompatible change. Otherwise,
+                    /// clearing an existing `row_key_schema` fails with an `INVALID_ARGUMENT` error. * Enabling
+                    /// `tiered_storage_config` on an existing table, which can increase read latency if appropriate
+                    /// time range filters are missing. Otherwise, enabling tiered storage on an existing table fails
+                    /// with a `FAILED_PRECONDITION` error.
+                    /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("ignoreWarnings", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual System.Nullable<bool> IgnoreWarnings { get; set; }
 
@@ -5712,7 +5719,9 @@ namespace Google.Apis.BigtableAdmin.v2
                     /// Currently UpdateTable is only supported for the following fields: * `change_stream_config` *
                     /// `change_stream_config.retention_period` * `deletion_protection` * `automated_backup_policy` *
                     /// `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` *
-                    /// `automated_backup_policy.locations` * `row_key_schema` If `column_families` is set in
+                    /// `automated_backup_policy.locations` * `row_key_schema` * `tiered_storage_config` *
+                    /// `tiered_storage_config.infrequent_access` *
+                    /// `tiered_storage_config.infrequent_access.include_if_older_than` If `column_families` is set in
                     /// `update_mask`, it will return an UNIMPLEMENTED error.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
@@ -6890,8 +6899,8 @@ namespace Google.Apis.BigtableAdmin.v2.Data
         public virtual System.Collections.Generic.IList<string> Locations { get; set; }
 
         /// <summary>
-        /// Required. How long the automated backups should be retained. Values must be at least 3 days and at most 90
-        /// days.
+        /// Optional. How long the automated backups should be retained. Values must be at least 3 days and at most 90
+        /// days. Required unless automated backups are disabled.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("retentionPeriod")]
         public virtual object RetentionPeriod { get; set; }
@@ -8932,10 +8941,6 @@ namespace Google.Apis.BigtableAdmin.v2.Data
     /// <summary>Configuration of a memory layer.</summary>
     public class GoogleBigtableAdminV2MemoryLayerMemoryConfig : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Output only. Reporting the current size of the memory layer in GiB.</summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("storageSizeGib")]
-        public virtual System.Nullable<int> StorageSizeGib { get; set; }
-
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
