@@ -9205,6 +9205,10 @@ namespace Google.Apis.CloudRun.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("machineType")]
         public virtual string MachineType { get; set; }
 
+        /// <summary>Optional. Custom build metrics configuration.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("metrics")]
+        public virtual GoogleDevtoolsCloudbuildV1Metrics Metrics { get; set; }
+
         /// <summary>
         /// Optional. Specification for execution on a `WorkerPool`. See [running builds in a private
         /// pool](https://cloud.google.com/build/docs/private-pools/run-builds-in-private-pool) for more information.
@@ -9877,6 +9881,20 @@ namespace Google.Apis.CloudRun.v1.Data
         /// <summary>Maven `version` value used when uploading the artifact to Artifact Registry.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("version")]
         public virtual string Version { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration for custom build metrics.</summary>
+    public class GoogleDevtoolsCloudbuildV1Metrics : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Configures the rate at which metrics are sampled during a build. Valid values are between 5s to
+        /// 60s.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("samplingInterval")]
+        public virtual object SamplingInterval { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
