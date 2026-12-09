@@ -7197,10 +7197,7 @@ namespace Google.Apis.CloudRedis.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("baselineSlots")]
         public virtual System.Nullable<long> BaselineSlots { get; set; }
 
-        /// <summary>
-        /// The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482) add proto validations again after
-        /// bug fix.
-        /// </summary>
+        /// <summary>The number of CPUs. Deprecated. Use vcpu_count instead.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cpuCount")]
         public virtual System.Nullable<int> CpuCount { get; set; }
 
@@ -7208,7 +7205,7 @@ namespace Google.Apis.CloudRedis.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("maxReservationSlots")]
         public virtual System.Nullable<long> MaxReservationSlots { get; set; }
 
-        /// <summary>Memory size in bytes. TODO(b/342344482) add proto validations again after bug fix.</summary>
+        /// <summary>Memory size in bytes.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("memorySizeInBytes")]
         public virtual System.Nullable<long> MemorySizeInBytes { get; set; }
 
@@ -7216,9 +7213,7 @@ namespace Google.Apis.CloudRedis.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("shardCount")]
         public virtual System.Nullable<int> ShardCount { get; set; }
 
-        /// <summary>
-        /// Optional. The number of vCPUs. TODO(b/342344482) add proto validations again after bug fix.
-        /// </summary>
+        /// <summary>Optional. The number of vCPUs.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("vcpuCount")]
         public virtual System.Nullable<double> VcpuCount { get; set; }
 
