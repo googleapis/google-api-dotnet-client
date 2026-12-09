@@ -7352,8 +7352,8 @@ namespace Google.Apis.DatabaseMigrationService.v1.Data
         public virtual string DdlType { get; set; }
 
         /// <summary>
-        /// If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or AI. Otherwise,
-        /// this is DDL_KIND_UNSPECIFIED.
+        /// If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI, or AI_EDIT.
+        /// Otherwise, this is DDL_KIND_UNSPECIFIED.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("editedDdlKind")]
         public virtual string EditedDdlKind { get; set; }
@@ -7520,8 +7520,8 @@ namespace Google.Apis.DatabaseMigrationService.v1.Data
 
         /// <summary>
         /// The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted yet. For SUMMARY view, this
-        /// rolls up from descendants with the logic of UNSPECIFIED &amp;lt; DETERMINISTIC &amp;lt; AI. USER_EDIT is not
-        /// propagated.
+        /// rolls up from descendants with the logic of UNSPECIFIED &amp;lt; DETERMINISTIC &amp;lt; AI. USER_EDIT and
+        /// AI_EDIT are not propagated.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("draftDdlKind")]
         public virtual string DraftDdlKind { get; set; }
@@ -7531,8 +7531,8 @@ namespace Google.Apis.DatabaseMigrationService.v1.Data
         public virtual EntityId DraftEntity { get; set; }
 
         /// <summary>
-        /// If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or AI. Otherwise,
-        /// this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
+        /// If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI, or AI_EDIT.
+        /// Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("editedDdlKind")]
         public virtual string EditedDdlKind { get; set; }
@@ -9729,6 +9729,13 @@ namespace Google.Apis.DatabaseMigrationService.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("maxAdditionalSubscriptions")]
         public virtual System.Nullable<int> MaxAdditionalSubscriptions { get; set; }
 
+        /// <summary>
+        /// Optional. Indicates whether binary format for initial data copy and logical replication (CDC) should be
+        /// skipped (falling back to text format).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("skipBinaryReplication")]
+        public virtual System.Nullable<bool> SkipBinaryReplication { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -10432,8 +10439,8 @@ namespace Google.Apis.DatabaseMigrationService.v1.Data
     public class SetDraftEntityDdlRequest : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Optional. Which DDL (Deterministic/AI) the updated DDL is based on. Defaults to DETERMINISTIC if not
-        /// specified.
+        /// Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated DDL is based on when ddl_kind is
+        /// USER_EDIT. Defaults to DETERMINISTIC if not specified.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("basedOnDdlKind")]
         public virtual string BasedOnDdlKind { get; set; }
@@ -10442,7 +10449,7 @@ namespace Google.Apis.DatabaseMigrationService.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("ddl")]
         public virtual string Ddl { get; set; }
 
-        /// <summary>Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.</summary>
+        /// <summary>Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ddlKind")]
         public virtual string DdlKind { get; set; }
 
@@ -10454,7 +10461,7 @@ namespace Google.Apis.DatabaseMigrationService.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("entityType")]
         public virtual string EntityType { get; set; }
 
-        /// <summary>Optional. An optional explanation of the generated DDL if ddl_kind is AI.</summary>
+        /// <summary>Optional. An optional explanation of the generated DDL if ddl_kind is AI or AI_EDIT.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("explanation")]
         public virtual string Explanation { get; set; }
 
@@ -10955,6 +10962,13 @@ namespace Google.Apis.DatabaseMigrationService.v1.Data
         /// <summary>Required. The name of the source availability group. Only used by DAG migrations.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sourceAg")]
         public virtual string SourceAg { get; set; }
+
+        /// <summary>
+        /// Optional. Whether to use manual seeding via backups in Cloud Storage before joining the Distributed
+        /// Availability Group. Only used by DAG migrations.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("useManualSeeding")]
+        public virtual System.Nullable<bool> UseManualSeeding { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
