@@ -6621,7 +6621,11 @@ namespace Google.Apis.AndroidPublisher.v3
             this.service = service;
         }
 
-        /// <summary>Creates a new external transaction.</summary>
+        /// <summary>
+        /// Creates a new external transaction. See [Configure Play Console
+        /// permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions)
+        /// for required Play Console permissions to use this API.
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="parent">
         /// Required. The parent resource where this external transaction will be created. Format:
@@ -6632,7 +6636,11 @@ namespace Google.Apis.AndroidPublisher.v3
             return new CreateexternaltransactionRequest(this.service, body, parent);
         }
 
-        /// <summary>Creates a new external transaction.</summary>
+        /// <summary>
+        /// Creates a new external transaction. See [Configure Play Console
+        /// permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions)
+        /// for required Play Console permissions to use this API.
+        /// </summary>
         public class CreateexternaltransactionRequest : AndroidPublisherBaseServiceRequest<Google.Apis.AndroidPublisher.v3.Data.ExternalTransaction>
         {
             /// <summary>Constructs a new Createexternaltransaction request.</summary>
@@ -6697,7 +6705,11 @@ namespace Google.Apis.AndroidPublisher.v3
             }
         }
 
-        /// <summary>Gets an existing external transaction.</summary>
+        /// <summary>
+        /// Gets an existing external transaction. See [Configure Play Console
+        /// permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions)
+        /// for required Play Console permissions to use this API.
+        /// </summary>
         /// <param name="name">
         /// Required. The name of the external transaction to retrieve. Format:
         /// applications/{package_name}/externalTransactions/{external_transaction}
@@ -6707,7 +6719,11 @@ namespace Google.Apis.AndroidPublisher.v3
             return new GetexternaltransactionRequest(this.service, name);
         }
 
-        /// <summary>Gets an existing external transaction.</summary>
+        /// <summary>
+        /// Gets an existing external transaction. See [Configure Play Console
+        /// permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions)
+        /// for required Play Console permissions to use this API.
+        /// </summary>
         public class GetexternaltransactionRequest : AndroidPublisherBaseServiceRequest<Google.Apis.AndroidPublisher.v3.Data.ExternalTransaction>
         {
             /// <summary>Constructs a new Getexternaltransaction request.</summary>
@@ -6748,7 +6764,11 @@ namespace Google.Apis.AndroidPublisher.v3
             }
         }
 
-        /// <summary>Refunds or partially refunds an existing external transaction.</summary>
+        /// <summary>
+        /// Refunds or partially refunds an existing external transaction. See [Configure Play Console
+        /// permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions)
+        /// for required Play Console permissions to use this API.
+        /// </summary>
         /// <param name="body">The body of the request.</param>
         /// <param name="name">
         /// Required. The name of the external transaction that will be refunded. Format:
@@ -6759,7 +6779,11 @@ namespace Google.Apis.AndroidPublisher.v3
             return new RefundexternaltransactionRequest(this.service, body, name);
         }
 
-        /// <summary>Refunds or partially refunds an existing external transaction.</summary>
+        /// <summary>
+        /// Refunds or partially refunds an existing external transaction. See [Configure Play Console
+        /// permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions)
+        /// for required Play Console permissions to use this API.
+        /// </summary>
         public class RefundexternaltransactionRequest : AndroidPublisherBaseServiceRequest<Google.Apis.AndroidPublisher.v3.Data.ExternalTransaction>
         {
             /// <summary>Constructs a new Refundexternaltransaction request.</summary>
