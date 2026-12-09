@@ -1870,6 +1870,38 @@ namespace Google.Apis.Merchant.reports_v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("productView")]
         public virtual ProductView ProductView { get; set; }
 
+        /// <summary>Fields available for query in `youtube_campaign_products_stats_view` table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("youtubeCampaignProductsStatsView")]
+        public virtual YoutubeCampaignProductsStatsView YoutubeCampaignProductsStatsView { get; set; }
+
+        /// <summary>Fields available for query in `youtube_campaign_videos_stats_view` table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("youtubeCampaignVideosStatsView")]
+        public virtual YoutubeCampaignVideosStatsView YoutubeCampaignVideosStatsView { get; set; }
+
+        /// <summary>Fields available for query in `youtube_campaigns_stats_view` table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("youtubeCampaignsStatsView")]
+        public virtual YoutubeCampaignsStatsView YoutubeCampaignsStatsView { get; set; }
+
+        /// <summary>Fields available for query in `youtube_content_performance_view` table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("youtubeContentPerformanceView")]
+        public virtual YoutubeContentPerformanceView YoutubeContentPerformanceView { get; set; }
+
+        /// <summary>Fields available for query in `youtube_creator_performance_view` table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("youtubeCreatorPerformanceView")]
+        public virtual YoutubeCreatorPerformanceView YoutubeCreatorPerformanceView { get; set; }
+
+        /// <summary>Fields available for query in `youtube_individual_campaign_stats_view` table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("youtubeIndividualCampaignStatsView")]
+        public virtual YoutubeIndividualCampaignStatsView YoutubeIndividualCampaignStatsView { get; set; }
+
+        /// <summary>Fields available for query in `youtube_product_sold_stats_view` table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("youtubeProductSoldStatsView")]
+        public virtual YoutubeProductSoldStatsView YoutubeProductSoldStatsView { get; set; }
+
+        /// <summary>Fields available for query in `youtube_product_tagged_stats_view` table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("youtubeProductTaggedStatsView")]
+        public virtual YoutubeProductTaggedStatsView YoutubeProductTaggedStatsView { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -1951,6 +1983,614 @@ namespace Google.Apis.Merchant.reports_v1.Data
         /// <summary>Reporting context the status applies to.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("reportingContext")]
         public virtual string ReportingContext { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fields available for query in `youtube_campaign_products_stats_view` table. For more information, see [Analyze
+    /// YouTube Affiliate
+    /// Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+    /// </summary>
+    public class YoutubeCampaignProductsStatsView : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The id of the campaign. Required filter in `WHERE` clause.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("campaignId")]
+        public virtual string CampaignId { get; set; }
+
+        /// <summary>Optional. The title of the creator channel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("channelTitle")]
+        public virtual string ChannelTitle { get; set; }
+
+        /// <summary>Optional. Number of product clicks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clicks")]
+        public virtual System.Nullable<long> Clicks { get; set; }
+
+        /// <summary>Optional. Net commission amount includes both purchases and refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commissions")]
+        public virtual Price Commissions { get; set; }
+
+        /// <summary>Optional. The format of the video.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("contentType")]
+        public virtual string ContentType { get; set; }
+
+        /// <summary>Optional. Conversion rate.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversionRate")]
+        public virtual System.Nullable<double> ConversionRate { get; set; }
+
+        /// <summary>
+        /// Required. Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the
+        /// `WHERE` clause. Cannot be selected.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>Optional. Gross sales amount, excluding refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
+        public virtual Price GrossSales { get; set; }
+
+        /// <summary>Optional. Number of impressions.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("impressions")]
+        public virtual System.Nullable<long> Impressions { get; set; }
+
+        /// <summary>Optional. Net sales amount includes both purchases and refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
+        public virtual Price NetSales { get; set; }
+
+        /// <summary>Optional. Number of orders.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orders")]
+        public virtual System.Nullable<long> Orders { get; set; }
+
+        /// <summary>Optional. The title of the product.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("productTitle")]
+        public virtual string ProductTitle { get; set; }
+
+        /// <summary>Optional. The id of the video.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("videoId")]
+        public virtual string VideoId { get; set; }
+
+        /// <summary>Optional. The title of the video.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("videoTitle")]
+        public virtual string VideoTitle { get; set; }
+
+        /// <summary>Optional. The URL of the video.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("videoUrl")]
+        public virtual string VideoUrl { get; set; }
+
+        /// <summary>Optional. Number of YouTube views.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("views")]
+        public virtual System.Nullable<long> Views { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fields available for query in `youtube_campaign_videos_stats_view` table. For more information, see [Analyze
+    /// YouTube Affiliate
+    /// Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+    /// </summary>
+    public class YoutubeCampaignVideosStatsView : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ID of the campaign. Required filter in `WHERE` clause.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("campaignId")]
+        public virtual string CampaignId { get; set; }
+
+        /// <summary>The ID of the creator channel. Required filter in `WHERE` clause.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
+        public virtual string ChannelId { get; set; }
+
+        /// <summary>Number of product clicks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clicks")]
+        public virtual System.Nullable<long> Clicks { get; set; }
+
+        /// <summary>Net commission amount includes both purchase and refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commissions")]
+        public virtual Price Commissions { get; set; }
+
+        /// <summary>Video format (e.g. video, shorts, live stream).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("contentType")]
+        public virtual string ContentType { get; set; }
+
+        /// <summary>Conversion rate.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversionRate")]
+        public virtual System.Nullable<double> ConversionRate { get; set; }
+
+        /// <summary>
+        /// Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE`
+        /// clause. Cannot be selected.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>Gross sales amount, excluding refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
+        public virtual Price GrossSales { get; set; }
+
+        /// <summary>Number of impressions.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("impressions")]
+        public virtual System.Nullable<long> Impressions { get; set; }
+
+        /// <summary>Net sales amount includes both purchase and refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
+        public virtual Price NetSales { get; set; }
+
+        /// <summary>Number of orders.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orders")]
+        public virtual System.Nullable<long> Orders { get; set; }
+
+        /// <summary>
+        /// Set of unique [product titles](https://support.google.com/merchants/answer/188494#id) tagged in the video.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("productTitles")]
+        public virtual string ProductTitles { get; set; }
+
+        /// <summary>The ID of the video.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("videoId")]
+        public virtual string VideoId { get; set; }
+
+        /// <summary>The title of the video.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("videoTitle")]
+        public virtual string VideoTitle { get; set; }
+
+        /// <summary>Number of YouTube views.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("views")]
+        public virtual System.Nullable<long> Views { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fields available for query in `youtube_campaigns_stats_view` table. For more information, see [Analyze YouTube
+    /// Affiliate
+    /// Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+    /// </summary>
+    public class YoutubeCampaignsStatsView : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The number of active creators in the campaign.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("activeCreators")]
+        public virtual System.Nullable<long> ActiveCreators { get; set; }
+
+        /// <summary>The ID of the campaign.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("campaignId")]
+        public virtual string CampaignId { get; set; }
+
+        /// <summary>The name of the campaign.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("campaignName")]
+        public virtual string CampaignName { get; set; }
+
+        /// <summary>Number of product clicks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clicks")]
+        public virtual System.Nullable<long> Clicks { get; set; }
+
+        /// <summary>Net commission amount. Includes both purchase and refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commissions")]
+        public virtual Price Commissions { get; set; }
+
+        /// <summary>Conversion rate.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversionRate")]
+        public virtual System.Nullable<double> ConversionRate { get; set; }
+
+        /// <summary>
+        /// Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE`
+        /// clause. Cannot be selected.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>The end date of the campaign.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endDate")]
+        public virtual Date EndDate { get; set; }
+
+        /// <summary>Gross sales amount, excluding refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
+        public virtual Price GrossSales { get; set; }
+
+        /// <summary>Number of impressions.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("impressions")]
+        public virtual System.Nullable<long> Impressions { get; set; }
+
+        /// <summary>Net sales amount. Includes both purchase and refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
+        public virtual Price NetSales { get; set; }
+
+        /// <summary>Number of orders.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orders")]
+        public virtual System.Nullable<long> Orders { get; set; }
+
+        /// <summary>The start date of the campaign.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("startDate")]
+        public virtual Date StartDate { get; set; }
+
+        /// <summary>Number of YouTube views.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("views")]
+        public virtual System.Nullable<long> Views { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fields available for query in `youtube_content_performance_view` table. [YouTube content performance
+    /// data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an
+    /// account is enrolled in the [YouTube Shopping Affiliate
+    /// program](https://support.google.com/merchants/answer/14815513). Values are only set for fields requested
+    /// explicitly in the request's search query. See [Analyze YouTube Affiliate
+    /// Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance#expandable-2)
+    /// for the query example.
+    /// </summary>
+    public class YoutubeContentPerformanceView : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Merchant Center Account ID. Can be stand alone account or a sub-account. **This field cannot be
+        /// used for filtering the results.**
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("accountId")]
+        public virtual System.Nullable<long> AccountId { get; set; }
+
+        /// <summary>The channel id.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
+        public virtual string ChannelId { get; set; }
+
+        /// <summary>The channel title.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("channelTitle")]
+        public virtual string ChannelTitle { get; set; }
+
+        /// <summary>The number of product clicks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clicks")]
+        public virtual System.Nullable<long> Clicks { get; set; }
+
+        /// <summary>The commissions amount (pending and paid).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commissions")]
+        public virtual Price Commissions { get; set; }
+
+        /// <summary>The content type of the creator content.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("contentType")]
+        public virtual string ContentType { get; set; }
+
+        /// <summary>The conversion rate. This measures the ratio of orders to clicks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversionRate")]
+        public virtual System.Nullable<double> ConversionRate { get; set; }
+
+        /// <summary>
+        /// Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be selected in the
+        /// `SELECT` clause. Condition on `date` is required in the `WHERE` clause. When using date-range, reduce the
+        /// range if `RESOURCE_EXHAUSTED` is returned.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>The gross sales amount, before refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
+        public virtual Price GrossSales { get; set; }
+
+        /// <summary>The number of product impressions.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("impressions")]
+        public virtual System.Nullable<long> Impressions { get; set; }
+
+        /// <summary>The net sales amount (includes both purchase and refunds).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
+        public virtual Price NetSales { get; set; }
+
+        /// <summary>The number of orders.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orders")]
+        public virtual System.Nullable<long> Orders { get; set; }
+
+        /// <summary>Optional. The commissions amount funded by the platform (pending and paid).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("platformCommissions")]
+        public virtual Price PlatformCommissions { get; set; }
+
+        /// <summary>The published date of the creator content.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("publishedDate")]
+        public virtual Date PublishedDate { get; set; }
+
+        /// <summary>Optional. The commissions amount funded by sellers (pending and paid).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sellerCommissions")]
+        public virtual Price SellerCommissions { get; set; }
+
+        /// <summary>The number of subscribers of the creator channel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("subscriberCount")]
+        public virtual System.Nullable<long> SubscriberCount { get; set; }
+
+        /// <summary>
+        /// Set of unique [product IDs](https://support.google.com/merchants/answer/188494#id) tagged on the YouTube
+        /// video. These IDs correspond to the `offer_id` in the Products API.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("taggedProductIds")]
+        public virtual System.Collections.Generic.IList<string> TaggedProductIds { get; set; }
+
+        /// <summary>The video title.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
+
+        /// <summary>The video id.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("videoId")]
+        public virtual string VideoId { get; set; }
+
+        /// <summary>The number of YouTube views.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("views")]
+        public virtual System.Nullable<long> Views { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fields available for query in `youtube_creator_performance_view` table. [YouTube creator performance
+    /// data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an
+    /// account is enrolled in the [YouTube Shopping Affiliate
+    /// program](https://support.google.com/merchants/answer/14815513). Values are only set for fields requested
+    /// explicitly in the request's search query. For more information, see [Analyze YouTube Affiliate
+    /// Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+    /// </summary>
+    public class YoutubeCreatorPerformanceView : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The id for the creator channel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
+        public virtual string ChannelId { get; set; }
+
+        /// <summary>The number of product clicks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clicks")]
+        public virtual System.Nullable<long> Clicks { get; set; }
+
+        /// <summary>The commissions amount (pending and paid).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commissions")]
+        public virtual Price Commissions { get; set; }
+
+        /// <summary>The conversion rate for the creator channel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversionRate")]
+        public virtual System.Nullable<double> ConversionRate { get; set; }
+
+        /// <summary>
+        /// Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be selected in the
+        /// `SELECT` clause. Condition on `date` is required in the `WHERE` clause. When using date-range, reduce the
+        /// range if `RESOURCE_EXHAUSTED` is returned.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>The gross sales amount, before refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
+        public virtual Price GrossSales { get; set; }
+
+        /// <summary>The net sales amount (includes both purchase and refunds).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
+        public virtual Price NetSales { get; set; }
+
+        /// <summary>The number of orders.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orders")]
+        public virtual System.Nullable<long> Orders { get; set; }
+
+        /// <summary>
+        /// Optional. The number of subscribers of the creator channel. See [YouTube creator performance
+        /// data](https://support.google.com/merchants/answer/14947975) for more details.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("subscriberCount")]
+        public virtual System.Nullable<long> SubscriberCount { get; set; }
+
+        /// <summary>The title of the creator channel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
+
+        /// <summary>The number of YouTube views.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("views")]
+        public virtual System.Nullable<long> Views { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fields available for query in `youtube_individual_campaign_stats_view` table. For more information, see [Analyze
+    /// YouTube Affiliate
+    /// Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+    /// </summary>
+    public class YoutubeIndividualCampaignStatsView : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("campaignId")]
+        public virtual string CampaignId { get; set; }
+
+        /// <summary>The avatar URI of the creator channel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("channelAvatarUri")]
+        public virtual string ChannelAvatarUri { get; set; }
+
+        /// <summary>The ID of the creator channel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
+        public virtual string ChannelId { get; set; }
+
+        /// <summary>The title of the creator channel.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("channelTitle")]
+        public virtual string ChannelTitle { get; set; }
+
+        /// <summary>Number of product clicks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clicks")]
+        public virtual System.Nullable<long> Clicks { get; set; }
+
+        /// <summary>Net commission amount includes both purchase and refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commissions")]
+        public virtual Price Commissions { get; set; }
+
+        /// <summary>Conversion rate.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversionRate")]
+        public virtual System.Nullable<double> ConversionRate { get; set; }
+
+        /// <summary>
+        /// Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE`
+        /// clause. Cannot be selected.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>Gross sales amount, excluding refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
+        public virtual Price GrossSales { get; set; }
+
+        /// <summary>Number of impressions.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("impressions")]
+        public virtual System.Nullable<long> Impressions { get; set; }
+
+        /// <summary>Number of Live streams.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("liveCount")]
+        public virtual System.Nullable<long> LiveCount { get; set; }
+
+        /// <summary>Net sales amount includes both purchase and refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
+        public virtual Price NetSales { get; set; }
+
+        /// <summary>Number of orders.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orders")]
+        public virtual System.Nullable<long> Orders { get; set; }
+
+        /// <summary>A string containing all product titles, separated by newlines ('\n').</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("productTitles")]
+        public virtual string ProductTitles { get; set; }
+
+        /// <summary>Number of Shorts.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("shortsCount")]
+        public virtual System.Nullable<long> ShortsCount { get; set; }
+
+        /// <summary>Number of Stories.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("storyCount")]
+        public virtual System.Nullable<long> StoryCount { get; set; }
+
+        /// <summary>Total video count. Includes videos, shorts, live streams, and stories.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("videoCount")]
+        public virtual System.Nullable<long> VideoCount { get; set; }
+
+        /// <summary>Number of YouTube views.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("views")]
+        public virtual System.Nullable<long> Views { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fields available for query in `youtube_product_sold_stats_view` table. [YouTube product sold
+    /// data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an
+    /// account is enrolled in the [YouTube Shopping Affiliate
+    /// program](https://support.google.com/merchants/answer/14815513). This view focuses exclusively on products that
+    /// were sold through the affiliate program. In contrast, `YoutubeProductTaggedStatsView` focuses on products a
+    /// merchant has tagged in YouTube videos, and their subsequent performance in terms of both engagement (views,
+    /// clicks) and sales. Values are only set for fields requested explicitly in the request's search query. For more
+    /// information, see [Analyze YouTube Affiliate
+    /// Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+    /// </summary>
+    public class YoutubeProductSoldStatsView : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Net commission amount (includes both purchase and refunds).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commissions")]
+        public virtual Price Commissions { get; set; }
+
+        /// <summary>
+        /// Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be present in the
+        /// `SELECT` clause. Required in the `WHERE` clause.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>Gross sales amount, excluding refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
+        public virtual Price GrossSales { get; set; }
+
+        /// <summary>Net sales amount (includes both purchase and refunds).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
+        public virtual Price NetSales { get; set; }
+
+        /// <summary>Merchant-provided product id.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("offerId")]
+        public virtual string OfferId { get; set; }
+
+        /// <summary>Number of orders.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orders")]
+        public virtual System.Nullable<long> Orders { get; set; }
+
+        /// <summary>Category in merchant's own product taxonomy.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("productType")]
+        public virtual string ProductType { get; set; }
+
+        /// <summary>Title of the product.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fields available for query in `youtube_product_tagged_stats_view` table. [YouTube product tagged
+    /// data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an
+    /// account is enrolled in the [YouTube Shopping Affiliate
+    /// program](https://support.google.com/merchants/answer/14815513). This view focuses on products a merchant has
+    /// tagged in YouTube videos, and their subsequent performance in terms of engagement (views, clicks) and sales. In
+    /// contrast, `YoutubeProductSoldStatsView` focuses exclusively on products that were sold through the affiliate
+    /// program. Values are only set for fields requested explicitly in the request's search query. For more
+    /// information, see [Analyze YouTube Affiliate
+    /// Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+    /// </summary>
+    public class YoutubeProductTaggedStatsView : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Number of clicks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clicks")]
+        public virtual System.Nullable<long> Clicks { get; set; }
+
+        /// <summary>Net commission amount (includes both purchase and refunds).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("commissions")]
+        public virtual Price Commissions { get; set; }
+
+        /// <summary>The conversion rate of the product.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conversionRate")]
+        public virtual System.Nullable<double> ConversionRate { get; set; }
+
+        /// <summary>
+        /// Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be present in the
+        /// `SELECT` clause. Required in the `WHERE` clause.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>Gross sales amount, excluding refunds.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
+        public virtual Price GrossSales { get; set; }
+
+        /// <summary>Number of impressions.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("impressions")]
+        public virtual System.Nullable<long> Impressions { get; set; }
+
+        /// <summary>Net sales amount (includes both purchase and refunds).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
+        public virtual Price NetSales { get; set; }
+
+        /// <summary>Merchant-provided product ID.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("offerId")]
+        public virtual string OfferId { get; set; }
+
+        /// <summary>Number of orders.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orders")]
+        public virtual System.Nullable<long> Orders { get; set; }
+
+        /// <summary>Category in merchant's own product taxonomy.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("productType")]
+        public virtual string ProductType { get; set; }
+
+        /// <summary>The number of distinct creators that tagged the product.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("taggedCreatorCount")]
+        public virtual System.Nullable<long> TaggedCreatorCount { get; set; }
+
+        /// <summary>The number of distinct videos that tagged the product.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("taggedVideoCount")]
+        public virtual System.Nullable<long> TaggedVideoCount { get; set; }
+
+        /// <summary>Title of the product.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
+
+        /// <summary>Number of views.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("views")]
+        public virtual System.Nullable<long> Views { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
