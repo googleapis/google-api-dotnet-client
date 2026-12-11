@@ -446,6 +446,17 @@ hello world
             }
         }
 
+        [Fact]
+        public void BatchUrl_NoServiceBatchUri_UsesUniverseDomain()
+        {
+            var initializer = new BaseClientService.Initializer { UniverseDomain = "custom.domain" };
+            using (var service = new MockClientService(initializer, "http://sample.com", null))
+            {
+                var batch = new BatchRequest(service);
+                Assert.Equal("https://www.custom.domain/batch", batch.BatchUrl);
+            }
+        }
+
         class BatchEndpointErrorMessageHandler : CountableMessageHandler
         {
             private readonly string _responseContent;
