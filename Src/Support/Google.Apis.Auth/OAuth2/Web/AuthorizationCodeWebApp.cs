@@ -15,6 +15,7 @@ limitations under the License.
 */
 
 using System;
+using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -112,9 +113,7 @@ namespace Google.Apis.Auth.OAuth2.Web
                 var oauthState = state;
                 if (Flow.DataStore != null)
                 {
-                    var rndString = new string('9', StateRandomLength);
-                    var random = new Random().Next(int.Parse(rndString)).ToString("D" + StateRandomLength);
-                    oauthState += random;
+                    oauthState += GenerateStateSuffix();
                     await Flow.DataStore.StoreAsync(StateKey + userId, oauthState).ConfigureAwait(false);
                 }
                 codeRequest.State = oauthState;
@@ -123,6 +122,18 @@ namespace Google.Apis.Auth.OAuth2.Web
             }
 
             return new AuthResult { Credential = new UserCredential(flow, userId, token) };
+        }
+
+        /// <summary>
+        /// Generates a cryptographicly safe, random string which is added to the end of the state parameter. 
+        /// </summary>
+        private static string GenerateStateSuffix()
+        {
+            // Every 3 random bytes encode to 4 base64 characters, with no padding.
+            byte[] data = new byte[StateRandomLength * 3 / 4];
+            using RandomNumberGenerator randomNumberGenerator = RandomNumberGenerator.Create();
+            randomNumberGenerator.GetBytes(data);
+            return TokenEncodingHelpers.UrlSafeBase64Encode(data);
         }
 
         /// <summary>
