@@ -14,6 +14,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+using Google.Apis.Core.Util;
+using Google.Apis.Http;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -33,6 +35,7 @@ public sealed class CapturedHttpRequest
     public Dictionary<string, string> Headers { get; set; }
     public bool HasContent { get; set; }
     public string Content { get; set; }
+    public bool? HasCrossedOriginOption { get; set; }
 }
 
 /// <summary>In-memory <see cref="HttpMessageHandler"/> that snapshots outgoing requests before returning responses.</summary>
@@ -83,6 +86,9 @@ public sealed class RecordingHttpMessageHandler : HttpMessageHandler
         }
 
         string body = request.Content == null ? null : await request.Content.ReadAsStringAsync().ConfigureAwait(false);
+        bool? hasCrossedOrigin = request.TryGetOption(ConfigurableMessageHandler.HasCrossedOriginKey, out bool crossed)
+            ? crossed
+            : (bool?)null;
 
         var captured = new CapturedHttpRequest
         {
@@ -91,6 +97,7 @@ public sealed class RecordingHttpMessageHandler : HttpMessageHandler
             Headers = headers,
             HasContent = request.Content != null,
             Content = body,
+            HasCrossedOriginOption = hasCrossedOrigin,
         };
         _requests.Enqueue(captured);
 

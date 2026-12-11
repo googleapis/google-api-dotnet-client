@@ -81,6 +81,12 @@ namespace Google.Apis.Http
         /// </summary>
         public const string MaxRetriesKey = "__MaxRetriesKey";
 
+        /// <summary>
+        /// Key for indicating in an <see cref="HttpRequestMessage"/> options whether the request has followed a redirect
+        /// to a different origin than its initial request URI.
+        /// </summary>
+        public const string HasCrossedOriginKey = "__HasCrossedOriginKey";
+
         /// <summary>The current API version of this client library.</summary>
         private static readonly string ApiVersion = Google.Apis.Util.Utilities.GetLibraryVersion();
 
@@ -278,6 +284,24 @@ namespace Google.Apis.Http
         /// </summary>
         public bool FollowRedirect { get; set; }
 
+        /// <summary>
+        /// Gets or sets whether redirects to a different origin may be followed when <see cref="FollowRedirect"/>
+        /// is also <c>true</c>. Default value is <c>false</c>.
+        /// </summary>
+        /// <remarks>
+        /// This option only takes effect when <see cref="FollowRedirect"/> is <c>true</c> and supports cross-origin
+        /// media redirects such as <c>MapsPlaces.v1</c> <c>Places.Photos.GetMedia</c>
+        /// (<c>places.googleapis.com</c> to <c>lh3.googleusercontent.com</c>). Cross-origin redirects are restricted to
+        /// bodyless <c>GET</c> and <c>HEAD</c> requests and strip sensitive headers (<c>Authorization</c>,
+        /// <c>Proxy-Authorization</c>, <c>Cookie</c>, <c>Host</c>, <c>Referer</c>, <c>If-*</c>, <c>x-goog-*</c>
+        /// auth/encryption/quota/API key headers, metadata headers, and related headers) before sending cross-origin
+        /// requests. For all subsequent hops, <see cref="HasCrossedOriginKey"/> is set to <c>true</c> in the request
+        /// options so execution interceptors can opt out, and
+        /// <see cref="HandleUnsuccessfulResponseArgs.HasCrossedOrigin"/> and
+        /// <see cref="HandleExceptionArgs.HasCrossedOrigin"/> are set to <c>true</c>.
+        /// </remarks>
+        public bool AllowCrossOriginRedirects { get; set; }
+
         /// <summary>Gets or sets whether logging is enabled. Default value is <c>true</c>.</summary>
         public bool IsLoggingEnabled { get; set; }
 
@@ -437,6 +461,7 @@ namespace Google.Apis.Http
             }
 
             Uri initialUri = request.RequestUri;
+            bool hasCrossedOrigin = false;
             HttpResponseMessage response = null;
             do // While (triesRemaining > 0)
             {
@@ -447,24 +472,12 @@ namespace Google.Apis.Http
                 // Check after previous response (if any) has been disposed of.
                 cancellationToken.ThrowIfCancellationRequested();
 
-                // We keep a local list of the interceptors, since we can't call await inside lock.
-                List<IHttpExecuteInterceptor> interceptors;
-                lock (executeInterceptorsLock)
-                {
-                    interceptors = executeInterceptors.ToList();
-                }
-                if (request.TryGetOption(ExecuteInterceptorKey, out List<IHttpExecuteInterceptor> perCallinterceptors))
-                {
-                    interceptors.AddRange(perCallinterceptors);
-                }
+                await ExecuteInterceptorsAsync(request, cancellationToken).ConfigureAwait(false);
 
-                // Intercept the request.
-                foreach (var interceptor in interceptors)
+                if (hasCrossedOrigin)
                 {
-                    await interceptor.InterceptAsync(request, cancellationToken).ConfigureAwait(false);
+                    StripSensitiveHeadersOnCrossOrigin(request);
                 }
-
-                await CredentialInterceptAsync(request, cancellationToken).ConfigureAwait(false);
 
                 if (loggable)
                 {
@@ -522,6 +535,7 @@ namespace Google.Apis.Http
                             Exception = lastException,
                             TotalTries = maxRetries,
                             CurrentFailedTry = maxRetries - triesRemaining,
+                            HasCrossedOrigin = hasCrossedOrigin,
                             CancellationToken = cancellationToken
                         }).ConfigureAwait(false);
                     }
@@ -562,49 +576,13 @@ namespace Google.Apis.Http
                     }
                     else
                     {
-                        bool errorHandled = false;
-
-                        // We keep a local list of the handlers, since we can't call await inside lock.
-                        List<IHttpUnsuccessfulResponseHandler> handlers;
-                        lock (unsuccessfulResponseHandlersLock)
-                        {
-                            handlers = unsuccessfulResponseHandlers.ToList();
-                        }
-                        if (request.TryGetOption(UnsuccessfulResponseHandlerKey, out List<IHttpUnsuccessfulResponseHandler> perCallHandlers))
-                        {
-                            handlers.AddRange(perCallHandlers);
-                        }
-
-                        var handlerArgs = new HandleUnsuccessfulResponseArgs
-                        {
-                            Request = request,
-                            Response = response,
-                            TotalTries = maxRetries,
-                            CurrentFailedTry = maxRetries - triesRemaining,
-                            CancellationToken = cancellationToken
-                        };
-
-                        // Try to handle the abnormal HTTP response with each handler.
-                        foreach (var handler in handlers)
-                        {
-                            try
-                            {
-                                errorHandled |= await handler.HandleResponseAsync(handlerArgs).ConfigureAwait(false);
-                            }
-                            catch when (DisposeAndReturnFalse(response)) { }
-
-                            bool DisposeAndReturnFalse(IDisposable disposable)
-                            {
-                                disposable.Dispose();
-                                return false;
-                            }
-                        }
-
-                        errorHandled |= await CredentialHandleResponseAsync(handlerArgs).ConfigureAwait(false);
+                        bool errorHandled = await HandleUnsuccessfulResponseAsync(
+                            request, response, maxRetries, triesRemaining, hasCrossedOrigin, cancellationToken).ConfigureAwait(false);
 
                         if (!errorHandled)
                         {
-                            if (HandleRedirect(response, initialUri, ref redirectRemaining, out Uri redirectTargetUri))
+                            if (HandleRedirect(response, initialUri, ref redirectRemaining, ref hasCrossedOrigin,
+                                out Uri redirectTargetUri))
                             {
                                 errorHandled = true;
                                 if (loggable && (LogEvents & LogEventType.ResponseAbnormal) != 0)
@@ -648,6 +626,103 @@ namespace Google.Apis.Http
             return response;
         }
 
+        private static readonly HashSet<string> s_crossOriginSensitiveHeaders =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "Host",
+                "Referer",
+                "X-HTTP-Method-Override",
+                "Authorization",
+                "Proxy-Authorization",
+                "Cookie",
+                "Cookie2",
+                "x-goog-user-project",
+                "x-goog-api-key",
+                "x-goog-iam-authorization-token",
+                "x-goog-iam-authority-selector",
+                "Metadata-Flavor",
+            };
+
+        private static readonly string[] s_crossOriginSensitiveHeaderPrefixes =
+        {
+            "If-",
+            "x-goog-encryption-",
+            "x-goog-copy-source-encryption-",
+            "x-aws-ec2-metadata-token",
+        };
+
+        private async Task ExecuteInterceptorsAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            // We keep a local list of the interceptors, since we can't call await inside lock.
+            List<IHttpExecuteInterceptor> interceptors;
+            lock (executeInterceptorsLock)
+            {
+                interceptors = executeInterceptors.ToList();
+            }
+            if (request.TryGetOption(ExecuteInterceptorKey, out List<IHttpExecuteInterceptor> perCallinterceptors))
+            {
+                interceptors.AddRange(perCallinterceptors);
+            }
+
+            foreach (var interceptor in interceptors)
+            {
+                await interceptor.InterceptAsync(request, cancellationToken).ConfigureAwait(false);
+            }
+
+            await CredentialInterceptAsync(request, cancellationToken).ConfigureAwait(false);
+        }
+
+        private async Task<bool> HandleUnsuccessfulResponseAsync(
+            HttpRequestMessage request,
+            HttpResponseMessage response,
+            int maxRetries,
+            int triesRemaining,
+            bool hasCrossedOrigin,
+            CancellationToken cancellationToken)
+        {
+            bool errorHandled = false;
+
+            // We keep a local list of the handlers, since we can't call await inside lock.
+            List<IHttpUnsuccessfulResponseHandler> handlers;
+            lock (unsuccessfulResponseHandlersLock)
+            {
+                handlers = unsuccessfulResponseHandlers.ToList();
+            }
+            if (request.TryGetOption(UnsuccessfulResponseHandlerKey, out List<IHttpUnsuccessfulResponseHandler> perCallHandlers))
+            {
+                handlers.AddRange(perCallHandlers);
+            }
+
+            var handlerArgs = new HandleUnsuccessfulResponseArgs
+            {
+                Request = request,
+                Response = response,
+                TotalTries = maxRetries,
+                CurrentFailedTry = maxRetries - triesRemaining,
+                HasCrossedOrigin = hasCrossedOrigin,
+                CancellationToken = cancellationToken
+            };
+
+            foreach (var handler in handlers)
+            {
+                try
+                {
+                    errorHandled |= await handler.HandleResponseAsync(handlerArgs).ConfigureAwait(false);
+                }
+                catch when (DisposeAndReturnFalse(response)) { }
+
+                bool DisposeAndReturnFalse(IDisposable disposable)
+                {
+                    disposable.Dispose();
+                    return false;
+                }
+            }
+
+            errorHandled |= await CredentialHandleResponseAsync(handlerArgs).ConfigureAwait(false);
+
+            return errorHandled;
+        }
+
         private async Task CredentialInterceptAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var effectiveCredential = GetEffectiveCredential(request);
@@ -675,13 +750,14 @@ namespace Google.Apis.Http
             request.TryGetOption(MaxRetriesKey, out int perRequestMaxRetries) ? perRequestMaxRetries : NumTries;
 
         /// <summary>
-        /// Handles a same-origin redirect response when redirects are enabled and the target satisfies redirect policy.
+        /// Handles a redirect response when redirects are enabled and the target satisfies redirect policy.
         /// </summary>
         /// <returns>Whether this method updated the request and handled the redirect.</returns>
         private bool HandleRedirect(
             HttpResponseMessage message,
             Uri initialUri,
             ref int redirectRemaining,
+            ref bool hasCrossedOrigin,
             out Uri targetUri)
         {
             targetUri = null;
@@ -691,10 +767,31 @@ namespace Google.Apis.Http
             }
 
             if (!TryResolveRedirectTarget(message, out var request, out var currentUri, out targetUri) ||
-                !IsAllowedRedirectTarget(currentUri, targetUri) ||
-                !UriUtilities.AreSameOrigin(initialUri, targetUri))
+                !IsAllowedRedirectTarget(currentUri, targetUri))
             {
                 return false;
+            }
+
+            bool isCrossOrigin = !UriUtilities.AreSameOrigin(initialUri, targetUri);
+            if (isCrossOrigin && !AllowCrossOriginRedirects)
+            {
+                return false;
+            }
+
+            // Cross-origin hops (and subsequent hops after crossing origin) are restricted to bodyless GET/HEAD;
+            // sensitive headers are stripped in SendAsync before each cross-origin attempt.
+            if (isCrossOrigin || hasCrossedOrigin)
+            {
+                if (!IsAllowedCrossOriginRequest(request))
+                {
+                    return false;
+                }
+
+                hasCrossedOrigin = true;
+                request.SetOption(HasCrossedOriginKey, true);
+                request.RequestUri = targetUri;
+                redirectRemaining--;
+                return true;
             }
 
             if (!ApplyRedirectToRequest(message, request, targetUri))
@@ -704,6 +801,45 @@ namespace Google.Apis.Http
 
             redirectRemaining--;
             return true;
+        }
+
+        private static bool IsAllowedCrossOriginRequest(HttpRequestMessage request) =>
+            request.Content == null && (request.Method == HttpMethod.Get || request.Method == HttpMethod.Head);
+
+        private static bool IsCrossOriginSensitiveHeader(string headerName)
+        {
+            if (s_crossOriginSensitiveHeaders.Contains(headerName))
+            {
+                return true;
+            }
+            foreach (var prefix in s_crossOriginSensitiveHeaderPrefixes)
+            {
+                if (headerName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static void StripSensitiveHeadersOnCrossOrigin(HttpRequestMessage request)
+        {
+            request.Headers.Host = null;
+            request.Headers.Referrer = null;
+            ClearConditionalHeaders(request);
+
+            var keysToRemove = new List<string>();
+            foreach (var header in request.Headers)
+            {
+                if (IsCrossOriginSensitiveHeader(header.Key))
+                {
+                    keysToRemove.Add(header.Key);
+                }
+            }
+            foreach (var key in keysToRemove)
+            {
+                request.Headers.Remove(key);
+            }
         }
 
         private static bool TryResolveRedirectTarget(

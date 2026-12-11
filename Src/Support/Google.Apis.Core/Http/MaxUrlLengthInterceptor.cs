@@ -20,6 +20,7 @@ using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
 
+using Google.Apis.Core.Util;
 using Google.Apis.Testing;
 
 namespace Google.Apis.Http
@@ -48,7 +49,9 @@ namespace Google.Apis.Http
         /// <inheritdoc/>
         public Task InterceptAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            if (request.Method != HttpMethod.Get || request.RequestUri.AbsoluteUri.Length <= maxUrlLength)
+            if ((request.TryGetOption(ConfigurableMessageHandler.HasCrossedOriginKey, out bool hasCrossedOrigin) && hasCrossedOrigin) ||
+                request.Method != HttpMethod.Get ||
+                request.RequestUri.AbsoluteUri.Length <= maxUrlLength)
             {
                 return Task.FromResult(0);
             }
