@@ -116,7 +116,8 @@ namespace Google.Apis.Tests.Apis.Http
         [Fact]
         public async Task SendAsync_Redirect_DefaultIsFalse()
         {
-            var location = "https://google.com";
+            // Trailing slash keeps Location + Calls on google.com (/1, /2, ...) instead of forming a cross-origin host (google.com1).
+            var location = "https://google.com/";
             var redirectHandler = new RedirectMessageHandler(location);
             var configurableHandler = new ConfigurableMessageHandler(redirectHandler)
             {
@@ -145,7 +146,8 @@ namespace Google.Apis.Tests.Apis.Http
         [Fact]
         public async Task SendAsync_Redirect()
         {
-            var location = "https://google.com";
+            // Trailing slash keeps Location + Calls on google.com (/1, /2, ...) instead of forming a cross-origin host (google.com1).
+            var location = "https://google.com/";
             var redirectHandler = new RedirectMessageHandler(location);
             var configurableHandler = new ConfigurableMessageHandler(redirectHandler)
             {
