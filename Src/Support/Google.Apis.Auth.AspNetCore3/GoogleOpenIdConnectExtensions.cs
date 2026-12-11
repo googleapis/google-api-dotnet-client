@@ -21,6 +21,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using System;
+using System.Net.Http;
 
 // Microsoft recommend that all service Add methods go in this namespace.
 // See https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection
@@ -34,6 +35,11 @@ public static class GoogleOpenIdConnectExtensions
     /// <summary>
     /// Add Google OpenIdConnect authentication.
     /// </summary>
+    /// <remarks>
+    /// Automatic HTTP redirects are disabled on the default backchannel handler; see
+    /// <see cref="AddGoogleOpenIdConnect(AuthenticationBuilder, string, string, Action{OpenIdConnectOptions})"/>
+    /// for details on custom backchannel configuration.
+    /// </remarks>
     /// <param name="builder">The current <see cref="AuthenticationBuilder"/>.</param>
     /// <returns>The current <see cref="AuthenticationBuilder"/>.</returns>
     public static AuthenticationBuilder AddGoogleOpenIdConnect(this AuthenticationBuilder builder) =>
@@ -42,6 +48,11 @@ public static class GoogleOpenIdConnectExtensions
     /// <summary>
     /// Add Google OpenIdConnect authentication.
     /// </summary>
+    /// <remarks>
+    /// Automatic HTTP redirects are disabled on the default backchannel handler; see
+    /// <see cref="AddGoogleOpenIdConnect(AuthenticationBuilder, string, string, Action{OpenIdConnectOptions})"/>
+    /// for details on custom backchannel configuration.
+    /// </remarks>
     /// <param name="builder">The current <see cref="AuthenticationBuilder"/>.</param>
     /// <param name="configureOptions">Function allowing option customization.</param>
     /// <returns>The current <see cref="AuthenticationBuilder"/>.</returns>
@@ -52,6 +63,11 @@ public static class GoogleOpenIdConnectExtensions
     /// <summary>
     /// Add Google OpenIdConnect authentication.
     /// </summary>
+    /// <remarks>
+    /// Automatic HTTP redirects are disabled on the default backchannel handler; see
+    /// <see cref="AddGoogleOpenIdConnect(AuthenticationBuilder, string, string, Action{OpenIdConnectOptions})"/>
+    /// for details on custom backchannel configuration.
+    /// </remarks>
     /// <param name="builder">The current <see cref="AuthenticationBuilder"/>.</param>
     /// <param name="authenticationScheme">The name of this authentication scheme.</param>
     /// <param name="configureOptions">Function allowing option customization.</param>
@@ -63,6 +79,13 @@ public static class GoogleOpenIdConnectExtensions
     /// <summary>
     /// Add Google OpenIdConnect authentication.
     /// </summary>
+    /// <remarks>
+    /// By default, when neither <see cref="RemoteAuthenticationOptions.Backchannel"/> nor
+    /// <see cref="RemoteAuthenticationOptions.BackchannelHttpHandler"/> is configured, automatic HTTP redirects
+    /// are disabled on the default backchannel handler. Custom <see cref="RemoteAuthenticationOptions.Backchannel"/>
+    /// or <see cref="RemoteAuthenticationOptions.BackchannelHttpHandler"/> instances should also disable automatic
+    /// HTTP redirects (for example, setting <see cref="HttpClientHandler.AllowAutoRedirect"/> to <c>false</c>).
+    /// </remarks>
     /// <param name="builder">The current <see cref="AuthenticationBuilder"/>.</param>
     /// <param name="authenticationScheme">The name of this authentication scheme.</param>
     /// <param name="displayName">The display name of this authentication scheme.</param>
@@ -103,6 +126,10 @@ public static class GoogleOpenIdConnectExtensions
             options.GetClaimsFromUserInfoEndpoint = false;
             // Call user configuration.
             configureOptions(options);
+            if (options.Backchannel is null && options.BackchannelHttpHandler is null)
+            {
+                options.BackchannelHttpHandler = CreateDefaultBackchannelHttpHandler();
+            }
             // Add event handlers.
             var userEvents = options.Events;
             options.Events = new OpenIdConnectEvents
@@ -123,5 +150,24 @@ public static class GoogleOpenIdConnectExtensions
                 OnUserInformationReceived = userEvents.OnUserInformationReceived,
             };
         });
+    }
+
+    // Internal for testing.
+    internal static HttpMessageHandler CreateDefaultBackchannelHttpHandler()
+    {
+        var handler = new HttpClientHandler();
+        try
+        {
+            if (handler.SupportsRedirectConfiguration)
+            {
+                handler.AllowAutoRedirect = false;
+            }
+            return handler;
+        }
+        catch
+        {
+            handler.Dispose();
+            throw;
+        }
     }
 }
