@@ -339,8 +339,9 @@ namespace Google.Apis.Services
         /// </returns>
         protected internal string GetEffectiveUri(string explicitUri, string defaultUri) =>
             // Note this method needs to receive explicit and default URIs so we can use
-            // it for the batch endpoint as well. The batch endpoint does not have an
-            // override mechanism, so we pass explicitUri as null in that case.
+            // it for the batch endpoint as well. The batch endpoint does not have its own
+            // override. Generated code builds the explicit batch URI from the host of
+            // BaseUriOverride and the batch path, or passes null when there is no override.
             explicitUri ??
             (EffectiveConfiguredUniverseDomain is string configureUniverseDomain ? defaultUri?.Replace(DefaultUniverseDomain, UniverseDomain) :
             defaultUri);

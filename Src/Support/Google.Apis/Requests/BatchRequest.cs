@@ -121,7 +121,16 @@ namespace Google.Apis.Requests
         /// <see cref="BatchRequest(IClientService, string)"/> for more information.
         /// </summary>
         public BatchRequest(IClientService service)
-            : this(service, (service as BaseClientService)?.BatchUri ?? DefaultBatchUrl) { }
+            : this(service, GetDefaultBatchUrl(service)) { }
+
+        /// <summary>
+        /// Gets the batch URL of the given service. A service with no batch URL uses the default batch URL,
+        /// in the universe domain of the service.
+        /// </summary>
+        private static string GetDefaultBatchUrl(IClientService service) =>
+            service is BaseClientService baseService
+                ? baseService.BatchUri ?? baseService.GetEffectiveUri(null, DefaultBatchUrl)
+                : DefaultBatchUrl;
 
         /// <summary>
         /// Constructs a new batch request using the given service. The service's HTTP client is used to create a 
