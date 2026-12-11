@@ -293,6 +293,18 @@ namespace Google.Apis.Tests.Apis.Requests
                 tcs.SetResult(response);
                 return tcs.Task;
             }
+
+            /// <summary>
+            /// Enables redirect following because <see cref="CancelRedirectMessageHandler"/> returns 302 responses
+            /// to test cancellation across a redirect chain.
+            /// </summary>
+            internal class Initializer : IConfigurableHttpClientInitializer
+            {
+                public void Initialize(ConfigurableHttpClient httpClient)
+                {
+                    httpClient.MessageHandler.FollowRedirect = true;
+                }
+            }
         }
 
         /// <summary>
@@ -377,7 +389,8 @@ namespace Google.Apis.Tests.Apis.Requests
 
             var initializer = new BaseClientService.Initializer()
                 {
-                    HttpClientFactory = new MockHttpClientFactory(handler)
+                    HttpClientFactory = new MockHttpClientFactory(handler),
+                    HttpClientInitializer = new CancelRedirectMessageHandler.Initializer()
                 };
 
             TestClientServiceRequest request;
