@@ -199,6 +199,15 @@ namespace Google.Apis.Auth.OAuth2.Responses
         /// </returns>
         public static async Task<TokenResponse> FromHttpResponseAsync(HttpResponseMessage response, IClock clock, ILogger logger)
         {
+            int statusCode = (int)response.StatusCode;
+            if (statusCode >= 300 && statusCode < 400)
+            {
+                throw new TokenResponseException(new TokenErrorResponse
+                {
+                    Error = $"Unexpected HTTP status code {statusCode}."
+                }, response.StatusCode);
+            }
+
             var content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
             var typeName = "";
             try

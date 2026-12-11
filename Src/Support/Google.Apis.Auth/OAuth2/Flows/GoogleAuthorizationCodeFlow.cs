@@ -117,6 +117,15 @@ namespace Google.Apis.Auth.OAuth2.Flows
             using var response = await HttpClient.SendAsync(httpRequest, taskCancellationToken).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
             {
+                int statusCode = (int)response.StatusCode;
+                if (statusCode >= 300 && statusCode < 400)
+                {
+                    throw new TokenResponseException(new TokenErrorResponse
+                    {
+                        Error = $"Unexpected HTTP status code {statusCode}."
+                    }, response.StatusCode);
+                }
+
                 var content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
                 var error = NewtonsoftJsonSerializer.Instance.Deserialize<TokenErrorResponse>(content);
                 throw new TokenResponseException(error, response.StatusCode);
