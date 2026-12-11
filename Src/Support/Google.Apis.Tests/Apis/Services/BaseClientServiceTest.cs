@@ -224,18 +224,22 @@ namespace Google.Apis.Tests.Apis.Services
         }
 
         [Theory]
-        [InlineData(null, null, null, null)]
-        [InlineData(null, "custom.domain", null, null)]
-        [InlineData(null, "custom.domain", "https://service.googleapis.com", "https://service.custom.domain")]
-        [InlineData(null, "custom.domain", "https://service.another.domain", "https://service.another.domain")]
-        [InlineData("https://service.explicit.domain", "custom.domain", "https://service.googleapis.com", "https://service.explicit.domain")]
-        [InlineData("https://service.explicit.domain", "custom.domain", "https://service.another.domain", "https://service.explicit.domain")]
-        public void UniverseDomain_GetEffectiveUri(string explicitUri, string universeDomain, string defaultUri, string expectedUri)
+        [InlineData(null, null, null, null, null)]
+        [InlineData(null, "custom.domain", null, null, null)]
+        [InlineData(null, "custom.domain", null, "https://service.googleapis.com", "https://service.custom.domain")]
+        [InlineData(null, "custom.domain", "envvar.com", "https://service.googleapis.com", "https://service.custom.domain")]
+        [InlineData(null, "custom.domain", null, "https://service.another.domain", "https://service.another.domain")]
+        [InlineData(null, null, "envvar.com", "https://service.googleapis.com", "https://service.envvar.com")]
+        [InlineData(null, null, "envvar.com", "https://service.another.domain", "https://service.another.domain")]
+        [InlineData("https://service.explicit.domain", "custom.domain", "envvar.com", "https://service.googleapis.com", "https://service.explicit.domain")]
+        [InlineData("https://service.explicit.domain", "custom.domain", "envvar.com", "https://service.another.domain", "https://service.explicit.domain")]
+        public void UniverseDomain_GetEffectiveUri(string explicitUri, string initializerUniverseDomain, string envVarUniverseDomain, string defaultUri, string expectedUri)
         {
             var service = new MockClientService(new BaseClientService.Initializer
-            { 
+            {
                 // We don't need to initialize BaseUri here as we are testing the GetEffectiveUri method directly.
-                UniverseDomain = universeDomain
+                UniverseDomain = initializerUniverseDomain,
+                EnvironmentVariableProvider = (name) => name == "GOOGLE_CLOUD_UNIVERSE_DOMAIN" ? envVarUniverseDomain : null
             });
 
             var effectiveUri = service.GetEffectiveUri(explicitUri, defaultUri);
