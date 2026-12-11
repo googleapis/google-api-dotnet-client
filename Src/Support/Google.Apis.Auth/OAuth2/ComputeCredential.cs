@@ -336,13 +336,52 @@ namespace Google.Apis.Auth.OAuth2
             await IsMetadataServerAvailableAsync().ConfigureAwait(false)
             || await IsGoogleBiosAsync().ConfigureAwait(false);
 
-        private static async Task<bool> IsMetadataServerAvailableAsync()
+        // Internal for testing.
+        internal static HttpClientHandler CreateMetadataHttpClientHandler()
+        {
+            var handler = new HttpClientHandler();
+            try
+            {
+                if (handler.SupportsRedirectConfiguration)
+                {
+                    handler.AllowAutoRedirect = false;
+                }
+                return handler;
+            }
+            catch
+            {
+                handler.Dispose();
+                throw;
+            }
+        }
+
+        internal static HttpClient CreateMetadataHttpClient()
+        {
+            var handler = CreateMetadataHttpClientHandler();
+            try
+            {
+                return new HttpClient(handler, disposeHandler: true);
+            }
+            catch
+            {
+                handler.Dispose();
+                throw;
+            }
+        }
+
+        private static Task<bool> IsMetadataServerAvailableAsync() =>
+            IsMetadataServerAvailableAsync(GoogleAuthConsts.EffectiveMetadataServerUrl);
+
+        // Internal for testing.
+        internal static async Task<bool> IsMetadataServerAvailableAsync(
+            string metadataServerUrl,
+            Func<HttpClient> httpClientFactory = null)
         {
             Logger.Info("Checking connectivity to ComputeEngine metadata server.");
 
-            // Using the built-in HttpClient, as we want bare bones functionality - we'll control retries.
+            // Using a bare HttpClient with automatic redirects disabled, as we control retries directly.
             // Use the same one across all attempts, which may contribute to speedier retries.
-            using (var httpClient = new HttpClient())
+            using (var httpClient = (httpClientFactory ?? CreateMetadataHttpClient)())
             {
                 for (int i = 0; i < MetadataServerPingAttempts; i++)
                 {
@@ -351,12 +390,13 @@ namespace Google.Apis.Auth.OAuth2
                         cts.CancelAfter(MetadataServerPingTimeoutInMilliseconds);
                         try
                         {
-                            using (var httpRequest = new HttpRequestMessage(HttpMethod.Get, GoogleAuthConsts.EffectiveMetadataServerUrl))
+                            using (var httpRequest = new HttpRequestMessage(HttpMethod.Get, metadataServerUrl))
                             {
                                 httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
                                 using (var response = await httpClient.SendAsync(httpRequest, cts.Token).ConfigureAwait(false))
                                 {
-                                    if (response.Headers.TryGetValues(MetadataFlavor, out var headerValues)
+                                    if (response.IsSuccessStatusCode
+                                        && response.Headers.TryGetValues(MetadataFlavor, out var headerValues)
                                         && headerValues.Contains(GoogleMetadataHeader))
                                     {
                                         return true;
@@ -493,13 +533,19 @@ namespace Google.Apis.Auth.OAuth2
             }
         }
 
-        private async static Task<string> GetComputeEngineUniverseDomainUncachedAsync()
+        private static Task<string> GetComputeEngineUniverseDomainUncachedAsync() =>
+            GetComputeEngineUniverseDomainUncachedAsync(GoogleAuthConsts.EffectiveComputeUniverDomainUrl);
+
+        // Internal for testing.
+        internal async static Task<string> GetComputeEngineUniverseDomainUncachedAsync(
+            string universeDomainUrl,
+            Func<HttpClient> httpClientFactory = null)
         {
             Logger.Info("Attempting to fetch the universe domain from the metadata server.");
 
-            // Using the built-in HttpClient, as we want bare bones functionality - we'll control retries.
+            // Using a bare HttpClient with automatic redirects disabled, as we control retries directly.
             // Use the same one across all attempts, which may contribute to speedier retries.
-            using (var httpClient = new HttpClient())
+            using (var httpClient = (httpClientFactory ?? CreateMetadataHttpClient)())
             {
                 int attempts = 0;
                 // We use the same timeouts as we do for token fetching.
@@ -511,7 +557,7 @@ namespace Google.Apis.Auth.OAuth2
                         HttpResponseMessage response = null;
                         try
                         {
-                            using (var httpRequest = new HttpRequestMessage(HttpMethod.Get, GoogleAuthConsts.EffectiveComputeUniverDomainUrl))
+                            using (var httpRequest = new HttpRequestMessage(HttpMethod.Get, universeDomainUrl))
                             {
                                 httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
 
