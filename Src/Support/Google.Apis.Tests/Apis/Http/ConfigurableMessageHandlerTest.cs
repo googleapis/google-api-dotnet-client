@@ -112,7 +112,36 @@ namespace Google.Apis.Tests.Apis.Http
             }
         }
 
-        /// <summary>Tests that the message handler handles redirect messages successfully.</summary>
+        /// <summary>Tests that <see cref="ConfigurableMessageHandler.FollowRedirect"/> defaults to <c>false</c>.</summary>
+        [Fact]
+        public async Task SendAsync_Redirect_DefaultIsFalse()
+        {
+            var location = "https://google.com";
+            var redirectHandler = new RedirectMessageHandler(location);
+            var configurableHandler = new ConfigurableMessageHandler(redirectHandler)
+            {
+                NumRedirects = 5
+            };
+
+            Assert.False(configurableHandler.FollowRedirect);
+
+            using (var client = new HttpClient(configurableHandler))
+            {
+                var request = new HttpRequestMessage(HttpMethod.Get, location);
+                request.Headers.IfModifiedSince = DateTimeOffset.UtcNow;
+                request.Headers.IfUnmodifiedSince = DateTimeOffset.UtcNow;
+                request.Headers.IfMatch.Add(new EntityTagHeaderValue("\"a\""));
+                request.Headers.IfNoneMatch.Add(new EntityTagHeaderValue("\"b\""));
+
+                HttpResponseMessage response = await client.SendAsync(request);
+
+                Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+                Assert.Equal(new Uri(location + 1), response.Headers.Location);
+                Assert.Equal(1, redirectHandler.Calls);
+            }
+        }
+
+        /// <summary>Tests that the message handler handles redirect messages when <see cref="ConfigurableMessageHandler.FollowRedirect"/> is enabled.</summary>
         [Fact]
         public async Task SendAsync_Redirect()
         {
@@ -120,7 +149,8 @@ namespace Google.Apis.Tests.Apis.Http
             var redirectHandler = new RedirectMessageHandler(location);
             var configurableHandler = new ConfigurableMessageHandler(redirectHandler)
             {
-                NumRedirects = 5
+                NumRedirects = 5,
+                FollowRedirect = true
             };
 
             using (var client = new HttpClient(configurableHandler))

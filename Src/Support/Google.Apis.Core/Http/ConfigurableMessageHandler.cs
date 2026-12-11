@@ -273,7 +273,7 @@ namespace Google.Apis.Http
 
         /// <summary>
         /// Gets or sets whether the handler should follow a redirect when a redirect response is received. Default 
-        /// value is <c>true</c>.
+        /// value is <c>false</c>.
         /// </summary>
         public bool FollowRedirect { get; set; }
 
@@ -360,7 +360,7 @@ namespace Google.Apis.Http
             : base(httpMessageHandler)
         {
             // set default values
-            FollowRedirect = true;
+            FollowRedirect = false;
             IsLoggingEnabled = true;
             LogEvents = LogEventType.RequestUri | LogEventType.ResponseStatus | LogEventType.ResponseAbnormal;
         }
