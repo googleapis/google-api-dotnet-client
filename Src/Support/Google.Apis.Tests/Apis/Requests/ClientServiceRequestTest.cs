@@ -287,7 +287,7 @@ namespace Google.Apis.Tests.Apis.Requests
                         StatusCode = HttpStatusCode.Redirect,
                         RequestMessage = request
                     };
-                response.Headers.Location = new Uri("http://www.test.com");
+                response.Headers.Location = new Uri($"https://testexample.google.com/next{Calls}");
 
                 TaskCompletionSource<HttpResponseMessage> tcs = new TaskCompletionSource<HttpResponseMessage>();
                 tcs.SetResult(response);

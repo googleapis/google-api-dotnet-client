@@ -17,6 +17,7 @@ limitations under the License.
 using Google.Apis.Core.Util;
 using Google.Apis.Logging;
 using Google.Apis.Testing;
+using Google.Apis.Util;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -435,6 +436,7 @@ namespace Google.Apis.Http
                 request.SetOption(UniverseDomainKey, UniverseDomain);
             }
 
+            Uri initialUri = request.RequestUri;
             HttpResponseMessage response = null;
             do // While (triesRemaining > 0)
             {
@@ -525,18 +527,13 @@ namespace Google.Apis.Http
 
                         if (!errorHandled)
                         {
-                            if (FollowRedirect && HandleRedirect(response))
+                            if (HandleRedirect(response, initialUri, ref redirectRemaining, out Uri redirectTargetUri))
                             {
-                                if (redirectRemaining-- == 0)
-                                {
-                                    triesRemaining = 0;
-                                }
-
                                 errorHandled = true;
                                 if (loggable && (LogEvents & LogEventType.ResponseAbnormal) != 0)
                                 {
                                     InstanceLogger.Debug("Response[{0}] Redirect response was handled successfully. Redirect to {1}",
-                                        loggingRequestId, response.Headers.Location);
+                                        loggingRequestId, UriUtilities.FormatOrigin(redirectTargetUri));
                                 }
                             }
                             else
@@ -709,36 +706,134 @@ namespace Google.Apis.Http
             request.TryGetOption(MaxRetriesKey, out int perRequestMaxRetries) ? perRequestMaxRetries : NumTries;
 
         /// <summary>
-        /// Handles redirect if the response's status code is redirect, redirects are turned on, and the header has
-        /// a location.
-        /// When the status code is <c>303</c> the method on the request is changed to a GET as per the RFC2616 
-        /// specification. On a redirect, it also removes the <c>Authorization</c> and all <c>If-*</c> request headers.
+        /// Handles a same-origin redirect response when redirects are enabled and the target satisfies redirect policy.
         /// </summary>
-        /// <returns> Whether this method changed the request and handled redirect successfully. </returns>
-        private bool HandleRedirect(HttpResponseMessage message)
+        /// <returns>Whether this method updated the request and handled the redirect.</returns>
+        private bool HandleRedirect(
+            HttpResponseMessage message,
+            Uri initialUri,
+            ref int redirectRemaining,
+            out Uri targetUri)
         {
-            // TODO(peleyal): think if it's better to move that code to RedirectUnsucessfulResponseHandler
-            var uri = message.Headers.Location;
-            if (!message.IsRedirectStatusCode() || uri == null)
+            targetUri = null;
+            if (!FollowRedirect || redirectRemaining <= 0)
             {
                 return false;
             }
 
-            var request = message.RequestMessage;
-            request.RequestUri = new Uri(request.RequestUri, uri);
-            // Status code for a resource that has moved to a new URI and should be retrieved using GET.
-            if (message.StatusCode == HttpStatusCode.SeeOther)
+            if (!TryResolveRedirectTarget(message, out var request, out var currentUri, out targetUri) ||
+                !IsAllowedRedirectTarget(currentUri, targetUri) ||
+                !UriUtilities.AreSameOrigin(initialUri, targetUri))
             {
-                request.Method = HttpMethod.Get;
+                return false;
             }
-            // Clear Authorization and If-* headers.
+
+            if (!ApplyRedirectToRequest(message, request, targetUri))
+            {
+                return false;
+            }
+
+            redirectRemaining--;
+            return true;
+        }
+
+        private static bool TryResolveRedirectTarget(
+            HttpResponseMessage message,
+            out HttpRequestMessage request,
+            out Uri currentUri,
+            out Uri targetUri)
+        {
+            request = message.RequestMessage;
+            currentUri = request?.RequestUri;
+            targetUri = null;
+
+            var location = message.Headers.Location;
+            if (!message.IsRedirectStatusCode() || location == null || currentUri == null || !currentUri.IsAbsoluteUri)
+            {
+                return false;
+            }
+
+            // Uri.TryCreate(baseUri, relativeOrAbsoluteUri, ...) handles both relative and absolute Location headers.
+            return Uri.TryCreate(currentUri, location, out targetUri) && targetUri.IsAbsoluteUri;
+        }
+
+        private static bool IsAllowedRedirectTarget(Uri currentUri, Uri targetUri)
+        {
+            // Only HTTP and HTTPS targets with valid explicit or default ports (> 0) are allowed.
+            if (!UriUtilities.IsHttpOrHttpsScheme(targetUri) || targetUri.Port <= 0)
+            {
+                return false;
+            }
+
+            // Never transition from HTTPS to plaintext HTTP.
+            if (string.Equals(currentUri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(targetUri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            // Reject URIs containing embedded user credentials.
+            return string.IsNullOrEmpty(targetUri.UserInfo);
+        }
+
+        private static bool ApplyRedirectToRequest(HttpResponseMessage message, HttpRequestMessage request, Uri targetUri)
+        {
+            if (!TryUpdateMethodForRedirect(message.StatusCode, request))
+            {
+                return false;
+            }
+
+            request.RequestUri = targetUri;
             request.Headers.Remove("Authorization");
+            ClearConditionalHeaders(request);
+            return true;
+        }
+
+        private static bool TryUpdateMethodForRedirect(HttpStatusCode statusCode, HttpRequestMessage request)
+        {
+            // Per RFC 9110: 303 rewrites non-GET/HEAD to GET; 301/302 rewrite POST to GET and do not replay other bodies.
+            switch (statusCode)
+            {
+                case HttpStatusCode.SeeOther:
+                    if (request.Method != HttpMethod.Get && request.Method != HttpMethod.Head)
+                    {
+                        SwitchToGetWithoutContent(request);
+                    }
+                    return true;
+
+                case HttpStatusCode.Moved:
+                case HttpStatusCode.Redirect:
+                    if (request.Method == HttpMethod.Post)
+                    {
+                        SwitchToGetWithoutContent(request);
+                        return true;
+                    }
+                    return request.Method == HttpMethod.Get || request.Method == HttpMethod.Head;
+
+                case HttpStatusCode.TemporaryRedirect:
+                    return true;
+
+                default:
+                    return false;
+            }
+        }
+
+        private static void SwitchToGetWithoutContent(HttpRequestMessage request)
+        {
+            request.Method = HttpMethod.Get;
+            request.Content = null;
+            request.Headers.TransferEncoding.Clear();
+            request.Headers.TransferEncodingChunked = null;
+            request.Headers.Remove("X-HTTP-Method-Override");
+        }
+
+        private static void ClearConditionalHeaders(HttpRequestMessage request)
+        {
             request.Headers.IfMatch.Clear();
             request.Headers.IfNoneMatch.Clear();
             request.Headers.IfModifiedSince = null;
             request.Headers.IfUnmodifiedSince = null;
             request.Headers.Remove("If-Range");
-            return true;
         }
     }
 }
