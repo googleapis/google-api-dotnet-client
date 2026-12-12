@@ -43,6 +43,12 @@ namespace Google.Apis.Http
 
         /// <summary>Gets or sets the request's cancellation token.</summary>
         public CancellationToken CancellationToken { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the request has followed a redirect to a different origin than
+        /// its initial request URI.
+        /// </summary>
+        public bool HasCrossedOrigin { get; set; }
     }
 
     /// <summary>
