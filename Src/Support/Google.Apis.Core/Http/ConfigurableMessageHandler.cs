@@ -445,24 +445,7 @@ namespace Google.Apis.Http
                 // Check after previous response (if any) has been disposed of.
                 cancellationToken.ThrowIfCancellationRequested();
 
-                // We keep a local list of the interceptors, since we can't call await inside lock.
-                List<IHttpExecuteInterceptor> interceptors;
-                lock (executeInterceptorsLock)
-                {
-                    interceptors = executeInterceptors.ToList();
-                }
-                if (request.TryGetOption(ExecuteInterceptorKey, out List<IHttpExecuteInterceptor> perCallinterceptors))
-                {
-                    interceptors.AddRange(perCallinterceptors);
-                }
-
-                // Intercept the request.
-                foreach (var interceptor in interceptors)
-                {
-                    await interceptor.InterceptAsync(request, cancellationToken).ConfigureAwait(false);
-                }
-
-                await CredentialInterceptAsync(request, cancellationToken).ConfigureAwait(false);
+                await ExecuteInterceptorsAsync(request, cancellationToken).ConfigureAwait(false);
 
                 if (loggable)
                 {
@@ -498,31 +481,8 @@ namespace Google.Apis.Http
                 // Exception was thrown, try to handle it.
                 if (response == null)
                 {
-                    var exceptionHandled = false;
-
-                    // We keep a local list of the handlers, since we can't call await inside lock.
-                    List<IHttpExceptionHandler> handlers;
-                    lock (exceptionHandlersLock)
-                    {
-                        handlers = exceptionHandlers.ToList();
-                    }
-                    if (request.TryGetOption(ExceptionHandlerKey, out List<IHttpExceptionHandler> perCallHandlers))
-                    {
-                        handlers.AddRange(perCallHandlers);
-                    }
-
-                    // Try to handle the exception with each handler.
-                    foreach (var handler in handlers)
-                    {
-                        exceptionHandled |= await handler.HandleExceptionAsync(new HandleExceptionArgs
-                        {
-                            Request = request,
-                            Exception = lastException,
-                            TotalTries = maxRetries,
-                            CurrentFailedTry = maxRetries - triesRemaining,
-                            CancellationToken = cancellationToken
-                        }).ConfigureAwait(false);
-                    }
+                    var exceptionHandled = await HandleExceptionAsync(
+                        request, lastException, maxRetries, triesRemaining, cancellationToken).ConfigureAwait(false);
 
                     if (!exceptionHandled)
                     {
@@ -560,45 +520,8 @@ namespace Google.Apis.Http
                     }
                     else
                     {
-                        bool errorHandled = false;
-
-                        // We keep a local list of the handlers, since we can't call await inside lock.
-                        List<IHttpUnsuccessfulResponseHandler> handlers;
-                        lock (unsuccessfulResponseHandlersLock)
-                        {
-                            handlers = unsuccessfulResponseHandlers.ToList();
-                        }
-                        if (request.TryGetOption(UnsuccessfulResponseHandlerKey, out List<IHttpUnsuccessfulResponseHandler> perCallHandlers))
-                        {
-                            handlers.AddRange(perCallHandlers);
-                        }
-
-                        var handlerArgs = new HandleUnsuccessfulResponseArgs
-                        {
-                            Request = request,
-                            Response = response,
-                            TotalTries = maxRetries,
-                            CurrentFailedTry = maxRetries - triesRemaining,
-                            CancellationToken = cancellationToken
-                        };
-
-                        // Try to handle the abnormal HTTP response with each handler.
-                        foreach (var handler in handlers)
-                        {
-                            try
-                            {
-                                errorHandled |= await handler.HandleResponseAsync(handlerArgs).ConfigureAwait(false);
-                            }
-                            catch when (DisposeAndReturnFalse(response)) { }
-
-                            bool DisposeAndReturnFalse(IDisposable disposable)
-                            {
-                                disposable.Dispose();
-                                return false;
-                            }
-                        }
-
-                        errorHandled |= await CredentialHandleResponseAsync(handlerArgs).ConfigureAwait(false);
+                        bool errorHandled = await HandleUnsuccessfulResponseAsync(
+                            request, response, maxRetries, triesRemaining, cancellationToken).ConfigureAwait(false);
 
                         if (!errorHandled)
                         {
@@ -649,6 +572,114 @@ namespace Google.Apis.Http
             }
 
             return response;
+        }
+
+        private async Task ExecuteInterceptorsAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            // We keep a local list of the interceptors, since we can't call await inside lock.
+            List<IHttpExecuteInterceptor> interceptors;
+            lock (executeInterceptorsLock)
+            {
+                interceptors = executeInterceptors.ToList();
+            }
+            if (request.TryGetOption(ExecuteInterceptorKey, out List<IHttpExecuteInterceptor> perCallinterceptors))
+            {
+                interceptors.AddRange(perCallinterceptors);
+            }
+
+            foreach (var interceptor in interceptors)
+            {
+                await interceptor.InterceptAsync(request, cancellationToken).ConfigureAwait(false);
+            }
+
+            await CredentialInterceptAsync(request, cancellationToken).ConfigureAwait(false);
+        }
+
+        private async Task<bool> HandleExceptionAsync(
+            HttpRequestMessage request,
+            Exception lastException,
+            int maxRetries,
+            int triesRemaining,
+            CancellationToken cancellationToken)
+        {
+            var exceptionHandled = false;
+
+            // We keep a local list of the handlers, since we can't call await inside lock.
+            List<IHttpExceptionHandler> handlers;
+            lock (exceptionHandlersLock)
+            {
+                handlers = exceptionHandlers.ToList();
+            }
+            if (request.TryGetOption(ExceptionHandlerKey, out List<IHttpExceptionHandler> perCallHandlers))
+            {
+                handlers.AddRange(perCallHandlers);
+            }
+
+            var handlerArgs = new HandleExceptionArgs
+            {
+                Request = request,
+                Exception = lastException,
+                TotalTries = maxRetries,
+                CurrentFailedTry = maxRetries - triesRemaining,
+                CancellationToken = cancellationToken
+            };
+
+            // Try to handle the exception with each handler.
+            foreach (var handler in handlers)
+            {
+                exceptionHandled |= await handler.HandleExceptionAsync(handlerArgs).ConfigureAwait(false);
+            }
+
+            return exceptionHandled;
+        }
+
+        private async Task<bool> HandleUnsuccessfulResponseAsync(
+            HttpRequestMessage request,
+            HttpResponseMessage response,
+            int maxRetries,
+            int triesRemaining,
+            CancellationToken cancellationToken)
+        {
+            bool errorHandled = false;
+
+            // We keep a local list of the handlers, since we can't call await inside lock.
+            List<IHttpUnsuccessfulResponseHandler> handlers;
+            lock (unsuccessfulResponseHandlersLock)
+            {
+                handlers = unsuccessfulResponseHandlers.ToList();
+            }
+            if (request.TryGetOption(UnsuccessfulResponseHandlerKey, out List<IHttpUnsuccessfulResponseHandler> perCallHandlers))
+            {
+                handlers.AddRange(perCallHandlers);
+            }
+
+            var handlerArgs = new HandleUnsuccessfulResponseArgs
+            {
+                Request = request,
+                Response = response,
+                TotalTries = maxRetries,
+                CurrentFailedTry = maxRetries - triesRemaining,
+                CancellationToken = cancellationToken
+            };
+
+            foreach (var handler in handlers)
+            {
+                try
+                {
+                    errorHandled |= await handler.HandleResponseAsync(handlerArgs).ConfigureAwait(false);
+                }
+                catch when (DisposeAndReturnFalse(response)) { }
+
+                bool DisposeAndReturnFalse(IDisposable disposable)
+                {
+                    disposable.Dispose();
+                    return false;
+                }
+            }
+
+            errorHandled |= await CredentialHandleResponseAsync(handlerArgs).ConfigureAwait(false);
+
+            return errorHandled;
         }
 
         private async Task CredentialInterceptAsync(HttpRequestMessage request, CancellationToken cancellationToken)
