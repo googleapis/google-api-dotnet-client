@@ -287,11 +287,23 @@ namespace Google.Apis.Tests.Apis.Requests
                         StatusCode = HttpStatusCode.Redirect,
                         RequestMessage = request
                     };
-                response.Headers.Location = new Uri("http://www.test.com");
+                response.Headers.Location = new Uri($"https://testexample.google.com/next{Calls}");
 
                 TaskCompletionSource<HttpResponseMessage> tcs = new TaskCompletionSource<HttpResponseMessage>();
                 tcs.SetResult(response);
                 return tcs.Task;
+            }
+
+            /// <summary>
+            /// Enables redirect following because <see cref="CancelRedirectMessageHandler"/> returns 302 responses
+            /// to test cancellation across a redirect chain.
+            /// </summary>
+            internal class Initializer : IConfigurableHttpClientInitializer
+            {
+                public void Initialize(ConfigurableHttpClient httpClient)
+                {
+                    httpClient.MessageHandler.FollowRedirect = true;
+                }
             }
         }
 
@@ -377,7 +389,8 @@ namespace Google.Apis.Tests.Apis.Requests
 
             var initializer = new BaseClientService.Initializer()
                 {
-                    HttpClientFactory = new MockHttpClientFactory(handler)
+                    HttpClientFactory = new MockHttpClientFactory(handler),
+                    HttpClientInitializer = new CancelRedirectMessageHandler.Initializer()
                 };
 
             TestClientServiceRequest request;

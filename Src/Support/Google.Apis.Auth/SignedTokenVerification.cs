@@ -21,7 +21,6 @@ using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Http;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
@@ -277,13 +276,20 @@ namespace Google.Apis.Auth
 
         internal sealed class CertificateCache : CertificateCacheBase
         {
+            private static readonly Lazy<IHttpClientFactory> s_defaultHttpClientFactory =
+                new Lazy<IHttpClientFactory>(() => new HttpClientFactory());
+
+            // Internal for testing.
+            internal static IHttpClientFactory DefaultHttpClientFactory => s_defaultHttpClientFactory.Value;
+
             public CertificateCache() : base(SystemClock.Default)
             { }
 
             protected override async Task<string> FetchCertificatesAsync(
                 string certificatesLocation, SignedTokenVerificationOptions options, CancellationToken cancellationToken)
             {
-                using var httpClient = options?.HttpClientFactory?.CreateHttpClient(new CreateHttpClientArgs()) ?? new HttpClient();
+                var httpClientFactory = options?.HttpClientFactory ?? s_defaultHttpClientFactory.Value;
+                using var httpClient = httpClientFactory.CreateHttpClient(new CreateHttpClientArgs());
                 using var response = await httpClient.GetAsync(certificatesLocation, cancellationToken).ConfigureAwait(false);
                 response.EnsureSuccessStatusCode();
                 return await response.Content.ReadAsStringAsync().ConfigureAwait(false);

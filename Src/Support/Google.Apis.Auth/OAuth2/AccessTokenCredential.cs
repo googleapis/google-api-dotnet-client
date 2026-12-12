@@ -92,6 +92,11 @@ namespace Google.Apis.Auth.OAuth2
         // Only method in IHttpExecuteInterceptor
         public Task InterceptAsync(HttpRequestMessage request, CancellationToken taskCancellationToken)
         {
+            if (request?.TryGetOption(ConfigurableMessageHandler.HasCrossedOriginKey, out bool hasCrossedOrigin) == true
+                && hasCrossedOrigin)
+            {
+                return Task.FromResult(true);
+            }
             var accessToken = new AccessTokenWithHeaders.Builder { QuotaProject = QuotaProject }.Build(_accessToken);
             _accessMethod.Intercept(request, accessToken.AccessToken);
             accessToken.AddHeaders(request);

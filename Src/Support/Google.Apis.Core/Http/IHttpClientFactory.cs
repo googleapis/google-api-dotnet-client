@@ -51,6 +51,11 @@ namespace Google.Apis.Http
     /// <summary>
     /// HTTP client factory creates configurable HTTP clients. A unique HTTP client should be created for each service.
     /// </summary>
+    /// <remarks>
+    /// Custom <see cref="IHttpClientFactory"/> implementations should disable automatic HTTP redirects on the
+    /// underlying <see cref="HttpMessageHandler"/> (for example,
+    /// <see cref="HttpClientHandler.AllowAutoRedirect"/> set to <c>false</c>).
+    /// </remarks>
     public interface IHttpClientFactory
     {
         /// <summary>Creates a new configurable HTTP client.</summary>
