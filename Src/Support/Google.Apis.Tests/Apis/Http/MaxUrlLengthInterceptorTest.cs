@@ -22,6 +22,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Google.Apis.Core.Util;
 using Google.Apis.Http;
 using Google.Apis.Tests;
 using Xunit;
@@ -141,6 +142,36 @@ namespace Google.Apis.Tests.Apis.Http
                 Assert.Equal(new Uri(uri), request.RequestUri);
                 Assert.Equal(query, mockHandler.RequestContent);
             }
+        }
+
+        /// <summary>
+        /// Verifies that cross-origin GET requests marked with <see cref="ConfigurableMessageHandler.HasCrossedOriginKey"/>
+        /// are not converted into POST requests with a body.
+        /// </summary>
+        [Fact]
+        public async Task TestGetWithUrlTooLong_SkippedWhenHasCrossedOrigin()
+        {
+            uint maxUrlLength = 100;
+            var requestUri = "https://origin-b.example/media?token=" + new string('x', 120);
+            var interceptor = new MaxUrlLengthInterceptor(maxUrlLength);
+
+            var crossedRequest = new HttpRequestMessage(HttpMethod.Get, requestUri);
+            crossedRequest.SetOption(ConfigurableMessageHandler.HasCrossedOriginKey, true);
+            await interceptor.InterceptAsync(crossedRequest, CancellationToken.None);
+
+            Assert.Equal(HttpMethod.Get, crossedRequest.Method);
+            Assert.Null(crossedRequest.Content);
+            Assert.False(crossedRequest.Headers.Contains("X-HTTP-Method-Override"));
+            Assert.Equal(new Uri(requestUri), crossedRequest.RequestUri);
+
+            // When HasCrossedOriginKey is explicitly false, normal GET-to-POST rewriting still applies.
+            var sameOriginRequest = new HttpRequestMessage(HttpMethod.Get, requestUri);
+            sameOriginRequest.SetOption(ConfigurableMessageHandler.HasCrossedOriginKey, false);
+            await interceptor.InterceptAsync(sameOriginRequest, CancellationToken.None);
+
+            Assert.Equal(HttpMethod.Post, sameOriginRequest.Method);
+            Assert.NotNull(sameOriginRequest.Content);
+            Assert.Equal("GET", sameOriginRequest.Headers.GetValues("X-HTTP-Method-Override").Single());
         }
     }
 }

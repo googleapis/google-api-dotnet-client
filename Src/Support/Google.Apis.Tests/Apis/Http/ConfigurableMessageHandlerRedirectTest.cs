@@ -600,6 +600,51 @@ public class ConfigurableMessageHandlerRedirectTest
     }
 
     [Fact]
+    public async Task AllowCrossOriginRedirects_MaxUrlLengthInterceptor_DoesNotRewriteLongCrossOriginRedirectUrl()
+    {
+        var longTargetUrl = "https://origin-b.example/media?token=" + new string('a', 150);
+        var inner = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.RequestUri.Host == "origin-a.example" && req.RequestUri.PathAndQuery == "/short")
+            {
+                return RecordingHttpMessageHandler.CreateRedirect(302, longTargetUrl);
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+
+        var configurable = new ConfigurableMessageHandler(inner)
+        {
+            FollowRedirect = true,
+            AllowCrossOriginRedirects = true,
+        };
+        configurable.AddExecuteInterceptor(new MaxUrlLengthInterceptor(100));
+
+        using var client = new HttpClient(configurable);
+        using var response = await client.GetAsync("https://origin-a.example/short");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(2, inner.Requests.Count);
+
+        var crossOriginReq = inner.Requests[1];
+        Assert.Equal(HttpMethod.Get, crossOriginReq.Method);
+        Assert.False(crossOriginReq.HasContent);
+        Assert.DoesNotContain("X-HTTP-Method-Override", crossOriginReq.Headers.Keys);
+        Assert.Equal(longTargetUrl, crossOriginReq.RequestUri.AbsoluteUri);
+        Assert.True(crossOriginReq.HasCrossedOriginOption);
+
+        // Verify same-origin long GET still triggers MaxUrlLengthInterceptor normally.
+        var longSameOriginUrl = "https://origin-a.example/items?q=" + new string('b', 150);
+        using var sameOriginResponse = await client.GetAsync(longSameOriginUrl);
+        Assert.Equal(HttpStatusCode.OK, sameOriginResponse.StatusCode);
+        Assert.Equal(3, inner.Requests.Count);
+
+        var rewrittenReq = inner.Requests[2];
+        Assert.Equal(HttpMethod.Post, rewrittenReq.Method);
+        Assert.True(rewrittenReq.HasContent);
+        Assert.Equal("GET", rewrittenReq.Headers["X-HTTP-Method-Override"]);
+    }
+
+    [Fact]
     public async Task AllowCrossOriginRedirects_BounceBackAnd401_StickyCrossOriginPropagatesHasCrossedOrigin()
     {
         int bUnauthCalls = 0;
