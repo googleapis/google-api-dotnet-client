@@ -482,6 +482,11 @@ namespace Google.Apis.Auth.OAuth2
         // Proxy IHttpExecuteInterceptor's only method.
         async Task IHttpExecuteInterceptor.InterceptAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            if (request?.TryGetOption(ConfigurableMessageHandler.HasCrossedOriginKey, out bool hasCrossedOrigin) == true
+                && hasCrossedOrigin)
+            {
+                return;
+            }
             if (request?.TryGetOption(GoogleAuthConsts.UniverseDomainKey, out string targetUniverseDomain) == true
                 // b/377378462 Temporarily avoid automatic requests to the MDS UniverseDomain endpoint.
                 && UnderlyingCredential is not ComputeCredential)
