@@ -35,6 +35,29 @@ namespace Google.Apis.Tests.Apis.Http
             Assert.Same(proxy, httpClientHandler.Proxy);
         }
 
+        [Fact]
+        public void CreateHttpClient_DisablesAutomaticRedirectsByDefault()
+        {
+            var factory = new InspectableHttpClientFactory();
+
+            using var client = factory.CreateHttpClient(new CreateHttpClientArgs());
+
+            Assert.False(client.MessageHandler.FollowRedirect);
+            Assert.NotNull(factory.LastCreatedClientHandler);
+            Assert.False(factory.LastCreatedClientHandler.AllowAutoRedirect);
+        }
+
+        private class InspectableHttpClientFactory : HttpClientFactory
+        {
+            public HttpClientHandler LastCreatedClientHandler { get; private set; }
+
+            protected override HttpClientHandler CreateClientHandler()
+            {
+                LastCreatedClientHandler = base.CreateClientHandler();
+                return LastCreatedClientHandler;
+            }
+        }
+
         private class DummyHttpClientFactory : HttpClientFactory
         {
             public DummyHttpClientFactory(IWebProxy proxy):base(proxy)
