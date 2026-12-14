@@ -1193,7 +1193,7 @@ namespace Google.Apis.HypercomputeCluster.v1.Data
     /// </summary>
     public class BootDisk : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.</summary>
+        /// <summary>Optional. The size of the disk in gigabytes (GB).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sizeGb")]
         public virtual System.Nullable<long> SizeGb { get; set; }
 
