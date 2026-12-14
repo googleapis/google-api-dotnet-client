@@ -1651,7 +1651,7 @@ namespace Google.Apis.CloudDeploy.v1
                     /// <summary>Updates the parameters of a single Automation resource.</summary>
                     /// <param name="body">The body of the request.</param>
                     /// <param name="name">
-                    /// Output only. Name of the `Automation`. Format is
+                    /// Identifier. Name of the `Automation`. Format is
                     /// `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.
                     /// </param>
                     public virtual PatchRequest Patch(Google.Apis.CloudDeploy.v1.Data.Automation body, string name)
@@ -1671,7 +1671,7 @@ namespace Google.Apis.CloudDeploy.v1
                         }
 
                         /// <summary>
-                        /// Output only. Name of the `Automation`. Format is
+                        /// Identifier. Name of the `Automation`. Format is
                         /// `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -6182,7 +6182,7 @@ namespace Google.Apis.CloudDeploy.v1.Data
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// Output only. Name of the `Automation`. Format is
+        /// Identifier. Name of the `Automation`. Format is
         /// `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
