@@ -88,6 +88,11 @@ namespace Google.Apis.Auth
         /// The <see cref="IHttpClientFactory"/> to use when fetching certificates for signature verification.
         /// May be null, in which case a default HTTP client will be used.
         /// </summary>
+        /// <remarks>
+        /// Custom <see cref="IHttpClientFactory"/> implementations should disable automatic HTTP redirects (for
+        /// example, <see cref="ConfigurableMessageHandler.FollowRedirect"/> and
+        /// <see cref="System.Net.Http.HttpClientHandler.AllowAutoRedirect"/> set to <c>false</c>).
+        /// </remarks>
         public IHttpClientFactory HttpClientFactory { get; set; }
 
         /// <summary>
