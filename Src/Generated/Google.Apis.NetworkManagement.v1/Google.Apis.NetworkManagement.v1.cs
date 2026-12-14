@@ -2647,7 +2647,11 @@ namespace Google.Apis.NetworkManagement.v1
                         }
                     }
 
-                    /// <summary>Downloads an install script for a specific Container MonitoringPoint.</summary>
+                    /// <summary>
+                    /// Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints
+                    /// whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with
+                    /// `FAILED_PRECONDITION`.
+                    /// </summary>
                     /// <param name="name">
                     /// Required. Resource name of the MonitoringPoint. Format:
                     /// projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider}/monitoringPoints/{monitoring_point}
@@ -2657,7 +2661,11 @@ namespace Google.Apis.NetworkManagement.v1
                         return new DownloadRecreateInstallScriptRequest(this.service, name);
                     }
 
-                    /// <summary>Downloads an install script for a specific Container MonitoringPoint.</summary>
+                    /// <summary>
+                    /// Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints
+                    /// whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with
+                    /// `FAILED_PRECONDITION`.
+                    /// </summary>
                     public class DownloadRecreateInstallScriptRequest : NetworkManagementBaseServiceRequest<Google.Apis.NetworkManagement.v1.Data.HttpBody>
                     {
                         /// <summary>Constructs a new DownloadRecreateInstallScript request.</summary>
@@ -5139,7 +5147,8 @@ namespace Google.Apis.NetworkManagement.v1.Data
 
         /// <summary>
         /// Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set
-        /// to CUSTOM_METADATA.
+        /// to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching
+        /// EXCLUDE_ALL_METADATA).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("metadataFields")]
         public virtual System.Collections.Generic.IList<string> MetadataFields { get; set; }
@@ -5755,6 +5764,35 @@ namespace Google.Apis.NetworkManagement.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("podUri")]
         public virtual string PodUri { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>For display only. Metadata associated with ARRIVE_AT_GOOGLE_MANAGED_SERVICE state.</summary>
+    public class GoogleManagedServiceInfo : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>IP address of the Google-managed service endpoint (if relevant).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ipAddress")]
+        public virtual string IpAddress { get; set; }
+
+        /// <summary>
+        /// URI of the Google-managed service endpoint network (if relevant). Format:
+        /// `projects/{project}/global/networks/{network}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("networkUri")]
+        public virtual string NetworkUri { get; set; }
+
+        /// <summary>Type of a Google-managed service.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("serviceType")]
+        public virtual string ServiceType { get; set; }
+
+        /// <summary>
+        /// URI of the Google-managed service. For example: * `"projects/{project}/instances/{instance}"` (Cloud SQL) *
+        /// `"projects/{project}/locations/{location}/instances/{instance}"` (Redis Instance)
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("serviceUri")]
+        public virtual string ServiceUri { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -7863,6 +7901,10 @@ namespace Google.Apis.NetworkManagement.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("gkePod")]
         public virtual GkePodInfo GkePod { get; set; }
 
+        /// <summary>Display information of a Google-managed service.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("googleManagedService")]
+        public virtual GoogleManagedServiceInfo GoogleManagedService { get; set; }
+
         /// <summary>Display information of a Google service</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("googleService")]
         public virtual GoogleServiceInfo GoogleService { get; set; }
@@ -8171,7 +8213,8 @@ namespace Google.Apis.NetworkManagement.v1.Data
 
         /// <summary>
         /// Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if
-        /// "metadata" was set to CUSTOM_METADATA.
+        /// "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are
+        /// exported (matching EXCLUDE_ALL_METADATA).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("metadataFields")]
         public virtual System.Collections.Generic.IList<string> MetadataFields { get; set; }
