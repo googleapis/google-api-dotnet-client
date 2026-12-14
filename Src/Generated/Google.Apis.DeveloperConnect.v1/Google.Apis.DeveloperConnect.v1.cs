@@ -7233,7 +7233,8 @@ namespace Google.Apis.DeveloperConnect.v1.Data
     public class OpenGitRepositoryLinkPullRequestRequest : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref.
+        /// Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref,
+        /// source_branch_deletion_policy.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pullRequest")]
         public virtual PullRequest PullRequest { get; set; }
@@ -7681,6 +7682,16 @@ namespace Google.Apis.DeveloperConnect.v1.Data
         /// <summary>Output only. The mergeability state of the pull request.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("mergeability")]
         public virtual string Mergeability { get; set; }
+
+        /// <summary>
+        /// Optional. Policy for deleting the source branch when the Pull Request is merged. Currently supported only
+        /// for GitLab and GitLab Enterprise; ignored when opening a Pull Request on other providers, and left
+        /// `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated by the provider. If
+        /// `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when opening a Pull Request, the upstream repository's default
+        /// setting is used.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sourceBranchDeletionPolicy")]
+        public virtual string SourceBranchDeletionPolicy { get; set; }
 
         /// <summary>Output only. The current state of the PR.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("state")]
