@@ -185,6 +185,19 @@ namespace Google.Apis.Auth.OAuth2.Responses
             ExpiresInSeconds.HasValue &&
             clock.UtcNow < ExpiryWindowStartUtc;
 
+        internal static void ThrowIfRedirectStatusCode(HttpResponseMessage response)
+        {
+            response.ThrowIfNull(nameof(response));
+            int statusCode = (int)response.StatusCode;
+            if (statusCode >= 300 && statusCode < 400)
+            {
+                throw new TokenResponseException(new TokenErrorResponse
+                {
+                    Error = $"Unexpected HTTP status code {statusCode}."
+                }, response.StatusCode);
+            }
+        }
+
         /// <summary>
         /// Asynchronously parses a <see cref="TokenResponse"/> instance from the specified <see cref="HttpResponseMessage"/>.
         /// </summary>
@@ -199,6 +212,8 @@ namespace Google.Apis.Auth.OAuth2.Responses
         /// </returns>
         public static async Task<TokenResponse> FromHttpResponseAsync(HttpResponseMessage response, IClock clock, ILogger logger)
         {
+            ThrowIfRedirectStatusCode(response);
+
             var content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
             var typeName = "";
             try
