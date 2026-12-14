@@ -126,6 +126,11 @@ namespace Google.Apis.Auth.OAuth2
         /// </summary>
         public async Task InterceptAsync(HttpRequestMessage request, CancellationToken taskCancellationToken)
         {
+            if (request?.TryGetOption(ConfigurableMessageHandler.HasCrossedOriginKey, out bool hasCrossedOrigin) == true
+                && hasCrossedOrigin)
+            {
+                return;
+            }
             var accessToken = await GetAccessTokenWithHeadersForRequestAsync(request.RequestUri.AbsoluteUri, taskCancellationToken).ConfigureAwait(false);
             Flow.AccessMethod.Intercept(request, accessToken.AccessToken);
             accessToken.AddHeaders(request);
@@ -138,6 +143,11 @@ namespace Google.Apis.Auth.OAuth2
         /// <inheritdoc/>
         public async Task<bool> HandleResponseAsync(HandleUnsuccessfulResponseArgs args)
         {
+            if (args.HasCrossedOrigin)
+            {
+                return false;
+            }
+
             // TODO(peleyal): check WWW-Authenticate header.
             if (args.Response.StatusCode == HttpStatusCode.Unauthorized)
             {
