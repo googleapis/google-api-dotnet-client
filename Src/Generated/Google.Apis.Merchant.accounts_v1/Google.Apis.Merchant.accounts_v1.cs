@@ -2676,6 +2676,7 @@ namespace Google.Apis.Merchant.accounts_v1
             {
                 this.service = service;
                 CheckoutSettings = new CheckoutSettingsResource(service);
+                LoyaltyPrograms = new LoyaltyProgramsResource(service);
             }
 
             /// <summary>Gets the CheckoutSettings resource.</summary>
@@ -2922,6 +2923,349 @@ namespace Google.Apis.Merchant.accounts_v1
                             ParameterType = "path",
                             DefaultValue = null,
                             Pattern = @"^accounts/[^/]+/programs/[^/]+/checkoutSettings$",
+                        });
+                        RequestParameters.Add("updateMask", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "updateMask",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+            }
+
+            /// <summary>Gets the LoyaltyPrograms resource.</summary>
+            public virtual LoyaltyProgramsResource LoyaltyPrograms { get; }
+
+            /// <summary>The "loyaltyPrograms" collection of methods.</summary>
+            public class LoyaltyProgramsResource
+            {
+                private const string Resource = "loyaltyPrograms";
+
+                /// <summary>The service which this resource belongs to.</summary>
+                private readonly Google.Apis.Services.IClientService service;
+
+                /// <summary>Constructs a new resource.</summary>
+                public LoyaltyProgramsResource(Google.Apis.Services.IClientService service)
+                {
+                    this.service = service;
+                }
+
+                /// <summary>Creates a new `LoyaltyProgram`.</summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="parent">
+                /// Required. The account and program which owns the `LoyaltyProgram`. Format:
+                /// `accounts/{account}/programs/{program}`.
+                /// </param>
+                public virtual CreateRequest Create(Google.Apis.Merchant.accounts_v1.Data.CreateLoyaltyProgramRequest body, string parent)
+                {
+                    return new CreateRequest(this.service, body, parent);
+                }
+
+                /// <summary>Creates a new `LoyaltyProgram`.</summary>
+                public class CreateRequest : MerchantBaseServiceRequest<Google.Apis.Merchant.accounts_v1.Data.AccountLoyaltyProgram>
+                {
+                    /// <summary>Constructs a new Create request.</summary>
+                    public CreateRequest(Google.Apis.Services.IClientService service, Google.Apis.Merchant.accounts_v1.Data.CreateLoyaltyProgramRequest body, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The account and program which owns the `LoyaltyProgram`. Format:
+                    /// `accounts/{account}/programs/{program}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.Merchant.accounts_v1.Data.CreateLoyaltyProgramRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "create";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "accounts/v1/{+parent}/loyaltyPrograms";
+
+                    /// <summary>Initializes Create parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^accounts/[^/]+/programs/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>Deletes the `LoyaltyProgram` matching the requested name.</summary>
+                /// <param name="name">
+                /// Required. The name of the `LoyaltyProgram` to delete. Format:
+                /// `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}`
+                /// </param>
+                public virtual DeleteRequest Delete(string name)
+                {
+                    return new DeleteRequest(this.service, name);
+                }
+
+                /// <summary>Deletes the `LoyaltyProgram` matching the requested name.</summary>
+                public class DeleteRequest : MerchantBaseServiceRequest<Google.Apis.Merchant.accounts_v1.Data.Empty>
+                {
+                    /// <summary>Constructs a new Delete request.</summary>
+                    public DeleteRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                    {
+                        Name = name;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The name of the `LoyaltyProgram` to delete. Format:
+                    /// `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}`
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "delete";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "DELETE";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "accounts/v1/{+name}";
+
+                    /// <summary>Initializes Delete parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^accounts/[^/]+/programs/[^/]+/loyaltyPrograms/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>Retrieves a `LoyaltyProgram` matching the requested name.</summary>
+                /// <param name="name">
+                /// Required. The `LoyaltyProgram` to be retrieved. Format:
+                /// `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}`.
+                /// </param>
+                public virtual GetRequest Get(string name)
+                {
+                    return new GetRequest(this.service, name);
+                }
+
+                /// <summary>Retrieves a `LoyaltyProgram` matching the requested name.</summary>
+                public class GetRequest : MerchantBaseServiceRequest<Google.Apis.Merchant.accounts_v1.Data.AccountLoyaltyProgram>
+                {
+                    /// <summary>Constructs a new Get request.</summary>
+                    public GetRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                    {
+                        Name = name;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The `LoyaltyProgram` to be retrieved. Format:
+                    /// `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "get";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "accounts/v1/{+name}";
+
+                    /// <summary>Initializes Get parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^accounts/[^/]+/programs/[^/]+/loyaltyPrograms/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>Retrieves a list of `LoyaltyProgram` for the account.</summary>
+                /// <param name="parent">
+                /// Required. The account and program which owns the list of `LoyaltyProgram`. Format:
+                /// `accounts/{account}/programs/{program}`.
+                /// </param>
+                public virtual ListRequest List(string parent)
+                {
+                    return new ListRequest(this.service, parent);
+                }
+
+                /// <summary>Retrieves a list of `LoyaltyProgram` for the account.</summary>
+                public class ListRequest : MerchantBaseServiceRequest<Google.Apis.Merchant.accounts_v1.Data.ListLoyaltyProgramsResponse>
+                {
+                    /// <summary>Constructs a new List request.</summary>
+                    public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The account and program which owns the list of `LoyaltyProgram`. Format:
+                    /// `accounts/{account}/programs/{program}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>
+                    /// Optional. The maximum number of `LoyaltyProgram` per page to return. The service may return
+                    /// fewer than this value. If unspecified, a list of 50 `LoyaltyProgram` will be returned. The
+                    /// maximum value is 1000; values above 1000 will be coerced to 1000.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<int> PageSize { get; set; }
+
+                    /// <summary>
+                    /// Optional. A page token, received from a previous `ListLoyaltyPrograms` call. Provide this to
+                    /// retrieve the subsequent page. When paginating, all other parameters provided to
+                    /// `ListLoyaltyPrograms` must match the call that provided the page token.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string PageToken { get; set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "list";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "accounts/v1/{+parent}/loyaltyPrograms";
+
+                    /// <summary>Initializes List parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^accounts/[^/]+/programs/[^/]+$",
+                        });
+                        RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageSize",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageToken",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>Updates the `LoyaltyProgram` matching the requested name.</summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="name">
+                /// Identifier. The resource name of the `LoyaltyProgram`. Format:
+                /// `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` For example,
+                /// `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`.
+                /// </param>
+                public virtual PatchRequest Patch(Google.Apis.Merchant.accounts_v1.Data.AccountLoyaltyProgram body, string name)
+                {
+                    return new PatchRequest(this.service, body, name);
+                }
+
+                /// <summary>Updates the `LoyaltyProgram` matching the requested name.</summary>
+                public class PatchRequest : MerchantBaseServiceRequest<Google.Apis.Merchant.accounts_v1.Data.AccountLoyaltyProgram>
+                {
+                    /// <summary>Constructs a new Patch request.</summary>
+                    public PatchRequest(Google.Apis.Services.IClientService service, Google.Apis.Merchant.accounts_v1.Data.AccountLoyaltyProgram body, string name) : base(service)
+                    {
+                        Name = name;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Identifier. The resource name of the `LoyaltyProgram`. Format:
+                    /// `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` For example,
+                    /// `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>
+                    /// Optional. The comma-separated field mask indicating the fields to update. If unset, a full
+                    /// replacement will be performed. Otherwise, a partial update will be performed. For example, an
+                    /// `update_mask` of `"program_name,signup_url"` would only update the `program_name` and
+                    /// `signup_url` fields of the `LoyaltyProgram`. Both snake_case and camelCase are supported. For
+                    /// repeated fields that need to be updated, the entire repeated field will be replaced. It is
+                    /// recommended to do a GET request on the `LoyaltyProgram` first to get the current values of the
+                    /// repeated fields.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual object UpdateMask { get; set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.Merchant.accounts_v1.Data.AccountLoyaltyProgram Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "patch";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "PATCH";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "accounts/v1/{+name}";
+
+                    /// <summary>Initializes Patch parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^accounts/[^/]+/programs/[^/]+/loyaltyPrograms/[^/]+$",
                         });
                         RequestParameters.Add("updateMask", new Google.Apis.Discovery.Parameter
                         {
@@ -5841,6 +6185,74 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// A loyalty program for a merchant. For more information, see [Manage loyalty
+    /// programs](https://developers.google.com/merchant/api/guides/loyalty/loyalty-programs).
+    /// </summary>
+    public class AccountLoyaltyProgram : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The settings controlling the behavior of the `LoyaltyProgram`. This includes whether targeted and
+        /// untargeted loyalty prices are displayed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("advancedSettings")]
+        public virtual AdvancedSettings AdvancedSettings { get; set; }
+
+        /// <summary>
+        /// Identifier. The resource name of the `LoyaltyProgram`. Format:
+        /// `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` For example,
+        /// `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>
+        /// Required. A list of free-form string descriptions for the `LoyaltyProgram`. A `program_description` should
+        /// not exceed a length of 39 characters. Only the first program description will be displayed to users.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("programDescriptions")]
+        public virtual System.Collections.Generic.IList<string> ProgramDescriptions { get; set; }
+
+        /// <summary>
+        /// Required. The name of the `LoyaltyProgram` that will be displayed to users. The `program_name` can have a
+        /// max length of 25 characters.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("programName")]
+        public virtual string ProgramName { get; set; }
+
+        /// <summary>
+        /// Required. The countries where you want to showcase `LoyaltyProgram`. The countries are represented as CLDR
+        /// region codes (e.g., "US", "CH").
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("regionCodes")]
+        public virtual System.Collections.Generic.IList<string> RegionCodes { get; set; }
+
+        /// <summary>
+        /// Output only. Review result of the `LoyaltyProgram`. After submitting a new or updated `LoyaltyProgram`, the
+        /// review process will begin and the review status will be UNDER_REVIEW. The `LoyaltyProgram` will be updated
+        /// to APPROVED or REJECTED once the review is complete.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("reviewResult")]
+        public virtual ReviewResult ReviewResult { get; set; }
+
+        /// <summary>
+        /// Required. Signup URL for the `LoyaltyProgram`. When the Signup URL from the tier level is missing, this
+        /// program-level one will be used as a default. This must be a valid URL pattern to be acceptable.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("signupUrl")]
+        public virtual string SignupUrl { get; set; }
+
+        /// <summary>
+        /// Required. Tiers of the `LoyaltyProgram`. A loyalty program must have at least 1 tier and can have up to 7
+        /// tiers.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("tiers")]
+        public virtual System.Collections.Generic.IList<LoyaltyProgramTier> Tiers { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>`AccountManagement` payload.</summary>
     public class AccountManagement : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -6113,6 +6525,29 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Settings that control the behavior of the `LoyaltyProgram`, such as where it is shown.</summary>
+    public class AdvancedSettings : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Controls whether your `LoyaltyProgram` benefits are hidden from users who are matched to the
+        /// member lists you have shared with Google. If this optional value is not provided, your loyalty benefits are
+        /// displayed to these users. This setting, currently, only works for paid listings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hideDisplayFromMembers")]
+        public virtual System.Nullable<bool> HideDisplayFromMembers { get; set; }
+
+        /// <summary>
+        /// Optional. Controls whether your `LoyaltyProgram` benefits are hidden from users who are not matched to any
+        /// member lists you have shared with Google. If this optional value is not provided, your loyalty benefits will
+        /// be displayed to these users. This setting, currently, only works for paid listings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hideDisplayFromNonMembers")]
+        public virtual System.Nullable<bool> HideDisplayFromNonMembers { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Request to approve an account service.</summary>
     public class ApproveAccountServiceRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -6361,6 +6796,17 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// <summary>The updated region(s).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("regions")]
         public virtual System.Collections.Generic.IList<Region> Regions { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Requirement to have a branded credit card.</summary>
+    public class BrandedCard : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Specifies the name of the card (e.g. "Target RedCard") for display purposes.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cardName")]
+        public virtual string CardName { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -6649,6 +7095,27 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// <summary>Optional. Users to be added to the account.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("user")]
         public virtual System.Collections.Generic.IList<AddUser> User { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for `CreateLoyaltyProgram`.</summary>
+    public class CreateLoyaltyProgramRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The `LoyaltyProgram` to create.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("loyaltyProgram")]
+        public virtual AccountLoyaltyProgram LoyaltyProgram { get; set; }
+
+        /// <summary>
+        /// Required. A unique identifier for the `LoyaltyProgram`. This `program_label` will not be displayed to users.
+        /// The `program_label` must not contain spaces. This identifier can have a max length of 25 characters. The
+        /// `program_label` cannot be changed once set. This `program_label` will be used to generate
+        /// `loyalty_program.name`, which will have the format:
+        /// `accounts/{account}/programs/{program}/loyaltyPrograms/{program_label}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("programLabel")]
+        public virtual string ProgramLabel { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -6957,6 +7424,27 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Fixed reward rule for points redemption, where a certain number of points can be redeemed for a fixed reward
+    /// (e.g., $5.00 off with 500 points).
+    /// </summary>
+    public class FixedRewardRule : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The number of points required to redeem the reward.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requiredPoints")]
+        public virtual System.Nullable<long> RequiredPoints { get; set; }
+
+        /// <summary>
+        /// Optional. The reward to be redeemed when the required points are met. Can be a fixed currency amount (e.g.,
+        /// $5.00 off) or a percentage discount (e.g., 15 for 15% off).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("reward")]
+        public virtual RedemptionReward Reward { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -7460,6 +7948,24 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Response message for `ListLoyaltyPrograms`.</summary>
+    public class ListLoyaltyProgramsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The `LoyaltyProgram` list for the merchant.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("loyaltyPrograms")]
+        public virtual System.Collections.Generic.IList<AccountLoyaltyProgram> LoyaltyPrograms { get; set; }
+
+        /// <summary>
+        /// A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no
+        /// subsequent pages.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Response message for the ListOmnichannelSettings method.</summary>
     public class ListOmnichannelSettingsResponse : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -7607,6 +8113,24 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Points required to reach or maintain a particular tier.</summary>
+    public class LoyaltyPoints : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The earning frequency of the points, for example per year, per month. The field does not need to
+        /// be set if the points are total accumulated or lifetime points.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("frequency")]
+        public virtual string Frequency { get; set; }
+
+        /// <summary>Required. Number of points required.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pointAmount")]
+        public virtual System.Nullable<long> PointAmount { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// [Loyalty program](https://support.google.com/merchants/answer/12922446) provided by a business.
     /// </summary>
@@ -7627,6 +8151,83 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A tier of a `LoyaltyProgram`.</summary>
+    public class LoyaltyProgramTier : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Requirements to join/advance to the given membership tier.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requirements")]
+        public virtual LoyaltyProgramTierRequirements Requirements { get; set; }
+
+        /// <summary>
+        /// Optional. Signup URL for the tier. If this optional field is not provided, the program-level signup URL will
+        /// be used as a default.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("signupUrl")]
+        public virtual string SignupUrl { get; set; }
+
+        /// <summary>
+        /// Required. A list of benefits for the `LoyaltyProgramTier`. Each benefit is either structured or a free-form
+        /// string. All tier benefits will be displayed to users as a list. Structured benefits will be used to generate
+        /// a description of the benefit. For example, a `points_earning_benefit` with a
+        /// `points_earning_benefit_annotation` of 5 points per $1 spent will be displayed to users as "5 points earned
+        /// per $1 spent". Only one `points_earning_benefit` and one `shipping_benefit` are allowed per tier, while up
+        /// to 10 `points_redemption_benefit` are allowed per tier. Free-form strings will be displayed to users as-is.
+        /// A maximum of 10 free-form string benefits are allowed per tier. These constraints are enforced during API
+        /// requests.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("tierBenefits")]
+        public virtual System.Collections.Generic.IList<TierBenefit> TierBenefits { get; set; }
+
+        /// <summary>
+        /// Required. The label of the tier. The label may not contain any spaces and can have a max length of 25
+        /// characters.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("tierLabel")]
+        public virtual string TierLabel { get; set; }
+
+        /// <summary>
+        /// Required. The name displayed to users for the tier. The `tier_name` can have a max length of 25 characters.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("tierName")]
+        public virtual string TierName { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The requirements to join a particular tier of a `LoyaltyProgram`.</summary>
+    public class LoyaltyProgramTierRequirements : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Requirement to have a branded card to join the tier and use it during checkout to receive benefits.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("brandedCard")]
+        public virtual BrandedCard BrandedCard { get; set; }
+
+        /// <summary>Whether the tier is free to join or not.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("freeToJoin")]
+        public virtual System.Nullable<bool> FreeToJoin { get; set; }
+
+        /// <summary>Requirement to have a certain number of points to qualify as a member of the tier.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("loyaltyPointAccumulation")]
+        public virtual LoyaltyPoints LoyaltyPointAccumulation { get; set; }
+
+        /// <summary>Requirement to pay a membership fee in order to qualify as a member of the tier.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("membershipFee")]
+        public virtual MembershipCost MembershipFee { get; set; }
+
+        /// <summary>Requirement to place a certain number of orders to qualify as a member of the tier.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orderPlacement")]
+        public virtual PlacedOrders OrderPlacement { get; set; }
+
+        /// <summary>Requirement to spend with the merchant in order to qualify as a member of the tier.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("purchaseSpending")]
+        public virtual MembershipCost PurchaseSpending { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Subset of a business's loyalty program.</summary>
     public class LoyaltyProgramTiers : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -7642,6 +8243,26 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Membership cost required to join a particular tier.</summary>
+    public class MembershipCost : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The amount required to pay or spend for the given frequency to qualify as a member of the tier.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("amount")]
+        public virtual Money Amount { get; set; }
+
+        /// <summary>
+        /// Optional. The frequency of the payment or spending requirement. Example: per year, per month. If unset, a
+        /// one-time payment is assumed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("frequency")]
+        public virtual string Frequency { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Table of per store minimum order values for the pickup fulfillment type.</summary>
     public class MinimumOrderValueTable : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -7652,6 +8273,32 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("storeCodeSetWithMovs")]
         public virtual System.Collections.Generic.IList<StoreCodeSetWithMov> StoreCodeSetWithMovs { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents an amount of money with its currency type.</summary>
+    public class Money : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The three-letter currency code defined in ISO 4217.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("currencyCode")]
+        public virtual string CurrencyCode { get; set; }
+
+        /// <summary>
+        /// Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999
+        /// inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be
+        /// positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is
+        /// represented as `units`=-1 and `nanos`=-750,000,000.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nanos")]
+        public virtual System.Nullable<int> Nanos { get; set; }
+
+        /// <summary>
+        /// The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("units")]
+        public virtual System.Nullable<long> Units { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -7886,6 +8533,99 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("uri")]
         public virtual string Uri { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Requirement to place a certain number of orders.</summary>
+    public class PlacedOrders : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The cadence/frequency for placing these orders, if applicable. For example, orders placed per
+        /// year. The field does not need to be set if the orders are lifetime orders.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("frequency")]
+        public virtual string Frequency { get; set; }
+
+        /// <summary>Required. Number of orders required.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("orderCount")]
+        public virtual System.Nullable<long> OrderCount { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Benefit that gives points to the user. If `minimum_money_spent` is set, then the benefit will only be applied to
+    /// orders larger than the `minimum_money_spent`. The rate at which points are earned is determined by the
+    /// `points_earning_benefit_annotation`.
+    /// </summary>
+    public class PointsEarningBenefit : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. By default, the `points_earning_benefit` will be applied to all products. When this field is true,
+        /// the `points_earning_benefit` will only be applied to eligible products.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("disableGlobalApplicability")]
+        public virtual System.Nullable<bool> DisableGlobalApplicability { get; set; }
+
+        /// <summary>
+        /// Optional. The amount of money required to spend in order to earn points. For example, a value of $25.00
+        /// means point earnings are only applied to orders over $25.00.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("minimumMoneySpent")]
+        public virtual Money MinimumMoneySpent { get; set; }
+
+        /// <summary>Required. Annotation for the point benefit.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pointsEarningBenefitAnnotation")]
+        public virtual PointsEarningBenefitAnnotation PointsEarningBenefitAnnotation { get; set; }
+
+        /// <summary>Optional. Optionally, define the tax rate for accurate points calculation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("taxRate")]
+        public virtual System.Nullable<double> TaxRate { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Structured metadata for point benefit annotation. For example, $points_earned points per $amount_spent spent.
+    /// </summary>
+    public class PointsEarningBenefitAnnotation : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The amount spent to earn $points_earned points.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("amountSpent")]
+        public virtual Money AmountSpent { get; set; }
+
+        /// <summary>
+        /// Required. The points earned for each $amount_spent spent. If the calculated amount of points is not an
+        /// integer, the points will be rounded down to the nearest integer.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pointsEarned")]
+        public virtual System.Nullable<float> PointsEarned { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Redemption rules for points redemption.</summary>
+    public class PointsRedemptionBenefit : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Strategy where a fixed amount of points can redeem a fixed reward. For example, 500 points can redeem $5.00
+        /// off.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("fixedRewardRule")]
+        public virtual FixedRewardRule FixedRewardRule { get; set; }
+
+        /// <summary>Optional. Maximum discount value (e.g., 30% off with 10K points, max $50 discount).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("maxDiscountValue")]
+        public virtual Money MaxDiscountValue { get; set; }
+
+        /// <summary>Optional. Spending thresholds for the points redemption rule.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("minimumOrderValue")]
+        public virtual Money MinimumOrderValue { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -8395,6 +9135,21 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Reward that can be redeemed with points when the conditions are met.</summary>
+    public class RedemptionReward : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Fixed currency amount (e.g., $5.00 off)</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("amountOff")]
+        public virtual Money AmountOff { get; set; }
+
+        /// <summary>Percentage discount. For example, 15 for 15% off.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("percentOff")]
+        public virtual System.Nullable<int> PercentOff { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// Represents a geographic region that you can use as a target with both the `RegionalInventory` and
     /// `ShippingSettings` services. You can define regions as collections of either postal codes, radius areas or, in
@@ -8567,6 +9322,23 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Indicates the review result of the `LoyaltyProgram`.</summary>
+    public class ReviewResult : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. Provides a `reject_reason` to indicate the reason the `LoyaltyProgram` was rejected.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("rejectReason")]
+        public virtual string RejectReason { get; set; }
+
+        /// <summary>Output only. Indicates the review status of the `LoyaltyProgram`.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("reviewStatus")]
+        public virtual string ReviewStatus { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Include a list of cells.</summary>
     public class Row : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -8654,7 +9426,8 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// <summary>
         /// Optional. Shipping rate group definitions. Only the last one is allowed to have an empty
         /// `applicable_shipping_labels`, which means "everything else". The other `applicable_shipping_labels` must not
-        /// overlap.
+        /// overlap. At least one rate group is required for each service passed to `InsertShippingSettings`. Omitting
+        /// `rate_groups` for a service fails with `INVALID_ARGUMENT`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rateGroups")]
         public virtual System.Collections.Generic.IList<RateGroup> RateGroups { get; set; }
@@ -8693,6 +9466,17 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("provider")]
         public virtual string Provider { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Benefit provided to the user which relates to shipping.</summary>
+    public class ShippingBenefit : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. Indicate whether or not that this tier has a shipping benefit.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hasShippingBenefit")]
+        public virtual System.Nullable<bool> HasShippingBenefit { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -8805,6 +9589,29 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("storeServiceType")]
         public virtual string StoreServiceType { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Benefit of a `LoyaltyProgram` tier in a structured form.</summary>
+    public class StructuredBenefit : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Merchant-provided identifier for the benefit rule.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customId")]
+        public virtual System.Nullable<long> CustomId { get; set; }
+
+        /// <summary>Points earning benefit.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pointsEarningBenefit")]
+        public virtual PointsEarningBenefit PointsEarningBenefit { get; set; }
+
+        /// <summary>Points redemption benefit.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pointsRedemptionBenefit")]
+        public virtual PointsRedemptionBenefit PointsRedemptionBenefit { get; set; }
+
+        /// <summary>Shipping benefit.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("shippingBenefit")]
+        public virtual ShippingBenefit ShippingBenefit { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -8924,6 +9731,27 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// <summary>Required. Terms of Service kind associated with the particular version.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("termsOfServiceKind")]
         public virtual string TermsOfServiceKind { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A benefit for a `LoyaltyProgramTier`. Each tier must have at least 1 benefit.</summary>
+    public class TierBenefit : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// A benefit that is described using a free-form string. Free-form benefits have a maximum length of 39
+        /// characters. For example: "Free gift on your birthday".
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("otherBenefit")]
+        public virtual string OtherBenefit { get; set; }
+
+        /// <summary>
+        /// A specific benefit which is described using metadata rather than a free-form string. For example, a shipping
+        /// benefit or a points benefit.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("structuredBenefit")]
+        public virtual StructuredBenefit StructuredBenefit { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
