@@ -5246,8 +5246,10 @@ namespace Google.Apis.CloudNumberRegistry.v1alpha.Data
         /// <summary>
         /// Optional. Hint for how to order the results. Supported sort fields are: - `name`: Sort alphabetically by the
         /// resource name. - `create_time`: Sort by the creation timestamp of the resource. - `update_time`: Sort by the
-        /// last update timestamp of the resource. Supported directions are `asc` (ascending) and `desc` (descending).
-        /// If unspecified, direction defaults to `asc`. Only sorting by a single field is supported.
+        /// last update timestamp of the resource. - `ip`: Sort Ranges numerically by network address, then by prefix
+        /// length. IPv4 Ranges sort before IPv6 Ranges. Only supported for Ranges. Supported directions are `asc`
+        /// (ascending) and `desc` (descending). If unspecified, direction defaults to `asc`. Only sorting by a single
+        /// field is supported.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("orderBy")]
         public virtual string OrderBy { get; set; }
