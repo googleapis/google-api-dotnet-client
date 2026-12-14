@@ -77,7 +77,7 @@ internal class GoogleAuthProvider : IGoogleAuthProvider
             // because the request auth properties need to be updated with the result.
             var options = _options.Get(_scheme);
             var oidcConfig = await options.ConfigurationManager.GetConfigurationAsync(cancellationToken);
-            var refreshContent = new FormUrlEncodedContent(new Dictionary<string, string>
+            using var refreshContent = new FormUrlEncodedContent(new Dictionary<string, string>
             {
                 { "client_id", options.ClientId },
                 { "client_secret", options.ClientSecret },
@@ -86,7 +86,7 @@ internal class GoogleAuthProvider : IGoogleAuthProvider
             });
             try
             {
-                var refreshResponse = await options.Backchannel.PostAsync(oidcConfig.TokenEndpoint, refreshContent, cancellationToken);
+                using var refreshResponse = await options.Backchannel.PostAsync(oidcConfig.TokenEndpoint, refreshContent, cancellationToken);
                 refreshResponse.EnsureSuccessStatusCode();
                 var payload = JObject.Parse(await refreshResponse.Content.ReadAsStringAsync());
                 var refreshedAccessToken = payload.Value<string>("access_token");
