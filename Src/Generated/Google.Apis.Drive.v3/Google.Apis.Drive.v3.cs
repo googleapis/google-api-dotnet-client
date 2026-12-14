@@ -7683,7 +7683,7 @@ namespace Google.Apis.Drive.v3.Data
 
         /// <summary>
         /// The revision ID of the file when the approval completed successfully. This is only set when the approval
-        /// status is APPROVED.
+        /// status is `APPROVED`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("approvedRevisionId")]
         public virtual string ApprovedRevisionId { get; set; }
