@@ -7731,8 +7731,10 @@ namespace Google.Apis.Container.v1.Data
         /// quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also
         /// have available firewall and routes quota. For requests, this field should only be used in lieu of a
         /// "node_pool" object, since this configuration (along with the "node_config") will be used to create a
-        /// "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. This field
-        /// is deprecated, use node_pool.initial_node_count instead.
+        /// "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If this
+        /// field is unset or 0 and no "node_pool" is specified, the cluster is created without any node pool on GKE
+        /// versions that support it. On earlier versions, the request is rejected with an INVALID_ARGUMENT error. This
+        /// field is deprecated, use node_pool.initial_node_count instead.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("initialNodeCount")]
         public virtual System.Nullable<int> InitialNodeCount { get; set; }
@@ -7860,10 +7862,11 @@ namespace Google.Apis.Container.v1.Data
         /// <summary>
         /// Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a
         /// "node_pool" object, since this configuration (along with the "initial_node_count") will be used to create a
-        /// "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. For
-        /// responses, this field will be populated with the node configuration of the first node pool. (For
-        /// configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field
-        /// is deprecated, use node_pool.config instead.
+        /// "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If no node
+        /// pool is created (see "initial_node_count"), this field is ignored. For responses, this field will be
+        /// populated with the node configuration of the first node pool, and is unset if the cluster has no node pools.
+        /// (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This
+        /// field is deprecated, use node_pool.config instead.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nodeConfig")]
         public virtual NodeConfig NodeConfig { get; set; }
@@ -7896,7 +7899,8 @@ namespace Google.Apis.Container.v1.Data
 
         /// <summary>
         /// The node pools associated with this cluster. This field should not be set if "node_config" or
-        /// "initial_node_count" are specified.
+        /// "initial_node_count" are specified. This list can be empty, for example for a cluster created without a node
+        /// pool (see "initial_node_count").
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nodePools")]
         public virtual System.Collections.Generic.IList<NodePool> NodePools { get; set; }
@@ -8087,6 +8091,10 @@ namespace Google.Apis.Container.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("resourceLimits")]
         public virtual System.Collections.Generic.IList<ResourceLimit> ResourceLimits { get; set; }
 
+        /// <summary>Optional. Configuration for scale-to-zero.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scaleToZeroConfig")]
+        public virtual ScaleToZeroConfig ScaleToZeroConfig { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -8276,6 +8284,10 @@ namespace Google.Apis.Container.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("desiredGcfsConfig")]
         public virtual GcfsConfig DesiredGcfsConfig { get; set; }
 
+        /// <summary>Optional. The desired Granular NAT configuration for the cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("desiredGranularNatConfig")]
+        public virtual GranularNATConfig DesiredGranularNatConfig { get; set; }
+
         /// <summary>The desired Identity Service component configuration.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("desiredIdentityServiceConfig")]
         public virtual IdentityServiceConfig DesiredIdentityServiceConfig { get; set; }
@@ -8386,6 +8398,10 @@ namespace Google.Apis.Container.v1.Data
         /// <summary>The desired network performance config.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("desiredNetworkPerformanceConfig")]
         public virtual ClusterNetworkPerformanceConfig DesiredNetworkPerformanceConfig { get; set; }
+
+        /// <summary>Optional. The desired network suite tier for the cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("desiredNetworkSuite")]
+        public virtual string DesiredNetworkSuite { get; set; }
 
         /// <summary>The desired network tier configuration for the cluster.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("desiredNetworkTierConfig")]
@@ -9093,6 +9109,10 @@ namespace Google.Apis.Container.v1.Data
     /// <summary>DefaultComputeClassConfig defines default compute class configuration.</summary>
     public class DefaultComputeClassConfig : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Optional. Name of the default compute class.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("computeClass")]
+        public virtual string ComputeClass { get; set; }
+
         /// <summary>Enables default compute class.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
@@ -9924,6 +9944,17 @@ namespace Google.Apis.Container.v1.Data
     public class GkeBackupAgentConfig : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Whether the Backup for GKE agent is enabled for this cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
+        public virtual System.Nullable<bool> Enabled { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>GranularNATConfig contains the configuration of Granular NAT for the cluster.</summary>
+    public class GranularNATConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Enables Granular NAT for this cluster if true.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
 
@@ -11190,6 +11221,10 @@ namespace Google.Apis.Container.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("gatewayApiConfig")]
         public virtual GatewayAPIConfig GatewayApiConfig { get; set; }
 
+        /// <summary>Optional. Configuration of Granular NAT for this cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("granularNatConfig")]
+        public virtual GranularNATConfig GranularNatConfig { get; set; }
+
         /// <summary>
         /// Specify the details of in-transit encryption. Now named inter-node transparent encryption.
         /// </summary>
@@ -11207,6 +11242,10 @@ namespace Google.Apis.Container.v1.Data
         /// <summary>Network bandwidth tier configuration.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("networkPerformanceConfig")]
         public virtual ClusterNetworkPerformanceConfig NetworkPerformanceConfig { get; set; }
+
+        /// <summary>Optional. The network suite tier for this cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("networkSuite")]
+        public virtual string NetworkSuite { get; set; }
 
         /// <summary>
         /// The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from
@@ -13423,6 +13462,29 @@ namespace Google.Apis.Container.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>ScaleToZeroConfig contains configuration for cluster scale-to-zero.</summary>
+    public class ScaleToZeroConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler. Must be between `0` seconds
+        /// and `3` hours, inclusive. Default value is `3` hours. On Standard clusters, `delay` can only be set when
+        /// `enabled` is `true`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("delay")]
+        public virtual object Delay { get; set; }
+
+        /// <summary>
+        /// Optional. Specifies whether Cluster Autoscaler should scale down the cluster to 0 nodes when there are no
+        /// non-system workloads running. Defaults to `false` on Standard clusters. On Autopilot clusters, scale-to-zero
+        /// is always enabled and `enabled` can't be set to `false`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
+        public virtual System.Nullable<bool> Enabled { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Configuration for scheduled upgrades on the cluster.</summary>
     public class ScheduleUpgradeConfig : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -15582,9 +15644,26 @@ namespace Google.Apis.Container.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("apiKeySecretUri")]
         public virtual string ApiKeySecretUri { get; set; }
 
+        /// <summary>
+        /// Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset, otherwise
+        /// `image_tag`, unless a pinned version is below GKE's minimum supported sensor version, in which case it is
+        /// that minimum.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("effectiveImageTag")]
+        public virtual string EffectiveImageTag { get; set; }
+
         /// <summary>Optional. Whether the Wiz Sensor add-on is enabled for this cluster.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
+
+        /// <summary>
+        /// Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update tags, or a
+        /// sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the sensor runs the "v1"
+        /// tag; GKE doesn't fill in this field. If a pinned version is below GKE's minimum supported sensor version,
+        /// GKE runs the minimum instead and reports it in `effective_image_tag`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("imageTag")]
+        public virtual string ImageTag { get; set; }
 
         /// <summary>
         /// Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format:
@@ -15601,6 +15680,14 @@ namespace Google.Apis.Container.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("registrySecretUri")]
         public virtual string RegistrySecretUri { get; set; }
+
+        /// <summary>
+        /// Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority class, so it can
+        /// preempt lower-priority pods to get scheduled and is among the last pods evicted under node pressure.
+        /// Defaults to false.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("systemCriticalPriorityEnabled")]
+        public virtual System.Nullable<bool> SystemCriticalPriorityEnabled { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
