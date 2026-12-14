@@ -497,7 +497,7 @@ namespace Google.Apis.Bigquery.v2
             /// </summary>
             public enum DatasetViewEnum
             {
-                /// <summary>The default value. Default to the FULL view.</summary>
+                /// <summary>The default value. Defaults to the BASIC view.</summary>
                 [Google.Apis.Util.StringValueAttribute("DATASET_VIEW_UNSPECIFIED")]
                 DATASETVIEWUNSPECIFIED = 0,
 
@@ -513,7 +513,9 @@ namespace Google.Apis.Bigquery.v2
                 [Google.Apis.Util.StringValueAttribute("ACL")]
                 ACL = 2,
 
-                /// <summary>View both dataset metadata and ACL information.</summary>
+                /// <summary>
+                /// Includes everything from BASIC_REPLICA_METADATA_VIEW plus full replica information.
+                /// </summary>
                 [Google.Apis.Util.StringValueAttribute("FULL")]
                 FULL = 3,
 
@@ -522,8 +524,8 @@ namespace Google.Apis.Bigquery.v2
                 BASIC = 4,
 
                 /// <summary>
-                /// Includes everything from the BASIC view plus replication information. However, it will not include
-                /// sync_status or other fields requiring cross-region requests.
+                /// Includes everything from the BASIC view plus basic replication metadata, excluding fields that
+                /// require cross-region requests.
                 /// </summary>
                 [Google.Apis.Util.StringValueAttribute("BASIC_REPLICA_METADATA_VIEW")]
                 BASICREPLICAMETADATAVIEW = 5,
@@ -5618,6 +5620,12 @@ namespace Google.Apis.Bigquery.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("tableFormat")]
         public virtual string TableFormat { get; set; }
 
+        /// <summary>
+        /// Optional. The format version of the table. ICEBERG supported format versions: "2" (Default), "3".
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("tableFormatVersion")]
+        public virtual string TableFormatVersion { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -6524,9 +6532,9 @@ namespace Google.Apis.Bigquery.v2.Data
         public virtual ExternalDatasetReference ExternalDatasetReference { get; set; }
 
         /// <summary>
-        /// Optional. The failover reservation associated with the dataset in the regionless format. Example: .. To
-        /// learn about about failover reservations see:
-        /// https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview
+        /// Optional. The failover reservation associated with the dataset, in regionless format. For example,
+        /// `{admin_project}.{failover_reservation}`. To learn about failover reservations, see [Managed disaster
+        /// recovery overview](https://cloud.google.com/bigquery/docs/managed-disaster-recovery#overview).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("failoverReservationId")]
         public virtual string FailoverReservationId { get; set; }
@@ -7127,6 +7135,51 @@ namespace Google.Apis.Bigquery.v2.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kmsKeyName")]
         public virtual string KmsKeyName { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>GenAi stats for a single model endpoint and traffic type.</summary>
+    public class EndpointGenAiStats : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// List of modalities that were cached in the request input. There will be one ModalityTokenCount per modality
+        /// and hence cache_tokens_details will be at most size N where N is the number of supported modalities.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cacheTokensDetails")]
+        public virtual System.Collections.Generic.IList<ModalityTokenCount> CacheTokensDetails { get; set; }
+
+        /// <summary>
+        /// List of modalities that were returned in the response. There will be one ModalityTokenCount per modality and
+        /// hence candidates_tokens_details will be at most size N where N is the number of supported modalities.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("candidatesTokensDetails")]
+        public virtual System.Collections.Generic.IList<ModalityTokenCount> CandidatesTokensDetails { get; set; }
+
+        /// <summary>
+        /// Name of model endpoint that returns token information. e.g. gemini-2.0-flash, text-embedding-004, etc
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endpoint")]
+        public virtual string Endpoint { get; set; }
+
+        /// <summary>
+        /// List of modalities that were processed in the request input. There will be one ModalityTokenCount per
+        /// modality and hence prompt_tokens_details will be at most size N where N is the number of supported
+        /// modalities.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("promptTokensDetails")]
+        public virtual System.Collections.Generic.IList<ModalityTokenCount> PromptTokensDetails { get; set; }
+
+        /// <summary>Total number of tokens present in thoughts output.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("thoughtsTokenCount")]
+        public virtual System.Nullable<long> ThoughtsTokenCount { get; set; }
+
+        /// <summary>
+        /// Traffic type. This shows whether a request consumes Pay-As-You-Go or Provisioned Throughput quota.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("trafficType")]
+        public virtual string TrafficType { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -7975,6 +8028,13 @@ namespace Google.Apis.Bigquery.v2.Data
     /// <summary>GenAi stats for the query job.</summary>
     public class GenAiStats : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// List of GenAiStats for the query job. Each item in the list represents the token consumption for each model
+        /// endpoint and traffic type that the query was inferencing against. We only reports up to 50 items.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endpointStats")]
+        public virtual System.Collections.Generic.IList<EndpointGenAiStats> EndpointStats { get; set; }
+
         /// <summary>Job level error stats across all GenAi functions</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("errorStats")]
         public virtual GenAiErrorStats ErrorStats { get; set; }
@@ -9689,6 +9749,14 @@ namespace Google.Apis.Bigquery.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("operationType")]
         public virtual string OperationType { get; set; }
 
+        /// <summary>
+        /// Optional. Optional. Indicates whether to recover a table from fail-safe storage when copying from a source
+        /// table with a time-travel decorator (`table@`). Only supported for single-region `COPY` operations
+        /// (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("recoverFromFailsafeStorage")]
+        public virtual System.Nullable<bool> RecoverFromFailsafeStorage { get; set; }
+
         /// <summary>[Pick one] Source table to copy.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sourceTable")]
         public virtual TableReference SourceTable { get; set; }
@@ -10952,6 +11020,21 @@ namespace Google.Apis.Bigquery.v2.Data
         /// <summary>Output only. Training type of the job.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("trainingType")]
         public virtual string TrainingType { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Modality token count for a single modality.</summary>
+    public class ModalityTokenCount : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The modality associated with this token count.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("modality")]
+        public virtual string Modality { get; set; }
+
+        /// <summary>Number of tokens.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("tokenCount")]
+        public virtual System.Nullable<long> TokenCount { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -12454,7 +12537,7 @@ namespace Google.Apis.Bigquery.v2.Data
     }
 
     /// <summary>
-    /// The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross region
+    /// The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross-region
     /// replicated (CRR) dataset.
     /// </summary>
     public class Replica : Google.Apis.Requests.IDirectResponseSchema
@@ -12463,7 +12546,7 @@ namespace Google.Apis.Bigquery.v2.Data
 
         private object _backfillCompletionTime;
 
-        /// <summary>Output only. The time when the backfill was completed and replica is ready to use.</summary>
+        /// <summary>Output only. The time when the backfill was completed and the replica is ready to use.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("backfillCompletionTime")]
         public virtual string BackfillCompletionTimeRaw
         {
@@ -12503,8 +12586,8 @@ namespace Google.Apis.Bigquery.v2.Data
         private object _creationTime;
 
         /// <summary>
-        /// Output only. The timestamp when the replica was created. For any dataset's first replica, this should be set
-        /// to the dataset's creation_time.
+        /// Output only. The timestamp when the replica was created. For any dataset's first replica, this matches the
+        /// dataset's `creation_time`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("creationTime")]
         public virtual string CreationTimeRaw
@@ -12539,24 +12622,24 @@ namespace Google.Apis.Bigquery.v2.Data
         }
 
         /// <summary>
-        /// Output only. Failover reservation ID for the replica's region if this replica is used for DR.
-        /// Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation" The location
-        /// portion of the format is upper case if "US" or "EU", otherwise a lower case cloud region like
-        /// "asia-northeast1".
+        /// Output only. The failover reservation resource name for the replica's region if this replica is used for
+        /// disaster recovery (DR). Fully-qualified format, for example:
+        /// "projects/{project}/locations/{location}/reservations/{reservation}". The location portion of the format is
+        /// uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-northeast1".
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("failoverReservationUri")]
         public virtual string FailoverReservationUri { get; set; }
 
         /// <summary>
-        /// Required. The user-visible string identifier for this dataset replica. This is generally named after the
-        /// region.
+        /// Required. The user-visible string identifier for this dataset replica. For example, `us-east4-replica`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("id")]
         public virtual string Id { get; set; }
 
         /// <summary>
-        /// Required. The logical bigquery region where this replica is located. This is upper case if "US" or "EU",
-        /// otherwise a lower case cloud region like "asia-northeast1".
+        /// Required. The logical BigQuery region where this replica is located. This is uppercase if "US" or "EU",
+        /// otherwise a lowercase cloud region like "asia-northeast1". For more information, see [Dataset
+        /// locations](https://cloud.google.com/bigquery/docs/locations).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("location")]
         public virtual string Location { get; set; }
@@ -12567,7 +12650,7 @@ namespace Google.Apis.Bigquery.v2.Data
 
         /// <summary>
         /// Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully
-        /// replicated to the replica, and after which the system will use current reads in the new primary replica.
+        /// replicated to the replica, and after which the system uses current reads in the new primary replica.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("primaryAssignmentCompletionTime")]
         public virtual string PrimaryAssignmentCompletionTimeRaw
@@ -12610,8 +12693,8 @@ namespace Google.Apis.Bigquery.v2.Data
         private object _primaryAssignmentTime;
 
         /// <summary>
-        /// Output only. The time at which the replica was assigned primary. Only one replica will have this field
-        /// populated at any point.
+        /// Output only. The time at which the replica was assigned primary. Only one replica has this field populated
+        /// at any point.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("primaryAssignmentTime")]
         public virtual string PrimaryAssignmentTimeRaw
@@ -12647,11 +12730,11 @@ namespace Google.Apis.Bigquery.v2.Data
             set => PrimaryAssignmentTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
 
-        /// <summary>Optional. Contains modify options on the replica such as set a kms key on the replica.</summary>
+        /// <summary>Optional. Contains modification options for the replica, such as setting a Cloud KMS key.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("replicaOptions")]
         public virtual ReplicaOptions ReplicaOptions { get; set; }
 
-        /// <summary>Output only. Gives an explicit indicator of the replica primary state.</summary>
+        /// <summary>Output only. The current replication state of the replica.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("replicaState")]
         public virtual string ReplicaState { get; set; }
 
@@ -12666,7 +12749,7 @@ namespace Google.Apis.Bigquery.v2.Data
     /// </summary>
     public class ReplicaOptions : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Optional. Default KMS encryption key name.</summary>
+        /// <summary>Optional. The default Cloud KMS encryption key resource name for the replica.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("defaultKmsKeyName")]
         public virtual string DefaultKmsKeyName { get; set; }
 
