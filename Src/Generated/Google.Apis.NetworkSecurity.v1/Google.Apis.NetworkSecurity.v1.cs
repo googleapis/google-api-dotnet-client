@@ -4252,6 +4252,15 @@ namespace Google.Apis.NetworkSecurity.v1
                     [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string PageToken { get; set; }
 
+                    /// <summary>
+                    /// Optional. Setting this field to `true` will opt the request into returning the resources that
+                    /// are reachable, and into including the names of those that were unreachable in the
+                    /// [ListAuthorizationPoliciesResponse.unreachable] field. This can only be `true` when reading
+                    /// across collections e.g. when `parent` is set to `"projects/example/locations/-"`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("returnPartialSuccess", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<bool> ReturnPartialSuccess { get; set; }
+
                     /// <summary>Gets the method name.</summary>
                     public override string MethodName => "list";
 
@@ -4284,6 +4293,14 @@ namespace Google.Apis.NetworkSecurity.v1
                         RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                         {
                             Name = "pageToken",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("returnPartialSuccess", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "returnPartialSuccess",
                             IsRequired = false,
                             ParameterType = "query",
                             DefaultValue = null,
@@ -14284,7 +14301,7 @@ namespace Google.Apis.NetworkSecurity.v1
                 /// <param name="name">
                 /// Required. Name of the resource. Name is of the form
                 /// projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-                /// tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+                /// tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.NetworkSecurity.v1.Data.TlsInspectionPolicy body, string name)
                 {
@@ -14305,7 +14322,7 @@ namespace Google.Apis.NetworkSecurity.v1
                     /// <summary>
                     /// Required. Name of the resource. Name is of the form
                     /// projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-                    /// tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+                    /// tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
@@ -16327,6 +16344,14 @@ namespace Google.Apis.NetworkSecurity.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("endpointSettings")]
         public virtual FirewallEndpointEndpointSettings EndpointSettings { get; set; }
 
+        /// <summary>
+        /// Optional. Immutable. The resource name of the KMS key used for CMEK encryption. If no key is specified,
+        /// Google-managed encryption keys are used. The key must be in the same region as the endpoint. Format:
+        /// `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("kmsKey")]
+        public virtual string KmsKey { get; set; }
+
         /// <summary>Optional. Labels as key-value pairs.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("labels")]
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
@@ -17902,6 +17927,13 @@ namespace Google.Apis.NetworkSecurity.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
+
+        /// <summary>
+        /// Unordered list. Unreachable resources. Populated when the request opts into `return_partial_success` and
+        /// reading across collections e.g. when attempting to list all resources across all supported locations.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("unreachable")]
+        public virtual System.Collections.Generic.IList<string> Unreachable { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -20227,7 +20259,7 @@ namespace Google.Apis.NetworkSecurity.v1.Data
         /// <summary>
         /// Required. Name of the resource. Name is of the form
         /// projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy} tls_inspection_policy
-        /// should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+        /// should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
