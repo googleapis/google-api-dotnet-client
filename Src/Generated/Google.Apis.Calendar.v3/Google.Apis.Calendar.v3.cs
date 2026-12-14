@@ -2220,11 +2220,15 @@ namespace Google.Apis.Calendar.v3
             [Google.Apis.Util.RequestParameterAttribute("sendNotifications", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> SendNotifications { get; set; }
 
-            /// <summary>Guests who should receive notifications about the deletion of the event.</summary>
+            /// <summary>
+            /// Guests who should receive notifications about the deletion of the event. The default is externalOnly.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sendUpdates", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<SendUpdatesEnum> SendUpdates { get; set; }
 
-            /// <summary>Guests who should receive notifications about the deletion of the event.</summary>
+            /// <summary>
+            /// Guests who should receive notifications about the deletion of the event. The default is externalOnly.
+            /// </summary>
             public enum SendUpdatesEnum
             {
                 /// <summary>Notifications are sent to all guests.</summary>
@@ -2587,15 +2591,15 @@ namespace Google.Apis.Calendar.v3
             public virtual System.Nullable<bool> SendNotifications { get; set; }
 
             /// <summary>
-            /// Whether to send notifications about the creation of the new event. Note that some emails might still be
-            /// sent. The default is false.
+            /// Guests who should receive notifications about the creation of the new event. The default is
+            /// externalOnly.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sendUpdates", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<SendUpdatesEnum> SendUpdates { get; set; }
 
             /// <summary>
-            /// Whether to send notifications about the creation of the new event. Note that some emails might still be
-            /// sent. The default is false.
+            /// Guests who should receive notifications about the creation of the new event. The default is
+            /// externalOnly.
             /// </summary>
             public enum SendUpdatesEnum
             {
@@ -3439,11 +3443,17 @@ namespace Google.Apis.Calendar.v3
             [Google.Apis.Util.RequestParameterAttribute("sendNotifications", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> SendNotifications { get; set; }
 
-            /// <summary>Guests who should receive notifications about the change of the event's organizer.</summary>
+            /// <summary>
+            /// Guests who should receive notifications about the change of the event's organizer. The default is
+            /// externalOnly.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sendUpdates", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<SendUpdatesEnum> SendUpdates { get; set; }
 
-            /// <summary>Guests who should receive notifications about the change of the event's organizer.</summary>
+            /// <summary>
+            /// Guests who should receive notifications about the change of the event's organizer. The default is
+            /// externalOnly.
+            /// </summary>
             public enum SendUpdatesEnum
             {
                 /// <summary>Notifications are sent to all guests.</summary>
@@ -3595,13 +3605,15 @@ namespace Google.Apis.Calendar.v3
             public virtual System.Nullable<bool> SendNotifications { get; set; }
 
             /// <summary>
-            /// Guests who should receive notifications about the event update (for example, title changes, etc.).
+            /// Guests who should receive notifications about the event update (for example, title changes, etc.). The
+            /// default is externalOnly.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sendUpdates", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<SendUpdatesEnum> SendUpdates { get; set; }
 
             /// <summary>
-            /// Guests who should receive notifications about the event update (for example, title changes, etc.).
+            /// Guests who should receive notifications about the event update (for example, title changes, etc.). The
+            /// default is externalOnly.
             /// </summary>
             public enum SendUpdatesEnum
             {
@@ -3762,11 +3774,17 @@ namespace Google.Apis.Calendar.v3
             [Google.Apis.Util.RequestParameterAttribute("sendNotifications", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<bool> SendNotifications { get; set; }
 
-            /// <summary>Guests who should receive notifications about the creation of the new event.</summary>
+            /// <summary>
+            /// Guests who should receive notifications about the creation of the new event. The default is
+            /// externalOnly.
+            /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sendUpdates", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<SendUpdatesEnum> SendUpdates { get; set; }
 
-            /// <summary>Guests who should receive notifications about the creation of the new event.</summary>
+            /// <summary>
+            /// Guests who should receive notifications about the creation of the new event. The default is
+            /// externalOnly.
+            /// </summary>
             public enum SendUpdatesEnum
             {
                 /// <summary>Notifications are sent to all guests.</summary>
@@ -3910,13 +3928,15 @@ namespace Google.Apis.Calendar.v3
             public virtual System.Nullable<bool> SendNotifications { get; set; }
 
             /// <summary>
-            /// Guests who should receive notifications about the event update (for example, title changes, etc.).
+            /// Guests who should receive notifications about the event update (for example, title changes, etc.). The
+            /// default is externalOnly.
             /// </summary>
             [Google.Apis.Util.RequestParameterAttribute("sendUpdates", Google.Apis.Util.RequestParameterType.Query)]
             public virtual System.Nullable<SendUpdatesEnum> SendUpdates { get; set; }
 
             /// <summary>
-            /// Guests who should receive notifications about the event update (for example, title changes, etc.).
+            /// Guests who should receive notifications about the event update (for example, title changes, etc.). The
+            /// default is externalOnly.
             /// </summary>
             public enum SendUpdatesEnum
             {
