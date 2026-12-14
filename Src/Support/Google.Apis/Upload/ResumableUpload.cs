@@ -25,6 +25,7 @@ using Google.Apis.Util;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -689,8 +690,7 @@ namespace Google.Apis.Upload
                 // The upload protocol uses 308 to indicate that there is more data expected from the server.
                 // If the server has received no bytes, it indicates this by not including
                 // a Range header in the response..
-                var range = response.Headers.FirstOrDefault(x => x.Key.Equals("range", StringComparison.OrdinalIgnoreCase)).Value?.First();
-                BytesServerReceived = GetNextByte(range);
+                BytesServerReceived = GetNextByte(response);
                 Logger.Debug("MediaUpload[{0}] - {1} Bytes were sent successfully", UploadUri, BytesServerReceived);
                 return false;
             }
@@ -776,10 +776,71 @@ namespace Google.Apis.Upload
             await Buffer.PopulateFromStreamAsync(stream, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary>Returns the next byte index need to be sent.</summary>
-        private long GetNextByte(string range)
+        /// <summary>Extracts and validates the next byte offset from a 308 response's Range header.</summary>
+        private long GetNextByte(HttpResponseMessage response)
         {
-            return range == null ? 0 : long.Parse(range.Substring(range.IndexOf('-') + 1)) + 1;
+            if (!response.Headers.TryGetValues("Range", out var rangeValues))
+            {
+                return 0;
+            }
+
+            using var enumerator = rangeValues.GetEnumerator();
+            if (!enumerator.MoveNext())
+            {
+                throw new InvalidOperationException("The upload response contains an invalid Range header.");
+            }
+            string range = enumerator.Current;
+            if (enumerator.MoveNext() || !TryParseRangeNextByte(range, StreamLength, out long nextByte))
+            {
+                throw new InvalidOperationException("The upload response contains an invalid Range header.");
+            }
+            return nextByte;
+        }
+
+        /// <summary>Parses a 308 Range header value (<c>bytes=0-N</c> or <c>bytes 0-N</c>) into the next byte offset.</summary>
+        internal static bool TryParseRangeNextByte(string range, long streamLength, out long nextByte)
+        {
+            nextByte = 0;
+            if (string.IsNullOrWhiteSpace(range))
+            {
+                return false;
+            }
+
+            string trimmed = range.Trim();
+            const string equalsPrefix = "bytes=";
+            const string spacePrefix = "bytes ";
+            if (!trimmed.StartsWith(equalsPrefix, StringComparison.OrdinalIgnoreCase) &&
+                !trimmed.StartsWith(spacePrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            // Both "bytes=" and "bytes " are 6 characters.
+            string span = trimmed.Substring(equalsPrefix.Length);
+            int dashIndex = span.IndexOf('-');
+            if (dashIndex <= 0 || dashIndex == span.Length - 1 || span.IndexOf('-', dashIndex + 1) >= 0)
+            {
+                return false;
+            }
+
+            string startPart = span.Substring(0, dashIndex);
+            string endPart = span.Substring(dashIndex + 1);
+            if (!long.TryParse(startPart, NumberStyles.None, CultureInfo.InvariantCulture, out long start) ||
+                start != 0 ||
+                !long.TryParse(endPart, NumberStyles.None, CultureInfo.InvariantCulture, out long end) ||
+                end == long.MaxValue)
+            {
+                return false;
+            }
+
+            nextByte = checked(end + 1);
+            if (streamLength >= 0 && nextByte > streamLength)
+            {
+                nextByte = 0;
+                return false;
+            }
+
+            return true;
         }
 
         /// <summary>
