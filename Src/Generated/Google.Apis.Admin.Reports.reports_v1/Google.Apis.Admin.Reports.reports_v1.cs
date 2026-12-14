@@ -532,8 +532,9 @@ namespace Google.Apis.Admin.Reports.reports_v1
                 Tasks = 29,
 
                 /// <summary>
-                /// The Data Migration application's activity reports return information about various types of data
-                /// migration activity events.
+                /// The Data Migration application's activity reports return information about various types of [Data
+                /// Migration activity
+                /// events](https://developers.google.com/workspace/admin/reports/v1/appendix/activity/data-migration).
                 /// </summary>
                 [Google.Apis.Util.StringValueAttribute("data_migration")]
                 DataMigration = 30,
