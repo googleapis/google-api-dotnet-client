@@ -20428,7 +20428,7 @@ namespace Google.Apis.Dfareporting.v5.Data
 
         /// <summary>
         /// Identifies what kind of resource this is. Value: the fixed string
-        /// "dfareporting#accountPermissionGroupGroupsListResponse".
+        /// "dfareporting#accountPermissionGroupsListResponse".
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kind")]
         public virtual string Kind { get; set; }
@@ -27087,7 +27087,8 @@ namespace Google.Apis.Dfareporting.v5.Data
         /// Adform * `3`, Adobe * `4`, Amobee * `5`, Basis (Centro) * `6`, Beeswax * `7`, Amazon * `8`, DV360 (DBM) *
         /// `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk * `13`, The Trade Desk * `14`,
         /// Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn *
-        /// `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint
+        /// `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint *
+        /// `26`, PubMatic * `27`, TikTok
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("adServingPlatformId")]
         public virtual System.Nullable<long> AdServingPlatformId { get; set; }
@@ -28785,7 +28786,7 @@ namespace Google.Apis.Dfareporting.v5.Data
         /// (Centro) * `6`, Beeswax * `7`, Amazon * `8`, DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku
         /// OneView DSP * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`,
         /// Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`,
-        /// Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint
+        /// Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("adServingPlatformId")]
         public virtual System.Nullable<long> AdServingPlatformId { get; set; }
