@@ -26,6 +26,11 @@ namespace Google.Apis.Upload
         /// <summary>
         /// Gets or sets the HTTP client to use when starting the upload sessions and uploading data.
         /// </summary>
+        /// <remarks>
+        /// Custom <see cref="System.Net.Http.HttpClient"/> instances should disable automatic HTTP redirects on the
+        /// underlying <see cref="System.Net.Http.HttpMessageHandler"/> (for example,
+        /// <see cref="System.Net.Http.HttpClientHandler.AllowAutoRedirect"/> set to <c>false</c>).
+        /// </remarks>
         public HttpClient HttpClient { get; set; }
 
         /// <summary>

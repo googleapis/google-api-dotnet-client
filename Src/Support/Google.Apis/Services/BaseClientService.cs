@@ -70,6 +70,11 @@ namespace Google.Apis.Services
             /// Gets or sets the factory for creating <see cref="System.Net.Http.HttpClient"/> instance. If this 
             /// property is not set the service uses a new <see cref="Http.HttpClientFactory"/> instance.
             /// </summary>
+            /// <remarks>
+            /// Custom <see cref="IHttpClientFactory"/> implementations should disable automatic HTTP redirects on the
+            /// underlying <see cref="HttpMessageHandler"/> (for example,
+            /// <see cref="HttpClientHandler.AllowAutoRedirect"/> set to <c>false</c>).
+            /// </remarks>
             public IHttpClientFactory HttpClientFactory { get; set; }
 
             /// <summary>
