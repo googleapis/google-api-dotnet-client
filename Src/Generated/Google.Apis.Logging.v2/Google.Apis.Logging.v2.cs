@@ -23050,7 +23050,7 @@ namespace Google.Apis.Logging.v2.Data
 
         /// <summary>
         /// Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked
-        /// buckets may only be deleted if they are empty.
+        /// buckets cannot be deleted.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("locked")]
         public virtual System.Nullable<bool> Locked { get; set; }
