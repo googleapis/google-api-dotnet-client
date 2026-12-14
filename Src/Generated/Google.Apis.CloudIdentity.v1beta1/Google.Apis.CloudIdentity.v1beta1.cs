@@ -1160,6 +1160,116 @@ namespace Google.Apis.CloudIdentity.v1beta1
                     }
                 }
 
+                /// <summary>Lists the client states for the given search query.</summary>
+                /// <param name="parent">
+                /// Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all ClientStates
+                /// owned by a DeviceUser, set this to the resource name of the DeviceUser. Format:
+                /// devices/{device}/deviceUsers/{deviceUser}
+                /// </param>
+                public virtual ListRequest List(string parent)
+                {
+                    return new ListRequest(this.service, parent);
+                }
+
+                /// <summary>Lists the client states for the given search query.</summary>
+                public class ListRequest : CloudIdentityBaseServiceRequest<Google.Apis.CloudIdentity.v1beta1.Data.ListClientStatesResponse>
+                {
+                    /// <summary>Constructs a new List request.</summary>
+                    public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all
+                    /// ClientStates owned by a DeviceUser, set this to the resource name of the DeviceUser. Format:
+                    /// devices/{device}/deviceUsers/{deviceUser}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>
+                    /// Optional. [Resource name](https://cloud.google.com/apis/design/resource_names) of the customer.
+                    /// If you're using this API for your own organization, use `customers/my_customer` If you're using
+                    /// this API to manage another organization, use `customers/{customer_id}`, where customer_id is the
+                    /// customer to whom the device belongs.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("customer", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string Customer { get; set; }
+
+                    /// <summary>Optional. Additional restrictions when fetching list of client states.</summary>
+                    [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string Filter { get; set; }
+
+                    /// <summary>Optional. Order specification for client states in the response.</summary>
+                    [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string OrderBy { get; set; }
+
+                    /// <summary>
+                    /// Optional. A page token, received from a previous `ListClientStates` call. Provide this to
+                    /// retrieve the subsequent page. When paginating, all other parameters provided to
+                    /// `ListClientStates` must match the call that provided the page token.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string PageToken { get; set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "list";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta1/{+parent}/clientStates";
+
+                    /// <summary>Initializes List parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^devices/[^/]+/deviceUsers/[^/]+$",
+                        });
+                        RequestParameters.Add("customer", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "customer",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("filter", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "filter",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("orderBy", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "orderBy",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageToken",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
                 /// <summary>
                 /// Updates the client state for the device user **Note**: This method is available only to customers
                 /// who have one of the following SKUs: Enterprise Standard, Enterprise Plus, Enterprise for Education,
@@ -8844,7 +8954,7 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Response message that is returned in LRO result of ListClientStates Operation.</summary>
+    /// <summary>Response message that is returned in ListClientStates.</summary>
     public class ListClientStatesResponse : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Client states meeting the list restrictions.</summary>
