@@ -38,6 +38,7 @@ namespace Google.Apis.SQLAdmin.v1beta4
             Backups = new BackupsResource(this);
             BlueGreenDeployments = new BlueGreenDeploymentsResource(this);
             Connect = new ConnectResource(this);
+            CustomerManagedCertificates = new CustomerManagedCertificatesResource(this);
             Databases = new DatabasesResource(this);
             Flags = new FlagsResource(this);
             Instances = new InstancesResource(this);
@@ -106,6 +107,9 @@ namespace Google.Apis.SQLAdmin.v1beta4
 
         /// <summary>Gets the Connect resource.</summary>
         public virtual ConnectResource Connect { get; }
+
+        /// <summary>Gets the CustomerManagedCertificates resource.</summary>
+        public virtual CustomerManagedCertificatesResource CustomerManagedCertificates { get; }
 
         /// <summary>Gets the Databases resource.</summary>
         public virtual DatabasesResource Databases { get; }
@@ -1658,6 +1662,246 @@ namespace Google.Apis.SQLAdmin.v1beta4
                 RequestParameters.Add("dnsName", new Google.Apis.Discovery.Parameter
                 {
                     Name = "dnsName",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+        }
+    }
+
+    /// <summary>The "customerManagedCertificates" collection of methods.</summary>
+    public class CustomerManagedCertificatesResource
+    {
+        private const string Resource = "customerManagedCertificates";
+
+        /// <summary>The service which this resource belongs to.</summary>
+        private readonly Google.Apis.Services.IClientService service;
+
+        /// <summary>Constructs a new resource.</summary>
+        public CustomerManagedCertificatesResource(Google.Apis.Services.IClientService service)
+        {
+            this.service = service;
+        }
+
+        /// <summary>Delete customer managed certificate bundle for an existing Cloud SQL instance.</summary>
+        /// <param name="project">Required. Project ID of the project that contains the instance.</param>
+        /// <param name="instance">Required. Cloud SQL instance ID. This does not include the project ID.</param>
+        /// <param name="certificateBundle">
+        /// Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and have a
+        /// maximum length of 10 characters.
+        /// </param>
+        public virtual DeleteRequest Delete(string project, string instance, string certificateBundle)
+        {
+            return new DeleteRequest(this.service, project, instance, certificateBundle);
+        }
+
+        /// <summary>Delete customer managed certificate bundle for an existing Cloud SQL instance.</summary>
+        public class DeleteRequest : SQLAdminBaseServiceRequest<Google.Apis.SQLAdmin.v1beta4.Data.Operation>
+        {
+            /// <summary>Constructs a new Delete request.</summary>
+            public DeleteRequest(Google.Apis.Services.IClientService service, string project, string instance, string certificateBundle) : base(service)
+            {
+                Project = project;
+                Instance = instance;
+                CertificateBundle = certificateBundle;
+                InitParameters();
+            }
+
+            /// <summary>Required. Project ID of the project that contains the instance.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            /// <summary>Required. Cloud SQL instance ID. This does not include the project ID.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("instance", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Instance { get; private set; }
+
+            /// <summary>
+            /// Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and
+            /// have a maximum length of 10 characters.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("certificateBundle", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string CertificateBundle { get; private set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "delete";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "DELETE";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}";
+
+            /// <summary>Initializes Delete parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("instance", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "instance",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("certificateBundle", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "certificateBundle",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+        }
+
+        /// <summary>List all customer managed certificate bundles for an existing Cloud SQL instance.</summary>
+        /// <param name="project">Required. Project ID of the project that contains the instance.</param>
+        /// <param name="instance">Required. Cloud SQL instance ID. This does not include the project ID.</param>
+        public virtual ListRequest List(string project, string instance)
+        {
+            return new ListRequest(this.service, project, instance);
+        }
+
+        /// <summary>List all customer managed certificate bundles for an existing Cloud SQL instance.</summary>
+        public class ListRequest : SQLAdminBaseServiceRequest<Google.Apis.SQLAdmin.v1beta4.Data.ListCustomerManagedCertificatesResponse>
+        {
+            /// <summary>Constructs a new List request.</summary>
+            public ListRequest(Google.Apis.Services.IClientService service, string project, string instance) : base(service)
+            {
+                Project = project;
+                Instance = instance;
+                InitParameters();
+            }
+
+            /// <summary>Required. Project ID of the project that contains the instance.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            /// <summary>Required. Cloud SQL instance ID. This does not include the project ID.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("instance", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Instance { get; private set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "list";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "GET";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates";
+
+            /// <summary>Initializes List parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("instance", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "instance",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+        }
+
+        /// <summary>Upload and update customer managed certificate bundle for an existing Cloud SQL instance.</summary>
+        /// <param name="body">The body of the request.</param>
+        /// <param name="project">Required. Project ID of the project that contains the instance.</param>
+        /// <param name="instance">Required. Cloud SQL instance ID. This does not include the project ID.</param>
+        /// <param name="certificateBundle">
+        /// Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric and have a
+        /// maximum length of 10 characters.
+        /// </param>
+        public virtual UpdateRequest Update(Google.Apis.SQLAdmin.v1beta4.Data.UpdateCustomerManagedCertificateRequest body, string project, string instance, string certificateBundle)
+        {
+            return new UpdateRequest(this.service, body, project, instance, certificateBundle);
+        }
+
+        /// <summary>Upload and update customer managed certificate bundle for an existing Cloud SQL instance.</summary>
+        public class UpdateRequest : SQLAdminBaseServiceRequest<Google.Apis.SQLAdmin.v1beta4.Data.Operation>
+        {
+            /// <summary>Constructs a new Update request.</summary>
+            public UpdateRequest(Google.Apis.Services.IClientService service, Google.Apis.SQLAdmin.v1beta4.Data.UpdateCustomerManagedCertificateRequest body, string project, string instance, string certificateBundle) : base(service)
+            {
+                Project = project;
+                Instance = instance;
+                CertificateBundle = certificateBundle;
+                Body = body;
+                InitParameters();
+            }
+
+            /// <summary>Required. Project ID of the project that contains the instance.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            /// <summary>Required. Cloud SQL instance ID. This does not include the project ID.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("instance", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Instance { get; private set; }
+
+            /// <summary>
+            /// Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric and
+            /// have a maximum length of 10 characters.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("certificateBundle", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string CertificateBundle { get; private set; }
+
+            /// <summary>Gets or sets the body of this request.</summary>
+            Google.Apis.SQLAdmin.v1beta4.Data.UpdateCustomerManagedCertificateRequest Body { get; set; }
+
+            /// <summary>Returns the body of the request.</summary>
+            protected override object GetBody() => Body;
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "update";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "PATCH";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}";
+
+            /// <summary>Initializes Update parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("instance", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "instance",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("certificateBundle", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "certificateBundle",
                     IsRequired = true,
                     ParameterType = "path",
                     DefaultValue = null,
@@ -3447,6 +3691,85 @@ namespace Google.Apis.SQLAdmin.v1beta4
             }
         }
 
+        /// <summary>Execute SQL statements in read-only mode.</summary>
+        /// <param name="body">The body of the request.</param>
+        /// <param name="project">Required. Project ID of the project that contains the instance.</param>
+        /// <param name="instance">Required. Database instance ID. This does not include the project ID.</param>
+        public virtual ExecuteSqlReadOnlyRequest ExecuteSqlReadOnly(Google.Apis.SQLAdmin.v1beta4.Data.ExecuteSqlReadOnlyPayload body, string project, string instance)
+        {
+            return new ExecuteSqlReadOnlyRequest(this.service, body, project, instance);
+        }
+
+        /// <summary>Execute SQL statements in read-only mode.</summary>
+        public class ExecuteSqlReadOnlyRequest : SQLAdminBaseServiceRequest<Google.Apis.SQLAdmin.v1beta4.Data.SqlInstancesExecuteSqlReadOnlyResponse>
+        {
+            /// <summary>Constructs a new ExecuteSqlReadOnly request.</summary>
+            public ExecuteSqlReadOnlyRequest(Google.Apis.Services.IClientService service, Google.Apis.SQLAdmin.v1beta4.Data.ExecuteSqlReadOnlyPayload body, string project, string instance) : base(service)
+            {
+                Project = project;
+                Instance = instance;
+                Body = body;
+                InitParameters();
+            }
+
+            /// <summary>Required. Project ID of the project that contains the instance.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            /// <summary>Required. Database instance ID. This does not include the project ID.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("instance", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Instance { get; private set; }
+
+            /// <summary>Optional. Region of the Cloud SQL instance.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("location", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string Location { get; set; }
+
+            /// <summary>Gets or sets the body of this request.</summary>
+            Google.Apis.SQLAdmin.v1beta4.Data.ExecuteSqlReadOnlyPayload Body { get; set; }
+
+            /// <summary>Returns the body of the request.</summary>
+            protected override object GetBody() => Body;
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "executeSqlReadOnly";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "POST";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "sql/v1beta4/projects/{project}/instances/{instance}/executeSqlReadOnly";
+
+            /// <summary>Initializes ExecuteSqlReadOnly parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("instance", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "instance",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("location", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "location",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+        }
+
         /// <summary>
         /// Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump or CSV file.
         /// </summary>
@@ -4878,6 +5201,80 @@ namespace Google.Apis.SQLAdmin.v1beta4
             }
         }
 
+        /// <summary>Starts a Cloud SQL instance.</summary>
+        /// <param name="project">Required. Project ID of the project that contains the instance to be started.</param>
+        /// <param name="instance">Required. Cloud SQL instance ID. This does not include the project ID.</param>
+        public virtual StartRequest Start(string project, string instance)
+        {
+            return new StartRequest(this.service, project, instance);
+        }
+
+        /// <summary>Starts a Cloud SQL instance.</summary>
+        public class StartRequest : SQLAdminBaseServiceRequest<Google.Apis.SQLAdmin.v1beta4.Data.Operation>
+        {
+            /// <summary>Constructs a new Start request.</summary>
+            public StartRequest(Google.Apis.Services.IClientService service, string project, string instance) : base(service)
+            {
+                Project = project;
+                Instance = instance;
+                InitParameters();
+            }
+
+            /// <summary>Required. Project ID of the project that contains the instance to be started.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            /// <summary>Required. Cloud SQL instance ID. This does not include the project ID.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("instance", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Instance { get; private set; }
+
+            /// <summary>
+            /// Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is
+            /// determined from the instance.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("location", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string Location { get; set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "start";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "POST";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "sql/v1beta4/projects/{project}/instances/{instance}:start";
+
+            /// <summary>Initializes Start parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("instance", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "instance",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("location", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "location",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+        }
+
         /// <summary>Starts the replication in the read replica instance.</summary>
         /// <param name="project">ID of the project that contains the read replica.</param>
         /// <param name="instance">Cloud SQL read replica instance name.</param>
@@ -4919,6 +5316,80 @@ namespace Google.Apis.SQLAdmin.v1beta4
             public override string RestPath => "sql/v1beta4/projects/{project}/instances/{instance}/startReplica";
 
             /// <summary>Initializes StartReplica parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("instance", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "instance",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("location", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "location",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+        }
+
+        /// <summary>Stops a Cloud SQL instance.</summary>
+        /// <param name="project">Required. Project ID of the project that contains the instance to be stopped.</param>
+        /// <param name="instance">Required. Cloud SQL instance ID. This does not include the project ID.</param>
+        public virtual StopRequest Stop(string project, string instance)
+        {
+            return new StopRequest(this.service, project, instance);
+        }
+
+        /// <summary>Stops a Cloud SQL instance.</summary>
+        public class StopRequest : SQLAdminBaseServiceRequest<Google.Apis.SQLAdmin.v1beta4.Data.Operation>
+        {
+            /// <summary>Constructs a new Stop request.</summary>
+            public StopRequest(Google.Apis.Services.IClientService service, string project, string instance) : base(service)
+            {
+                Project = project;
+                Instance = instance;
+                InitParameters();
+            }
+
+            /// <summary>Required. Project ID of the project that contains the instance to be stopped.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            /// <summary>Required. Cloud SQL instance ID. This does not include the project ID.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("instance", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Instance { get; private set; }
+
+            /// <summary>
+            /// Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is
+            /// determined from the instance.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("location", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string Location { get; set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "stop";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "POST";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "sql/v1beta4/projects/{project}/instances/{instance}:stop";
+
+            /// <summary>Initializes Stop parameter list.</summary>
             protected override void InitParameters()
             {
                 base.InitParameters();
@@ -5821,6 +6292,81 @@ namespace Google.Apis.SQLAdmin.v1beta4
                         Name = "location",
                         IsRequired = false,
                         ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                }
+            }
+
+            /// <summary>
+            /// Repairs and recreates networking resources for a Cloud SQL instance. For Private Service Connect (PSC),
+            /// this operation recreates PSC DNS write endpoints on specified VPC networks and reconciles Private
+            /// Service Connect connectivity infrastructure for the instance.
+            /// </summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="project">Required. Project ID of the project that contains the instance.</param>
+            /// <param name="instance">Required. Cloud SQL instance ID.</param>
+            public virtual ReconcileNetworkingRequest ReconcileNetworking(Google.Apis.SQLAdmin.v1beta4.Data.SqlInstancesReconcileNetworkingRequest body, string project, string instance)
+            {
+                return new ReconcileNetworkingRequest(this.service, body, project, instance);
+            }
+
+            /// <summary>
+            /// Repairs and recreates networking resources for a Cloud SQL instance. For Private Service Connect (PSC),
+            /// this operation recreates PSC DNS write endpoints on specified VPC networks and reconciles Private
+            /// Service Connect connectivity infrastructure for the instance.
+            /// </summary>
+            public class ReconcileNetworkingRequest : SQLAdminBaseServiceRequest<Google.Apis.SQLAdmin.v1beta4.Data.Operation>
+            {
+                /// <summary>Constructs a new ReconcileNetworking request.</summary>
+                public ReconcileNetworkingRequest(Google.Apis.Services.IClientService service, Google.Apis.SQLAdmin.v1beta4.Data.SqlInstancesReconcileNetworkingRequest body, string project, string instance) : base(service)
+                {
+                    Project = project;
+                    Instance = instance;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>Required. Project ID of the project that contains the instance.</summary>
+                [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Project { get; private set; }
+
+                /// <summary>Required. Cloud SQL instance ID.</summary>
+                [Google.Apis.Util.RequestParameterAttribute("instance", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Instance { get; private set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.SQLAdmin.v1beta4.Data.SqlInstancesReconcileNetworkingRequest Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "reconcileNetworking";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "POST";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "sql/v1beta4/projects/{project}/instances/{instance}:reconcileNetworking";
+
+                /// <summary>Initializes ReconcileNetworking parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "project",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                    RequestParameters.Add("instance", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "instance",
+                        IsRequired = true,
+                        ParameterType = "path",
                         DefaultValue = null,
                         Pattern = null,
                     });
@@ -7589,6 +8135,22 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// Configuration for automatic CMEK re-encryption when the primary version of the instance's Cloud KMS key rotates.
+    /// </summary>
+    public class AutoReencryptConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The resources to re-encrypt automatically when the key rotates. An empty list disables automatic
+        /// re-encryption. Duplicates are rejected. Order is not significant.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resources")]
+        public virtual System.Collections.Generic.IList<string> Resources { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>An available database version. It can be a major or a minor version.</summary>
     public class AvailableDatabaseVersion : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -8676,6 +9238,69 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A single certificate or key in a customer managed certificate bundle.</summary>
+    public class CustomerManagedCertificate : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The certificate type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("certificateType")]
+        public virtual string CertificateType { get; set; }
+
+        /// <summary>Required. Input only. The PEM-encoded certificate or key content in base64 format.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("content")]
+        public virtual string Content { get; set; }
+
+        /// <summary>Output only. File path of the PEM-encoded certificate or key content.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("filePath")]
+        public virtual string FilePath { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Customer managed certificate SSL configuration.</summary>
+    public class CustomerManagedCertificateConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The name of the customer managed certificate configuration. This name will be used to identify
+        /// a certificate bundle.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("bundle")]
+        public virtual string Bundle { get; set; }
+
+        /// <summary>Required. The server CA certificate, client key and client certificate.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customerManagedCertificates")]
+        public virtual System.Collections.Generic.IList<CustomerManagedCertificate> CustomerManagedCertificates { get; set; }
+
+        /// <summary>Required. The intent for this customer managed certificate configuration.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("intent")]
+        public virtual string Intent { get; set; }
+
+        /// <summary>
+        /// DNS name associated with the primary instance in a replication topology. This is needed to insert a DNS
+        /// entry in a replica VM.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("primaryDnsRecord")]
+        public virtual DNSEntry PrimaryDnsRecord { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>DNS Entry for the primary instance in a replication topology.</summary>
+    public class DNSEntry : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The DNS name.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dns")]
+        public virtual string Dns { get; set; }
+
+        /// <summary>Required. The IP address.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ipv4Address")]
+        public virtual string Ipv4Address { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Data cache configurations.</summary>
     public class DataCacheConfig : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -9083,6 +9708,20 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         [Newtonsoft.Json.JsonPropertyAttribute("upgradableDatabaseVersions")]
         public virtual System.Collections.Generic.IList<AvailableDatabaseVersion> UpgradableDatabaseVersions { get; set; }
 
+        /// <summary>
+        /// Output only. The workload capture configuration for this instance. This field is set only when an active
+        /// workload capture is present on the instance.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("workloadCaptureConfig")]
+        public virtual WorkloadCaptureConfig WorkloadCaptureConfig { get; set; }
+
+        /// <summary>
+        /// Output only. The workload replay configuration for this instance. This field is set only for workload replay
+        /// instances.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("workloadReplayConfig")]
+        public virtual WorkloadReplayConfig WorkloadReplayConfig { get; set; }
+
         /// <summary>Output only. The dns name of the primary instance in a replication group.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("writeEndpoint")]
         public virtual string WriteEndpoint { get; set; }
@@ -9375,6 +10014,14 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
     public class DiskEncryptionConfiguration : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
+        /// Optional. Automatic CMEK re-encryption configuration. If not set on create, the server applies the default
+        /// (`[INSTANCE]` for CMEK instances). If not set on update, the current value is kept. Set it with an empty
+        /// `resources` list to opt out.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("autoReencryptConfig")]
+        public virtual AutoReencryptConfig AutoReencryptConfig { get; set; }
+
+        /// <summary>
         /// Optional. Whether to enforce CMEK log encryption at source. When enforced, transaction logs are encrypted
         /// prior to being uploaded to Cloud Storage. If not enforced, then CMEK logs are encrypted by the Cloud Storage
         /// service.
@@ -9481,6 +10128,55 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("partialResultMode")]
         public virtual string PartialResultMode { get; set; }
+
+        /// <summary>
+        /// Optional. The resource name of the Secret Manager secret holding the password for the user to log into the
+        /// database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets
+        /// page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is
+        /// `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used
+        /// together with the `user` field. The secret resource name will not be stored.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passwordSecretVersion")]
+        public virtual string PasswordSecretVersion { get; set; }
+
+        /// <summary>Optional. The maximum number of rows returned per SQL statement.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("rowLimit")]
+        public virtual System.Nullable<long> RowLimit { get; set; }
+
+        /// <summary>
+        /// Required. SQL statements to run on the database. It can be a single statement or a sequence of statements
+        /// separated by semicolons.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sqlStatement")]
+        public virtual string SqlStatement { get; set; }
+
+        /// <summary>
+        /// Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to
+        /// true, this field is ignored and the API caller's IAM user is used.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("user")]
+        public virtual string User { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The request payload used to execute SQL statements in read-only mode.</summary>
+    public class ExecuteSqlReadOnlyPayload : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. When set to true, the API caller identity associated with the request is used for database
+        /// authentication. The API caller must be an IAM user in the database.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("autoIamAuthn")]
+        public virtual System.Nullable<bool> AutoIamAuthn { get; set; }
+
+        /// <summary>
+        /// Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's
+        /// required, for MySQL it's optional.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("database")]
+        public virtual string Database { get; set; }
 
         /// <summary>
         /// Optional. The resource name of the Secret Manager secret holding the password for the user to log into the
@@ -10024,7 +10720,7 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
             set => ReadTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
 
-        /// <summary>Optional. If set, it will contain the cert valid duration.</summary>
+        /// <summary>Optional. The valid duration of the certificate. The maximum duration is 25 hours.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("validDuration")]
         public virtual object ValidDuration { get; set; }
 
@@ -10303,6 +10999,40 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
             [Newtonsoft.Json.JsonPropertyAttribute("privateKeyPath")]
             public virtual string PrivateKeyPath { get; set; }
         }
+    }
+
+    /// <summary>Configuration for an IAM user created during instance creation.</summary>
+    public class InitialUser : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The name of the user in the Cloud SQL instance.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>
+        /// Optional. The database roles to be assigned to the user. If empty, will grant role `cloudsqlsuperuser`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("roles")]
+        public virtual System.Collections.Generic.IList<string> Roles { get; set; }
+
+        /// <summary>Required. The user type. Cannot be BUILT_IN.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration for users created during instance creation.</summary>
+    public class InitialUsersConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. List of IAM users to be created during instance creation. A maximum of 5 users are allowed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("initialUsers")]
+        public virtual System.Collections.Generic.IList<InitialUser> InitialUsers { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
     }
 
     /// <summary>
@@ -10778,9 +11508,9 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         public virtual System.Nullable<bool> Ipv4Enabled { get; set; }
 
         /// <summary>
-        /// The resource link for the VPC network from which the Cloud SQL instance is accessible for private IP. For
-        /// example, `/projects/myProject/global/networks/default`. This setting can be updated, but it cannot be
-        /// removed after it is set.
+        /// The resource name for the VPC network that your Cloud SQL instance uses for private IP connectivity. For
+        /// example: `projects/myProject/global/networks/default`. After you set this field, you can update it, but you
+        /// can't remove it.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("privateNetwork")]
         public virtual string PrivateNetwork { get; set; }
@@ -10930,6 +11660,20 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         /// <summary>A token to retrieve the next page of results, or empty if there are no more results.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for SqlSslCertsService.ListCustomerManagedCertificates.</summary>
+    public class ListCustomerManagedCertificatesResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. List of customer managed SSL configurations for the instance. Note: Sensitive private keys (e.g.,
+        /// PEER_CLIENT_KEY) are redacted in this response.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customerManagedCertificates")]
+        public virtual System.Collections.Generic.IList<CustomerManagedCertificateConfig> CustomerManagedCertificates { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -11874,8 +12618,8 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         public virtual string PreferredZone { get; set; }
 
         /// <summary>
-        /// Optional. The resource link for the VPC network from which the Cloud SQL instance is accessible for private
-        /// IP. For example, `/projects/myProject/global/networks/default`.
+        /// Optional. The resource name for the VPC network that your Cloud SQL instance uses for private IP
+        /// connectivity. For example: `projects/myProject/global/networks/default`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("privateNetwork")]
         public virtual string PrivateNetwork { get; set; }
@@ -12105,6 +12849,31 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pscWriteEndpointDnsEnabled")]
         public virtual System.Nullable<bool> PscWriteEndpointDnsEnabled { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request parameters specific to PSC DNS networking reconciliation.</summary>
+    public class PscDnsReconcileNetworkingRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Set `true` to force the reset and reapplication of Private Service Connect connectivity
+        /// infrastructure if standard reconciliation does not resolve automated DNS issues. This operation might cause
+        /// a brief disruption in network connectivity for connected VPC networks while settings are reapplied. Use this
+        /// option only when standard reconciliation fails to resolve networking issues (for example, if connectivity
+        /// resources are stuck in an updating or creating state).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("force")]
+        public virtual System.Nullable<bool> Force { get; set; }
+
+        /// <summary>
+        /// Optional. List of specific consumer VPC networks to reconcile. They must be specified as full resource names
+        /// (e.g., "projects/my-consumer-project/global/networks/prod-vpc"). If empty, recreates Write Endpoints for all
+        /// the consumer networks associated with this instance.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("networks")]
+        public virtual System.Collections.Generic.IList<string> Networks { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -12467,6 +13236,14 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         [Newtonsoft.Json.JsonPropertyAttribute("collation")]
         public virtual string Collation { get; set; }
 
+        /// <summary>
+        /// Optional. Controls whether to allow connecting to the instance using the managed connect tunnel. When
+        /// `ENABLED`, authorized users can connect to the instance through the managed connect tunnel. When `DISABLED`
+        /// (the default), connections through the managed connect tunnel are rejected.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("connectTunnelAccess")]
+        public virtual string ConnectTunnelAccess { get; set; }
+
         /// <summary>Optional. The managed connection pooling configuration for the instance.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("connectionPoolConfig")]
         public virtual ConnectionPoolConfig ConnectionPoolConfig { get; set; }
@@ -12569,6 +13346,10 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         [Newtonsoft.Json.JsonPropertyAttribute("finalBackupConfig")]
         public virtual FinalBackupConfig FinalBackupConfig { get; set; }
 
+        /// <summary>Optional. Input only. Users to be created on the instance during instance creation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("initialUsersConfig")]
+        public virtual InitialUsersConfig InitialUsersConfig { get; set; }
+
         /// <summary>Insights configuration, for now relevant only for Postgres.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("insightsConfig")]
         public virtual InsightsConfig InsightsConfig { get; set; }
@@ -12599,7 +13380,25 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         [Newtonsoft.Json.JsonPropertyAttribute("maintenanceWindow")]
         public virtual MaintenanceWindow MaintenanceWindow { get; set; }
 
-        /// <summary>The local user password validation policy of the instance for PostgreSQL and MySQL.</summary>
+        /// <summary>
+        /// Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is enabled for the instance. MSDTC
+        /// is supported only for Cloud SQL for SQL Server instances that use private services access, with public IP
+        /// and Private Service Connect disabled.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("msdtcEnabled")]
+        public virtual System.Nullable<bool> MsdtcEnabled { get; set; }
+
+        /// <summary>
+        /// Optional. The RPC authentication mode for Microsoft Distributed Transaction Coordinator (MSDTC). Takes
+        /// effect only when `msdtc_enabled` is `true`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("msdtcRpcAuthMode")]
+        public virtual string MsdtcRpcAuthMode { get; set; }
+
+        /// <summary>
+        /// The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL Server, see
+        /// `sql_server_password_validation_policy`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("passwordValidationPolicy")]
         public virtual PasswordValidationPolicy PasswordValidationPolicy { get; set; }
 
@@ -12650,6 +13449,12 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         /// <summary>SQL Server specific audit configuration.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sqlServerAuditConfig")]
         public virtual SqlServerAuditConfig SqlServerAuditConfig { get; set; }
+
+        /// <summary>
+        /// Optional. Instance-level password validation policy configuration for SQL Server local logins.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sqlServerPasswordValidationPolicy")]
+        public virtual SqlServerPasswordValidationPolicy SqlServerPasswordValidationPolicy { get; set; }
 
         /// <summary>Configuration to increase storage size automatically. The default value is true.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("storageAutoResize")]
@@ -12797,6 +13602,33 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Execute SQL statements response. Execute SQL statements in read-only mode response.</summary>
+    public class SqlInstancesExecuteSqlReadOnlyResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// A list of notices and warnings generated during query execution. For PostgreSQL, this includes all notices
+        /// and warnings. For MySQL, this includes warnings generated by the last executed statement. To retrieve all
+        /// warnings for a multi-statement query, `SHOW WARNINGS` must be executed after each statement.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("messages")]
+        public virtual System.Collections.Generic.IList<Message> Messages { get; set; }
+
+        /// <summary>The additional metadata information regarding the execution of the SQL statements.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("metadata")]
+        public virtual Metadata Metadata { get; set; }
+
+        /// <summary>The list of results after executing all the SQL statements.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("results")]
+        public virtual System.Collections.Generic.IList<QueryResult> Results { get; set; }
+
+        /// <summary>Contains the error from the database if the SQL execution failed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("status")]
+        public virtual Status Status { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class SqlInstancesExecuteSqlResponse : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -12926,6 +13758,24 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
             get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(LatestRecoveryTimeRaw);
             set => LatestRecoveryTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for SqlInstancesService.ReconcileNetworking.</summary>
+    public class SqlInstancesReconcileNetworkingRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Region of the Cloud SQL instance.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("location")]
+        public virtual string Location { get; set; }
+
+        /// <summary>
+        /// Request to recreate Private Service Connect DNS write endpoints and reconcile Private Service Connect
+        /// connectivity infrastructure for the instance.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pscDns")]
+        public virtual PscDnsReconcileNetworkingRequest PscDns { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -13238,6 +14088,63 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// Represents instance-level password validation policy configurations for SQL Server local logins.
+    /// </summary>
+    public class SqlServerPasswordValidationPolicy : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Enables password policy enforcement for SQL Server logins created via Cloud SQL APIs. When set to
+        /// `true`, Cloud SQL enforces default password policy rules when creating or altering logins via the Control
+        /// Plane: - Minimum length of 8 characters (can be overridden by `password_minimum_length`). - Character
+        /// complexity (password must contain characters from at least 3 of 4 categories: uppercase, lowercase, numbers,
+        /// and special characters). - Password must not contain the SQL Server login name. Setting this flag to `true`
+        /// also allows configuring custom password policy rules on the instance (such as history length, minimum age,
+        /// and maximum age). Note: Password policies are already enforced by default for logins created directly within
+        /// SQL Server T-SQL. Setting this flag to `true` will also enable password policy enforcement for logins
+        /// created via Cloud SQL APIs.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enablePasswordPolicy")]
+        public virtual System.Nullable<bool> EnablePasswordPolicy { get; set; }
+
+        /// <summary>
+        /// Optional. Specifies the number of previously used passwords that cannot be reused when creating or updating
+        /// a password for a local login. Allowed values range from 1 to 24. If set to `null`, password history
+        /// validation is disabled for the instance. Requires `enable_password_policy` to be `true`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passwordHistoryLength")]
+        public virtual System.Nullable<int> PasswordHistoryLength { get; set; }
+
+        /// <summary>
+        /// Optional. Specifies the maximum duration that a password remains valid before it expires for a local login.
+        /// Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported).
+        /// If set to `null`, password expiration validation is disabled for the instance. Requires
+        /// `enable_password_policy` to be `true`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passwordMaximumAge")]
+        public virtual object PasswordMaximumAge { get; set; }
+
+        /// <summary>
+        /// Optional. Specifies the minimum duration that must pass before a password can be changed for a local login.
+        /// Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported).
+        /// If set to `null`, minimum age validation is disabled for the instance. Requires `enable_password_policy` to
+        /// be `true`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passwordMinimumAge")]
+        public virtual object PasswordMinimumAge { get; set; }
+
+        /// <summary>
+        /// Optional. Specifies the minimum number of characters required for passwords on local logins. Allowed values
+        /// range from 8 to 14 for SQL Server 2022, and 8 to 128 for SQL Server 2025. If unspecified, defaults to 8.
+        /// Requires `enable_password_policy` to be `true`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passwordMinimumLength")]
+        public virtual System.Nullable<int> PasswordMinimumLength { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Represents a Sql Server user on the Cloud SQL instance.</summary>
     public class SqlServerUserDetails : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -13245,9 +14152,43 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         [Newtonsoft.Json.JsonPropertyAttribute("disabled")]
         public virtual System.Nullable<bool> Disabled { get; set; }
 
+        /// <summary>
+        /// Optional. Lists the password policy boolean flags for this user. This includes flags to enable or disable
+        /// password policy and password expiration rules configured on the Cloud SQL for SQL Server instance.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passwordPolicy")]
+        public virtual SqlServerUserPasswordPolicy PasswordPolicy { get; set; }
+
         /// <summary>Indicates the server roles for this user.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serverRoles")]
         public virtual System.Collections.Generic.IList<string> ServerRoles { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Represents password policy boolean flags for a SQL Server login that control whether instance-level password
+    /// policy and expiration rules apply to this user.
+    /// </summary>
+    public class SqlServerUserPasswordPolicy : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Indicates whether the SQL Server `CHECK_EXPIRATION` policy is enforced for this login. If set to
+        /// `true`, the login follows the password expiration rules configured on the instance, and the password
+        /// periodically expires, requiring the user to change it to maintain access. If set to `false`, expiration
+        /// rules are ignored for this login.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("checkExpiry")]
+        public virtual System.Nullable<bool> CheckExpiry { get; set; }
+
+        /// <summary>
+        /// Optional. Indicates whether the SQL Server `CHECK_POLICY` policy is enforced for this login. If set to
+        /// `true`, the login follows the custom password policy configured on the instance (or the default policy if no
+        /// custom policy is configured). If set to `false`, password policy rules are ignored for this login.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("checkPolicy")]
+        public virtual System.Nullable<bool> CheckPolicy { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -13513,6 +14454,13 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         public virtual string ReplayInstance { get; set; }
 
         /// <summary>
+        /// Output only. The name of the source Cloud SQL instance where the workload was captured, excluding the
+        /// project ID (for example, `my-source-instance`).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sourceInstance")]
+        public virtual string SourceInstance { get; set; }
+
+        /// <summary>
         /// Output only. The ID of the workload to start executing on the replay instance. Each workload capture
         /// generates a unique ID in the format `workload-` (for example, `workload-1786046400`). Use this ID to start
         /// executing the recorded SQL queries.
@@ -13709,6 +14657,29 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request message for SqlSslCertsService.UpdateCustomerManagedCertificate.</summary>
+    public class UpdateCustomerManagedCertificateRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. If set to true, and the customer managed certificate bundle configuration is not found, a new
+        /// customer managed certificate bundle configuration will be created. In this situation, `update_mask` is
+        /// ignored.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowMissing")]
+        public virtual System.Nullable<bool> AllowMissing { get; set; }
+
+        /// <summary>Required. The customer managed certificate bundle SSL configuration to update.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customerManagedCertificateConfig")]
+        public virtual CustomerManagedCertificateConfig CustomerManagedCertificateConfig { get; set; }
+
+        /// <summary>Optional. The list of fields to be updated.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("updateMask")]
+        public virtual object UpdateMask { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>A Cloud SQL user resource.</summary>
     public class User : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -13863,6 +14834,10 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         [Newtonsoft.Json.JsonPropertyAttribute("backupId")]
         public virtual string BackupId { get; set; }
 
+        /// <summary>Output only. The capture mode of the workload capture.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("captureMode")]
+        public virtual string CaptureMode { get; set; }
+
         private string _endTimeRaw;
 
         private object _endTime;
@@ -13899,6 +14874,10 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
             get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(EndTimeRaw);
             set => EndTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
+
+        /// <summary>Output only. The maximum duration for this workload capture.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("maxCaptureDuration")]
+        public virtual object MaxCaptureDuration { get; set; }
 
         /// <summary>Output only. The name of the replay instance, if live replay was enabled.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("replayInstance")]
@@ -13952,6 +14931,119 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         /// <summary>Output only. The state of the workload capture.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("workloadCaptureState")]
         public virtual string WorkloadCaptureState { get; set; }
+
+        /// <summary>Output only. The ID of the captured workload.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("workloadId")]
+        public virtual string WorkloadId { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The workload capture configuration for a Cloud SQL primary instance.</summary>
+    public class WorkloadCaptureConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The base backup ID associated with the workload capture.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("backupId")]
+        public virtual string BackupId { get; set; }
+
+        /// <summary>Output only. The mode of the workload capture.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("captureMode")]
+        public virtual string CaptureMode { get; set; }
+
+        private string _endTimeRaw;
+
+        private object _endTime;
+
+        /// <summary>
+        /// Output only. The end time of the workload capture. This field is unset while the capture is running.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endTime")]
+        public virtual string EndTimeRaw
+        {
+            get => _endTimeRaw;
+            set
+            {
+                _endTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _endTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="EndTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use EndTimeDateTimeOffset instead.")]
+        public virtual object EndTime
+        {
+            get => _endTime;
+            set
+            {
+                _endTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _endTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="EndTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? EndTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(EndTimeRaw);
+            set => EndTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. The maximum duration for this workload capture.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("maxCaptureDuration")]
+        public virtual object MaxCaptureDuration { get; set; }
+
+        /// <summary>
+        /// Output only. The name of the replay instance, excluding the project ID, if live replay is enabled.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("replayInstance")]
+        public virtual string ReplayInstance { get; set; }
+
+        /// <summary>Output only. The retention period in days for the captured workload.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("retentionDays")]
+        public virtual System.Nullable<int> RetentionDays { get; set; }
+
+        private string _startTimeRaw;
+
+        private object _startTime;
+
+        /// <summary>Output only. The start time of the workload capture.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("startTime")]
+        public virtual string StartTimeRaw
+        {
+            get => _startTimeRaw;
+            set
+            {
+                _startTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _startTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="StartTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use StartTimeDateTimeOffset instead.")]
+        public virtual object StartTime
+        {
+            get => _startTime;
+            set
+            {
+                _startTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _startTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="StartTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? StartTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(StartTimeRaw);
+            set => StartTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. The state of the workload capture.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("state")]
+        public virtual string State { get; set; }
 
         /// <summary>Output only. The ID of the captured workload.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("workloadId")]
@@ -14018,6 +15110,107 @@ namespace Google.Apis.SQLAdmin.v1beta4.Data
         /// <summary>Optional. Contains details about the stop workload capture operation.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("stopWorkloadCaptureContext")]
         public virtual StopWorkloadCaptureContext StopWorkloadCaptureContext { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The workload replay configuration for a Cloud SQL replay instance.</summary>
+    public class WorkloadReplayConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        private string _endTimeRaw;
+
+        private object _endTime;
+
+        /// <summary>
+        /// Output only. The end time of the workload replay. This field is unset while the replay is running.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endTime")]
+        public virtual string EndTimeRaw
+        {
+            get => _endTimeRaw;
+            set
+            {
+                _endTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _endTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="EndTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use EndTimeDateTimeOffset instead.")]
+        public virtual object EndTime
+        {
+            get => _endTime;
+            set
+            {
+                _endTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _endTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="EndTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? EndTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(EndTimeRaw);
+            set => EndTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. The mode of the workload replay.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("replayMode")]
+        public virtual string ReplayMode { get; set; }
+
+        /// <summary>
+        /// Output only. The name of the source instance, excluding the project ID, where the workload was captured.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sourceInstance")]
+        public virtual string SourceInstance { get; set; }
+
+        private string _startTimeRaw;
+
+        private object _startTime;
+
+        /// <summary>Output only. The start time of the workload replay.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("startTime")]
+        public virtual string StartTimeRaw
+        {
+            get => _startTimeRaw;
+            set
+            {
+                _startTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _startTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="StartTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use StartTimeDateTimeOffset instead.")]
+        public virtual object StartTime
+        {
+            get => _startTime;
+            set
+            {
+                _startTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _startTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="StartTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? StartTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(StartTimeRaw);
+            set => StartTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. The state of the workload replay.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("state")]
+        public virtual string State { get; set; }
+
+        /// <summary>Output only. The ID of the captured workload being replayed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("workloadId")]
+        public virtual string WorkloadId { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
