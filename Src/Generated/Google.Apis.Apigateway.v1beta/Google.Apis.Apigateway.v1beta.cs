@@ -61,6 +61,15 @@ namespace Google.Apis.Apigateway.v1beta
         public class Scope
         {
             /// <summary>
+            /// See, edit, configure, and delete your Google Cloud API Gateway data and see the email address for your
+            /// Google Account
+            /// </summary>
+            public static string Apigateway = "https://www.googleapis.com/auth/apigateway";
+
+            /// <summary>See your Google Cloud API Gateway data and the email address of your Google Account</summary>
+            public static string ApigatewayReadonly = "https://www.googleapis.com/auth/apigateway.readonly";
+
+            /// <summary>
             /// See, edit, configure, and delete your Google Cloud data and see the email address for your Google
             /// Account.
             /// </summary>
@@ -70,6 +79,15 @@ namespace Google.Apis.Apigateway.v1beta
         /// <summary>Available OAuth 2.0 scope constants for use with the API Gateway API.</summary>
         public static class ScopeConstants
         {
+            /// <summary>
+            /// See, edit, configure, and delete your Google Cloud API Gateway data and see the email address for your
+            /// Google Account
+            /// </summary>
+            public const string Apigateway = "https://www.googleapis.com/auth/apigateway";
+
+            /// <summary>See your Google Cloud API Gateway data and the email address of your Google Account</summary>
+            public const string ApigatewayReadonly = "https://www.googleapis.com/auth/apigateway.readonly";
+
             /// <summary>
             /// See, edit, configure, and delete your Google Cloud data and see the email address for your Google
             /// Account.
