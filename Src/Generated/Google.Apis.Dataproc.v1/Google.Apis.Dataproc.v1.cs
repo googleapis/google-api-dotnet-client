@@ -14330,10 +14330,10 @@ namespace Google.Apis.Dataproc.v1.Data
         /// Optional. Applies to sessions only. The duration to keep the session alive while it's idling. Exceeding this
         /// threshold causes the session to terminate. This field cannot be set on a batch workload. Minimum value is 10
         /// minutes; maximum value is 14 days (see JSON representation of Duration
-        /// (https://developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour if not set. If both
-        /// ttl and idle_ttl are specified for an interactive session, the conditions are treated as OR conditions: the
-        /// workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever
-        /// occurs first.
+        /// (https://developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour if not set. For an
+        /// interactive session, both ttl and idle_ttl (including their default values when omitted) apply as OR
+        /// conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been
+        /// exceeded, whichever occurs first.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("idleTtl")]
         public virtual object IdleTtl { get; set; }
@@ -14377,15 +14377,17 @@ namespace Google.Apis.Dataproc.v1.Data
         public virtual string SubnetworkUri { get; set; }
 
         /// <summary>
-        /// Optional. The duration after which the workload will be terminated, specified as the JSON representation for
-        /// Duration (https://protobuf.dev/programming-guides/proto3/#json). When the workload exceeds this duration, it
-        /// will be unconditionally terminated without waiting for ongoing work to finish. If ttl is not specified for a
-        /// batch workload, the workload will be allowed to run until it exits naturally (or run forever without
-        /// exiting). If ttl is not specified for an interactive session, it defaults to 24 hours. If ttl is not
-        /// specified for a batch that uses 2.1+ runtime version, it defaults to 4 hours. Minimum value is 10 minutes;
-        /// maximum value is 14 days. If both ttl and idle_ttl are specified (for an interactive session), the
-        /// conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl
-        /// or when ttl has been exceeded, whichever occurs first.
+        /// Optional. The duration after which the workload will be terminated, measured from workload creation
+        /// (including provisioning and any queue wait time), specified as the JSON representation for Duration
+        /// (https://protobuf.dev/programming-guides/proto3/#json). When the workload exceeds this duration, it will be
+        /// unconditionally terminated without waiting for ongoing work to finish. If ttl is not specified for an
+        /// interactive session, it defaults to 1 hour for 4.0+ runtime versions, or 24 hours for earlier runtime
+        /// versions. If ttl is not specified for a batch workload, it defaults to 1 hour for 4.0+ runtime versions, or
+        /// 4 hours for earlier runtime versions (except Spark 1.0, 1.1, and 2.0 runtime versions, where the workload is
+        /// allowed to run until it exits naturally, or run forever without exiting). Minimum value is 10 minutes;
+        /// maximum value is 14 days. For an interactive session, both ttl and idle_ttl (including their default values
+        /// when omitted) apply as OR conditions: the workload will be terminated when it has been idle for idle_ttl or
+        /// when ttl has been exceeded, whichever occurs first.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ttl")]
         public virtual object Ttl { get; set; }
@@ -16429,6 +16431,111 @@ namespace Google.Apis.Dataproc.v1.Data
         /// <summary>Optional. The software configuration for this Dataproc cluster running on Kubernetes.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("kubernetesSoftwareConfig")]
         public virtual KubernetesSoftwareConfig KubernetesSoftwareConfig { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata describing the KubernetesJob operation.</summary>
+    public class KubernetesJobOperationMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        private string _createTimeRaw;
+
+        private object _createTime;
+
+        /// <summary>Output only. The time when the operation was created.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("createTime")]
+        public virtual string CreateTimeRaw
+        {
+            get => _createTimeRaw;
+            set
+            {
+                _createTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _createTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use CreateTimeDateTimeOffset instead.")]
+        public virtual object CreateTime
+        {
+            get => _createTime;
+            set
+            {
+                _createTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _createTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? CreateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(CreateTimeRaw);
+            set => CreateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. Short description of the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        private string _doneTimeRaw;
+
+        private object _doneTime;
+
+        /// <summary>Output only. The time when the operation finished.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("doneTime")]
+        public virtual string DoneTimeRaw
+        {
+            get => _doneTimeRaw;
+            set
+            {
+                _doneTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _doneTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="DoneTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use DoneTimeDateTimeOffset instead.")]
+        public virtual object DoneTime
+        {
+            get => _doneTime;
+            set
+            {
+                _doneTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _doneTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="DoneTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? DoneTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(DoneTimeRaw);
+            set => DoneTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. Name of the kubernetes job for the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("kubernetesJob")]
+        public virtual string KubernetesJob { get; set; }
+
+        /// <summary>Output only. KubernetesJob UUID for the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("kubernetesJobUuid")]
+        public virtual string KubernetesJobUuid { get; set; }
+
+        /// <summary>Output only. Labels associated with the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("labels")]
+        public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
+
+        /// <summary>Output only. The operation type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("operationType")]
+        public virtual string OperationType { get; set; }
+
+        /// <summary>Output only. Warnings encountered during operation execution.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("warnings")]
+        public virtual System.Collections.Generic.IList<string> Warnings { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
