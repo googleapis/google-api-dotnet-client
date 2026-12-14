@@ -65,6 +65,22 @@ namespace Google.Apis.DeviceRun.v1alpha
             /// Account.
             /// </summary>
             public static string CloudPlatform = "https://www.googleapis.com/auth/cloud-platform";
+
+            /// <summary>
+            /// View your data across Google Cloud services and see the email address of your Google Account
+            /// </summary>
+            public static string CloudPlatformReadOnly = "https://www.googleapis.com/auth/cloud-platform.read-only";
+
+            /// <summary>
+            /// See, edit, configure, and delete your Google Cloud Developer Device Platform data and see the email
+            /// address for your Google Account
+            /// </summary>
+            public static string DeveloperDevicePlatform = "https://www.googleapis.com/auth/developer-device-platform";
+
+            /// <summary>
+            /// See your Google Cloud Developer Device Platform data and the email address of your Google Account
+            /// </summary>
+            public static string DeveloperDevicePlatformReadonly = "https://www.googleapis.com/auth/developer-device-platform.readonly";
         }
 
         /// <summary>Available OAuth 2.0 scope constants for use with the Device Run API.</summary>
@@ -75,6 +91,22 @@ namespace Google.Apis.DeviceRun.v1alpha
             /// Account.
             /// </summary>
             public const string CloudPlatform = "https://www.googleapis.com/auth/cloud-platform";
+
+            /// <summary>
+            /// View your data across Google Cloud services and see the email address of your Google Account
+            /// </summary>
+            public const string CloudPlatformReadOnly = "https://www.googleapis.com/auth/cloud-platform.read-only";
+
+            /// <summary>
+            /// See, edit, configure, and delete your Google Cloud Developer Device Platform data and see the email
+            /// address for your Google Account
+            /// </summary>
+            public const string DeveloperDevicePlatform = "https://www.googleapis.com/auth/developer-device-platform";
+
+            /// <summary>
+            /// See your Google Cloud Developer Device Platform data and the email address of your Google Account
+            /// </summary>
+            public const string DeveloperDevicePlatformReadonly = "https://www.googleapis.com/auth/developer-device-platform.readonly";
         }
 
         /// <summary>Gets the Projects resource.</summary>
@@ -1943,6 +1975,38 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
     }
 
     /// <summary>
+    /// Collects performance metrics of an Android application from the device. Collected on physical Android devices
+    /// only. While the run is in progress, the CPU usage and total memory usage of the monitored application are
+    /// sampled at a regular interval of a few seconds. The samples are written to the `perfmonitor` directory of the
+    /// execution output directory, as one gzipped JSON Lines file per series: /perfmonitor/cpu_total.jsonl.gz
+    /// /perfmonitor/memory_total.jsonl.gz Both files are written by default. More series may be added in the future, so
+    /// consumers must ignore files they do not know. Each file is newline-delimited JSON: every line is one
+    /// independent, self-describing sample, which loads as is into tools such as BigQuery or pandas. A line looks like:
+    /// {"type":"MEMORY","subType":"MEMORY_TOTAL","unit":"KIBIBYTE",
+    /// "sampleTime":"2026-09-10T10:00:01.250Z","value":45210.0} - `type`: the supertype of the metric, one of `CPU`,
+    /// `MEMORY`. - `subType`: the series, one of `CPU_TOTAL`, `MEMORY_TOTAL`. - `unit`: the unit of `value`, `PERCENT`
+    /// for CPU and `KIBIBYTE` for memory. - `sampleTime`: the time of the observation, an RFC 3339 UTC timestamp. -
+    /// `value`: the observed value, a number. Fields may be added to a record in the future, so consumers must ignore
+    /// fields they do not know. A file may contain no lines at all, for example when the application exited before the
+    /// first sample was taken. An empty file means that no sample was collected, not that the run failed. Each record
+    /// conforms to the JSON Schema at https://www.gstatic.com/devicerun/schemas/perf_metric_sample_v1.json.
+    /// </summary>
+    public class AndroidPerformanceMonitorDeviceAction : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The name of the Android package to monitor, for example "com.example.app". Optional. If it is not
+        /// specified, the package of the application installed as the `target_app` of the `android_install_packages`
+        /// device action of the same device is monitored. The request is rejected if neither this field nor that
+        /// `target_app` is specified.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("targetPackage")]
+        public virtual string TargetPackage { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
     /// Pulls directories and files from the device at the end of the run. Files will be copied to the '/artifacts'
     /// directory, with the absolute path structure preserved. Note that: 1. A clean device is provided for the run. 2.
     /// Any existing files in the output directory may be overwritten. 3. Pulling files is best effort. Will skip files
@@ -2029,6 +2093,30 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
         /// <summary>The requested sessions, in the same order as the `names` in the request.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sessions")]
         public virtual System.Collections.Generic.IList<Session> Sessions { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// The billing information of a session/job/execution, calculated in the same way as the device time reported to
+    /// Cloud Billing.
+    /// </summary>
+    public class BillingReport : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The billable physical device time, accumulated across all physical devices. Each device is
+        /// billed for at least the minimum billable time per execution.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("physicalDeviceDuration")]
+        public virtual object PhysicalDeviceDuration { get; set; }
+
+        /// <summary>
+        /// Output only. The billable virtual device time, accumulated across all virtual devices. Each device is billed
+        /// for at least the minimum billable time per execution.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("virtualDeviceDuration")]
+        public virtual object VirtualDeviceDuration { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -2475,6 +2563,10 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("androidOrientation")]
         public virtual AndroidOrientationDeviceAction AndroidOrientation { get; set; }
 
+        /// <summary>Collects performance metrics of an Android application from the device.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("androidPerformanceMonitor")]
+        public virtual AndroidPerformanceMonitorDeviceAction AndroidPerformanceMonitor { get; set; }
+
         /// <summary>Pulls directories and files from the device at the end of the run.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("androidPullFiles")]
         public virtual AndroidPullFilesDeviceAction AndroidPullFiles { get; set; }
@@ -2564,6 +2656,14 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
     /// <summary>The runtime information and result report of a single on-device execution attempt.</summary>
     public class ExecutionReport : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Output only. The billing report of the execution. Set once the session is done, unless the billing
+        /// information is unavailable. The billable device time is zero if the execution failed due to an
+        /// infrastructure error.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("billingReport")]
+        public virtual BillingReport BillingReport { get; set; }
+
         /// <summary>
         /// Output only. The display name of the execution, e.g. `execution-000` or `execution-001-rerun-000`, which is
         /// unique within the job. It is based on the shard index and the retry attempt of the execution, and is also
@@ -2673,7 +2773,10 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
     /// <summary>A path to a file or directory in Google Cloud Storage.</summary>
     public class GcsPath : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Required. The Google Cloud Storage path of the file or directory. Format: `gs:///`.</summary>
+        /// <summary>
+        /// Required. The Google Cloud Storage path of the file or directory. Format: `gs:///`. The path must not
+        /// contain `.` or `..` segments, e.g. `gs://my-bucket/a/../b.apk` is rejected.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("path")]
         public virtual string Path { get; set; }
 
@@ -3046,6 +3149,13 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
     /// <summary>The runtime information and result report of a job.</summary>
     public class JobReport : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Output only. The billing report of the job, which aggregates the billing reports of all executions of the
+        /// job. Set once the session is done, unless the billing information is unavailable.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("billingReport")]
+        public virtual BillingReport BillingReport { get; set; }
+
         /// <summary>
         /// Output only. The display name of the job, which is unique within the session. It is the display_name set by
         /// users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the position of the job in the session if
@@ -3591,6 +3701,13 @@ namespace Google.Apis.DeviceRun.v1alpha.Data
     /// <summary>The runtime information and result report of a session.</summary>
     public class SessionReport : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Output only. The billing report of the session, which aggregates the billing reports of all jobs in the
+        /// session. Set once the session is done, unless the billing information is unavailable.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("billingReport")]
+        public virtual BillingReport BillingReport { get; set; }
+
         private string _endTimeRaw;
 
         private object _endTime;
