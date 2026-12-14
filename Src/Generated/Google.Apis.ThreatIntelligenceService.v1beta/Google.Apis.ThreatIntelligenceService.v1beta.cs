@@ -4176,6 +4176,21 @@ namespace Google.Apis.ThreatIntelligenceService.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Verified match against the organization profile.</summary>
+    public class ProfileMatch : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Verbatim threat text that matched profile_entry.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("postIndicator")]
+        public virtual string PostIndicator { get; set; }
+
+        /// <summary>Matched organization profile entry.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("profileEntry")]
+        public virtual string ProfileEntry { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Contains details about a public exploit.</summary>
     public class PublicExploit : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -4269,6 +4284,10 @@ namespace Google.Apis.ThreatIntelligenceService.v1beta.Data
         /// <summary>Evidence supporting the verdict, including matched and unmatched items.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("evidence")]
         public virtual Evidence Evidence { get; set; }
+
+        /// <summary>Verified organization profile match.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("profileMatch")]
+        public virtual ProfileMatch ProfileMatch { get; set; }
 
         /// <summary>
         /// Human-readable explanation from the matcher, detailing why a particular result is considered relevant or not
