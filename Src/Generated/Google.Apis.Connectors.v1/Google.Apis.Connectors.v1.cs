@@ -2518,7 +2518,7 @@ namespace Google.Apis.Connectors.v1
                 /// <summary>Updates the parameters of a single Connection.</summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. Resource name of the Connection. Format:
+                /// Identifier. Resource name of the Connection. Format:
                 /// projects/{project}/locations/{location}/connections/{connection}
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.Connectors.v1.Data.Connection body, string name)
@@ -2538,7 +2538,7 @@ namespace Google.Apis.Connectors.v1
                     }
 
                     /// <summary>
-                    /// Output only. Resource name of the Connection. Format:
+                    /// Identifier. Resource name of the Connection. Format:
                     /// projects/{project}/locations/{location}/connections/{connection}
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -3616,7 +3616,7 @@ namespace Google.Apis.Connectors.v1
                 /// <summary>Updates the parameters of a single EndpointAttachment.</summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. Resource name of the Endpoint Attachment. Format:
+                /// Identifier. Resource name of the Endpoint Attachment. Format:
                 /// projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.Connectors.v1.Data.EndpointAttachment body, string name)
@@ -3636,7 +3636,7 @@ namespace Google.Apis.Connectors.v1
                     }
 
                     /// <summary>
-                    /// Output only. Resource name of the Endpoint Attachment. Format:
+                    /// Identifier. Resource name of the Endpoint Attachment. Format:
                     /// projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -4133,7 +4133,7 @@ namespace Google.Apis.Connectors.v1
                         }
                     }
 
-                    /// <summary>List CustomConnectorVersions in a given project</summary>
+                    /// <summary>List CustomConnectors in a given project</summary>
                     /// <param name="parent">
                     /// Required. Parent resource of the custom connectors, of the form: `projects/*/locations/*` Only
                     /// global location is supported for CustomConnector resource.
@@ -4143,7 +4143,7 @@ namespace Google.Apis.Connectors.v1
                         return new ListRequest(this.service, parent);
                     }
 
-                    /// <summary>List CustomConnectorVersions in a given project</summary>
+                    /// <summary>List CustomConnectors in a given project</summary>
                     public class ListRequest : ConnectorsBaseServiceRequest<Google.Apis.Connectors.v1.Data.ListCustomConnectorsResponse>
                     {
                         /// <summary>Constructs a new List request.</summary>
@@ -4598,7 +4598,7 @@ namespace Google.Apis.Connectors.v1
                     /// <summary>Updates the parameters of a single ManagedZone.</summary>
                     /// <param name="body">The body of the request.</param>
                     /// <param name="name">
-                    /// Output only. Resource name of the Managed Zone. Format:
+                    /// Identifier. Resource name of the Managed Zone. Format:
                     /// projects/{project}/locations/global/managedZones/{managed_zone}
                     /// </param>
                     public virtual PatchRequest Patch(Google.Apis.Connectors.v1.Data.ManagedZone body, string name)
@@ -4618,7 +4618,7 @@ namespace Google.Apis.Connectors.v1
                         }
 
                         /// <summary>
-                        /// Output only. Resource name of the Managed Zone. Format:
+                        /// Identifier. Resource name of the Managed Zone. Format:
                         /// projects/{project}/locations/global/managedZones/{managed_zone}
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -6321,7 +6321,7 @@ namespace Google.Apis.Connectors.v1
             /// <summary>Update the settings of a region.</summary>
             /// <param name="body">The body of the request.</param>
             /// <param name="name">
-            /// Output only. Resource name of the Connection. Format:
+            /// Identifier. Resource name of the Connection. Format:
             /// projects/{project}/locations/{location}/regionalSettings
             /// </param>
             public virtual UpdateRegionalSettingsRequest UpdateRegionalSettings(Google.Apis.Connectors.v1.Data.RegionalSettings body, string name)
@@ -6341,7 +6341,7 @@ namespace Google.Apis.Connectors.v1
                 }
 
                 /// <summary>
-                /// Output only. Resource name of the Connection. Format:
+                /// Identifier. Resource name of the Connection. Format:
                 /// projects/{project}/locations/{location}/regionalSettings
                 /// </summary>
                 [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -7062,7 +7062,7 @@ namespace Google.Apis.Connectors.v1.Data
         public virtual ConnectorsLogConfig LogConfig { get; set; }
 
         /// <summary>
-        /// Output only. Resource name of the Connection. Format:
+        /// Identifier. Resource name of the Connection. Format:
         /// projects/{project}/locations/{location}/connections/{connection}
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
@@ -8844,7 +8844,7 @@ namespace Google.Apis.Connectors.v1.Data
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// Output only. Resource name of the Endpoint Attachment. Format:
+        /// Identifier. Resource name of the Endpoint Attachment. Format:
         /// projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
@@ -10930,7 +10930,7 @@ namespace Google.Apis.Connectors.v1.Data
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// Output only. Resource name of the Managed Zone. Format:
+        /// Identifier. Resource name of the Managed Zone. Format:
         /// projects/{project}/locations/global/managedZones/{managed_zone}
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
@@ -11948,7 +11948,7 @@ namespace Google.Apis.Connectors.v1.Data
         public virtual EncryptionConfig EncryptionConfig { get; set; }
 
         /// <summary>
-        /// Output only. Resource name of the Connection. Format:
+        /// Identifier. Resource name of the Connection. Format:
         /// projects/{project}/locations/{location}/regionalSettings
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
