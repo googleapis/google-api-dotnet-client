@@ -1552,7 +1552,7 @@ namespace Google.Apis.FirebaseDataConnect.v1beta
                                     IsRequired = true,
                                     ParameterType = "path",
                                     DefaultValue = null,
-                                    Pattern = @"^.*$",
+                                    Pattern = @"^[^/]+$",
                                 });
                             }
                         }
@@ -1619,7 +1619,7 @@ namespace Google.Apis.FirebaseDataConnect.v1beta
                                     IsRequired = true,
                                     ParameterType = "path",
                                     DefaultValue = null,
-                                    Pattern = @"^.*$",
+                                    Pattern = @"^[^/]+$",
                                 });
                             }
                         }
@@ -1685,7 +1685,7 @@ namespace Google.Apis.FirebaseDataConnect.v1beta
                                 IsRequired = true,
                                 ParameterType = "path",
                                 DefaultValue = null,
-                                Pattern = @"^.*$",
+                                Pattern = @"^[^/]+$",
                             });
                         }
                     }
@@ -1758,7 +1758,7 @@ namespace Google.Apis.FirebaseDataConnect.v1beta
                                 IsRequired = true,
                                 ParameterType = "path",
                                 DefaultValue = null,
-                                Pattern = @"^.*$",
+                                Pattern = @"^[^/]+$",
                             });
                         }
                     }
@@ -1829,7 +1829,7 @@ namespace Google.Apis.FirebaseDataConnect.v1beta
                                 IsRequired = true,
                                 ParameterType = "path",
                                 DefaultValue = null,
-                                Pattern = @"^.*$",
+                                Pattern = @"^[^/]+$",
                             });
                         }
                     }
@@ -1902,7 +1902,7 @@ namespace Google.Apis.FirebaseDataConnect.v1beta
                                 IsRequired = true,
                                 ParameterType = "path",
                                 DefaultValue = null,
-                                Pattern = @"^.*$",
+                                Pattern = @"^[^/]+$",
                             });
                         }
                     }
@@ -1981,7 +1981,7 @@ namespace Google.Apis.FirebaseDataConnect.v1beta
                                 IsRequired = true,
                                 ParameterType = "path",
                                 DefaultValue = null,
-                                Pattern = @"^.*$",
+                                Pattern = @"^[^/]+$",
                             });
                         }
                     }
@@ -3676,6 +3676,26 @@ namespace Google.Apis.FirebaseDataConnect.v1beta
 }
 namespace Google.Apis.FirebaseDataConnect.v1beta.Data
 {
+    /// <summary>Settings for AlloyDB instance configuration.</summary>
+    public class AlloyDbInstance : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. [Output only] The AlloyDB instance edition.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("edition")]
+        public virtual string Edition { get; set; }
+
+        /// <summary>
+        /// Required. Name of the AlloyDB instance, in the format:
+        /// ```
+        /// projects/{project}/locations/{location}/clusters/{cluster}/instances/{instance}
+        /// ```
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("instance")]
+        public virtual string Instance { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>The request message for Operations.CancelOperation.</summary>
     public class CancelOperationRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -4752,6 +4772,10 @@ namespace Google.Apis.FirebaseDataConnect.v1beta.Data
     /// <summary>Settings for PostgreSQL data source.</summary>
     public class PostgreSql : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>AlloyDB configurations.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("alloydb")]
+        public virtual AlloyDbInstance Alloydb { get; set; }
+
         /// <summary>Cloud SQL configurations.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cloudSql")]
         public virtual CloudSqlInstance CloudSql { get; set; }
