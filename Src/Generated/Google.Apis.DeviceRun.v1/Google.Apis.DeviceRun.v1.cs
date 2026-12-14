@@ -65,6 +65,22 @@ namespace Google.Apis.DeviceRun.v1
             /// Account.
             /// </summary>
             public static string CloudPlatform = "https://www.googleapis.com/auth/cloud-platform";
+
+            /// <summary>
+            /// View your data across Google Cloud services and see the email address of your Google Account
+            /// </summary>
+            public static string CloudPlatformReadOnly = "https://www.googleapis.com/auth/cloud-platform.read-only";
+
+            /// <summary>
+            /// See, edit, configure, and delete your Google Cloud Developer Device Platform data and see the email
+            /// address for your Google Account
+            /// </summary>
+            public static string DeveloperDevicePlatform = "https://www.googleapis.com/auth/developer-device-platform";
+
+            /// <summary>
+            /// See your Google Cloud Developer Device Platform data and the email address of your Google Account
+            /// </summary>
+            public static string DeveloperDevicePlatformReadonly = "https://www.googleapis.com/auth/developer-device-platform.readonly";
         }
 
         /// <summary>Available OAuth 2.0 scope constants for use with the Device Run API.</summary>
@@ -75,6 +91,22 @@ namespace Google.Apis.DeviceRun.v1
             /// Account.
             /// </summary>
             public const string CloudPlatform = "https://www.googleapis.com/auth/cloud-platform";
+
+            /// <summary>
+            /// View your data across Google Cloud services and see the email address of your Google Account
+            /// </summary>
+            public const string CloudPlatformReadOnly = "https://www.googleapis.com/auth/cloud-platform.read-only";
+
+            /// <summary>
+            /// See, edit, configure, and delete your Google Cloud Developer Device Platform data and see the email
+            /// address for your Google Account
+            /// </summary>
+            public const string DeveloperDevicePlatform = "https://www.googleapis.com/auth/developer-device-platform";
+
+            /// <summary>
+            /// See your Google Cloud Developer Device Platform data and the email address of your Google Account
+            /// </summary>
+            public const string DeveloperDevicePlatformReadonly = "https://www.googleapis.com/auth/developer-device-platform.readonly";
         }
 
         /// <summary>Gets the Projects resource.</summary>
