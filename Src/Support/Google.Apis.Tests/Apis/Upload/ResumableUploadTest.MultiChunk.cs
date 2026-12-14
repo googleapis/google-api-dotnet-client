@@ -52,8 +52,8 @@ namespace Google.Apis.Tests.Apis.Upload
             /// </summary>
             public readonly bool _lowerRange;
             /// <summary>
-            /// If this is true, the first upload call is effectively ignored, as if the server couldn't
-            /// read the data. This forces us to send it again.
+            /// If this is true, the first upload call returns 503 Service Unavailable without storing
+            /// data, triggering the status-query 308 recovery path and forcing a resend.
             /// </summary>
             public readonly bool _ignoreFirstUploadCall;
             private int? _length;
@@ -90,11 +90,13 @@ namespace Google.Apis.Tests.Apis.Upload
                     case UploadPath:
                         var bytesStream = new MemoryStream();
                         await request.InputStream.CopyToAsync(bytesStream);
-                        bool ignoreData = _ignoreFirstUploadCall && _firstUploadCall;
-                        if (!ignoreData)
+                        if (_ignoreFirstUploadCall && _firstUploadCall)
                         {
-                            Bytes.AddRange(bytesStream.ToArray());
+                            _firstUploadCall = false;
+                            response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
+                            return null;
                         }
+                        Bytes.AddRange(bytesStream.ToArray());
                         HandleHeaders(request, response);
                         _firstUploadCall = false;
                         return null;
@@ -327,6 +329,7 @@ namespace Google.Apis.Tests.Apis.Upload
                     interceptionCount++;
                 };
                 var progress = uploader.Upload();
+                Assert.Equal(UploadStatus.Completed, progress.Status);
                 Assert.Equal(expectedInterceptionCount, interceptionCount);
                 Assert.Equal(UploadTestBytes, interceptedBytes.ToArray());
             }
