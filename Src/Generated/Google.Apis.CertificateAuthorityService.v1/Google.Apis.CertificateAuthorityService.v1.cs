@@ -5482,6 +5482,10 @@ namespace Google.Apis.CertificateAuthorityService.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("cloudKmsKeyVersion")]
         public virtual string CloudKmsKeyVersion { get; set; }
 
+        /// <summary>Output only. The protection level of the CA's KMS key.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("protectionLevel")]
+        public virtual string ProtectionLevel { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
