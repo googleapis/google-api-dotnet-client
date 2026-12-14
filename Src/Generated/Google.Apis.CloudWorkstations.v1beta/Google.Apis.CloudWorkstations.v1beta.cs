@@ -2968,7 +2968,10 @@ namespace Google.Apis.CloudWorkstations.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("image")]
         public virtual string Image { get; set; }
 
-        /// <summary>Optional. If set, overrides the USER specified in the image with the given uid.</summary>
+        /// <summary>
+        /// Optional. Deprecated: Specify USER in your container image instead. This still runs the container in
+        /// privileged mode.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("runAsUser")]
         public virtual System.Nullable<int> RunAsUser { get; set; }
 
