@@ -2185,7 +2185,7 @@ namespace Google.Apis.Baremetalsolution.v2
                 /// <summary>Update existing ProvisioningConfig.</summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The system-generated name of the provisioning config. This follows the UUID format.
+                /// Identifier. The system-generated name of the provisioning config. This follows the UUID format.
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.Baremetalsolution.v2.Data.ProvisioningConfig body, string name)
                 {
@@ -2204,7 +2204,7 @@ namespace Google.Apis.Baremetalsolution.v2
                     }
 
                     /// <summary>
-                    /// Output only. The system-generated name of the provisioning config. This follows the UUID format.
+                    /// Identifier. The system-generated name of the provisioning config. This follows the UUID format.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
@@ -5003,7 +5003,7 @@ namespace Google.Apis.Baremetalsolution.v2.Data
         public virtual string Location { get; set; }
 
         /// <summary>
-        /// Output only. The system-generated name of the provisioning config. This follows the UUID format.
+        /// Identifier. The system-generated name of the provisioning config. This follows the UUID format.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
