@@ -2592,6 +2592,75 @@ namespace Google.Apis.VMMigrationService.v1alpha1
                             this.service = service;
                         }
 
+                        /// <summary>Initiates CloneJobs for a batch of MigratingVms.</summary>
+                        /// <param name="body">The body of the request.</param>
+                        /// <param name="parent">
+                        /// Required. The parent resource shared by all CloneJobs being created. Format:
+                        /// `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The
+                        /// `source` and `migrating_vm` segments may be the wildcard `-` to create CloneJobs across
+                        /// multiple sources or MigratingVms in the same project and location. If no wildcard is used,
+                        /// the `parent` field in each child request can either be empty or match this field. If `-` is
+                        /// used, each child request must specify a concrete `parent` matching all non-wildcard segments
+                        /// of this field.
+                        /// </param>
+                        public virtual BatchCreateRequest BatchCreate(Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateCloneJobsRequest body, string parent)
+                        {
+                            return new BatchCreateRequest(this.service, body, parent);
+                        }
+
+                        /// <summary>Initiates CloneJobs for a batch of MigratingVms.</summary>
+                        public class BatchCreateRequest : VMMigrationServiceBaseServiceRequest<Google.Apis.VMMigrationService.v1alpha1.Data.Operation>
+                        {
+                            /// <summary>Constructs a new BatchCreate request.</summary>
+                            public BatchCreateRequest(Google.Apis.Services.IClientService service, Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateCloneJobsRequest body, string parent) : base(service)
+                            {
+                                Parent = parent;
+                                Body = body;
+                                InitParameters();
+                            }
+
+                            /// <summary>
+                            /// Required. The parent resource shared by all CloneJobs being created. Format:
+                            /// `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}`
+                            /// The `source` and `migrating_vm` segments may be the wildcard `-` to create CloneJobs
+                            /// across multiple sources or MigratingVms in the same project and location. If no wildcard
+                            /// is used, the `parent` field in each child request can either be empty or match this
+                            /// field. If `-` is used, each child request must specify a concrete `parent` matching all
+                            /// non-wildcard segments of this field.
+                            /// </summary>
+                            [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                            public virtual string Parent { get; private set; }
+
+                            /// <summary>Gets or sets the body of this request.</summary>
+                            Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateCloneJobsRequest Body { get; set; }
+
+                            /// <summary>Returns the body of the request.</summary>
+                            protected override object GetBody() => Body;
+
+                            /// <summary>Gets the method name.</summary>
+                            public override string MethodName => "batchCreate";
+
+                            /// <summary>Gets the HTTP method.</summary>
+                            public override string HttpMethod => "POST";
+
+                            /// <summary>Gets the REST path.</summary>
+                            public override string RestPath => "v1alpha1/{+parent}/cloneJobs:batchCreate";
+
+                            /// <summary>Initializes BatchCreate parameter list.</summary>
+                            protected override void InitParameters()
+                            {
+                                base.InitParameters();
+                                RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                                {
+                                    Name = "parent",
+                                    IsRequired = true,
+                                    ParameterType = "path",
+                                    DefaultValue = null,
+                                    Pattern = @"^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$",
+                                });
+                            }
+                        }
+
                         /// <summary>Initiates the cancellation of a running clone job.</summary>
                         /// <param name="body">The body of the request.</param>
                         /// <param name="name">Required. The clone job id</param>
@@ -2898,6 +2967,75 @@ namespace Google.Apis.VMMigrationService.v1alpha1
                         public CutoverJobsResource(Google.Apis.Services.IClientService service)
                         {
                             this.service = service;
+                        }
+
+                        /// <summary>Initiates CutoverJobs for a batch of MigratingVms.</summary>
+                        /// <param name="body">The body of the request.</param>
+                        /// <param name="parent">
+                        /// Required. The parent resource shared by all CutoverJobs being created. Format:
+                        /// `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The
+                        /// `source` and `migrating_vm` segments may be the wildcard `-` to create CutoverJobs across
+                        /// multiple sources or MigratingVms in the same project and location. If no wildcard is used,
+                        /// the `parent` field in each child request can either be empty or match this field. If `-` is
+                        /// used, each child request must specify a concrete `parent` matching all non-wildcard segments
+                        /// of this field.
+                        /// </param>
+                        public virtual BatchCreateRequest BatchCreate(Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateCutoverJobsRequest body, string parent)
+                        {
+                            return new BatchCreateRequest(this.service, body, parent);
+                        }
+
+                        /// <summary>Initiates CutoverJobs for a batch of MigratingVms.</summary>
+                        public class BatchCreateRequest : VMMigrationServiceBaseServiceRequest<Google.Apis.VMMigrationService.v1alpha1.Data.Operation>
+                        {
+                            /// <summary>Constructs a new BatchCreate request.</summary>
+                            public BatchCreateRequest(Google.Apis.Services.IClientService service, Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateCutoverJobsRequest body, string parent) : base(service)
+                            {
+                                Parent = parent;
+                                Body = body;
+                                InitParameters();
+                            }
+
+                            /// <summary>
+                            /// Required. The parent resource shared by all CutoverJobs being created. Format:
+                            /// `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}`
+                            /// The `source` and `migrating_vm` segments may be the wildcard `-` to create CutoverJobs
+                            /// across multiple sources or MigratingVms in the same project and location. If no wildcard
+                            /// is used, the `parent` field in each child request can either be empty or match this
+                            /// field. If `-` is used, each child request must specify a concrete `parent` matching all
+                            /// non-wildcard segments of this field.
+                            /// </summary>
+                            [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                            public virtual string Parent { get; private set; }
+
+                            /// <summary>Gets or sets the body of this request.</summary>
+                            Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateCutoverJobsRequest Body { get; set; }
+
+                            /// <summary>Returns the body of the request.</summary>
+                            protected override object GetBody() => Body;
+
+                            /// <summary>Gets the method name.</summary>
+                            public override string MethodName => "batchCreate";
+
+                            /// <summary>Gets the HTTP method.</summary>
+                            public override string HttpMethod => "POST";
+
+                            /// <summary>Gets the REST path.</summary>
+                            public override string RestPath => "v1alpha1/{+parent}/cutoverJobs:batchCreate";
+
+                            /// <summary>Initializes BatchCreate parameter list.</summary>
+                            protected override void InitParameters()
+                            {
+                                base.InitParameters();
+                                RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                                {
+                                    Name = "parent",
+                                    IsRequired = true,
+                                    ParameterType = "path",
+                                    DefaultValue = null,
+                                    Pattern = @"^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$",
+                                });
+                            }
                         }
 
                         /// <summary>Initiates the cancellation of a running cutover job.</summary>
@@ -3364,6 +3502,219 @@ namespace Google.Apis.VMMigrationService.v1alpha1
                                     Pattern = null,
                                 });
                             }
+                        }
+                    }
+
+                    /// <summary>
+                    /// Creates a batch of MigratingVms in a given Source, or across Sources in a given project and
+                    /// location.
+                    /// </summary>
+                    /// <param name="body">The body of the request.</param>
+                    /// <param name="parent">
+                    /// Required. The parent resource shared by all MigratingVms being created. Format:
+                    /// `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+                    /// wildcard `-` to create MigratingVms across multiple sources in the same project and location. If
+                    /// no wildcard is used, the `parent` field in each child request can either be empty or match this
+                    /// field. If `-` is used, each child request must specify a concrete `parent` matching the project
+                    /// and location in this field.
+                    /// </param>
+                    public virtual BatchCreateRequest BatchCreate(Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateMigratingVmsRequest body, string parent)
+                    {
+                        return new BatchCreateRequest(this.service, body, parent);
+                    }
+
+                    /// <summary>
+                    /// Creates a batch of MigratingVms in a given Source, or across Sources in a given project and
+                    /// location.
+                    /// </summary>
+                    public class BatchCreateRequest : VMMigrationServiceBaseServiceRequest<Google.Apis.VMMigrationService.v1alpha1.Data.Operation>
+                    {
+                        /// <summary>Constructs a new BatchCreate request.</summary>
+                        public BatchCreateRequest(Google.Apis.Services.IClientService service, Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateMigratingVmsRequest body, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            Body = body;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The parent resource shared by all MigratingVms being created. Format:
+                        /// `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+                        /// wildcard `-` to create MigratingVms across multiple sources in the same project and
+                        /// location. If no wildcard is used, the `parent` field in each child request can either be
+                        /// empty or match this field. If `-` is used, each child request must specify a concrete
+                        /// `parent` matching the project and location in this field.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>Gets or sets the body of this request.</summary>
+                        Google.Apis.VMMigrationService.v1alpha1.Data.BatchCreateMigratingVmsRequest Body { get; set; }
+
+                        /// <summary>Returns the body of the request.</summary>
+                        protected override object GetBody() => Body;
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "batchCreate";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "POST";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1alpha1/{+parent}/migratingVms:batchCreate";
+
+                        /// <summary>Initializes BatchCreate parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/sources/[^/]+$",
+                            });
+                        }
+                    }
+
+                    /// <summary>
+                    /// Finalizes migration for a batch of MigratingVms in a given Source, or across Sources in a given
+                    /// project and location. Only applicable after cutover is done.
+                    /// </summary>
+                    /// <param name="body">The body of the request.</param>
+                    /// <param name="parent">
+                    /// Required. The parent resource shared by all MigratingVms in the batch. Format:
+                    /// `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+                    /// wildcard `-` to act across multiple sources in the same project and location. Each child
+                    /// `migrating_vm` resource must belong to the specified project, location, and non-wildcard source.
+                    /// </param>
+                    public virtual BatchFinalizeMigrationsRequest BatchFinalizeMigrations(Google.Apis.VMMigrationService.v1alpha1.Data.BatchFinalizeMigrationsRequest body, string parent)
+                    {
+                        return new BatchFinalizeMigrationsRequest(this.service, body, parent);
+                    }
+
+                    /// <summary>
+                    /// Finalizes migration for a batch of MigratingVms in a given Source, or across Sources in a given
+                    /// project and location. Only applicable after cutover is done.
+                    /// </summary>
+                    public class BatchFinalizeMigrationsRequest : VMMigrationServiceBaseServiceRequest<Google.Apis.VMMigrationService.v1alpha1.Data.Operation>
+                    {
+                        /// <summary>Constructs a new BatchFinalizeMigrations request.</summary>
+                        public BatchFinalizeMigrationsRequest(Google.Apis.Services.IClientService service, Google.Apis.VMMigrationService.v1alpha1.Data.BatchFinalizeMigrationsRequest body, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            Body = body;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The parent resource shared by all MigratingVms in the batch. Format:
+                        /// `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+                        /// wildcard `-` to act across multiple sources in the same project and location. Each child
+                        /// `migrating_vm` resource must belong to the specified project, location, and non-wildcard
+                        /// source.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>Gets or sets the body of this request.</summary>
+                        Google.Apis.VMMigrationService.v1alpha1.Data.BatchFinalizeMigrationsRequest Body { get; set; }
+
+                        /// <summary>Returns the body of the request.</summary>
+                        protected override object GetBody() => Body;
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "batchFinalizeMigrations";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "POST";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1alpha1/{+parent}/migratingVms:batchFinalizeMigrations";
+
+                        /// <summary>Initializes BatchFinalizeMigrations parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/sources/[^/]+$",
+                            });
+                        }
+                    }
+
+                    /// <summary>
+                    /// Starts migration for a batch of MigratingVms in a given Source, or across Sources in a given
+                    /// project and location.
+                    /// </summary>
+                    /// <param name="body">The body of the request.</param>
+                    /// <param name="parent">
+                    /// Required. The parent resource shared by all MigratingVms in the batch. Format:
+                    /// `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+                    /// wildcard `-` to act across multiple sources in the same project and location. Each child
+                    /// `migrating_vm` resource must belong to the specified project, location, and non-wildcard source.
+                    /// </param>
+                    public virtual BatchStartMigrationsRequest BatchStartMigrations(Google.Apis.VMMigrationService.v1alpha1.Data.BatchStartMigrationsRequest body, string parent)
+                    {
+                        return new BatchStartMigrationsRequest(this.service, body, parent);
+                    }
+
+                    /// <summary>
+                    /// Starts migration for a batch of MigratingVms in a given Source, or across Sources in a given
+                    /// project and location.
+                    /// </summary>
+                    public class BatchStartMigrationsRequest : VMMigrationServiceBaseServiceRequest<Google.Apis.VMMigrationService.v1alpha1.Data.Operation>
+                    {
+                        /// <summary>Constructs a new BatchStartMigrations request.</summary>
+                        public BatchStartMigrationsRequest(Google.Apis.Services.IClientService service, Google.Apis.VMMigrationService.v1alpha1.Data.BatchStartMigrationsRequest body, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            Body = body;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The parent resource shared by all MigratingVms in the batch. Format:
+                        /// `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+                        /// wildcard `-` to act across multiple sources in the same project and location. Each child
+                        /// `migrating_vm` resource must belong to the specified project, location, and non-wildcard
+                        /// source.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>Gets or sets the body of this request.</summary>
+                        Google.Apis.VMMigrationService.v1alpha1.Data.BatchStartMigrationsRequest Body { get; set; }
+
+                        /// <summary>Returns the body of the request.</summary>
+                        protected override object GetBody() => Body;
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "batchStartMigrations";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "POST";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1alpha1/{+parent}/migratingVms:batchStartMigrations";
+
+                        /// <summary>Initializes BatchStartMigrations parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/sources/[^/]+$",
+                            });
                         }
                     }
 
@@ -6213,6 +6564,229 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request message for 'BatchCreateCloneJobs' request.</summary>
+    public class BatchCreateCloneJobsRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry
+        /// your request, the server will know to ignore the request if it has already been completed. It is also used
+        /// to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a
+        /// valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestId")]
+        public virtual string RequestId { get; set; }
+
+        /// <summary>
+        /// Required. The request messages specifying the CloneJobs to create. A maximum of 50 requests can be sent in a
+        /// batch.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requests")]
+        public virtual System.Collections.Generic.IList<CreateCloneJobRequest> Requests { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for 'BatchCreateCutoverJobs' request.</summary>
+    public class BatchCreateCutoverJobsRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry
+        /// your request, the server will know to ignore the request if it has already been completed. It is also used
+        /// to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a
+        /// valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestId")]
+        public virtual string RequestId { get; set; }
+
+        /// <summary>
+        /// Required. The request messages specifying the CutoverJobs to create. A maximum of 50 requests can be sent in
+        /// a batch.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requests")]
+        public virtual System.Collections.Generic.IList<CreateCutoverJobRequest> Requests { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for 'BatchCreateMigratingVms' request.</summary>
+    public class BatchCreateMigratingVmsRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry
+        /// your request, the server will know to ignore the request if it has already been completed. It is also used
+        /// to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a
+        /// valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestId")]
+        public virtual string RequestId { get; set; }
+
+        /// <summary>
+        /// Required. The request messages specifying the MigratingVms to create. A maximum of 50 requests can be sent
+        /// in a batch.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requests")]
+        public virtual System.Collections.Generic.IList<CreateMigratingVmRequest> Requests { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for 'BatchFinalizeMigrations' request.</summary>
+    public class BatchFinalizeMigrationsRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry
+        /// your request, the server will know to ignore the request if it has already been completed. The request ID
+        /// must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not
+        /// supported.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestId")]
+        public virtual string RequestId { get; set; }
+
+        /// <summary>
+        /// Required. The request messages specifying the MigratingVms to finalize migration for. A maximum of 50
+        /// requests can be sent in a batch.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requests")]
+        public virtual System.Collections.Generic.IList<FinalizeMigrationRequest> Requests { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents the metadata of a long-running batch operation.</summary>
+    public class BatchOperationMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. API version used to start the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("apiVersion")]
+        public virtual string ApiVersion { get; set; }
+
+        private string _createTimeRaw;
+
+        private object _createTime;
+
+        /// <summary>Output only. The time the operation was created.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("createTime")]
+        public virtual string CreateTimeRaw
+        {
+            get => _createTimeRaw;
+            set
+            {
+                _createTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _createTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use CreateTimeDateTimeOffset instead.")]
+        public virtual object CreateTime
+        {
+            get => _createTime;
+            set
+            {
+                _createTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _createTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? CreateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(CreateTimeRaw);
+            set => CreateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        private string _endTimeRaw;
+
+        private object _endTime;
+
+        /// <summary>Output only. The time the operation finished running.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endTime")]
+        public virtual string EndTimeRaw
+        {
+            get => _endTimeRaw;
+            set
+            {
+                _endTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _endTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="EndTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use EndTimeDateTimeOffset instead.")]
+        public virtual object EndTime
+        {
+            get => _endTime;
+            set
+            {
+                _endTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _endTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="EndTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? EndTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(EndTimeRaw);
+            set => EndTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>
+        /// Output only. Partial errors for the requests in the batch, keyed by the zero-based index of the failed item
+        /// in `requests`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failedRequests")]
+        public virtual System.Collections.Generic.IDictionary<string, Status> FailedRequests { get; set; }
+
+        /// <summary>Output only. Identifies whether the user has requested cancellation of the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestedCancellation")]
+        public virtual System.Nullable<bool> RequestedCancellation { get; set; }
+
+        /// <summary>Output only. Human-readable status of the operation, if any.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("statusMessage")]
+        public virtual string StatusMessage { get; set; }
+
+        /// <summary>Output only. Server-defined resource path for the target of the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("target")]
+        public virtual string Target { get; set; }
+
+        /// <summary>Output only. Name of the verb executed by the operation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("verb")]
+        public virtual string Verb { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for 'BatchStartMigrations' request.</summary>
+    public class BatchStartMigrationsRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry
+        /// your request, the server will know to ignore the request if it has already been completed. The request ID
+        /// must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not
+        /// supported.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestId")]
+        public virtual string RequestId { get; set; }
+
+        /// <summary>
+        /// Required. The request messages specifying the MigratingVms to start migration for. A maximum of 50 requests
+        /// can be sent in a batch.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requests")]
+        public virtual System.Collections.Generic.IList<StartMigrationRequest> Requests { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>BootDiskDefaults hold information about the boot disk of a VM.</summary>
     public class BootDiskDefaults : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -6961,6 +7535,99 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
     /// <summary>CopyingSourceDiskSnapshotStep contains specific step details.</summary>
     public class CopyingSourceDiskSnapshotStep : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for 'CreateCloneJob' request.</summary>
+    public class CreateCloneJobRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The clone request body.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cloneJob")]
+        public virtual CloneJob CloneJob { get; set; }
+
+        /// <summary>Required. The clone job identifier.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cloneJobId")]
+        public virtual string CloneJobId { get; set; }
+
+        /// <summary>Required. The Clone's parent.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("parent")]
+        public virtual string Parent { get; set; }
+
+        /// <summary>
+        /// A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the
+        /// server will know to ignore the request if it has already been completed. The server will guarantee that for
+        /// at least 60 minutes since the first request. For example, consider a situation where you make an initial
+        /// request and the request times out. If you make the request again with the same request ID, the server can
+        /// check if original operation with the same request ID was received, and if so, will ignore the second
+        /// request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a
+        /// valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestId")]
+        public virtual string RequestId { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for 'CreateCutoverJob' request.</summary>
+    public class CreateCutoverJobRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The cutover request body.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cutoverJob")]
+        public virtual CutoverJob CutoverJob { get; set; }
+
+        /// <summary>Required. The cutover job identifier.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cutoverJobId")]
+        public virtual string CutoverJobId { get; set; }
+
+        /// <summary>Required. The Cutover's parent.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("parent")]
+        public virtual string Parent { get; set; }
+
+        /// <summary>
+        /// A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the
+        /// server will know to ignore the request if it has already been completed. The server will guarantee that for
+        /// at least 60 minutes since the first request. For example, consider a situation where you make an initial
+        /// request and the request times out. If you make the request again with the same request ID, the server can
+        /// check if original operation with the same request ID was received, and if so, will ignore the second
+        /// request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a
+        /// valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestId")]
+        public virtual string RequestId { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for 'CreateMigratingVm' request.</summary>
+    public class CreateMigratingVmRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The create request body.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("migratingVm")]
+        public virtual MigratingVm MigratingVm { get; set; }
+
+        /// <summary>Required. The migratingVm identifier.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("migratingVmId")]
+        public virtual string MigratingVmId { get; set; }
+
+        /// <summary>Required. The MigratingVm's parent.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("parent")]
+        public virtual string Parent { get; set; }
+
+        /// <summary>
+        /// A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the
+        /// server will know to ignore the request if it has already been completed. The server will guarantee that for
+        /// at least 60 minutes since the first request. For example, consider a situation where you make an initial
+        /// request and the request times out. If you make the request again with the same request ID, the server can
+        /// check if original operation with the same request ID was received, and if so, will ignore the second
+        /// request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a
+        /// valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestId")]
+        public virtual string RequestId { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -8183,6 +8850,10 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
     /// <summary>Request message for 'FinalizeMigration' request.</summary>
     public class FinalizeMigrationRequest : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Required. The name of the MigratingVm.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("migratingVm")]
+        public virtual string MigratingVm { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -10215,6 +10886,10 @@ namespace Google.Apis.VMMigrationService.v1alpha1.Data
     /// <summary>Request message for 'StartMigrationRequest' request.</summary>
     public class StartMigrationRequest : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Required. The name of the MigratingVm.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("migratingVm")]
+        public virtual string MigratingVm { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
