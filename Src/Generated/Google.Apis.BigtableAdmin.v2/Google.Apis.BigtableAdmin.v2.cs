@@ -2479,6 +2479,89 @@ namespace Google.Apis.BigtableAdmin.v2
                         });
                     }
                 }
+
+                /// <summary>
+                /// Update a cluster's node scaling factor. This updates the cluster's `node_scaling_factor` to the
+                /// requested value. Changing the node scaling factor adjusts the node count granularity requirements
+                /// (e.g. node counts must be multiples of the target node scaling factor) when manually scaling or
+                /// configuring autoscaling. See https://docs.cloud.google.com/bigtable/docs/scaling#node-scaling To
+                /// qualify for a node scaling factor update: * For manually scaled clusters, `serve_nodes` must be a
+                /// multiple of the target node scaling factor (e.g., an even node count when updating to
+                /// `NODE_SCALING_FACTOR_2X`). * For autoscaled clusters, `min_serve_nodes` and `max_serve_nodes` in
+                /// `cluster_config.cluster_autoscaling_config.autoscaling_limits` must be multiples of the target node
+                /// scaling factor. If the current `serve_nodes` is not a multiple of the target node scaling factor, it
+                /// is rounded up to the nearest multiple during the update. Note that node scaling factor updates are
+                /// only supported for SSD clusters, and downgrading the node scaling factor is not supported.
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="name">
+                /// Required. The unique name of the cluster to update. Values are of the form
+                /// `projects/{project}/instances/{instance}/clusters/{cluster}`.
+                /// </param>
+                public virtual UpdateNodeScalingFactorRequest UpdateNodeScalingFactor(Google.Apis.BigtableAdmin.v2.Data.UpdateNodeScalingFactorRequest body, string name)
+                {
+                    return new UpdateNodeScalingFactorRequest(this.service, body, name);
+                }
+
+                /// <summary>
+                /// Update a cluster's node scaling factor. This updates the cluster's `node_scaling_factor` to the
+                /// requested value. Changing the node scaling factor adjusts the node count granularity requirements
+                /// (e.g. node counts must be multiples of the target node scaling factor) when manually scaling or
+                /// configuring autoscaling. See https://docs.cloud.google.com/bigtable/docs/scaling#node-scaling To
+                /// qualify for a node scaling factor update: * For manually scaled clusters, `serve_nodes` must be a
+                /// multiple of the target node scaling factor (e.g., an even node count when updating to
+                /// `NODE_SCALING_FACTOR_2X`). * For autoscaled clusters, `min_serve_nodes` and `max_serve_nodes` in
+                /// `cluster_config.cluster_autoscaling_config.autoscaling_limits` must be multiples of the target node
+                /// scaling factor. If the current `serve_nodes` is not a multiple of the target node scaling factor, it
+                /// is rounded up to the nearest multiple during the update. Note that node scaling factor updates are
+                /// only supported for SSD clusters, and downgrading the node scaling factor is not supported.
+                /// </summary>
+                public class UpdateNodeScalingFactorRequest : BigtableAdminBaseServiceRequest<Google.Apis.BigtableAdmin.v2.Data.Operation>
+                {
+                    /// <summary>Constructs a new UpdateNodeScalingFactor request.</summary>
+                    public UpdateNodeScalingFactorRequest(Google.Apis.Services.IClientService service, Google.Apis.BigtableAdmin.v2.Data.UpdateNodeScalingFactorRequest body, string name) : base(service)
+                    {
+                        Name = name;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The unique name of the cluster to update. Values are of the form
+                    /// `projects/{project}/instances/{instance}/clusters/{cluster}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.BigtableAdmin.v2.Data.UpdateNodeScalingFactorRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "updateNodeScalingFactor";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v2/{+name}:updateNodeScalingFactor";
+
+                    /// <summary>Initializes UpdateNodeScalingFactor parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/instances/[^/]+/clusters/[^/]+$",
+                        });
+                    }
+                }
             }
 
             /// <summary>Gets the LogicalViews resource.</summary>
@@ -10622,11 +10705,30 @@ namespace Google.Apis.BigtableAdmin.v2.Data
         public virtual string Backup { get; set; }
 
         /// <summary>
+        /// Optional. Properties of the table to be restored. Only the fields specified in update_mask will be used to
+        /// set the restored table's properties.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("table")]
+        public virtual Table Table { get; set; }
+
+        /// <summary>
         /// Required. The id of the table to create and restore to. This table must not already exist. The `table_id`
         /// appended to `parent` forms the full table name of the form `projects//instances//tables/`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tableId")]
         public virtual string TableId { get; set; }
+
+        /// <summary>
+        /// Optional. The list of fields to set on the new table. A mask specifying which fields (e.g.
+        /// `deletion_protection`) in the `table` field should be set. This mask is relative to the `table` field, not
+        /// to the request message. The wildcard (*) path is currently not supported. Currently RestoreTable only
+        /// supports the following fields for modification: * `deletion_protection`: Defaults to `false` if not set. *
+        /// `automated_backup_policy`: Defaults to no automated backup policy if not set. Output-only fields in the mask
+        /// will be ignored. If any other field not listed above is included in `update_mask`, it will result in an
+        /// INVALID_ARGUMENT error.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("updateMask")]
+        public virtual object UpdateMask { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -10824,8 +10926,8 @@ namespace Google.Apis.BigtableAdmin.v2.Data
 
         /// <summary>
         /// Output only. The effective automated backup policy applied to the table. This represents the policy actually
-        /// in effect, which may be a system-default policy if the user has not explicitly configured one. Views:
-        /// `SCHEMA_VIEW`, `FULL`.
+        /// in effect, which may be a system-default policy if the user has not explicitly configured one. If automated
+        /// backups are disabled, only `disabled` is set to `true`. Views: `SCHEMA_VIEW`, `FULL`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("effectiveAutomatedBackupPolicy")]
         public virtual AutomatedBackupPolicy EffectiveAutomatedBackupPolicy { get; set; }
@@ -11851,6 +11953,109 @@ namespace Google.Apis.BigtableAdmin.v2.Data
         /// <summary>Optional. The list of fields to update.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("updateMask")]
         public virtual object UpdateMask { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The metadata for the LRO returned by UpdateNodeScalingFactor.</summary>
+    public class UpdateNodeScalingFactorMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        private string _finishTimeRaw;
+
+        private object _finishTime;
+
+        /// <summary>The time at which the operation failed or was completed successfully.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("finishTime")]
+        public virtual string FinishTimeRaw
+        {
+            get => _finishTimeRaw;
+            set
+            {
+                _finishTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _finishTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="FinishTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use FinishTimeDateTimeOffset instead.")]
+        public virtual object FinishTime
+        {
+            get => _finishTime;
+            set
+            {
+                _finishTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _finishTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="FinishTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? FinishTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(FinishTimeRaw);
+            set => FinishTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>The original request for UpdateNodeScalingFactor.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("originalRequest")]
+        public virtual UpdateNodeScalingFactorRequest OriginalRequest { get; set; }
+
+        private string _requestTimeRaw;
+
+        private object _requestTime;
+
+        /// <summary>The time at which the original request was received.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestTime")]
+        public virtual string RequestTimeRaw
+        {
+            get => _requestTimeRaw;
+            set
+            {
+                _requestTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _requestTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="RequestTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use RequestTimeDateTimeOffset instead.")]
+        public virtual object RequestTime
+        {
+            get => _requestTime;
+            set
+            {
+                _requestTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _requestTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="RequestTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? RequestTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(RequestTimeRaw);
+            set => RequestTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for BigtableInstanceAdmin.UpdateNodeScalingFactor.</summary>
+    public class UpdateNodeScalingFactorRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The unique name of the cluster to update. Values are of the form
+        /// `projects/{project}/instances/{instance}/clusters/{cluster}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Required. The node scaling factor to set for the cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nodeScalingFactor")]
+        public virtual string NodeScalingFactor { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
