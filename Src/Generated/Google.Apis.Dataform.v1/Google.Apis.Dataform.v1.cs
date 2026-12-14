@@ -7355,6 +7355,10 @@ namespace Google.Apis.Dataform.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("operations")]
         public virtual Operations Operations { get; set; }
 
+        /// <summary>The property graph created by this action.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("propertyGraph")]
+        public virtual PropertyGraph PropertyGraph { get; set; }
+
         /// <summary>The database relation created/updated by this action.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("relation")]
         public virtual Relation Relation { get; set; }
@@ -8016,6 +8020,137 @@ namespace Google.Apis.Dataform.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An edge table entry in the property graph schema.</summary>
+    public class GraphEdgeTable : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Backing table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataSource")]
+        public virtual Target DataSource { get; set; }
+
+        /// <summary>Destination endpoint.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("destination")]
+        public virtual GraphEndpoint Destination { get; set; }
+
+        /// <summary>Edge table name.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("edgeName")]
+        public virtual string EdgeName { get; set; }
+
+        /// <summary>Key columns.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("keys")]
+        public virtual System.Collections.Generic.IList<string> Keys { get; set; }
+
+        /// <summary>Attached labels.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("labels")]
+        public virtual System.Collections.Generic.IList<GraphLabel> Labels { get; set; }
+
+        /// <summary>Source endpoint.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("source")]
+        public virtual GraphEndpoint Source { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Join specification linking an edge table to a node table.</summary>
+    public class GraphEndpoint : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Join columns on the edge table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("edgeColumns")]
+        public virtual System.Collections.Generic.IList<string> EdgeColumns { get; set; }
+
+        /// <summary>Referenced node table name.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("node")]
+        public virtual string Node { get; set; }
+
+        /// <summary>Join columns on the node table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nodeColumns")]
+        public virtual System.Collections.Generic.IList<string> NodeColumns { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A field exposed by a label.</summary>
+    public class GraphField : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Human-readable description of the field.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Optional SQL expression. If empty, maps to a source column.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("expression")]
+        public virtual string Expression { get; set; }
+
+        /// <summary>Field name.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("fieldName")]
+        public virtual string FieldName { get; set; }
+
+        /// <summary>Alternative names for the field.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("synonyms")]
+        public virtual System.Collections.Generic.IList<string> Synonyms { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A label attached to a node table or edge table.</summary>
+    public class GraphLabel : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>If true, expose all source columns as fields.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allColumns")]
+        public virtual System.Nullable<bool> AllColumns { get; set; }
+
+        /// <summary>Human-readable description of the label.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Columns to exclude when all_columns is true.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("excludedColumns")]
+        public virtual System.Collections.Generic.IList<string> ExcludedColumns { get; set; }
+
+        /// <summary>Fields exposed by this label.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("fields")]
+        public virtual System.Collections.Generic.IList<GraphField> Fields { get; set; }
+
+        /// <summary>Whether this is the default label for its container.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("isDefault")]
+        public virtual System.Nullable<bool> IsDefault { get; set; }
+
+        /// <summary>Label name.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("labelName")]
+        public virtual string LabelName { get; set; }
+
+        /// <summary>Alternative names for the label.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("synonyms")]
+        public virtual System.Collections.Generic.IList<string> Synonyms { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A node table entry in the property graph schema.</summary>
+    public class GraphNodeTable : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Backing table.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataSource")]
+        public virtual Target DataSource { get; set; }
+
+        /// <summary>Key columns.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("keys")]
+        public virtual System.Collections.Generic.IList<string> Keys { get; set; }
+
+        /// <summary>Attached labels.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("labels")]
+        public virtual System.Collections.Generic.IList<GraphLabel> Labels { get; set; }
+
+        /// <summary>Node table name.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nodeName")]
+        public virtual string NodeName { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// Contains metadata about the IAM policy override for a given Dataform resource. If is_active is true, this the
     /// policy encoded in iam_policy_name is the source of truth for this resource. Will be provided in internal ESV2
@@ -8209,6 +8344,13 @@ namespace Google.Apis.Dataform.v1.Data
         public virtual System.Nullable<int> ConcurrentActionsLimit { get; set; }
 
         /// <summary>
+        /// Output only. Indicates whether OpenLineage events are emitted for actions in this workflow invocation.
+        /// Reflects the resolved emission state (from `workflow_settings.yaml` and `lineage_emission_mode`).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("effectiveLineageEmissionMode")]
+        public virtual string EffectiveLineageEmissionMode { get; set; }
+
+        /// <summary>
         /// Optional. Configuration for end user authentication. Do not set if `service_account` is used.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("endUserAuthConfig")]
@@ -8229,6 +8371,10 @@ namespace Google.Apis.Dataform.v1.Data
         /// <summary>Optional. The set of action identifiers to include.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("includedTargets")]
         public virtual System.Collections.Generic.IList<Target> IncludedTargets { get; set; }
+
+        /// <summary>Optional. Override for OpenLineage emission (set on an invocation or a WorkflowConfig).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("lineageEmissionMode")]
+        public virtual string LineageEmissionMode { get; set; }
 
         /// <summary>
         /// Optional. Specifies the priority for query execution in BigQuery. More information can be found at
@@ -8980,6 +9126,40 @@ namespace Google.Apis.Dataform.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("userScoped")]
         public virtual System.Nullable<bool> UserScoped { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Represents a BigQuery property graph action. Defines a graph schema over one or more source tables (node tables)
+    /// joined by relationship tables (edge tables), rendered as a CREATE PROPERTY GRAPH DDL statement.
+    /// </summary>
+    public class PropertyGraph : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>A list of actions that this action depends on.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dependencyTargets")]
+        public virtual System.Collections.Generic.IList<Target> DependencyTargets { get; set; }
+
+        /// <summary>Human-readable description of the property graph.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Whether this action is disabled (i.e. should not be run).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("disabled")]
+        public virtual System.Nullable<bool> Disabled { get; set; }
+
+        /// <summary>Edge tables in the property graph.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("edges")]
+        public virtual System.Collections.Generic.IList<GraphEdgeTable> Edges { get; set; }
+
+        /// <summary>Rendered CREATE PROPERTY GRAPH DDL body.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("graphBody")]
+        public virtual string GraphBody { get; set; }
+
+        /// <summary>Node tables in the property graph.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nodes")]
+        public virtual System.Collections.Generic.IList<GraphNodeTable> Nodes { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
