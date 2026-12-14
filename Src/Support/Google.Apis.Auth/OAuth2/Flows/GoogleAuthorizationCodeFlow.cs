@@ -117,6 +117,8 @@ namespace Google.Apis.Auth.OAuth2.Flows
             using var response = await HttpClient.SendAsync(httpRequest, taskCancellationToken).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
             {
+                TokenResponse.ThrowIfRedirectStatusCode(response);
+
                 var content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
                 var error = NewtonsoftJsonSerializer.Instance.Deserialize<TokenErrorResponse>(content);
                 throw new TokenResponseException(error, response.StatusCode);
