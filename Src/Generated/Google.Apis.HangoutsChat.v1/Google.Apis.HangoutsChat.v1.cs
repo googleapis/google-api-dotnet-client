@@ -1317,6 +1317,7 @@ namespace Google.Apis.HangoutsChat.v1
             MessagePins = new MessagePinsResource(service);
             Messages = new MessagesResource(service);
             SpaceEvents = new SpaceEventsResource(service);
+            StreamMessages = new StreamMessagesResource(service);
             Threads = new ThreadsResource(service);
         }
 
@@ -2394,14 +2395,22 @@ namespace Google.Apis.HangoutsChat.v1
 
                 /// <summary>
                 /// Creates a reaction and adds it to a message. For an example, see [Add a reaction to a
-                /// message](https://developers.google.com/workspace/chat/create-reactions). Requires [user
+                /// message](https://developers.google.com/workspace/chat/create-reactions). Supports the following
+                /// types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): -
+                /// [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+                /// in [Developer Preview](https://developers.google.com/workspace/preview) with the authorization
+                /// scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, the Chat app can
+                /// react to messages that it has access to, such as direct messages with the Chat app, messages that
+                /// @mention the Chat app, and messages sent by the Chat app. To react to any public message in a space
+                /// that the Chat app is a member of, also include the
+                /// `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires
+                /// [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User
                 /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with
-                /// one of the following [authorization
-                /// scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+                /// one of the following authorization scopes: -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions.create` -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions` -
                 /// `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-                /// (import mode spaces only)
+                /// (import mode spaces only) When using app authentication, reactions support only Unicode emoji.
                 /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="parent">
@@ -2414,14 +2423,22 @@ namespace Google.Apis.HangoutsChat.v1
 
                 /// <summary>
                 /// Creates a reaction and adds it to a message. For an example, see [Add a reaction to a
-                /// message](https://developers.google.com/workspace/chat/create-reactions). Requires [user
+                /// message](https://developers.google.com/workspace/chat/create-reactions). Supports the following
+                /// types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): -
+                /// [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+                /// in [Developer Preview](https://developers.google.com/workspace/preview) with the authorization
+                /// scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, the Chat app can
+                /// react to messages that it has access to, such as direct messages with the Chat app, messages that
+                /// @mention the Chat app, and messages sent by the Chat app. To react to any public message in a space
+                /// that the Chat app is a member of, also include the
+                /// `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires
+                /// [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User
                 /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with
-                /// one of the following [authorization
-                /// scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+                /// one of the following authorization scopes: -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions.create` -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions` -
                 /// `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-                /// (import mode spaces only)
+                /// (import mode spaces only) When using app authentication, reactions support only Unicode emoji.
                 /// </summary>
                 public class CreateRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.Reaction>
                 {
@@ -2471,13 +2488,22 @@ namespace Google.Apis.HangoutsChat.v1
 
                 /// <summary>
                 /// Deletes a reaction to a message. For an example, see [Delete a
-                /// reaction](https://developers.google.com/workspace/chat/delete-reactions). Requires [user
+                /// reaction](https://developers.google.com/workspace/chat/delete-reactions). Supports the following
+                /// types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): -
+                /// [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+                /// in [Developer Preview](https://developers.google.com/workspace/preview) with the authorization
+                /// scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, the Chat app can
+                /// delete reactions from messages that it has access to, such as direct messages with the Chat app,
+                /// messages that @mention the Chat app, and messages sent by the Chat app. To delete a reaction from
+                /// any public message in a space that the Chat app is a member of, also include the
+                /// `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires
+                /// [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User
                 /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with
-                /// one of the following [authorization
-                /// scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+                /// one of the following authorization scopes: -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions` -
                 /// `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-                /// (import mode spaces only)
+                /// (import mode spaces only) When using app authentication, requests can only delete reactions created
+                /// by the calling Chat app.
                 /// </summary>
                 /// <param name="name">
                 /// Required. Name of the reaction to delete. Format:
@@ -2490,13 +2516,22 @@ namespace Google.Apis.HangoutsChat.v1
 
                 /// <summary>
                 /// Deletes a reaction to a message. For an example, see [Delete a
-                /// reaction](https://developers.google.com/workspace/chat/delete-reactions). Requires [user
+                /// reaction](https://developers.google.com/workspace/chat/delete-reactions). Supports the following
+                /// types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): -
+                /// [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+                /// in [Developer Preview](https://developers.google.com/workspace/preview) with the authorization
+                /// scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, the Chat app can
+                /// delete reactions from messages that it has access to, such as direct messages with the Chat app,
+                /// messages that @mention the Chat app, and messages sent by the Chat app. To delete a reaction from
+                /// any public message in a space that the Chat app is a member of, also include the
+                /// `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires
+                /// [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User
                 /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with
-                /// one of the following [authorization
-                /// scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+                /// one of the following authorization scopes: -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions` -
                 /// `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-                /// (import mode spaces only)
+                /// (import mode spaces only) When using app authentication, requests can only delete reactions created
+                /// by the calling Chat app.
                 /// </summary>
                 public class DeleteRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.Empty>
                 {
@@ -2540,17 +2575,25 @@ namespace Google.Apis.HangoutsChat.v1
 
                 /// <summary>
                 /// Lists reactions to a message. For an example, see [List reactions for a
-                /// message](https://developers.google.com/workspace/chat/list-reactions). Requires [user
+                /// message](https://developers.google.com/workspace/chat/list-reactions). Supports the following types
+                /// of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+                /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) in
+                /// [Developer Preview](https://developers.google.com/workspace/preview) with one of the following
+                /// authorization scopes: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope,
+                /// this method lists reactions to messages that the Chat app has access to, such as direct messages
+                /// with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. -
+                /// `https://www.googleapis.com/auth/chat.app.messages.readonly` with [administrator
+                /// approval](https://support.google.com/a?p=chat-app-auth). With this authorization scope, this method
+                /// lists reactions to any public message in a space that the Chat app is a member of. - [User
                 /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with
-                /// one of the following [authorization
-                /// scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+                /// one of the following authorization scopes: -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions.readonly` -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions` -
                 /// `https://www.googleapis.com/auth/chat.messages.readonly` -
                 /// `https://www.googleapis.com/auth/chat.messages`
                 /// </summary>
                 /// <param name="parent">
-                /// Required. The message users reacted to. Format: `spaces/{space}/messages/{message}`
+                /// Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}`
                 /// </param>
                 public virtual ListRequest List(string parent)
                 {
@@ -2559,10 +2602,18 @@ namespace Google.Apis.HangoutsChat.v1
 
                 /// <summary>
                 /// Lists reactions to a message. For an example, see [List reactions for a
-                /// message](https://developers.google.com/workspace/chat/list-reactions). Requires [user
+                /// message](https://developers.google.com/workspace/chat/list-reactions). Supports the following types
+                /// of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+                /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) in
+                /// [Developer Preview](https://developers.google.com/workspace/preview) with one of the following
+                /// authorization scopes: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope,
+                /// this method lists reactions to messages that the Chat app has access to, such as direct messages
+                /// with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. -
+                /// `https://www.googleapis.com/auth/chat.app.messages.readonly` with [administrator
+                /// approval](https://support.google.com/a?p=chat-app-auth). With this authorization scope, this method
+                /// lists reactions to any public message in a space that the Chat app is a member of. - [User
                 /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with
-                /// one of the following [authorization
-                /// scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+                /// one of the following authorization scopes: -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions.readonly` -
                 /// `https://www.googleapis.com/auth/chat.messages.reactions` -
                 /// `https://www.googleapis.com/auth/chat.messages.readonly` -
@@ -2578,7 +2629,7 @@ namespace Google.Apis.HangoutsChat.v1
                     }
 
                     /// <summary>
-                    /// Required. The message users reacted to. Format: `spaces/{space}/messages/{message}`
+                    /// Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}`
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Parent { get; private set; }
@@ -4089,6 +4140,366 @@ namespace Google.Apis.HangoutsChat.v1
                     RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                     {
                         Name = "pageToken",
+                        IsRequired = false,
+                        ParameterType = "query",
+                        DefaultValue = null,
+                        Pattern = null,
+                    });
+                }
+            }
+        }
+
+        /// <summary>Gets the StreamMessages resource.</summary>
+        public virtual StreamMessagesResource StreamMessages { get; }
+
+        /// <summary>The "streamMessages" collection of methods.</summary>
+        public class StreamMessagesResource
+        {
+            private const string Resource = "streamMessages";
+
+            /// <summary>The service which this resource belongs to.</summary>
+            private readonly Google.Apis.Services.IClientService service;
+
+            /// <summary>Constructs a new resource.</summary>
+            public StreamMessagesResource(Google.Apis.Services.IClientService service)
+            {
+                this.service = service;
+            }
+
+            /// <summary>
+            /// Appends content chunks to an existing stream message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="name">
+            /// Required. The resource name of the stream message to append content to. Format:
+            /// `spaces/{space}/streamMessages/{stream_message}`
+            /// </param>
+            public virtual AppendStreamMessageContentRequest AppendStreamMessageContent(Google.Apis.HangoutsChat.v1.Data.AppendStreamMessageContentRequest body, string name)
+            {
+                return new AppendStreamMessageContentRequest(this.service, body, name);
+            }
+
+            /// <summary>
+            /// Appends content chunks to an existing stream message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            public class AppendStreamMessageContentRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.StreamMessage>
+            {
+                /// <summary>Constructs a new AppendStreamMessageContent request.</summary>
+                public AppendStreamMessageContentRequest(Google.Apis.Services.IClientService service, Google.Apis.HangoutsChat.v1.Data.AppendStreamMessageContentRequest body, string name) : base(service)
+                {
+                    Name = name;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. The resource name of the stream message to append content to. Format:
+                /// `spaces/{space}/streamMessages/{stream_message}`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.HangoutsChat.v1.Data.AppendStreamMessageContentRequest Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "appendStreamMessageContent";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "POST";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}:appendStreamMessageContent";
+
+                /// <summary>Initializes AppendStreamMessageContent parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^spaces/[^/]+/streamMessages/[^/]+$",
+                    });
+                }
+            }
+
+            /// <summary>
+            /// Commits an active stream message into a finalized message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="name">
+            /// Required. The resource name of the stream message to commit. Format:
+            /// `spaces/{space}/streamMessages/{stream_message}`
+            /// </param>
+            public virtual CommitRequest Commit(Google.Apis.HangoutsChat.v1.Data.CommitStreamMessageRequest body, string name)
+            {
+                return new CommitRequest(this.service, body, name);
+            }
+
+            /// <summary>
+            /// Commits an active stream message into a finalized message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            public class CommitRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.CommitStreamMessageResponse>
+            {
+                /// <summary>Constructs a new Commit request.</summary>
+                public CommitRequest(Google.Apis.Services.IClientService service, Google.Apis.HangoutsChat.v1.Data.CommitStreamMessageRequest body, string name) : base(service)
+                {
+                    Name = name;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. The resource name of the stream message to commit. Format:
+                /// `spaces/{space}/streamMessages/{stream_message}`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.HangoutsChat.v1.Data.CommitStreamMessageRequest Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "commit";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "POST";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}:commit";
+
+                /// <summary>Initializes Commit parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^spaces/[^/]+/streamMessages/[^/]+$",
+                    });
+                }
+            }
+
+            /// <summary>
+            /// Initiates a new stream message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="parent">
+            /// Required. The resource name of the space where the stream message will be created. Format:
+            /// `spaces/{space}`
+            /// </param>
+            public virtual CreateRequest Create(Google.Apis.HangoutsChat.v1.Data.StreamMessage body, string parent)
+            {
+                return new CreateRequest(this.service, body, parent);
+            }
+
+            /// <summary>
+            /// Initiates a new stream message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            public class CreateRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.StreamMessage>
+            {
+                /// <summary>Constructs a new Create request.</summary>
+                public CreateRequest(Google.Apis.Services.IClientService service, Google.Apis.HangoutsChat.v1.Data.StreamMessage body, string parent) : base(service)
+                {
+                    Parent = parent;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. The resource name of the space where the stream message will be created. Format:
+                /// `spaces/{space}`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Parent { get; private set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.HangoutsChat.v1.Data.StreamMessage Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "create";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "POST";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+parent}/streamMessages";
+
+                /// <summary>Initializes Create parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "parent",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^spaces/[^/]+$",
+                    });
+                }
+            }
+
+            /// <summary>
+            /// Deletes an active stream message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            /// <param name="name">
+            /// Required. The resource name of the stream message to delete. Format:
+            /// `spaces/{space}/streamMessages/{stream_message}`
+            /// </param>
+            public virtual DeleteRequest Delete(string name)
+            {
+                return new DeleteRequest(this.service, name);
+            }
+
+            /// <summary>
+            /// Deletes an active stream message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            public class DeleteRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.Empty>
+            {
+                /// <summary>Constructs a new Delete request.</summary>
+                public DeleteRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                {
+                    Name = name;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. The resource name of the stream message to delete. Format:
+                /// `spaces/{space}/streamMessages/{stream_message}`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "delete";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "DELETE";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}";
+
+                /// <summary>Initializes Delete parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^spaces/[^/]+/streamMessages/[^/]+$",
+                    });
+                }
+            }
+
+            /// <summary>
+            /// Updates fields in an active stream message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="name">
+            /// Identifier. Resource name of the stream message. Format:
+            /// `spaces/{space}/streamMessages/{stream_message}`
+            /// </param>
+            public virtual PatchRequest Patch(Google.Apis.HangoutsChat.v1.Data.StreamMessage body, string name)
+            {
+                return new PatchRequest(this.service, body, name);
+            }
+
+            /// <summary>
+            /// Updates fields in an active stream message in a Google Chat space. Requires [app
+            /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the
+            /// authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+            /// </summary>
+            public class PatchRequest : HangoutsChatBaseServiceRequest<Google.Apis.HangoutsChat.v1.Data.StreamMessage>
+            {
+                /// <summary>Constructs a new Patch request.</summary>
+                public PatchRequest(Google.Apis.Services.IClientService service, Google.Apis.HangoutsChat.v1.Data.StreamMessage body, string name) : base(service)
+                {
+                    Name = name;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Identifier. Resource name of the stream message. Format:
+                /// `spaces/{space}/streamMessages/{stream_message}`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>
+                /// Required. The field paths to update. Separate multiple values with commas. Currently supported field
+                /// paths: - `progress_text` - `stream_content_chunks`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
+                public virtual object UpdateMask { get; set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.HangoutsChat.v1.Data.StreamMessage Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "patch";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "PATCH";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}";
+
+                /// <summary>Initializes Patch parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^spaces/[^/]+/streamMessages/[^/]+$",
+                    });
+                    RequestParameters.Add("updateMask", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "updateMask",
                         IsRequired = false,
                         ParameterType = "query",
                         DefaultValue = null,
@@ -7386,6 +7797,31 @@ namespace Google.Apis.HangoutsChat.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request message for appending content to a stream message.</summary>
+    public class AppendStreamMessageContentRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Token for appending the next chunk of content, obtained from the `next_chunk_token` field of the
+        /// previous stream response.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("chunkToken")]
+        public virtual string ChunkToken { get; set; }
+
+        /// <summary>
+        /// Optional. Updated plain-text progress status for the stream message. Maximum length is 250 characters. If
+        /// omitted or empty, the existing `progress_text` is preserved.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("progressText")]
+        public virtual string ProgressText { get; set; }
+
+        /// <summary>Required. A list of chunks to append to the message.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("streamContentChunks")]
+        public virtual System.Collections.Generic.IList<StreamContentChunk> StreamContentChunks { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>A GIF image that's specified by a URL.</summary>
     public class AttachedGif : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -7556,6 +7992,20 @@ namespace Google.Apis.HangoutsChat.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("eventId")]
         public virtual string EventId { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Command for cancelling an active stream message.</summary>
+    public class CancelStream : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The resource name of the stream message on which the cancel command was performed. Format:
+        /// `spaces/{space}/streamMessages/{stream_message}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("streamMessage")]
+        public virtual string StreamMessage { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -7829,6 +8279,35 @@ namespace Google.Apis.HangoutsChat.v1.Data
         /// <summary>The amount of red in the color as a value in the interval [0, 1].</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("red")]
         public virtual System.Nullable<float> Red { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for committing a stream message.</summary>
+    public class CommitStreamMessageRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Token for committing the stream message, obtained from the `next_chunk_token` field of the
+        /// previous stream response.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("chunkToken")]
+        public virtual string ChunkToken { get; set; }
+
+        /// <summary>Optional. Any final chunks to append before finalizing the message.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("streamContentChunks")]
+        public virtual System.Collections.Generic.IList<StreamContentChunk> StreamContentChunks { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for committing a stream message.</summary>
+    public class CommitStreamMessageResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The finalized message.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("message")]
+        public virtual Message Message { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -8258,6 +8737,12 @@ namespace Google.Apis.HangoutsChat.v1.Data
         public virtual Space Space { get; set; }
 
         /// <summary>
+        /// Metadata about a system command triggered by a user, such as cancelling an active stream message.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("systemCommandMetadata")]
+        public virtual SystemCommandMetadata SystemCommandMetadata { get; set; }
+
+        /// <summary>
         /// The thread in which the user interacted with the Chat app. This could be in a new thread created by a newly
         /// sent message. This field is populated if the interaction event is associated with a specific message or
         /// thread.
@@ -8435,6 +8920,12 @@ namespace Google.Apis.HangoutsChat.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("citedSources")]
         public virtual System.Collections.Generic.IList<CitedSource> CitedSources { get; set; }
 
+        /// <summary>
+        /// Optional. A component that displays the steps taken by a Chat app to generate the message.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("steps")]
+        public virtual Steps Steps { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -8470,7 +8961,7 @@ namespace Google.Apis.HangoutsChat.v1.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>The number of people who reacted to a message with a specific emoji.</summary>
+    /// <summary>The number of users and Chat apps that reacted to a message with a specific emoji.</summary>
     public class EmojiReactionSummary : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Output only. Emoji associated with the reactions.</summary>
@@ -12163,7 +12654,11 @@ namespace Google.Apis.HangoutsChat.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
-        /// <summary>Output only. The user who created the reaction.</summary>
+        /// <summary>
+        /// Output only. The user who created the reaction. When a Chat app creates a reaction with [app
+        /// authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app), the user
+        /// `type` is `BOT`.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("user")]
         public virtual User User { get; set; }
 
@@ -13314,6 +13809,141 @@ namespace Google.Apis.HangoutsChat.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An individual step entry performed by a Chat app while generating a message.</summary>
+    public class Step : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Plain-text description of the step.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Required. Plain-text title of the step.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// The set of items associated with a Chat message that identify how the message was generated. A Chat app can use
+    /// steps to display reasoning, tool calls, or progress associated with generating a message.
+    /// </summary>
+    public class Steps : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The list of steps. A message can contain up to 1,000 steps. The combined length of the `title` and
+        /// `description` of all steps can't exceed 16,000 characters. If the steps exceed this limit, Chat keeps only
+        /// the most recent steps that fit within the limit and drops the older steps.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("steps")]
+        public virtual System.Collections.Generic.IList<Step> StepsValue { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A chunk of content within a stream message.</summary>
+    public class StreamContentChunk : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. An interactive widget that appears at the bottom of a message. Only supported when committing a
+        /// stream message. For details, see [Add interactive widgets at the bottom of a
+        /// message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("accessoryWidget")]
+        public virtual AccessoryWidget AccessoryWidget { get; set; }
+
+        /// <summary>
+        /// Optional. A [card](https://developers.google.com/workspace/chat/api/reference/rest/v1/cards). Only supported
+        /// when committing a stream message. To learn how to create a message that contains cards, see [Send a
+        /// message](https://developers.google.com/workspace/chat/create-messages). [Card
+        /// builder](https://addons.gsuite.google.com/uikit/builder)
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("card")]
+        public virtual CardWithId Card { get; set; }
+
+        /// <summary>
+        /// Optional. An inline citation referenced within the message text (via `` tags) that renders as an interactive
+        /// hover card. Only supported when the stream message's `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`. If
+        /// a citation with a duplicate `id` is provided, it overwrites the existing citation with the same `id`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("citation")]
+        public virtual Citation Citation { get; set; }
+
+        /// <summary>
+        /// Optional. A source to be displayed under the message as a footer link. Only supported when committing a
+        /// stream message.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("citedSource")]
+        public virtual CitedSource CitedSource { get; set; }
+
+        /// <summary>
+        /// Optional. A step that the Chat app performed while generating the response, such as a reasoning step or tool
+        /// call.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("step")]
+        public virtual Step Step { get; set; }
+
+        /// <summary>
+        /// Optional. Text content of the stream message. Concatenated across append requests and replaced when
+        /// `stream_content_chunks` is included in an update request. Supports Markdown formatting when `markup_syntax`
+        /// is set to `MARKUP_SYNTAX_MARKDOWN`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("text")]
+        public virtual string Text { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A streaming message in a Google Chat space. Stream messages let Chat apps display incremental progress updates,
+    /// steps, citations, and text chunks before committing a finalized message.
+    /// </summary>
+    public class StreamMessage : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Specifies how the server interprets the stream content chunks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("markupSyntax")]
+        public virtual string MarkupSyntax { get; set; }
+
+        /// <summary>
+        /// Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>
+        /// Optional. Token returned by the server for sequencing subsequent stream requests. Pass this token as
+        /// `chunk_token` when appending or committing content, or populate `next_chunk_token` when updating the stream
+        /// message.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextChunkToken")]
+        public virtual string NextChunkToken { get; set; }
+
+        /// <summary>
+        /// Required. Plain-text progress status displayed for the active stream message. Maximum length is 250
+        /// characters. Must be non-empty when creating a stream message or when included in `update_mask` during an
+        /// update.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("progressText")]
+        public virtual string ProgressText { get; set; }
+
+        /// <summary>
+        /// Resource name of the message that the stream message is referencing, such as the user message that invoked
+        /// the Chat app. Must belong to the same space and be accessible to the Chat app. The space must have threading
+        /// enabled. Format: `spaces/{space}/messages/{message}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("referencedMessage")]
+        public virtual string ReferencedMessage { get; set; }
+
+        /// <summary>Optional. Input only. A list of chunks that define the content of the stream message.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("streamContentChunks")]
+        public virtual System.Collections.Generic.IList<StreamContentChunk> StreamContentChunks { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// Input parameter for regular widgets. For single-valued widgets, it is a single value list. For multi-valued
     /// widgets, such as checkbox, all the values are presented.
@@ -13323,6 +13953,17 @@ namespace Google.Apis.HangoutsChat.v1.Data
         /// <summary>An list of strings entered by the user.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("value")]
         public virtual System.Collections.Generic.IList<string> Value { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata about a system command that is triggered by the user.</summary>
+    public class SystemCommandMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Command for cancelling an active stream message.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cancelStream")]
+        public virtual CancelStream CancelStream { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
