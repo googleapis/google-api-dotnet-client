@@ -229,9 +229,9 @@ namespace Google.Apis.Auth.OAuth2
         public override async Task<bool> RequestAccessTokenAsync(CancellationToken taskCancellationToken)
         {
             // Create and send the HTTP request to compute server token URL.
-            var httpRequest = new HttpRequestMessage(HttpMethod.Get, EffectiveTokenServerUrl);
+            using var httpRequest = new HttpRequestMessage(HttpMethod.Get, EffectiveTokenServerUrl);
             httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
-            var response = await HttpClient.SendAsync(httpRequest, taskCancellationToken).ConfigureAwait(false);
+            using var response = await HttpClient.SendAsync(httpRequest, taskCancellationToken).ConfigureAwait(false);
             Token = await TokenResponse.FromHttpResponseAsync(response, Clock, Logger).ConfigureAwait(false);
             return true;
         }
@@ -262,10 +262,10 @@ namespace Google.Apis.Auth.OAuth2
                 }
             }
 
-            var httpRequest = new HttpRequestMessage(HttpMethod.Get, uri);
+            using var httpRequest = new HttpRequestMessage(HttpMethod.Get, uri);
             httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
 
-            var response = await HttpClient.SendAsync(httpRequest, cancellationToken).ConfigureAwait(false);
+            using var response = await HttpClient.SendAsync(httpRequest, cancellationToken).ConfigureAwait(false);
             var token = await TokenResponse.FromHttpResponseAsync(response, Clock, Logger).ConfigureAwait(false);
             caller.Token = token;
             return true;
@@ -302,10 +302,10 @@ namespace Google.Apis.Auth.OAuth2
 
         private async Task<string> FetchDefaultServiceAccountEmailAsync()
         {
-            var httpRequest = new HttpRequestMessage(HttpMethod.Get, GoogleAuthConsts.EffectiveComputeDefaultServiceAccountEmailUrl);
+            using var httpRequest = new HttpRequestMessage(HttpMethod.Get, GoogleAuthConsts.EffectiveComputeDefaultServiceAccountEmailUrl);
             httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
 
-            var response = await HttpClient.SendAsync(httpRequest).ConfigureAwait(false);
+            using var response = await HttpClient.SendAsync(httpRequest).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
         }
@@ -346,34 +346,40 @@ namespace Google.Apis.Auth.OAuth2
             {
                 for (int i = 0; i < MetadataServerPingAttempts; i++)
                 {
-                    var cts = new CancellationTokenSource();
-                    cts.CancelAfter(MetadataServerPingTimeoutInMilliseconds);
-                    try
+                    using (var cts = new CancellationTokenSource())
                     {
-                        var httpRequest = new HttpRequestMessage(HttpMethod.Get, GoogleAuthConsts.EffectiveMetadataServerUrl);
-                        httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
-                        var response = await httpClient.SendAsync(httpRequest, cts.Token).ConfigureAwait(false);
-                        if (response.Headers.TryGetValues(MetadataFlavor, out var headerValues)
-                            && headerValues.Contains(GoogleMetadataHeader))
+                        cts.CancelAfter(MetadataServerPingTimeoutInMilliseconds);
+                        try
                         {
-                            return true;
-                        }
+                            using (var httpRequest = new HttpRequestMessage(HttpMethod.Get, GoogleAuthConsts.EffectiveMetadataServerUrl))
+                            {
+                                httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
+                                using (var response = await httpClient.SendAsync(httpRequest, cts.Token).ConfigureAwait(false))
+                                {
+                                    if (response.Headers.TryGetValues(MetadataFlavor, out var headerValues)
+                                        && headerValues.Contains(GoogleMetadataHeader))
+                                    {
+                                        return true;
+                                    }
 
-                        // Response came from another source, possibly a proxy server in the caller's network.
-                        Logger.Info("Response came from a source other than the Google Compute Engine metadata server.");
-                        return false;
-                    }
-                    catch (Exception e) when (e is HttpRequestException || e is WebException || e is OperationCanceledException)
-                    {
-                        // We'll retry, but let's log the exception.
-                        // We may eventually want to handle the different exception types in different ways,
-                        // e.g. returning false rather than retrying for some exception types. However,
-                        // for now it's safe just to retry.
-                        Logger.Debug(
-                            "An exception ocurred while attempting to reach Google's metadata service on attempt {0}. " +
-                            "A total of {1} attempts will be made. " +
-                            "The exception was: {2}.",
-                            i + 1, MetadataServerPingAttempts, e);
+                                    // Response came from another source, possibly a proxy server in the caller's network.
+                                    Logger.Info("Response came from a source other than the Google Compute Engine metadata server.");
+                                    return false;
+                                }
+                            }
+                        }
+                        catch (Exception e) when (e is HttpRequestException || e is WebException || e is OperationCanceledException)
+                        {
+                            // We'll retry, but let's log the exception.
+                            // We may eventually want to handle the different exception types in different ways,
+                            // e.g. returning false rather than retrying for some exception types. However,
+                            // for now it's safe just to retry.
+                            Logger.Debug(
+                                "An exception ocurred while attempting to reach Google's metadata service on attempt {0}. " +
+                                "A total of {1} attempts will be made. " +
+                                "The exception was: {2}.",
+                                i + 1, MetadataServerPingAttempts, e);
+                        }
                     }
                 }
             }
@@ -500,35 +506,43 @@ namespace Google.Apis.Auth.OAuth2
                 foreach (var timeout in TokenRefreshManager.RefreshTimeouts)
                 {
                     attempts++;
-                    var cts = new CancellationTokenSource(timeout);
-                    HttpResponseMessage response = null;
-                    try
+                    using (var cts = new CancellationTokenSource(timeout))
                     {
-                        var httpRequest = new HttpRequestMessage(HttpMethod.Get, GoogleAuthConsts.EffectiveComputeUniverDomainUrl);
-                        httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
-
-                        response = await httpClient.SendAsync(httpRequest, cts.Token).ConfigureAwait(false);
-                        response.EnsureSuccessStatusCode();
-
-                        return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
-                    }
-                    catch (Exception) when (response?.StatusCode == HttpStatusCode.NotFound)
-                    {
-                        Logger.Info($"The metadata server replied {HttpStatusCode.NotFound} when attempting to fetch the universe domain. " +
-                            $"Assuming default univer domain.");
-                        return GoogleAuthConsts.DefaultUniverseDomain;
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        // We'll retry, but let's log the timeout.
-                        Logger.Debug(
-                            $"Fetching the universe domain from the metadata server timed out on attempt number {attempts} " +
-                            $"out of a total of {TokenRefreshManager.RefreshTimeouts.Length} attempts.");
-
-                        // If we've exhausted all our retries, throw.
-                        if (attempts == TokenRefreshManager.RefreshTimeouts.Length)
+                        HttpResponseMessage response = null;
+                        try
                         {
-                            throw;
+                            using (var httpRequest = new HttpRequestMessage(HttpMethod.Get, GoogleAuthConsts.EffectiveComputeUniverDomainUrl))
+                            {
+                                httpRequest.Headers.Add(MetadataFlavor, GoogleMetadataHeader);
+
+                                response = await httpClient.SendAsync(httpRequest, cts.Token).ConfigureAwait(false);
+                            }
+                            response.EnsureSuccessStatusCode();
+
+                            return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                        }
+                        catch (Exception) when (response?.StatusCode == HttpStatusCode.NotFound)
+                        {
+                            Logger.Info($"The metadata server replied {HttpStatusCode.NotFound} when attempting to fetch the universe domain. " +
+                                $"Assuming default univer domain.");
+                            return GoogleAuthConsts.DefaultUniverseDomain;
+                        }
+                        catch (OperationCanceledException)
+                        {
+                            // We'll retry, but let's log the timeout.
+                            Logger.Debug(
+                                $"Fetching the universe domain from the metadata server timed out on attempt number {attempts} " +
+                                $"out of a total of {TokenRefreshManager.RefreshTimeouts.Length} attempts.");
+
+                            // If we've exhausted all our retries, throw.
+                            if (attempts == TokenRefreshManager.RefreshTimeouts.Length)
+                            {
+                                throw;
+                            }
+                        }
+                        finally
+                        {
+                            response?.Dispose();
                         }
                     }
                 }
