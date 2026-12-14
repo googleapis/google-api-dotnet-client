@@ -1530,6 +1530,21 @@ namespace Google.Apis.SearchConsole.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Information about a platform property.</summary>
+    public class ScPlatformProperty : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The profile handle. May be unset.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("handle")]
+        public virtual string Handle { get; set; }
+
+        /// <summary>The content platform.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("platform")]
+        public virtual string Platform { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class SearchAnalyticsQueryRequest : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -1580,6 +1595,13 @@ namespace Google.Apis.SearchConsole.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rowLimit")]
         public virtual System.Nullable<int> RowLimit { get; set; }
+
+        /// <summary>
+        /// Optional. [Optional] The performance scope within the requested `type`: overall performance (default), or
+        /// performance in generative AI features only.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scope")]
+        public virtual string Scope { get; set; }
 
         /// <summary>[Optional; Default is \"web\"] The search type to filter for.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("searchType")]
@@ -1712,6 +1734,10 @@ namespace Google.Apis.SearchConsole.v1.Data
         /// <summary>The user's permission level for the site.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("permissionLevel")]
         public virtual string PermissionLevel { get; set; }
+
+        /// <summary>Set for platform properties (site URLs starting with `sc-creator-profile:`).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("platformProperty")]
+        public virtual ScPlatformProperty PlatformProperty { get; set; }
 
         /// <summary>The URL of the site.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("siteUrl")]
