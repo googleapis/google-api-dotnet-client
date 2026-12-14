@@ -7111,7 +7111,11 @@ namespace Google.Apis.GKEHub.v1alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("mesh")]
         public virtual ServiceMeshMembershipSpec Mesh { get; set; }
 
-        /// <summary>Policy Controller spec.</summary>
+        /// <summary>
+        /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA
+        /// Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+        /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policy Controller spec.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("policycontroller")]
         public virtual PolicyControllerMembershipSpec Policycontroller { get; set; }
 
@@ -10276,7 +10280,11 @@ namespace Google.Apis.GKEHub.v1alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("origin")]
         public virtual Origin Origin { get; set; }
 
-        /// <summary>Policy Controller spec.</summary>
+        /// <summary>
+        /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA
+        /// Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+        /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policy Controller spec.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("policycontroller")]
         public virtual PolicyControllerMembershipSpec Policycontroller { get; set; }
 
@@ -10319,7 +10327,12 @@ namespace Google.Apis.GKEHub.v1alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("namespaceactuation")]
         public virtual NamespaceActuationMembershipState Namespaceactuation { get; set; }
 
-        /// <summary>Policycontroller-specific state.</summary>
+        /// <summary>
+        /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA
+        /// Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+        /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policycontroller-specific
+        /// state.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("policycontroller")]
         public virtual PolicyControllerMembershipState Policycontroller { get; set; }
 
@@ -11126,7 +11139,10 @@ namespace Google.Apis.GKEHub.v1alpha.Data
     }
 
     /// <summary>
-    /// **Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR.
+    /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper
+    /// instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+    /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**:
+    /// Configuration for a single cluster. Intended to parallel the PolicyController CR.
     /// </summary>
     public class PolicyControllerMembershipSpec : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -11142,7 +11158,12 @@ namespace Google.Apis.GKEHub.v1alpha.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>**Policy Controller**: State for a single cluster.</summary>
+    /// <summary>
+    /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper
+    /// instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+    /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**: State for
+    /// a single cluster.
+    /// </summary>
     public class PolicyControllerMembershipState : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -11922,7 +11943,7 @@ namespace Google.Apis.GKEHub.v1alpha.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>RolloutSequence defines the desired order of upgrades. Next ID: 22</summary>
+    /// <summary>RolloutSequence defines the desired order of upgrades.</summary>
     public class RolloutSequence : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
