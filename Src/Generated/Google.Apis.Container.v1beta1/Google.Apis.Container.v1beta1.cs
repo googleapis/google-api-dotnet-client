@@ -446,8 +446,291 @@ namespace Google.Apis.Container.v1beta1
             public LocationsResource(Google.Apis.Services.IClientService service)
             {
                 this.service = service;
+                AcceleratorNetworkProfiles = new AcceleratorNetworkProfilesResource(service);
                 Clusters = new ClustersResource(service);
                 Operations = new OperationsResource(service);
+            }
+
+            /// <summary>Gets the AcceleratorNetworkProfiles resource.</summary>
+            public virtual AcceleratorNetworkProfilesResource AcceleratorNetworkProfiles { get; }
+
+            /// <summary>The "acceleratorNetworkProfiles" collection of methods.</summary>
+            public class AcceleratorNetworkProfilesResource
+            {
+                private const string Resource = "acceleratorNetworkProfiles";
+
+                /// <summary>The service which this resource belongs to.</summary>
+                private readonly Google.Apis.Services.IClientService service;
+
+                /// <summary>Constructs a new resource.</summary>
+                public AcceleratorNetworkProfilesResource(Google.Apis.Services.IClientService service)
+                {
+                    this.service = service;
+                }
+
+                /// <summary>
+                /// Creates a new AcceleratorNetworkProfile. The name of the profile must be unique within the specified
+                /// location, even across different clusters.
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="parent">
+                /// Required. The parent resource in which this profile will be created. Format:
+                /// projects/{project}/locations/{location}
+                /// </param>
+                public virtual CreateRequest Create(Google.Apis.Container.v1beta1.Data.AcceleratorNetworkProfile body, string parent)
+                {
+                    return new CreateRequest(this.service, body, parent);
+                }
+
+                /// <summary>
+                /// Creates a new AcceleratorNetworkProfile. The name of the profile must be unique within the specified
+                /// location, even across different clusters.
+                /// </summary>
+                public class CreateRequest : ContainerBaseServiceRequest<Google.Apis.Container.v1beta1.Data.Operation>
+                {
+                    /// <summary>Constructs a new Create request.</summary>
+                    public CreateRequest(Google.Apis.Services.IClientService service, Google.Apis.Container.v1beta1.Data.AcceleratorNetworkProfile body, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The parent resource in which this profile will be created. Format:
+                    /// projects/{project}/locations/{location}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>
+                    /// Required. The ID to use for the AcceleratorNetworkProfile, which will become the final component
+                    /// of the profile's resource name. This ID must be unique within the project and location across
+                    /// all clusters.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("acceleratorNetworkProfileId", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string AcceleratorNetworkProfileId { get; set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.Container.v1beta1.Data.AcceleratorNetworkProfile Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "create";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta1/{+parent}/acceleratorNetworkProfiles";
+
+                    /// <summary>Initializes Create parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                        RequestParameters.Add("acceleratorNetworkProfileId", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "acceleratorNetworkProfileId",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>Deletes a specific AcceleratorNetworkProfile.</summary>
+                /// <param name="name">
+                /// Required. The name of the AcceleratorNetworkProfile to delete. Format:
+                /// projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile}
+                /// </param>
+                public virtual DeleteRequest Delete(string name)
+                {
+                    return new DeleteRequest(this.service, name);
+                }
+
+                /// <summary>Deletes a specific AcceleratorNetworkProfile.</summary>
+                public class DeleteRequest : ContainerBaseServiceRequest<Google.Apis.Container.v1beta1.Data.Operation>
+                {
+                    /// <summary>Constructs a new Delete request.</summary>
+                    public DeleteRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                    {
+                        Name = name;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The name of the AcceleratorNetworkProfile to delete. Format:
+                    /// projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "delete";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "DELETE";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta1/{+name}";
+
+                    /// <summary>Initializes Delete parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/acceleratorNetworkProfiles/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>Gets the details of a specific AcceleratorNetworkProfile.</summary>
+                /// <param name="name">
+                /// Required. The name of the AcceleratorNetworkProfile to retrieve. Format:
+                /// projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile}
+                /// </param>
+                public virtual GetRequest Get(string name)
+                {
+                    return new GetRequest(this.service, name);
+                }
+
+                /// <summary>Gets the details of a specific AcceleratorNetworkProfile.</summary>
+                public class GetRequest : ContainerBaseServiceRequest<Google.Apis.Container.v1beta1.Data.AcceleratorNetworkProfile>
+                {
+                    /// <summary>Constructs a new Get request.</summary>
+                    public GetRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                    {
+                        Name = name;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The name of the AcceleratorNetworkProfile to retrieve. Format:
+                    /// projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "get";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta1/{+name}";
+
+                    /// <summary>Initializes Get parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/acceleratorNetworkProfiles/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>Lists all AcceleratorNetworkProfiles in a given project and location.</summary>
+                /// <param name="parent">
+                /// Required. The parent resource in which to list the profiles. Format:
+                /// projects/{project}/locations/{location}
+                /// </param>
+                public virtual ListRequest List(string parent)
+                {
+                    return new ListRequest(this.service, parent);
+                }
+
+                /// <summary>Lists all AcceleratorNetworkProfiles in a given project and location.</summary>
+                public class ListRequest : ContainerBaseServiceRequest<Google.Apis.Container.v1beta1.Data.ListAcceleratorNetworkProfilesResponse>
+                {
+                    /// <summary>Constructs a new List request.</summary>
+                    public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The parent resource in which to list the profiles. Format:
+                    /// projects/{project}/locations/{location}
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>
+                    /// Optional. The maximum number of profiles to return. The service may return fewer than this
+                    /// value. If unspecified, at most 50 profiles will be returned. The maximum value is 1000; values
+                    /// above 1000 will be coerced to 1000.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<int> PageSize { get; set; }
+
+                    /// <summary>
+                    /// Optional. A page token, received from a previous `ListAcceleratorNetworkProfiles` call.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string PageToken { get; set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "list";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta1/{+parent}/acceleratorNetworkProfiles";
+
+                    /// <summary>Initializes List parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                        RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageSize",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageToken",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
             }
 
             /// <summary>Gets the Clusters resource.</summary>
@@ -6669,6 +6952,41 @@ namespace Google.Apis.Container.v1beta1
 }
 namespace Google.Apis.Container.v1beta1.Data
 {
+    /// <summary>Settings for automatic network configuration based on machine type.</summary>
+    public class AcceleratorAutoConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. If true, automatically creates non-shareable VPCs for MRDMA. Not supported for bare-metal RDMA
+        /// machine types, which require a pre-created MRDMA VPC in mrdma_network. For other MRDMA machine types, either
+        /// provide mrdma_network or set auto_create_local_mrdma_network to true.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("autoCreateLocalMrdmaNetwork")]
+        public virtual System.Nullable<bool> AutoCreateLocalMrdmaNetwork { get; set; }
+
+        /// <summary>Optional. Whether to place all Host NICs in the default network of the cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hostNicSameVpc")]
+        public virtual System.Nullable<bool> HostNicSameVpc { get; set; }
+
+        /// <summary>Optional. The target machine type (e.g., "a3-highgpu-8g").</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("machineType")]
+        public virtual string MachineType { get; set; }
+
+        /// <summary>
+        /// Optional. Existing Compute Engine VPC to be used by all MRDMA NICs. Bare-metal RDMA machine types require a
+        /// pre-created MRDMA VPC configured with a roce-metal network profile. For other MRDMA machine types, either
+        /// provide mrdma_network or set auto_create_local_mrdma_network to true.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mrdmaNetwork")]
+        public virtual string MrdmaNetwork { get; set; }
+
+        /// <summary>Optional. Compute Engine Network Profile for MRDMA accelerator NICs.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mrdmaNetworkProfile")]
+        public virtual string MrdmaNetworkProfile { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>AcceleratorConfig represents a Hardware Accelerator request.</summary>
     public class AcceleratorConfig : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -6701,6 +7019,154 @@ namespace Google.Apis.Container.v1beta1.Data
         /// <summary>The number of time-shared GPU resources to expose for each physical GPU.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("maxTimeSharedClientsPerGpu")]
         public virtual System.Nullable<long> MaxTimeSharedClientsPerGpu { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Represents a network configuration profile for accelerator-optimized VMs, enabling features like multi-NIC,
+    /// RDMA, etc. This resource is currently associated with a single GKE cluster.
+    /// </summary>
+    public class AcceleratorNetworkProfile : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Annotations for client tools to store arbitrary metadata.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
+        public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
+
+        /// <summary>
+        /// Optional. Configuration for automatically generated network settings based on the machine type.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("autoConfig")]
+        public virtual AcceleratorAutoConfig AutoConfig { get; set; }
+
+        /// <summary>Optional. Immutable. The name of the GKE cluster this profile is associated with.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cluster")]
+        public virtual string Cluster { get; set; }
+
+        private string _createTimeRaw;
+
+        private object _createTime;
+
+        /// <summary>Output only. [Output Only] Timestamp when this resource was created.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("createTime")]
+        public virtual string CreateTimeRaw
+        {
+            get => _createTimeRaw;
+            set
+            {
+                _createTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _createTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use CreateTimeDateTimeOffset instead.")]
+        public virtual object CreateTime
+        {
+            get => _createTime;
+            set
+            {
+                _createTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _createTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? CreateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(CreateTimeRaw);
+            set => CreateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Optional. A human-readable description of the profile. Maximum length is 256 characters.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>
+        /// Output only. [Output Only] A human-readable message indicating details about the current state. This field
+        /// is only used to save the reason why the resource is in a failed state.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("errorMessage")]
+        public virtual string ErrorMessage { get; set; }
+
+        /// <summary>Output only. A server-assigned unique identifier for this resource.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("id")]
+        public virtual string Id { get; set; }
+
+        /// <summary>Optional. Labels for organizing and filtering resources.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("labels")]
+        public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
+
+        /// <summary>Output only. [Output Only] The current lifecycle state of this profile.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("lifecycleState")]
+        public virtual string LifecycleState { get; set; }
+
+        /// <summary>
+        /// Optional. The maximum number of nodes that may use this profile. Guides the sizing of underlying network
+        /// resources like subnets. If not specified, defaults to 65,536.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("maxNodeCount")]
+        public virtual System.Nullable<int> MaxNodeCount { get; set; }
+
+        /// <summary>
+        /// Identifier. The resource name of the AcceleratorNetworkProfile. The identifier component (the final part of
+        /// the name) must be unique within the specified location. Format:
+        /// projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile}
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Optional. The list of network configurations that matches the NIC of the node VM.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nicConfigs")]
+        public virtual System.Collections.Generic.IList<NicConfig> NicConfigs { get; set; }
+
+        /// <summary>
+        /// Optional. Immutable. Compute zones in which the profile's RDMA network fabric resources are provisioned.
+        /// Required when creating a profile for an RDMA machine type in a regional `location`; rejected for machine
+        /// types that do not support RDMA.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("rdmaLocations")]
+        public virtual System.Collections.Generic.IList<string> RdmaLocations { get; set; }
+
+        private string _updateTimeRaw;
+
+        private object _updateTime;
+
+        /// <summary>Output only. [Output Only] Timestamp when this resource was last updated.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("updateTime")]
+        public virtual string UpdateTimeRaw
+        {
+            get => _updateTimeRaw;
+            set
+            {
+                _updateTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _updateTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="UpdateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use UpdateTimeDateTimeOffset instead.")]
+        public virtual object UpdateTime
+        {
+            get => _updateTime;
+            set
+            {
+                _updateTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _updateTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="UpdateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? UpdateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(UpdateTimeRaw);
+            set => UpdateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -7847,8 +8313,10 @@ namespace Google.Apis.Container.v1beta1.Data
         /// quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also
         /// have available firewall and routes quota. For requests, this field should only be used in lieu of a
         /// "node_pool" object, since this configuration (along with the "node_config") will be used to create a
-        /// "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. This field
-        /// is deprecated, use node_pool.initial_node_count instead.
+        /// "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If this
+        /// field is unset or 0 and no "node_pool" is specified, the cluster is created without any node pool on GKE
+        /// versions that support it. On earlier versions, the request is rejected with an INVALID_ARGUMENT error. This
+        /// field is deprecated, use node_pool.initial_node_count instead.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("initialNodeCount")]
         public virtual System.Nullable<int> InitialNodeCount { get; set; }
@@ -7989,10 +8457,11 @@ namespace Google.Apis.Container.v1beta1.Data
         /// <summary>
         /// Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a
         /// "node_pool" object, since this configuration (along with the "initial_node_count") will be used to create a
-        /// "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. For
-        /// responses, this field will be populated with the node configuration of the first node pool. (For
-        /// configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field
-        /// is deprecated, use node_pool.config instead.
+        /// "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If no node
+        /// pool is created (see "initial_node_count"), this field is ignored. For responses, this field will be
+        /// populated with the node configuration of the first node pool, and is unset if the cluster has no node pools.
+        /// (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This
+        /// field is deprecated, use node_pool.config instead.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nodeConfig")]
         public virtual NodeConfig NodeConfig { get; set; }
@@ -8031,7 +8500,8 @@ namespace Google.Apis.Container.v1beta1.Data
 
         /// <summary>
         /// The node pools associated with this cluster. This field should not be set if "node_config" or
-        /// "initial_node_count" are specified.
+        /// "initial_node_count" are specified. This list can be empty, for example for a cluster created without a node
+        /// pool (see "initial_node_count").
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("nodePools")]
         public virtual System.Collections.Generic.IList<NodePool> NodePools { get; set; }
@@ -8260,10 +8730,21 @@ namespace Google.Apis.Container.v1beta1.Data
         public virtual System.Nullable<bool> EnableNodeAutoprovisioning { get; set; }
 
         /// <summary>
+        /// Optional. Disable GKE managed autoscaling in the cluster. This setting disables the CA component in the
+        /// cluster. It is used to enable self-hosting of GKE CA by customer.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("managedAutoscalingDisabled")]
+        public virtual System.Nullable<bool> ManagedAutoscalingDisabled { get; set; }
+
+        /// <summary>
         /// Contains global constraints regarding minimum and maximum amount of resources in the cluster.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("resourceLimits")]
         public virtual System.Collections.Generic.IList<ResourceLimit> ResourceLimits { get; set; }
+
+        /// <summary>Optional. Configuration for scale-to-zero.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scaleToZeroConfig")]
+        public virtual ScaleToZeroConfig ScaleToZeroConfig { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -8469,6 +8950,10 @@ namespace Google.Apis.Container.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("desiredGcfsConfig")]
         public virtual GcfsConfig DesiredGcfsConfig { get; set; }
 
+        /// <summary>Optional. The desired Granular NAT configuration for the cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("desiredGranularNatConfig")]
+        public virtual GranularNATConfig DesiredGranularNatConfig { get; set; }
+
         /// <summary>
         /// HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts.
         /// </summary>
@@ -8590,6 +9075,10 @@ namespace Google.Apis.Container.v1beta1.Data
         /// <summary>The desired network performance config.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("desiredNetworkPerformanceConfig")]
         public virtual ClusterNetworkPerformanceConfig DesiredNetworkPerformanceConfig { get; set; }
+
+        /// <summary>Optional. The desired network suite tier for the cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("desiredNetworkSuite")]
+        public virtual string DesiredNetworkSuite { get; set; }
 
         /// <summary>The desired network tier configuration for the cluster.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("desiredNetworkTierConfig")]
@@ -9396,6 +9885,10 @@ namespace Google.Apis.Container.v1beta1.Data
     /// <summary>DefaultComputeClassConfig defines default compute class configuration.</summary>
     public class DefaultComputeClassConfig : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Optional. Name of the default compute class.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("computeClass")]
+        public virtual string ComputeClass { get; set; }
+
         /// <summary>Enables default compute class.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
@@ -10252,6 +10745,17 @@ namespace Google.Apis.Container.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>GranularNATConfig contains the configuration of Granular NAT for the cluster.</summary>
+    public class GranularNATConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Enables Granular NAT for this cluster if true.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
+        public virtual System.Nullable<bool> Enabled { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Configuration for the High Scale Checkpointing.</summary>
     public class HighScaleCheckpointingConfig : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -11055,6 +11559,24 @@ namespace Google.Apis.Container.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Response message for listing AcceleratorNetworkProfiles.</summary>
+    public class ListAcceleratorNetworkProfilesResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>A list of AcceleratorNetworkProfile resources in the specified parent.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("acceleratorNetworkProfiles")]
+        public virtual System.Collections.Generic.IList<AcceleratorNetworkProfile> AcceleratorNetworkProfiles { get; set; }
+
+        /// <summary>
+        /// A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no
+        /// subsequent pages.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>ListClustersResponse is the result of ListClustersRequest.</summary>
     public class ListClustersResponse : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -11621,6 +12143,10 @@ namespace Google.Apis.Container.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("gatewayApiConfig")]
         public virtual GatewayAPIConfig GatewayApiConfig { get; set; }
 
+        /// <summary>Optional. Configuration of Granular NAT for this cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("granularNatConfig")]
+        public virtual GranularNATConfig GranularNatConfig { get; set; }
+
         /// <summary>Specify the details of in-transit encryption.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("inTransitEncryptionConfig")]
         public virtual string InTransitEncryptionConfig { get; set; }
@@ -11636,6 +12162,10 @@ namespace Google.Apis.Container.v1beta1.Data
         /// <summary>Network bandwidth tier configuration.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("networkPerformanceConfig")]
         public virtual ClusterNetworkPerformanceConfig NetworkPerformanceConfig { get; set; }
+
+        /// <summary>Optional. The network suite tier for this cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("networkSuite")]
+        public virtual string NetworkSuite { get; set; }
 
         /// <summary>
         /// The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from
@@ -11729,6 +12259,67 @@ namespace Google.Apis.Container.v1beta1.Data
         /// <summary>Network tier configuration.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("networkTier")]
         public virtual string NetworkTier { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configuration for each network interface.</summary>
+    public class NicConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The full resource name of the Compute Engine Internal Range for allocating the subnet's primary
+        /// range. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed
+        /// based on the AcceleratorAutoConfig settings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("internalRange")]
+        public virtual string InternalRange { get; set; }
+
+        /// <summary>
+        /// Optional. MTU of the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is
+        /// automatically managed based on the AcceleratorAutoConfig settings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mtu")]
+        public virtual System.Nullable<int> Mtu { get; set; }
+
+        /// <summary>
+        /// Optional. The full resource name of the Compute Engine VPC to attach this NIC to. This field is OUTPUT_ONLY
+        /// in the current phase as the network configuration is automatically managed based on the
+        /// AcceleratorAutoConfig settings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("network")]
+        public virtual string Network { get; set; }
+
+        /// <summary>
+        /// Optional. Compute Engine Network Profile URL/ID attached to the network. This field is OUTPUT_ONLY in the
+        /// current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig
+        /// settings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("networkProfile")]
+        public virtual string NetworkProfile { get; set; }
+
+        /// <summary>
+        /// Optional. IP stack type for the NIC. This field is OUTPUT_ONLY in the current phase as the network
+        /// configuration is automatically managed based on the AcceleratorAutoConfig settings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stackType")]
+        public virtual string StackType { get; set; }
+
+        /// <summary>
+        /// Optional. The full resource name of the Compute Engine subnetwork to attach this NIC to. This field is
+        /// OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the
+        /// AcceleratorAutoConfig settings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("subnetwork")]
+        public virtual string Subnetwork { get; set; }
+
+        /// <summary>
+        /// Optional. The type of the NIC. Currently supports GVNIC, IRDMA, MRDMA and IDPF. This field is OUTPUT_ONLY in
+        /// the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig
+        /// settings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -12411,9 +13002,10 @@ namespace Google.Apis.Container.v1beta1.Data
     public class NodeNetworkConfig : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Immutable. The accelerator network profile for the node pool. For now the only valid value is "auto". If
-        /// specified, the network configuration of the nodes in this node pool will be managed by this profile for the
-        /// supported machine types, zone, etc.
+        /// Immutable. The accelerator network profile for the node pool. Set to "auto" to have GKE create and manage a
+        /// profile for the node pool's machine type, or set to the name of an existing AcceleratorNetworkProfile that
+        /// belongs to the same cluster. If specified, the network configuration of the nodes in this node pool is
+        /// managed by the profile.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("acceleratorNetworkProfile")]
         public virtual string AcceleratorNetworkProfile { get; set; }
@@ -13966,6 +14558,29 @@ namespace Google.Apis.Container.v1beta1.Data
         /// <summary>Type of the sandbox to use for the node.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>ScaleToZeroConfig contains configuration for cluster scale-to-zero.</summary>
+    public class ScaleToZeroConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler. Must be between `0` seconds
+        /// and `3` hours, inclusive. Default value is `3` hours. On Standard clusters, `delay` can only be set when
+        /// `enabled` is `true`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("delay")]
+        public virtual object Delay { get; set; }
+
+        /// <summary>
+        /// Optional. Specifies whether Cluster Autoscaler should scale down the cluster to 0 nodes when there are no
+        /// non-system workloads running. Defaults to `false` on Standard clusters. On Autopilot clusters, scale-to-zero
+        /// is always enabled and `enabled` can't be set to `false`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
+        public virtual System.Nullable<bool> Enabled { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -16193,9 +16808,26 @@ namespace Google.Apis.Container.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("apiKeySecretUri")]
         public virtual string ApiKeySecretUri { get; set; }
 
+        /// <summary>
+        /// Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset, otherwise
+        /// `image_tag`, unless a pinned version is below GKE's minimum supported sensor version, in which case it is
+        /// that minimum.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("effectiveImageTag")]
+        public virtual string EffectiveImageTag { get; set; }
+
         /// <summary>Optional. Whether the Wiz Sensor add-on is enabled for this cluster.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
         public virtual System.Nullable<bool> Enabled { get; set; }
+
+        /// <summary>
+        /// Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update tags, or a
+        /// sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the sensor runs the "v1"
+        /// tag; GKE doesn't fill in this field. If a pinned version is below GKE's minimum supported sensor version,
+        /// GKE runs the minimum instead and reports it in `effective_image_tag`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("imageTag")]
+        public virtual string ImageTag { get; set; }
 
         /// <summary>
         /// Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format:
@@ -16212,6 +16844,14 @@ namespace Google.Apis.Container.v1beta1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("registrySecretUri")]
         public virtual string RegistrySecretUri { get; set; }
+
+        /// <summary>
+        /// Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority class, so it can
+        /// preempt lower-priority pods to get scheduled and is among the last pods evicted under node pressure.
+        /// Defaults to false.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("systemCriticalPriorityEnabled")]
+        public virtual System.Nullable<bool> SystemCriticalPriorityEnabled { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
