@@ -1272,13 +1272,14 @@ namespace Google.Apis.Upload
         {
             HttpRequestMessage request = CreateInitializeRequest();
             Options?.ModifySessionInitiationRequest?.Invoke(request);
-            var response = await Service.HttpClient.SendAsync(request, cancellationToken).ConfigureAwait(false);
-
-            if (!response.IsSuccessStatusCode)
+            using (var response = await Service.HttpClient.SendAsync(request, cancellationToken).ConfigureAwait(false))
             {
-                throw await ExceptionForResponseAsync(response).ConfigureAwait(false);
+                if (!response.IsSuccessStatusCode)
+                {
+                    throw await ExceptionForResponseAsync(response).ConfigureAwait(false);
+                }
+                return response.Headers.Location;
             }
-            return response.Headers.Location;
         }
 
         /// <summary>Creates a request to initialize a request.</summary>
