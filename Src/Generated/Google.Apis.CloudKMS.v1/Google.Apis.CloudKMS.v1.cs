@@ -1770,7 +1770,13 @@ namespace Google.Apis.CloudKMS.v1
                     }
                 }
 
-                /// <summary>Lists KeyHandles.</summary>
+                /// <summary>
+                /// Lists KeyHandles. For resource types that share a single KeyHandle per project and location, the
+                /// response can contain more than one `KeyHandle` for the same resource type. This happens when the
+                /// CryptoKey of an earlier `KeyHandle` is unusable, and a new `KeyHandle` and `CryptoKey` have been
+                /// provisioned to replace them. For example, a `CryptoKey` becomes unusable when its primary
+                /// `CryptoKeyVersion` is `DISABLED` or `DESTROYED`.
+                /// </summary>
                 /// <param name="parent">
                 /// Required. Name of the resource project and location from which to list KeyHandles, e.g.
                 /// `projects/{PROJECT_ID}/locations/{LOCATION}`.
@@ -1780,7 +1786,13 @@ namespace Google.Apis.CloudKMS.v1
                     return new ListRequest(this.service, parent);
                 }
 
-                /// <summary>Lists KeyHandles.</summary>
+                /// <summary>
+                /// Lists KeyHandles. For resource types that share a single KeyHandle per project and location, the
+                /// response can contain more than one `KeyHandle` for the same resource type. This happens when the
+                /// CryptoKey of an earlier `KeyHandle` is unusable, and a new `KeyHandle` and `CryptoKey` have been
+                /// provisioned to replace them. For example, a `CryptoKey` becomes unusable when its primary
+                /// `CryptoKeyVersion` is `DISABLED` or `DESTROYED`.
+                /// </summary>
                 public class ListRequest : CloudKMSBaseServiceRequest<Google.Apis.CloudKMS.v1.Data.ListKeyHandlesResponse>
                 {
                     /// <summary>Constructs a new List request.</summary>
