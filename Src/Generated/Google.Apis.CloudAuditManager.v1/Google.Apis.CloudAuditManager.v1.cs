@@ -567,18 +567,23 @@ namespace Google.Apis.CloudAuditManager.v1
                     this.service = service;
                 }
 
-                /// <summary>Creates a new audit schedule in a given project and location.</summary>
+                /// <summary>
+                /// Creates a new audit schedule in a given location for an organization, folder, or project.
+                /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="parent">
-                /// Required. Project or folder that this audit schedule is for, in one of the following formats: *
-                /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+                /// Required. Project, folder, or organization that this audit schedule is for, in one of the following
+                /// formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
+                /// `organizations/{organization}/locations/{location}`
                 /// </param>
                 public virtual CreateRequest Create(Google.Apis.CloudAuditManager.v1.Data.AuditSchedule body, string parent)
                 {
                     return new CreateRequest(this.service, body, parent);
                 }
 
-                /// <summary>Creates a new audit schedule in a given project and location.</summary>
+                /// <summary>
+                /// Creates a new audit schedule in a given location for an organization, folder, or project.
+                /// </summary>
                 public class CreateRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.AuditSchedule>
                 {
                     /// <summary>Constructs a new Create request.</summary>
@@ -590,8 +595,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     }
 
                     /// <summary>
-                    /// Required. Project or folder that this audit schedule is for, in one of the following formats: *
-                    /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+                    /// Required. Project, folder, or organization that this audit schedule is for, in one of the
+                    /// following formats: * `projects/{project}/locations/{location}` *
+                    /// `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Parent { get; private set; }
@@ -717,7 +723,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     }
                 }
 
-                /// <summary>Lists audit schedules in a given project and location.</summary>
+                /// <summary>
+                /// Lists audit schedules in a given location for an organization, folder, or project.
+                /// </summary>
                 /// <param name="parent">
                 /// Required. Parent for the audit schedule, in one of the following formats: *
                 /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
@@ -728,7 +736,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     return new ListRequest(this.service, parent);
                 }
 
-                /// <summary>Lists audit schedules in a given project and location.</summary>
+                /// <summary>
+                /// Lists audit schedules in a given location for an organization, folder, or project.
+                /// </summary>
                 public class ListRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.ListAuditSchedulesResponse>
                 {
                     /// <summary>Constructs a new List request.</summary>
@@ -1759,18 +1769,23 @@ namespace Google.Apis.CloudAuditManager.v1
                     this.service = service;
                 }
 
-                /// <summary>Creates a new audit schedule in a given project and location.</summary>
+                /// <summary>
+                /// Creates a new audit schedule in a given location for an organization, folder, or project.
+                /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="parent">
-                /// Required. Project or folder that this audit schedule is for, in one of the following formats: *
-                /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+                /// Required. Project, folder, or organization that this audit schedule is for, in one of the following
+                /// formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
+                /// `organizations/{organization}/locations/{location}`
                 /// </param>
                 public virtual CreateRequest Create(Google.Apis.CloudAuditManager.v1.Data.AuditSchedule body, string parent)
                 {
                     return new CreateRequest(this.service, body, parent);
                 }
 
-                /// <summary>Creates a new audit schedule in a given project and location.</summary>
+                /// <summary>
+                /// Creates a new audit schedule in a given location for an organization, folder, or project.
+                /// </summary>
                 public class CreateRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.AuditSchedule>
                 {
                     /// <summary>Constructs a new Create request.</summary>
@@ -1782,8 +1797,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     }
 
                     /// <summary>
-                    /// Required. Project or folder that this audit schedule is for, in one of the following formats: *
-                    /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+                    /// Required. Project, folder, or organization that this audit schedule is for, in one of the
+                    /// following formats: * `projects/{project}/locations/{location}` *
+                    /// `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Parent { get; private set; }
@@ -1909,7 +1925,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     }
                 }
 
-                /// <summary>Lists audit schedules in a given project and location.</summary>
+                /// <summary>
+                /// Lists audit schedules in a given location for an organization, folder, or project.
+                /// </summary>
                 /// <param name="parent">
                 /// Required. Parent for the audit schedule, in one of the following formats: *
                 /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
@@ -1920,7 +1938,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     return new ListRequest(this.service, parent);
                 }
 
-                /// <summary>Lists audit schedules in a given project and location.</summary>
+                /// <summary>
+                /// Lists audit schedules in a given location for an organization, folder, or project.
+                /// </summary>
                 public class ListRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.ListAuditSchedulesResponse>
                 {
                     /// <summary>Constructs a new List request.</summary>
@@ -3246,18 +3266,23 @@ namespace Google.Apis.CloudAuditManager.v1
                     this.service = service;
                 }
 
-                /// <summary>Creates a new audit schedule in a given project and location.</summary>
+                /// <summary>
+                /// Creates a new audit schedule in a given location for an organization, folder, or project.
+                /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="parent">
-                /// Required. Project or folder that this audit schedule is for, in one of the following formats: *
-                /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+                /// Required. Project, folder, or organization that this audit schedule is for, in one of the following
+                /// formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
+                /// `organizations/{organization}/locations/{location}`
                 /// </param>
                 public virtual CreateRequest Create(Google.Apis.CloudAuditManager.v1.Data.AuditSchedule body, string parent)
                 {
                     return new CreateRequest(this.service, body, parent);
                 }
 
-                /// <summary>Creates a new audit schedule in a given project and location.</summary>
+                /// <summary>
+                /// Creates a new audit schedule in a given location for an organization, folder, or project.
+                /// </summary>
                 public class CreateRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.AuditSchedule>
                 {
                     /// <summary>Constructs a new Create request.</summary>
@@ -3269,8 +3294,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     }
 
                     /// <summary>
-                    /// Required. Project or folder that this audit schedule is for, in one of the following formats: *
-                    /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+                    /// Required. Project, folder, or organization that this audit schedule is for, in one of the
+                    /// following formats: * `projects/{project}/locations/{location}` *
+                    /// `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Parent { get; private set; }
@@ -3396,7 +3422,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     }
                 }
 
-                /// <summary>Lists audit schedules in a given project and location.</summary>
+                /// <summary>
+                /// Lists audit schedules in a given location for an organization, folder, or project.
+                /// </summary>
                 /// <param name="parent">
                 /// Required. Parent for the audit schedule, in one of the following formats: *
                 /// `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
@@ -3407,7 +3435,9 @@ namespace Google.Apis.CloudAuditManager.v1
                     return new ListRequest(this.service, parent);
                 }
 
-                /// <summary>Lists audit schedules in a given project and location.</summary>
+                /// <summary>
+                /// Lists audit schedules in a given location for an organization, folder, or project.
+                /// </summary>
                 public class ListRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.ListAuditSchedulesResponse>
                 {
                     /// <summary>Constructs a new List request.</summary>
@@ -4645,7 +4675,8 @@ namespace Google.Apis.CloudAuditManager.v1.Data
     /// <summary>
     /// An audit schedule, in one of the following formats: *
     /// `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}` *
-    /// `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`
+    /// `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}` *
+    /// `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`
     /// </summary>
     public class AuditSchedule : Google.Apis.Requests.IDirectResponseSchema
     {
