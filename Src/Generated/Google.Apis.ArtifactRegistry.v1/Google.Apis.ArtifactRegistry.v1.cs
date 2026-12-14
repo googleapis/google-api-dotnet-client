@@ -9249,6 +9249,14 @@ namespace Google.Apis.ArtifactRegistry.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("mavenConfig")]
         public virtual MavenRepositoryConfig MavenConfig { get; set; }
 
+        /// <summary>
+        /// Optional. The maximum allowed size of the repository in bytes. If set to a positive value, pushes and
+        /// uploads to the repository will be rejected once the repository size reaches or exceeds this limit. If `0`,
+        /// no size limit is enforced. Only supported for `STANDARD_REPOSITORY`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("maxSizeBytes")]
+        public virtual System.Nullable<long> MaxSizeBytes { get; set; }
+
         /// <summary>Optional. The mode of the repository.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("mode")]
         public virtual string Mode { get; set; }
