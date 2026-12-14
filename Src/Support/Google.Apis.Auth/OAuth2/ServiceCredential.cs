@@ -309,6 +309,11 @@ namespace Google.Apis.Auth.OAuth2
         /// <inheritdoc/>
         public async Task InterceptAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            if (request?.TryGetOption(ConfigurableMessageHandler.HasCrossedOriginKey, out bool hasCrossedOrigin) == true
+                && hasCrossedOrigin)
+            {
+                return;
+            }
             var audience = new UriBuilder(request.RequestUri) { Query = string.Empty, Path = string.Empty }.Uri.ToString();
             var accessToken = await GetAccessTokenWithHeadersForRequestAsync(audience, cancellationToken).ConfigureAwait(false);
             AccessMethod.Intercept(request, accessToken.AccessToken);
@@ -325,6 +330,11 @@ namespace Google.Apis.Auth.OAuth2
         /// </summary>
         public async Task<bool> HandleResponseAsync(HandleUnsuccessfulResponseArgs args)
         {
+            if (args.HasCrossedOrigin)
+            {
+                return false;
+            }
+
             // If the response was unauthorized, request a new access token so that the original
             // request can be retried.
             // TODO(peleyal): check WWW-Authenticate header.
