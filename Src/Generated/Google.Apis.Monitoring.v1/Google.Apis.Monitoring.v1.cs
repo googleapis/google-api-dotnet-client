@@ -37,6 +37,7 @@ namespace Google.Apis.Monitoring.v1
             Locations = new LocationsResource(this);
             Operations = new OperationsResource(this);
             Projects = new ProjectsResource(this);
+            Prometheus = new PrometheusResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://monitoring.googleapis.com/");
             BatchUri = GetEffectiveUri(null, "https://monitoring.googleapis.com/batch");
         }
@@ -109,6 +110,9 @@ namespace Google.Apis.Monitoring.v1
 
         /// <summary>Gets the Projects resource.</summary>
         public virtual ProjectsResource Projects { get; }
+
+        /// <summary>Gets the Prometheus resource.</summary>
+        public virtual PrometheusResource Prometheus { get; }
     }
 
     /// <summary>A base abstract class for Monitoring requests.</summary>
@@ -1776,6 +1780,106 @@ namespace Google.Apis.Monitoring.v1
             }
         }
     }
+
+    /// <summary>The "prometheus" collection of methods.</summary>
+    public class PrometheusResource
+    {
+        private const string Resource = "prometheus";
+
+        /// <summary>The service which this resource belongs to.</summary>
+        private readonly Google.Apis.Services.IClientService service;
+
+        /// <summary>Constructs a new resource.</summary>
+        public PrometheusResource(Google.Apis.Services.IClientService service)
+        {
+            this.service = service;
+            Api = new ApiResource(service);
+        }
+
+        /// <summary>Gets the Api resource.</summary>
+        public virtual ApiResource Api { get; }
+
+        /// <summary>The "api" collection of methods.</summary>
+        public class ApiResource
+        {
+            private const string Resource = "api";
+
+            /// <summary>The service which this resource belongs to.</summary>
+            private readonly Google.Apis.Services.IClientService service;
+
+            /// <summary>Constructs a new resource.</summary>
+            public ApiResource(Google.Apis.Services.IClientService service)
+            {
+                this.service = service;
+                V2 = new V2Resource(service);
+            }
+
+            /// <summary>Gets the V2 resource.</summary>
+            public virtual V2Resource V2 { get; }
+
+            /// <summary>The "v2" collection of methods.</summary>
+            public class V2Resource
+            {
+                private const string Resource = "v2";
+
+                /// <summary>The service which this resource belongs to.</summary>
+                private readonly Google.Apis.Services.IClientService service;
+
+                /// <summary>Constructs a new resource.</summary>
+                public V2Resource(Google.Apis.Services.IClientService service)
+                {
+                    this.service = service;
+                }
+
+                /// <summary>
+                /// Writes Prometheus time series to Cloud Monitoring using the Prometheus Remote Write protocol.This
+                /// method is compatible with Prometheus's remote write 2.0 spec:
+                /// https://prometheus.io/docs/specs/prw/remote_write_spec_2_0
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                public virtual WriteRequest Write(Google.Apis.Monitoring.v1.Data.Request body)
+                {
+                    return new WriteRequest(this.service, body);
+                }
+
+                /// <summary>
+                /// Writes Prometheus time series to Cloud Monitoring using the Prometheus Remote Write protocol.This
+                /// method is compatible with Prometheus's remote write 2.0 spec:
+                /// https://prometheus.io/docs/specs/prw/remote_write_spec_2_0
+                /// </summary>
+                public class WriteRequest : MonitoringBaseServiceRequest<Google.Apis.Monitoring.v1.Data.HttpBody>
+                {
+                    /// <summary>Constructs a new Write request.</summary>
+                    public WriteRequest(Google.Apis.Services.IClientService service, Google.Apis.Monitoring.v1.Data.Request body) : base(service)
+                    {
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.Monitoring.v1.Data.Request Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "write";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1/prometheus/api/v2/write";
+
+                    /// <summary>Initializes Write parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                    }
+                }
+            }
+        }
+    }
 }
 namespace Google.Apis.Monitoring.v1.Data
 {
@@ -1930,6 +2034,25 @@ namespace Google.Apis.Monitoring.v1.Data
         /// <summary>Required. The sort order is applied to the values of the breakdown column.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sortOrder")]
         public virtual string SortOrder { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A BucketSpan defines a number of consecutive buckets with their offset. Logically, it would be more
+    /// straightforward to include the bucket counts in the Span. However, the protobuf representation is more compact
+    /// in the way the data is structured here (with all the buckets in a single array separate from the Spans).
+    /// </summary>
+    public class BucketSpan : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Length of consecutive buckets.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("length")]
+        public virtual System.Nullable<long> Length { get; set; }
+
+        /// <summary>Gap to previous span, or starting point for 1st span (which can be negative).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("offset")]
+        public virtual System.Nullable<int> Offset { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -2414,6 +2537,40 @@ namespace Google.Apis.Monitoring.v1.Data
     }
 
     /// <summary>
+    /// Exemplar is an additional information attached to some series' samples. It is typically used to attach an
+    /// example trace or request ID associated with the metric changes.
+    /// </summary>
+    public class Exemplar : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// labels_refs is an optional list of label name-value pair references, encoded as indices to the
+        /// Request.symbols array. This list's len is always a multiple of 2, and the underlying labels should be sorted
+        /// lexicographically. If the exemplar references a trace it should use the trace_id label name, as a best
+        /// practice.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("labelsRefs")]
+        public virtual System.Collections.Generic.IList<System.Nullable<long>> LabelsRefs { get; set; }
+
+        /// <summary>
+        /// timestamp represents the timestamp of the exemplar in ms.For Go, see
+        /// github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus
+        /// timestamp.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("timestamp")]
+        public virtual System.Nullable<long> Timestamp { get; set; }
+
+        /// <summary>
+        /// value represents an exact example value. This can be useful when the exemplar is attached to a histogram,
+        /// which only gives an estimated value through buckets.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("value")]
+        public virtual System.Nullable<double> Value { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
     /// A single field of a message type.New usages of this message as an alternative to FieldDescriptorProto are
     /// strongly discouraged. This message does not reliability preserve all information necessary to model the schema
     /// and preserve semantics. Instead make use of FileDescriptorSet which preserves the necessary information.
@@ -2519,6 +2676,128 @@ namespace Google.Apis.Monitoring.v1.Data
         /// <summary>The informational elements that are arranged into the columns row-first.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("widgets")]
         public virtual System.Collections.Generic.IList<Widget> Widgets { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A native histogram message, supporting * sparse exponential bucketing, custom bucketing. * float or integer
+    /// histograms.See the full spec: https://prometheus.io/docs/specs/native_histograms/
+    /// </summary>
+    public class Histogram : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("countFloat")]
+        public virtual System.Nullable<double> CountFloat { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("countInt")]
+        public virtual System.Nullable<ulong> CountInt { get; set; }
+
+        /// <summary>
+        /// custom_values is an additional field used by non-exponential bucketing layouts.For custom buckets (-53
+        /// schema value) custom_values specify monotonically increasing upper inclusive boundaries for the bucket
+        /// counts with arbitrary widths for this histogram. In other words, custom_values represents custom, explicit
+        /// bucketing that could have been converted from the classic histograms.Those bounds are then referenced by
+        /// spans in positive_spans with corresponding positive counts of deltas (refer to positive_spans for more
+        /// details). This way we can have encode sparse histograms with custom bucketing (many buckets are often not
+        /// used).Note that for custom bounds, even negative observations are placed in the positive counts to simplify
+        /// the implementation and avoid ambiguity of where to place an underflow bucket, e.g. (-2, 1]. Therefore
+        /// negative buckets and the zero bucket are unused, if the schema indicates custom bucketing.For each upper
+        /// boundary the previous boundary represent the lower exclusive boundary for that bucket. The first element is
+        /// the upper inclusive boundary for the first bucket, which implicitly has a lower inclusive bound of -Inf.
+        /// This is similar to "le" label semantics on classic histograms. You may add a bucket with an upper bound of 0
+        /// to make sure that you really have no negative observations, but in practice, native histogram rendering will
+        /// show both with or without first upper boundary 0 and no negative counts as the same case.The last element is
+        /// not only the upper inclusive bound of the last regular bucket, but implicitly the lower exclusive bound of
+        /// the +Inf bucket.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customValues")]
+        public virtual System.Collections.Generic.IList<System.Nullable<double>> CustomValues { get; set; }
+
+        /// <summary>Absolute count of each bucket.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("negativeCounts")]
+        public virtual System.Collections.Generic.IList<System.Nullable<double>> NegativeCounts { get; set; }
+
+        /// <summary>
+        /// Use either "negative_deltas" or "negative_counts", the former for regular histograms with integer counts,
+        /// the latter for float histograms. Count delta of each bucket compared to previous one (or to zero for 1st
+        /// bucket).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("negativeDeltas")]
+        public virtual System.Collections.Generic.IList<System.Nullable<long>> NegativeDeltas { get; set; }
+
+        /// <summary>Negative Buckets.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("negativeSpans")]
+        public virtual System.Collections.Generic.IList<BucketSpan> NegativeSpans { get; set; }
+
+        /// <summary>Absolute count of each bucket.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("positiveCounts")]
+        public virtual System.Collections.Generic.IList<System.Nullable<double>> PositiveCounts { get; set; }
+
+        /// <summary>
+        /// Use either "positive_deltas" or "positive_counts", the former for regular histograms with integer counts,
+        /// the latter for float histograms. Count delta of each bucket compared to previous one (or to zero for 1st
+        /// bucket).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("positiveDeltas")]
+        public virtual System.Collections.Generic.IList<System.Nullable<long>> PositiveDeltas { get; set; }
+
+        /// <summary>
+        /// Positive Buckets.In case of custom buckets (-53 schema value) the positive buckets are interpreted as
+        /// follows: * The span offset+length points to an the index of the custom_values array or +Inf if pointing to
+        /// the len of the array. * The counts and deltas have the same meaning as for exponential histograms.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("positiveSpans")]
+        public virtual System.Collections.Generic.IList<BucketSpan> PositiveSpans { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("resetHint")]
+        public virtual string ResetHint { get; set; }
+
+        /// <summary>
+        /// The schema defines the bucket schema. Currently, valid numbers are -53 and numbers in range of -4 &amp;lt;=
+        /// n &amp;lt;= 8. More valid numbers might be added in future for new bucketing layouts.The schema equal to -53
+        /// means custom buckets. See custom_values field description for more details.Values between -4 and 8 represent
+        /// base-2 bucket schema, where 1 is a bucket boundary in each case, and then each power of two is divided into
+        /// 2^n (n is schema value) logarithmic buckets. Or in other words, each bucket boundary is the previous
+        /// boundary times 2^(2^-n).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("schema")]
+        public virtual System.Nullable<int> Schema { get; set; }
+
+        /// <summary>
+        /// start_timestamp represents an optional start timestamp for the histogram sample, in ms format. The start
+        /// timestamp represents the time when the histogram started counting, which can increase the accuracy of
+        /// certain processing and query semantics (e.g. rates).Note: * That some receivers might require start
+        /// timestamps for certain metric types; rejecting such samples within the Request as a result. * start
+        /// timestamp is the same as "created timestamp" name Prometheus used in the past.For Go, see
+        /// github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus
+        /// timestamp.Note that the "optional" keyword is omitted due to efficiency and consistency. Zero value means
+        /// value not set. If you need to use exactly zero value for the timestamp, use 1 millisecond before or after.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("startTimestamp")]
+        public virtual System.Nullable<long> StartTimestamp { get; set; }
+
+        /// <summary>Sum of observations in the histogram.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sum")]
+        public virtual System.Nullable<double> Sum { get; set; }
+
+        /// <summary>
+        /// timestamp represents timestamp of the sample in ms.For Go, see
+        /// github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus
+        /// timestamp.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("timestamp")]
+        public virtual System.Nullable<long> Timestamp { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("zeroCountFloat")]
+        public virtual System.Nullable<double> ZeroCountFloat { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("zeroCountInt")]
+        public virtual System.Nullable<ulong> ZeroCountInt { get; set; }
+
+        /// <summary>Breadth of the zero bucket.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("zeroThreshold")]
+        public virtual System.Nullable<double> ZeroThreshold { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -2738,6 +3017,30 @@ namespace Google.Apis.Monitoring.v1.Data
         /// <summary>Required. The column name within in the dataset used for the measure.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("column")]
         public virtual string Column { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata represents the metadata associated with the given series' samples.</summary>
+    public class Metadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// help_ref is a reference to the Request.symbols array representing help text for the metric. Help is
+        /// optional, reference should point to an empty string in such a case.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("helpRef")]
+        public virtual System.Nullable<long> HelpRef { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>
+        /// unit_ref is a reference to the Request.symbols array representing a unit for the metric. Unit is optional,
+        /// reference should point to an empty string in such a case.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("unitRef")]
+        public virtual System.Nullable<long> UnitRef { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -3404,6 +3707,26 @@ namespace Google.Apis.Monitoring.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    public class Request : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// symbols contains a de-duplicated array of string elements used for various items in a Request message, like
+        /// labels and metadata items. For the sender's convenience around empty values for optional fields like
+        /// unit_ref, symbols array MUST start with empty string.To decode each of the symbolized strings, referenced,
+        /// by "ref(s)" suffix, you need to lookup the actual string by index from symbols array. The order of strings
+        /// is up to the sender. The receiver should not assume any particular encoding.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("symbols")]
+        public virtual System.Collections.Generic.IList<string> Symbols { get; set; }
+
+        /// <summary>timeseries represents an array of distinct series with 0 or more samples.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("timeseries")]
+        public virtual System.Collections.Generic.IList<TimeSeries> Timeseries { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Defines the layout properties and content for a row.</summary>
     public class Row : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3432,6 +3755,40 @@ namespace Google.Apis.Monitoring.v1.Data
         /// <summary>The rows of content to display.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rows")]
         public virtual System.Collections.Generic.IList<Row> Rows { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Sample represents series sample.</summary>
+    public class Sample : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// start_timestamp represents an optional start timestamp for the sample, in ms format. This information is
+        /// typically used for counter, histogram (cumulative) or delta type metrics.For cumulative metrics, the start
+        /// timestamp represents the time when the counter started counting (sometimes referred to as start timestamp),
+        /// which can increase the accuracy of certain processing and query semantics (e.g. rates).Note: * That some
+        /// receivers might require start timestamps for certain metric types; rejecting such samples within the Request
+        /// as a result. * start timestamp is the same as "created timestamp" name Prometheus used in the past.For Go,
+        /// see github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to
+        /// Prometheus timestamp.Note that the "optional" keyword is omitted due to efficiency and consistency. Zero
+        /// value means value not set. If you need to use exactly zero value for the timestamp, use 1 millisecond before
+        /// or after.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("startTimestamp")]
+        public virtual System.Nullable<long> StartTimestamp { get; set; }
+
+        /// <summary>
+        /// timestamp represents timestamp of the sample in ms.For Go, see
+        /// github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus
+        /// timestamp.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("timestamp")]
+        public virtual System.Nullable<long> Timestamp { get; set; }
+
+        /// <summary>value of the sample.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("value")]
+        public virtual System.Nullable<double> Value { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -3954,6 +4311,41 @@ namespace Google.Apis.Monitoring.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("relativeDuration")]
         public virtual object RelativeDuration { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>TimeSeries represents a single series.</summary>
+    public class TimeSeries : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>exemplars represents an optional set of exemplars attached to this series' samples.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("exemplars")]
+        public virtual System.Collections.Generic.IList<Exemplar> Exemplars { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("histograms")]
+        public virtual System.Collections.Generic.IList<Histogram> Histograms { get; set; }
+
+        /// <summary>
+        /// labels_refs is a list of label name-value pair references, encoded as indices to the Request.symbols array.
+        /// This list's length is always a multiple of two, and the underlying labels should be sorted
+        /// lexicographically.Note that there might be multiple TimeSeries objects in the same Requests with the same
+        /// labels e.g. for different exemplars, metadata or start timestamp.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("labelsRefs")]
+        public virtual System.Collections.Generic.IList<System.Nullable<long>> LabelsRefs { get; set; }
+
+        /// <summary>metadata represents the metadata associated with the given series' samples.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("metadata")]
+        public virtual Metadata Metadata { get; set; }
+
+        /// <summary>
+        /// Timeseries messages can either specify samples or (native) histogram samples (histogram field), but not
+        /// both. For a typical sender (real-time metric streaming), in healthy cases, there will be only one sample or
+        /// histogram.Samples and histograms are sorted by timestamp (older first).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("samples")]
+        public virtual System.Collections.Generic.IList<Sample> Samples { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
