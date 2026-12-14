@@ -4511,6 +4511,14 @@ namespace Google.Apis.Datastream.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("secretManagerStoredClientKey")]
         public virtual string SecretManagerStoredClientKey { get; set; }
 
+        /// <summary>
+        /// Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If not provided,
+        /// the server certificate is verified against the configured host address. For multi-host or SRV clusters, this
+        /// single value applies to all discovered members, which must present a shared or wildcard SAN.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("serverCertificateHostname")]
+        public virtual string ServerCertificateHostname { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
