@@ -71,9 +71,12 @@ public class UriUtilitiesTest
 
     [Theory]
     [InlineData("https://user:pass@example.com/path?tok=1#frag", "https://example.com")]
+    [InlineData("https://user:pass@example.com:443/path?tok=1#frag", "https://example.com")]
     [InlineData("https://user:pass@example.com:8443/path?tok=1#frag", "https://example.com:8443")]
     [InlineData("http://[::1]:8080/upload?id=2", "http://[::1]:8080")]
+    [InlineData("http://[::1]:80/upload", "http://[::1]")]
     [InlineData("http://[::1]/upload", "http://[::1]")]
+    [InlineData("mailto:user@example.com", "mailto:example.com")]
     public void FormatOrigin_StripsUserInfoPathQueryFragmentAndPreservesIpv6(string uriString, string expected)
     {
         Assert.Equal(expected, UriUtilities.FormatOrigin(new Uri(uriString)));

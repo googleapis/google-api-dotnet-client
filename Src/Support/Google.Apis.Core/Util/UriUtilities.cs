@@ -66,9 +66,6 @@ public static class UriUtilities
             throw new ArgumentException("URI must be absolute.", nameof(uri));
         }
 
-        // Uri.Host preserves IPv6 brackets (e.g. "[::1]"), unlike IdnHost/DnsSafeHost.
-        return uri.IsDefaultPort || uri.Port < 0
-            ? $"{uri.Scheme}://{uri.Host}"
-            : $"{uri.Scheme}://{uri.Host}:{uri.Port}";
+        return uri.GetComponents(UriComponents.SchemeAndServer, UriFormat.UriEscaped);
     }
 }
