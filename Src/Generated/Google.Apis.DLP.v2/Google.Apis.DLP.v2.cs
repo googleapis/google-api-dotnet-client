@@ -13166,6 +13166,126 @@ namespace Google.Apis.DLP.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Identifies a single database resource within AlloyDB.</summary>
+    public class GooglePrivacyDlpV2AlloyDBDatabaseResourceReference : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. The cluster where this resource is located.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cluster")]
+        public virtual string Cluster { get; set; }
+
+        /// <summary>Required. The location of the cluster, for example, "us-central1".</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clusterLocation")]
+        public virtual string ClusterLocation { get; set; }
+
+        /// <summary>Required. Name of a database within the cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("database")]
+        public virtual string Database { get; set; }
+
+        /// <summary>
+        /// Required. Name of a database resource, for example, a table within the database, in the format `.`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("databaseResource")]
+        public virtual string DatabaseResource { get; set; }
+
+        /// <summary>Required. If within a project-level config, then this must match the config's project ID.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("projectId")]
+        public virtual string ProjectId { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Target used to match against for discovery with AlloyDB tables.</summary>
+    public class GooglePrivacyDlpV2AlloyDBDiscoveryTarget : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// In addition to matching the filter, these conditions must be true before a profile is generated.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("conditions")]
+        public virtual GooglePrivacyDlpV2DiscoveryAlloyDBConditions Conditions { get; set; }
+
+        /// <summary>Disable profiling for database resources that match this filter.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("disabled")]
+        public virtual GooglePrivacyDlpV2Disabled Disabled { get; set; }
+
+        /// <summary>
+        /// Required. The tables the discovery cadence applies to. The first target with a matching filter will be the
+        /// one to apply to a table.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("filter")]
+        public virtual GooglePrivacyDlpV2DiscoveryAlloyDBFilter Filter { get; set; }
+
+        /// <summary>
+        /// How often and when to update profiles. New tables that match both the filter and conditions are scanned as
+        /// quickly as possible depending on system capacity.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("generationCadence")]
+        public virtual GooglePrivacyDlpV2DiscoveryAlloyDBGenerationCadence GenerationCadence { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Use IAM authentication to connect. This requires the AlloyDB IAM feature to be enabled on the instance, which is
+    /// not the default for AlloyDB. See https://docs.cloud.google.com/alloydb/docs/database-users/about and
+    /// https://docs.cloud.google.com/alloydb/docs/manage-iam-authn.
+    /// </summary>
+    public class GooglePrivacyDlpV2AlloyDBIamCredential : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>AlloyDB connection properties.</summary>
+    public class GooglePrivacyDlpV2AlloyDBProperties : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Built-in IAM authentication (must be configured in AlloyDB).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("alloydbIam")]
+        public virtual GooglePrivacyDlpV2AlloyDBIamCredential AlloydbIam { get; set; }
+
+        /// <summary>
+        /// Optional. Immutable. The AlloyDB cluster for which the connection is defined. Only one connection per
+        /// cluster is allowed. This can only be set at creation time, and cannot be updated. The primary instance of
+        /// the cluster will be connected to unless a preferred instance is specified. It is an error to use a
+        /// cluster_name from a different project or region than the one that holds the connection. For example, a
+        /// Connection resource for AlloyDB cluster_name `projects/project-id/locations/us-central1/clusters/cluster-id`
+        /// must be created under the parent `projects/project-id/locations/us-central1`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clusterName")]
+        public virtual string ClusterName { get; set; }
+
+        /// <summary>
+        /// Optional. The preferred instance to connect to. If not specified, the primary instance of the cluster is
+        /// used. For an instance "projects/project-id/locations/us-central1/clusters/cluster-id/instances/instance-id",
+        /// this field is "instance-id".
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("preferredInstance")]
+        public virtual string PreferredInstance { get; set; }
+
+        /// <summary>A username and password stored in Secret Manager.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("usernamePassword")]
+        public virtual GooglePrivacyDlpV2SecretManagerCredential UsernamePassword { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>How frequently to modify the profile when the table's schema is modified.</summary>
+    public class GooglePrivacyDlpV2AlloyDBSchemaModifiedCadence : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Frequency to regenerate data profiles when the schema is modified. Defaults to monthly.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("frequency")]
+        public virtual string Frequency { get; set; }
+
+        /// <summary>The types of schema modifications to consider. Defaults to NEW_COLUMNS.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("types")]
+        public virtual System.Collections.Generic.IList<string> Types { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Amazon S3 bucket.</summary>
     public class GooglePrivacyDlpV2AmazonS3Bucket : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -14234,6 +14354,10 @@ namespace Google.Apis.DLP.v2.Data
     /// </summary>
     public class GooglePrivacyDlpV2Connection : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Connect to an AlloyDB cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("alloydb")]
+        public virtual GooglePrivacyDlpV2AlloyDBProperties Alloydb { get; set; }
+
         /// <summary>Connect to a Cloud SQL instance.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("cloudSql")]
         public virtual GooglePrivacyDlpV2CloudSqlProperties CloudSql { get; set; }
@@ -15454,7 +15578,7 @@ namespace Google.Apis.DLP.v2.Data
     {
         /// <summary>
         /// A string that identifies the type of resource being profiled. Current values: * google/bigquery/table *
-        /// google/project * google/sql/table * google/gcs/bucket
+        /// google/project * google/sql/table * google/alloydb/table * google/gcs/bucket
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataSource")]
         public virtual string DataSource { get; set; }
@@ -15509,6 +15633,10 @@ namespace Google.Apis.DLP.v2.Data
     /// </summary>
     public class GooglePrivacyDlpV2DatabaseResourceRegex : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Regular expression to test the cluster name against. If empty, all clusters match.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clusterRegex")]
+        public virtual string ClusterRegex { get; set; }
+
         /// <summary>Regex to test the database name against. If empty, all databases match.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("databaseRegex")]
         public virtual string DatabaseRegex { get; set; }
@@ -16091,6 +16219,77 @@ namespace Google.Apis.DLP.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Requirements that must be true before a table is profiled for the first time.</summary>
+    public class GooglePrivacyDlpV2DiscoveryAlloyDBConditions : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Data profiles will only be generated for the database resource types specified in this field. If not
+        /// specified, defaults to [DATABASE_RESOURCE_TYPE_ALL_SUPPORTED_TYPES].
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("types")]
+        public virtual System.Collections.Generic.IList<string> Types { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Determines what tables will have profiles generated within an organization or project. Includes the ability to
+    /// filter by regular expression patterns on project ID, cluster, database, and database resource name.
+    /// </summary>
+    public class GooglePrivacyDlpV2DiscoveryAlloyDBFilter : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>A specific set of database resources for this filter to apply to.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("collection")]
+        public virtual GooglePrivacyDlpV2DatabaseResourceCollection Collection { get; set; }
+
+        /// <summary>
+        /// The database resource to scan. Targets including this can only include one target (the target with this
+        /// database resource reference).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("databaseResourceReference")]
+        public virtual GooglePrivacyDlpV2AlloyDBDatabaseResourceReference DatabaseResourceReference { get; set; }
+
+        /// <summary>
+        /// Catch-all. This should always be the last target in the list because anything above it will apply first.
+        /// Should only appear once in a configuration. If none is specified, a default one will be added automatically.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("others")]
+        public virtual GooglePrivacyDlpV2AllOtherDatabaseResources Others { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// How often existing tables should have their profiles refreshed. New tables are scanned as quickly as possible
+    /// depending on system capacity.
+    /// </summary>
+    public class GooglePrivacyDlpV2DiscoveryAlloyDBGenerationCadence : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If
+        /// not set, changing the template will not cause a data profile to update.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("inspectTemplateModifiedCadence")]
+        public virtual GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence InspectTemplateModifiedCadence { get; set; }
+
+        /// <summary>
+        /// Data changes (non-schema changes) in AlloyDB tables can't trigger reprofiling. If you set this field,
+        /// profiles are refreshed at this frequency regardless of whether the underlying tables have changed. Defaults
+        /// to never.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("refreshFrequency")]
+        public virtual string RefreshFrequency { get; set; }
+
+        /// <summary>When to reprofile if the schema has changed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("schemaModifiedCadence")]
+        public virtual GooglePrivacyDlpV2AlloyDBSchemaModifiedCadence SchemaModifiedCadence { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// Requirements that must be true before a table is scanned in discovery for the first time. There is an AND
     /// relationship between the top-level attributes. Additionally, minimum conditions with an OR relationship that
@@ -16466,7 +16665,7 @@ namespace Google.Apis.DLP.v2.Data
         public virtual GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation OtherCloudStartingLocation { get; set; }
 
         /// <summary>
-        /// Optional. Processing location configuration. Vertex AI dataset scanning will set
+        /// Optional. Processing location configuration. Scanning managed datasets in Gemini will set
         /// processing_location.image_fallback_type to MultiRegionProcessing by default.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("processingLocation")]
@@ -16751,6 +16950,10 @@ namespace Google.Apis.DLP.v2.Data
     /// <summary>Target used to match against for Discovery.</summary>
     public class GooglePrivacyDlpV2DiscoveryTarget : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>AlloyDB target for Discovery. The first target to match a table will be the one applied.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("alloydbTarget")]
+        public virtual GooglePrivacyDlpV2AlloyDBDiscoveryTarget AlloydbTarget { get; set; }
+
         /// <summary>BigQuery target for Discovery. The first target to match a table will be the one applied.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("bigQueryTarget")]
         public virtual GooglePrivacyDlpV2BigQueryDiscoveryTarget BigQueryTarget { get; set; }
@@ -16781,12 +16984,14 @@ namespace Google.Apis.DLP.v2.Data
         public virtual GooglePrivacyDlpV2SecretsDiscoveryTarget SecretsTarget { get; set; }
 
         /// <summary>
-        /// Vertex AI dataset target for Discovery. The first target to match a dataset will be the one applied. Note
-        /// that discovery for Vertex AI can incur Cloud Storage Class B operation charges for storage.objects.get
-        /// operations and retrieval fees. For more information, see [Cloud Storage
-        /// pricing](https://cloud.google.com/storage/pricing#price-tables). Note that discovery for Vertex AI dataset
-        /// will not be able to scan images unless DiscoveryConfig.processing_location.image_fallback_location has
-        /// multi_region_processing or global_processing configured.
+        /// Discovery target for [managed datasets in
+        /// Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/datasets/overview)
+        /// (also called _managed datasets_). The first target to match a dataset is the one applied. Discovery for
+        /// managed datasets can incur Cloud Storage Class B operation charges for storage.objects.get operations and
+        /// retrieval fees. For more information, see [Cloud Storage
+        /// pricing](https://cloud.google.com/storage/pricing#price-tables). Discovery for managed datasets can't scan
+        /// images unless DiscoveryConfig.processing_location.image_fallback_location has multi_region_processing or
+        /// global_processing configured.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("vertexDatasetTarget")]
         public virtual GooglePrivacyDlpV2VertexDatasetDiscoveryTarget VertexDatasetTarget { get; set; }
@@ -16802,7 +17007,7 @@ namespace Google.Apis.DLP.v2.Data
 
         private object _createdAfter;
 
-        /// <summary>Vertex AI dataset must have been created after this date. Used to avoid backfilling.</summary>
+        /// <summary>The managed dataset must have been created after this date. Used to avoid backfilling.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("createdAfter")]
         public virtual string CreatedAfterRaw
         {
@@ -16835,7 +17040,7 @@ namespace Google.Apis.DLP.v2.Data
             set => CreatedAfterRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
 
-        /// <summary>Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour or greater.</summary>
+        /// <summary>Minimum age a managed dataset must have. If set, the value must be 1 hour or greater.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("minAge")]
         public virtual object MinAge { get; set; }
 
@@ -16849,7 +17054,7 @@ namespace Google.Apis.DLP.v2.Data
     /// </summary>
     public class GooglePrivacyDlpV2DiscoveryVertexDatasetFilter : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>A specific set of Vertex AI datasets for this filter to apply to.</summary>
+        /// <summary>A specific set of managed datasets for this filter to apply to.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("collection")]
         public virtual GooglePrivacyDlpV2VertexDatasetCollection Collection { get; set; }
 
@@ -17625,8 +17830,8 @@ namespace Google.Apis.DLP.v2.Data
         public virtual string FileStoreLocation { get; set; }
 
         /// <summary>
-        /// The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Vertex AI dataset:
-        /// `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
+        /// The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Managed dataset in
+        /// Gemini: `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fileStorePath")]
         public virtual string FileStorePath { get; set; }
@@ -21128,8 +21333,8 @@ namespace Google.Apis.DLP.v2.Data
     }
 
     /// <summary>
-    /// A related resource. Examples: * The source BigQuery table for a Vertex AI dataset. * The source Cloud Storage
-    /// bucket for a Vertex AI dataset.
+    /// A related resource. Examples: * The source BigQuery table for a managed dataset. * The source Cloud Storage
+    /// bucket for a managed dataset.
     /// </summary>
     public class GooglePrivacyDlpV2RelatedResource : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -21777,6 +21982,14 @@ namespace Google.Apis.DLP.v2.Data
     /// <summary>The profile for a scanned table.</summary>
     public class GooglePrivacyDlpV2TableDataProfile : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// The name of the cluster containing the table, if the resource profiled is contained within a cluster. For
+        /// example, if an AlloyDB table was profiled, the value of this field is the name of the [AlloyDB
+        /// cluster](https://docs.cloud.google.com/alloydb/docs/overview#clusters) that contains the table.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cluster")]
+        public virtual string Cluster { get; set; }
+
         /// <summary>The snapshot of the configurations used to generate the profile.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("configSnapshot")]
         public virtual GooglePrivacyDlpV2DataProfileConfigSnapshot ConfigSnapshot { get; set; }
@@ -21825,6 +22038,19 @@ namespace Google.Apis.DLP.v2.Data
         /// <summary>The resource type that was profiled.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataSourceType")]
         public virtual GooglePrivacyDlpV2DataSourceType DataSourceType { get; set; }
+
+        /// <summary>
+        /// For resources that have multiple storage locations, these are those regions. This will always include the
+        /// processing location.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataStorageLocations")]
+        public virtual System.Collections.Generic.IList<string> DataStorageLocations { get; set; }
+
+        /// <summary>
+        /// The name of the database containing the table, if the resource profiled is contained within a database.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("databaseId")]
+        public virtual string DatabaseId { get; set; }
 
         /// <summary>If the resource is BigQuery, the dataset ID.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("datasetId")]
@@ -22026,6 +22252,13 @@ namespace Google.Apis.DLP.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("scannedColumnCount")]
         public virtual System.Nullable<long> ScannedColumnCount { get; set; }
 
+        /// <summary>
+        /// The name of the schema containing the table, if the resource profiled is contained within a schema, as, for
+        /// example, with Cloud SQL.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("schemaId")]
+        public virtual string SchemaId { get; set; }
+
         /// <summary>The sensitivity score of this table.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("sensitivityScore")]
         public virtual GooglePrivacyDlpV2SensitivityScore SensitivityScore { get; set; }
@@ -22047,7 +22280,8 @@ namespace Google.Apis.DLP.v2.Data
 
         /// <summary>
         /// The tags attached to the table, including any tags attached during profiling. Because tags are attached to
-        /// Cloud SQL instances rather than Cloud SQL tables, this field is empty for Cloud SQL table profiles.
+        /// Cloud SQL instances and AlloyDB clusters rather than individual tables, this field is empty for Cloud SQL
+        /// and AlloyDB table profiles.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tags")]
         public virtual System.Collections.Generic.IList<GooglePrivacyDlpV2Tag> Tags { get; set; }
@@ -22958,7 +23192,7 @@ namespace Google.Apis.DLP.v2.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Target used to match against for discovery with Vertex AI datasets.</summary>
+    /// <summary>Target used to match against for discovery for managed datasets in Gemini.</summary>
     public class GooglePrivacyDlpV2VertexDatasetDiscoveryTarget : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -23017,12 +23251,12 @@ namespace Google.Apis.DLP.v2.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Identifies a single Vertex AI resource. Only datasets are supported.</summary>
+    /// <summary>Identifies a single Gemini platform resource. Only datasets are supported.</summary>
     public class GooglePrivacyDlpV2VertexDatasetResourceReference : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Required. The name of the Vertex AI resource. If set within a project-level configuration, the specified
-        /// resource must be within the project. Examples: *
+        /// Required. The name of the Gemini platform resource. If set within a project-level configuration, the
+        /// specified resource must be within the project. Examples: *
         /// `projects/{project}/locations/{location}/datasets/{dataset}`
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("datasetResourceName")]
