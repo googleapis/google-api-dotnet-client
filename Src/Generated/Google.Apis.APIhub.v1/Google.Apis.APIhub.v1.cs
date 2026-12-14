@@ -855,7 +855,7 @@ namespace Google.Apis.APIhub.v1
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
 
-                    /// <summary>Optional. The list of fields to update.</summary>
+                    /// <summary>Required. The list of fields to update.</summary>
                     [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual object UpdateMask { get; set; }
 
@@ -1375,10 +1375,10 @@ namespace Google.Apis.APIhub.v1
                         /// details.mcp_tool.annotations.title * details.mcp_tool.annotations.read_only_hint *
                         /// details.mcp_tool.annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint
                         /// * details.mcp_tool.annotations.open_world_hint *
-                        /// details.mcp_tool.annotations.additional_hints The update_mask should be used to specify the
-                        /// fields being updated. An operation can be updated only if the operation was created via
-                        /// CreateApiOperation API. If the operation was created by parsing the spec, then it can be
-                        /// edited by updating the spec.
+                        /// details.mcp_tool.annotations.additional_hints * details.mcp_tool.icons *
+                        /// details.mcp_tool.meta The update_mask should be used to specify the fields being updated. An
+                        /// operation can be updated only if the operation was created via CreateApiOperation API. If
+                        /// the operation was created by parsing the spec, then it can be edited by updating the spec.
                         /// </summary>
                         /// <param name="body">The body of the request.</param>
                         /// <param name="name">
@@ -1399,10 +1399,10 @@ namespace Google.Apis.APIhub.v1
                         /// details.mcp_tool.annotations.title * details.mcp_tool.annotations.read_only_hint *
                         /// details.mcp_tool.annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint
                         /// * details.mcp_tool.annotations.open_world_hint *
-                        /// details.mcp_tool.annotations.additional_hints The update_mask should be used to specify the
-                        /// fields being updated. An operation can be updated only if the operation was created via
-                        /// CreateApiOperation API. If the operation was created by parsing the spec, then it can be
-                        /// edited by updating the spec.
+                        /// details.mcp_tool.annotations.additional_hints * details.mcp_tool.icons *
+                        /// details.mcp_tool.meta The update_mask should be used to specify the fields being updated. An
+                        /// operation can be updated only if the operation was created via CreateApiOperation API. If
+                        /// the operation was created by parsing the spec, then it can be edited by updating the spec.
                         /// </summary>
                         public class PatchRequest : APIhubBaseServiceRequest<Google.Apis.APIhub.v1.Data.GoogleCloudApihubV1ApiOperation>
                         {
@@ -8150,7 +8150,7 @@ namespace Google.Apis.APIhub.v1
                 [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
                 public virtual string Filter { get; set; }
 
-                /// <summary>Optional. The maximum number of results to return. Default to 100.</summary>
+                /// <summary>Optional. The maximum number of results to return. Default to 50.</summary>
                 [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
                 public virtual System.Nullable<int> PageSize { get; set; }
 
@@ -8309,6 +8309,58 @@ namespace Google.Apis.APIhub.v1.Data
     /// </summary>
     public class Empty : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A distinct capability or function that an agent can perform, as declared in an A2A Agent Card.
+    /// </summary>
+    public class GoogleCloudApihubV1A2AAgentSkill : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Required. A detailed description of what the skill does.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Optional. Example prompts or scenarios the skill can handle.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("examples")]
+        public virtual System.Collections.Generic.IList<string> Examples { get; set; }
+
+        /// <summary>Required. A unique identifier for the skill within the agent card.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("id")]
+        public virtual string Id { get; set; }
+
+        /// <summary>Optional. Supported input media types for this skill.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("inputModes")]
+        public virtual System.Collections.Generic.IList<string> InputModes { get; set; }
+
+        /// <summary>Required. A human-readable name for the skill.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Optional. Supported output media types for this skill.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("outputModes")]
+        public virtual System.Collections.Generic.IList<string> OutputModes { get; set; }
+
+        /// <summary>Optional. Security schemes required to invoke this skill.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("securityRequirements")]
+        public virtual System.Collections.Generic.IList<GoogleCloudApihubV1A2ASecurityRequirement> SecurityRequirements { get; set; }
+
+        /// <summary>Required. Keywords describing the skill's capabilities.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("tags")]
+        public virtual System.Collections.Generic.IList<string> Tags { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A set of security schemes and their required scopes that must be satisfied to invoke a skill.</summary>
+    public class GoogleCloudApihubV1A2ASecurityRequirement : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Map of security scheme name to the list of required scopes for that scheme.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("schemes")]
+        public virtual System.Collections.Generic.IDictionary<string, GoogleCloudApihubV1StringList> Schemes { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -8663,7 +8715,8 @@ namespace Google.Apis.APIhub.v1.Data
     public class GoogleCloudApihubV1AgentRegistrySyncConfig : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Optional. If true, the MCP data sync to the Agent Registry will be disabled. The default value is false.
+        /// Optional. If true, agents and MCP servers in the API Hub instance do not sync to the Agent Registry. The
+        /// default value is false.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("disabled")]
         public virtual System.Nullable<bool> Disabled { get; set; }
@@ -9660,7 +9713,8 @@ namespace Google.Apis.APIhub.v1.Data
     public class GoogleCloudApihubV1Config : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Optional. The configuration for syncing MCP data in the API Hub instance to the Agent Registry.
+        /// Optional. The configuration for syncing agents and MCP servers in the API Hub instance to the Agent
+        /// Registry. The update mask path `config.agent_registry_sync_config` changes `disabled` only.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("agentRegistrySyncConfig")]
         public virtual GoogleCloudApihubV1AgentRegistrySyncConfig AgentRegistrySyncConfig { get; set; }
@@ -11296,7 +11350,7 @@ namespace Google.Apis.APIhub.v1.Data
 
         /// <summary>
         /// Required. The name of the gateway plugin instance for which the config is to be specified. Format:
-        /// projects/{project}/locations/{location}/plugins/{plugin}/pluginInstances/{plugin_instance}
+        /// projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pluginInstance")]
         public virtual string PluginInstance { get; set; }
@@ -12318,6 +12372,37 @@ namespace Google.Apis.APIhub.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An icon an MCP server provides for a tool. API Hub does not fetch `uri`.</summary>
+    public class GoogleCloudApihubV1McpIcon : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. IANA media type of the icon, for example `image/png`. See
+        /// https://www.iana.org/assignments/media-types/media-types.xhtml.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mimeType")]
+        public virtual string MimeType { get; set; }
+
+        /// <summary>
+        /// Optional. Sizes the icon is available in, each `WIDTHxHEIGHT` in pixels (for example `48x48`) or `any` for
+        /// scalable formats such as `image/svg+xml`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sizes")]
+        public virtual System.Collections.Generic.IList<string> Sizes { get; set; }
+
+        /// <summary>Optional. Theme the icon is designed for.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("theme")]
+        public virtual string Theme { get; set; }
+
+        /// <summary>
+        /// Required. URI of the icon. Must use the `https` (with a host) or `data` scheme, at most 50,000 bytes.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("uri")]
+        public virtual string Uri { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>MCP-specific server configuration.</summary>
     public class GoogleCloudApihubV1McpServerConfig : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -12344,9 +12429,19 @@ namespace Google.Apis.APIhub.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
 
+        /// <summary>Optional. Icons for the tool. Order is preserved.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("icons")]
+        public virtual System.Collections.Generic.IList<GoogleCloudApihubV1McpIcon> Icons { get; set; }
+
         /// <summary>Optional. Input schema for the operation. This can be parsed only from MCP schema type.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("inputSchema")]
         public virtual GoogleCloudApihubV1OperationSchema InputSchema { get; set; }
+
+        /// <summary>
+        /// Optional. Free-form `_meta` object from the MCP tool definition. An empty object is returned as absent.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("meta")]
+        public virtual System.Collections.Generic.IDictionary<string, object> Meta { get; set; }
 
         /// <summary>Required. The name of the tool, unique within its parent scope (version).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
@@ -12370,6 +12465,14 @@ namespace Google.Apis.APIhub.v1.Data
     /// </summary>
     public class GoogleCloudApihubV1McpToolConfig : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Optional. The reverse-proxy base path to serve this tool from. For Apigee X, must be a base path of an
+        /// Apigee deployment of the tool's spec in `target_project`, in the same environment group as the target
+        /// environment. If unset, the first base path of the oldest such deployment is used.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("basePath")]
+        public virtual string BasePath { get; set; }
+
         /// <summary>
         /// Required. Description of what the tool does and how it is used. Description serves as key reference for the
         /// agent to know about the tool capabilities.
@@ -12512,6 +12615,14 @@ namespace Google.Apis.APIhub.v1.Data
     /// <summary>The operation details parsed from the spec.</summary>
     public class GoogleCloudApihubV1OperationDetails : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// The A2A Agent Skill Operation, representing a distinct capability or function declared in an A2A Agent Card.
+        /// Skill Operations can only be created by uploading an A2A Agent Card spec (spec_type=a2a-agent-card); direct
+        /// creation via CreateApiOperation is rejected.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("a2aAgentSkill")]
+        public virtual GoogleCloudApihubV1A2AAgentSkill A2aAgentSkill { get; set; }
+
         /// <summary>
         /// Optional. For OpenAPI spec, this will be set if `operation.deprecated`is marked as `true` in the spec.
         /// </summary>
@@ -13742,8 +13853,8 @@ namespace Google.Apis.APIhub.v1.Data
     public class GoogleCloudApihubV1SpecContents : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Required. The contents of the spec. The contents should be base64 encoded while calling the OnePlatform APIs
-        /// like CreateSpec, UpdateSpec and CollectApiData.
+        /// Required. The contents of the spec. The contents should be base64 encoded when calling methods such as
+        /// CreateSpec, UpdateSpec and CollectApiData.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contents")]
         public virtual string Contents { get; set; }
@@ -13887,6 +13998,17 @@ namespace Google.Apis.APIhub.v1.Data
     public class GoogleCloudApihubV1StringAttributeValues : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>Required. The attribute values in case attribute data type is string or JSON.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("values")]
+        public virtual System.Collections.Generic.IList<string> Values { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A list of strings.</summary>
+    public class GoogleCloudApihubV1StringList : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The string values.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("values")]
         public virtual System.Collections.Generic.IList<string> Values { get; set; }
 
