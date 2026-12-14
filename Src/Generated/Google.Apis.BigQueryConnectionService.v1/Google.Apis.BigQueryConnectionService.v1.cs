@@ -951,8 +951,7 @@ namespace Google.Apis.BigQueryConnectionService.v1.Data
         /// <summary>
         /// Optional. The Service Directory resource name for routing traffic to AWS over a private network connection
         /// through Cross-Cloud Interconnect, in the format
-        /// `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`. If both this
-        /// field and `s3_service_directory_service` are set, this field takes precedence.
+        /// `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serviceDirectoryService")]
         public virtual string ServiceDirectoryService { get; set; }
@@ -1260,6 +1259,10 @@ namespace Google.Apis.BigQueryConnectionService.v1.Data
         /// <summary>Output only. The last update timestamp of the connection.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("lastModifiedTime")]
         public virtual System.Nullable<long> LastModifiedTime { get; set; }
+
+        /// <summary>Optional. Model Context Protocol (MCP) properties.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("mcp")]
+        public virtual McpProperties Mcp { get; set; }
 
         /// <summary>
         /// Output only. The resource name of the connection in the form of:
@@ -1625,6 +1628,31 @@ namespace Google.Apis.BigQueryConnectionService.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Contains connection properties specific to Model Context Protocol (MCP) servers.</summary>
+    public class McpProperties : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Specifies which tools on the remote MCP server can be called. If omitted or set to
+        /// `ALLOWED_TOOLS_UNSPECIFIED`, defaults to `READ_ONLY_TOOLS`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowedTools")]
+        public virtual string AllowedTools { get; set; }
+
+        /// <summary>Optional. OAuth 2.0 configuration for authenticating to the remote MCP server.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("oauthConfig")]
+        public virtual OAuthConfig OauthConfig { get; set; }
+
+        /// <summary>
+        /// Optional. The base URL of the remote MCP server, including the `https://` scheme, host, and optional path
+        /// (for example, `https://example.googleapis.com/mcp`).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("serverUrl")]
+        public virtual string ServerUrl { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Configuration of the Dataproc Metastore Service.</summary>
     public class MetastoreServiceConfig : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -1634,6 +1662,105 @@ namespace Google.Apis.BigQueryConnectionService.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("metastoreService")]
         public virtual string MetastoreService { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Configures authentication to a remote service using OAuth 2.0.</summary>
+    public class OAuthConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. The OAuth 2.0 authorization endpoint URL of the external identity provider (for example,
+        /// `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize` or
+        /// `https://github.com/login/oauth/authorize?allow_signup=true`), where users are directed to grant consent.
+        /// This URL can include query parameters required or supported by the identity provider (for example,
+        /// `?prompt=consent`, `?access_type=offline`, or `?allow_signup=true`). Required when connecting to a
+        /// third-party service with `grant_type` set to `AUTHORIZATION_CODE`. Omit for Google (`*.googleapis.com`)
+        /// services or when `grant_type` is `CLIENT_CREDENTIALS`. Unlike `consent_url` (which is an output-only,
+        /// per-user link containing dynamic session parameters), this field is the static endpoint URL configured by
+        /// the connection administrator.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("authorizationUrl")]
+        public virtual string AuthorizationUrl { get; set; }
+
+        /// <summary>
+        /// Optional. The OAuth 2.0 client ID issued by the external identity provider when registering the OAuth
+        /// application. Required when connecting to a third-party service (for both `AUTHORIZATION_CODE` and
+        /// `CLIENT_CREDENTIALS` grant types). Omit for Google (`*.googleapis.com`) services.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clientId")]
+        public virtual string ClientId { get; set; }
+
+        /// <summary>
+        /// Optional. Input only. The plaintext OAuth 2.0 client secret corresponding to `client_id`. This value is
+        /// write-only: it is securely stored for token exchanges and is never returned in read responses (see
+        /// `client_secret_set` to check whether a secret has been configured). Required for third-party services unless
+        /// `client_secret_version` is specified instead. Mutually exclusive with `client_secret_version`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clientSecret")]
+        public virtual string ClientSecret { get; set; }
+
+        /// <summary>
+        /// Output only. Indicates whether a `client_secret` has been configured on this connection (since
+        /// `client_secret` itself is input-only and omitted from read responses).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clientSecretSet")]
+        public virtual System.Nullable<bool> ClientSecretSet { get; set; }
+
+        /// <summary>
+        /// Optional. The Secret Manager resource name of a secret version containing the OAuth 2.0 client secret
+        /// corresponding to `client_id`. Format: `projects/{project}/secrets/{secret}/versions/{version}` Use this
+        /// field instead of `client_secret` to manage and rotate the client secret in your own Secret Manager project.
+        /// Mutually exclusive with `client_secret`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("clientSecretVersion")]
+        public virtual string ClientSecretVersion { get; set; }
+
+        /// <summary>
+        /// Output only. The per-user OAuth 2.0 consent URL that the caller must visit in a browser to grant consent for
+        /// this connection. This field is dynamically computed for the calling principal on
+        /// `ConnectionService.GetConnection` and is not persisted on the connection. It is populated only when the
+        /// connection's `grant_type` requires per-user consent.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("consentUrl")]
+        public virtual string ConsentUrl { get; set; }
+
+        /// <summary>
+        /// Optional. The OAuth 2.0 grant type that determines how credentials are obtained and whose identity is
+        /// presented to the remote service. If omitted or set to `GRANT_TYPE_UNSPECIFIED`, defaults to
+        /// `AUTHORIZATION_CODE`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("grantType")]
+        public virtual string GrantType { get; set; }
+
+        /// <summary>
+        /// Output only. The OAuth 2.0 redirect URI (callback URL) generated by BigQuery for this connection. Populated
+        /// when connecting to a third-party service with `grant_type` set to `AUTHORIZATION_CODE`. The connection
+        /// administrator must register this URL as an allowed redirect URI in their third-party OAuth application
+        /// settings so that the identity provider can redirect users back to Google Cloud after they grant consent via
+        /// `consent_url`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("redirectUrl")]
+        public virtual string RedirectUrl { get; set; }
+
+        /// <summary>
+        /// Optional. The OAuth 2.0 scopes to request from the authorization server when obtaining credentials (for
+        /// example, `https://www.googleapis.com/auth/drive.readonly`). When per-user consent is required, the user is
+        /// prompted to grant the union of these scopes on the authorization server's consent screen.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scopes")]
+        public virtual System.Collections.Generic.IList<string> Scopes { get; set; }
+
+        /// <summary>
+        /// Optional. The OAuth 2.0 token endpoint URL of the external identity provider (for example,
+        /// `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token`), used to exchange authorization codes or
+        /// client credentials for access tokens. Required when connecting to a third-party service (for both
+        /// `AUTHORIZATION_CODE` and `CLIENT_CREDENTIALS` grant types). Omit for Google (`*.googleapis.com`) services,
+        /// which use Google's built-in OAuth endpoints automatically.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("tokenUrl")]
+        public virtual string TokenUrl { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
