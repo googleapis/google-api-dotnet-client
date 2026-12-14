@@ -2336,7 +2336,12 @@ namespace Google.Apis.GKEHub.v2alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("origin")]
         public virtual Origin Origin { get; set; }
 
-        /// <summary>Policycontroller-specific FeatureSpec.</summary>
+        /// <summary>
+        /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA
+        /// Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+        /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policycontroller-specific
+        /// FeatureSpec.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("policycontroller")]
         public virtual PolicyControllerSpec Policycontroller { get; set; }
 
@@ -2381,7 +2386,11 @@ namespace Google.Apis.GKEHub.v2alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("metering")]
         public virtual MeteringState Metering { get; set; }
 
-        /// <summary>Policy Controller state</summary>
+        /// <summary>
+        /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA
+        /// Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+        /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policy Controller state
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("policycontroller")]
         public virtual PolicyControllerState Policycontroller { get; set; }
 
@@ -3579,7 +3588,10 @@ namespace Google.Apis.GKEHub.v2alpha.Data
     }
 
     /// <summary>
-    /// **Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR.
+    /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper
+    /// instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+    /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**:
+    /// Configuration for a single cluster. Intended to parallel the PolicyController CR.
     /// </summary>
     public class PolicyControllerSpec : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -3595,7 +3607,12 @@ namespace Google.Apis.GKEHub.v2alpha.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>**Policy Controller**: State for a single cluster.</summary>
+    /// <summary>
+    /// Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper
+    /// instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see
+    /// https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**: State for
+    /// a single cluster.
+    /// </summary>
     public class PolicyControllerState : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
