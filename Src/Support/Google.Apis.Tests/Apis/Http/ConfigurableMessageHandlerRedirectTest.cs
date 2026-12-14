@@ -920,6 +920,171 @@ public class ConfigurableMessageHandlerRedirectTest
         Assert.Single(inner.Requests);
     }
 
+    [Fact]
+    public async Task FollowRedirectEnabled_CloningDelegatingHandler_SameOriginPostRedirectsToGet()
+    {
+        var inner = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.RequestUri.PathAndQuery == "/start")
+            {
+                return RecordingHttpMessageHandler.CreateRedirect(302, "/next");
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+        var cloningHandler = new CloningDelegatingHandler(inner);
+        var configurable = new ConfigurableMessageHandler(cloningHandler)
+        {
+            FollowRedirect = true,
+        };
+        using var client = new HttpClient(configurable);
+        var request = new HttpRequestMessage(HttpMethod.Post, "https://origin-a.example/start")
+        {
+            Content = new StringContent("payload", Encoding.UTF8, "text/plain")
+        };
+
+        using var response = await client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(2, inner.Requests.Count);
+        Assert.Equal(HttpMethod.Post, inner.Requests[0].Method);
+        Assert.Equal(HttpMethod.Get, inner.Requests[1].Method);
+        Assert.Equal("https://origin-a.example/next", inner.Requests[1].RequestUri.AbsoluteUri);
+        Assert.False(inner.Requests[1].HasContent);
+        Assert.Equal(HttpMethod.Get, request.Method);
+        Assert.Equal("https://origin-a.example/next", request.RequestUri.AbsoluteUri);
+        Assert.Null(request.Content);
+        Assert.Equal(2, cloningHandler.ClonedRequests.Count);
+        Assert.Equal(HttpMethod.Post, cloningHandler.ClonedRequests[0].Method);
+        Assert.Equal("https://origin-a.example/start", cloningHandler.ClonedRequests[0].RequestUri.AbsoluteUri);
+    }
+
+    [Fact]
+    public async Task AllowCrossOriginRedirects_CloningDelegatingHandler_StripsSensitiveHeadersAndSetsCrossedOriginOption()
+    {
+        var inner = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.RequestUri.Host == "origin-a.example")
+            {
+                return RecordingHttpMessageHandler.CreateRedirect(302, "https://origin-b.example/dest");
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+        var cloningHandler = new CloningDelegatingHandler(inner);
+        var configurable = new ConfigurableMessageHandler(cloningHandler)
+        {
+            FollowRedirect = true,
+            AllowCrossOriginRedirects = true,
+        };
+        using var client = new HttpClient(configurable);
+        var request = new HttpRequestMessage(HttpMethod.Get, "https://origin-a.example/start");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "bearer-tok");
+        request.Headers.TryAddWithoutValidation("x-goog-api-key", "api-key-val");
+        request.Headers.TryAddWithoutValidation("X-Custom", "keep");
+
+        using var response = await client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(2, inner.Requests.Count);
+        Assert.Equal("https://origin-b.example/dest", inner.Requests[1].RequestUri.AbsoluteUri);
+        Assert.True(inner.Requests[1].HasCrossedOriginOption);
+        Assert.DoesNotContain("Authorization", inner.Requests[1].Headers.Keys);
+        Assert.DoesNotContain("x-goog-api-key", inner.Requests[1].Headers.Keys);
+        Assert.Equal("keep", inner.Requests[1].Headers["X-Custom"]);
+        Assert.Equal("https://origin-b.example/dest", request.RequestUri.AbsoluteUri);
+        Assert.True(
+            Google.Apis.Core.Util.HttpRequestMessageExtensions.TryGetOption(
+                request, ConfigurableMessageHandler.HasCrossedOriginKey, out bool hasCrossedOrigin)
+            && hasCrossedOrigin);
+        Assert.Equal("https://origin-a.example/start", cloningHandler.ClonedRequests[0].RequestUri.AbsoluteUri);
+    }
+
+    [Fact]
+    public async Task FollowRedirectEnabled_NullResponseRequestMessage_FollowsRedirectUsingRequest()
+    {
+        int calls = 0;
+        var requests = new List<Uri>();
+        var inner = new NullRequestMessageHandler(req =>
+        {
+            calls++;
+            requests.Add(req.RequestUri);
+            if (calls == 1)
+            {
+                var redirect = new HttpResponseMessage(HttpStatusCode.Found);
+                redirect.Headers.Location = new Uri("/next", UriKind.Relative);
+                return redirect;
+            }
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        });
+        var configurable = new ConfigurableMessageHandler(inner)
+        {
+            FollowRedirect = true,
+        };
+        using var client = new HttpClient(configurable);
+        using var response = await client.GetAsync("https://origin-a.example/start");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(2, requests.Count);
+        Assert.Equal("https://origin-a.example/start", requests[0].AbsoluteUri);
+        Assert.Equal("https://origin-a.example/next", requests[1].AbsoluteUri);
+    }
+
+    private sealed class CloningDelegatingHandler : DelegatingHandler
+    {
+        public List<HttpRequestMessage> ClonedRequests { get; } = new List<HttpRequestMessage>();
+
+        public CloningDelegatingHandler(HttpMessageHandler innerHandler)
+            : base(innerHandler)
+        {
+        }
+
+        protected override async Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var clone = new HttpRequestMessage(request.Method, request.RequestUri);
+            foreach (var header in request.Headers)
+            {
+                clone.Headers.TryAddWithoutValidation(header.Key, header.Value);
+            }
+            if (request.Content != null)
+            {
+                var body = await request.Content.ReadAsStringAsync().ConfigureAwait(false);
+                clone.Content = new StringContent(body, Encoding.UTF8, "text/plain");
+            }
+            if (Google.Apis.Core.Util.HttpRequestMessageExtensions.TryGetOption(
+                request, ConfigurableMessageHandler.HasCrossedOriginKey, out bool crossed))
+            {
+                Google.Apis.Core.Util.HttpRequestMessageExtensions.SetOption(
+                    clone, ConfigurableMessageHandler.HasCrossedOriginKey, crossed);
+            }
+            ClonedRequests.Add(clone);
+            return await base.SendAsync(clone, cancellationToken).ConfigureAwait(false);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                foreach (var cloned in ClonedRequests)
+                {
+                    cloned.Dispose();
+                }
+            }
+            base.Dispose(disposing);
+        }
+    }
+
+    private sealed class NullRequestMessageHandler : HttpMessageHandler
+    {
+        private readonly Func<HttpRequestMessage, HttpResponseMessage> _handler;
+
+        public NullRequestMessageHandler(Func<HttpRequestMessage, HttpResponseMessage> handler) =>
+            _handler = handler;
+
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(_handler(request));
+    }
+
     private static RecordingHttpMessageHandler CreateRedirectThenThrowHandler(string targetUrl)
     {
         int calls = 0;
