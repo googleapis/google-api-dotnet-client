@@ -3008,7 +3008,8 @@ namespace Google.Apis.FirebaseAppHosting.v1beta.Data
 
         /// <summary>
         /// Optional. A field that, if true, indicates that incoming request logs are disabled for this backend.
-        /// Incoming request logs are enabled by default.
+        /// Incoming request logs are enabled by default. See [Firebase
+        /// documentation](https://firebase.google.com/docs/app-hosting/logging) for more details.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("requestLogsDisabled")]
         public virtual System.Nullable<bool> RequestLogsDisabled { get; set; }
