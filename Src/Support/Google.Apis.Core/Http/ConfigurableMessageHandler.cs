@@ -557,7 +557,7 @@ namespace Google.Apis.Http
 
                         if (!errorHandled)
                         {
-                            if (HandleRedirect(response, initialUri, ref redirectRemaining, ref hasCrossedOrigin,
+                            if (HandleRedirect(request, response, initialUri, ref redirectRemaining, ref hasCrossedOrigin,
                                 out Uri redirectTargetUri))
                             {
                                 errorHandled = true;
@@ -770,6 +770,7 @@ namespace Google.Apis.Http
         /// </summary>
         /// <returns>Whether this method updated the request and handled the redirect.</returns>
         private bool HandleRedirect(
+            HttpRequestMessage request,
             HttpResponseMessage message,
             Uri initialUri,
             ref int redirectRemaining,
@@ -782,7 +783,8 @@ namespace Google.Apis.Http
                 return false;
             }
 
-            if (!TryResolveRedirectTarget(message, out var request, out var currentUri, out targetUri) ||
+            Uri currentUri = request.RequestUri;
+            if (!TryResolveRedirectTarget(message, currentUri, out targetUri) ||
                 !IsAllowedRedirectTarget(currentUri, targetUri))
             {
                 return false;
@@ -858,12 +860,9 @@ namespace Google.Apis.Http
 
         private static bool TryResolveRedirectTarget(
             HttpResponseMessage message,
-            out HttpRequestMessage request,
-            out Uri currentUri,
+            Uri currentUri,
             out Uri targetUri)
         {
-            request = message.RequestMessage;
-            currentUri = request?.RequestUri;
             targetUri = null;
 
             var location = message.Headers.Location;
