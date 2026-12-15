@@ -677,7 +677,12 @@ namespace Google.Apis.Upload
             BytesClientSent = BytesServerReceived + contentLength;
             if (StreamLength != UnknownSize && BytesClientSent == StreamLength)
             {
-                LastRequestExecuting?.Invoke(request);
+                var lastRequestExecuting = LastRequestExecuting;
+                if (lastRequestExecuting != null)
+                {
+                    lastRequestExecuting.Invoke(request);
+                    ValidateUploadUri(request.RequestUri, UploadUri);
+                }
             }
             Logger.Debug("MediaUpload[{0}] - Sending bytes={1}-{2}", UploadUri, BytesServerReceived,
                 BytesClientSent - 1);

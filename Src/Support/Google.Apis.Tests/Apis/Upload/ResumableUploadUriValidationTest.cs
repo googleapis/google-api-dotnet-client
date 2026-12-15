@@ -384,6 +384,127 @@ public class ResumableUploadUriValidationTest
         Assert.Empty(handler.Requests);
     }
 
+    [Theory]
+    [InlineData("https://origin-b.example/upload?upload_id=private123")]
+    [InlineData("http://origin-a.example/upload?upload_id=private123")]
+    [InlineData("ftp://origin-a.example/upload?upload_id=private123")]
+    [InlineData("https://user:pass@origin-a.example/upload?upload_id=private123")]
+    [InlineData("/relative/upload?upload_id=private123")]
+    [InlineData(null)]
+    public async Task LastRequestExecuting_MutatingRequestUriToInvalidValue_FailsWithoutPut(string mutatedUri)
+    {
+        using var handler = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.Method == HttpMethod.Post)
+            {
+                return CreateOkWithLocation("https://origin-a.example/upload");
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+
+        using var service = new MockClientService(
+            new BaseClientService.Initializer { HttpClientFactory = new MockHttpClientFactory(handler) },
+            "https://origin-a.example/");
+        using var content = new MemoryStream(CreatePayload(512));
+        var uploader = new TestUpload(service, "files", "POST", content, "application/octet-stream", ChunkSize);
+        uploader.LastRequestExecuting += req =>
+            req.RequestUri = mutatedUri == null ? null : new Uri(mutatedUri, UriKind.RelativeOrAbsolute);
+
+        var progress = await uploader.UploadAsync();
+
+        Assert.Equal(UploadStatus.Failed, progress.Status);
+        var ex = Assert.IsType<InvalidOperationException>(progress.Exception);
+        Assert.DoesNotContain("user:pass", ex.Message);
+        Assert.DoesNotContain("upload_id=private123", ex.Message);
+        Assert.Single(handler.Requests);
+        Assert.Equal(HttpMethod.Post, handler.Requests[0].Method);
+    }
+
+    [Fact]
+    public async Task LastRequestExecuting_HeaderOnly_CompletesWithExpectedHeader()
+    {
+        using var handler = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.Method == HttpMethod.Post)
+            {
+                return CreateOkWithLocation("https://origin-a.example/upload");
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+
+        using var service = new MockClientService(
+            new BaseClientService.Initializer { HttpClientFactory = new MockHttpClientFactory(handler) },
+            "https://origin-a.example/");
+        using var content = new MemoryStream(CreatePayload(512));
+        var uploader = new TestUpload(service, "files", "POST", content, "application/octet-stream", ChunkSize);
+        uploader.LastRequestExecuting += req => req.Headers.TryAddWithoutValidation("x-goog-hash", "crc32c=testval");
+
+        var progress = await uploader.UploadAsync();
+
+        Assert.Null(progress.Exception);
+        Assert.Equal(UploadStatus.Completed, progress.Status);
+        Assert.Equal(2, handler.Requests.Count);
+        Assert.Equal(HttpMethod.Put, handler.Requests[1].Method);
+        Assert.Equal("https://origin-a.example/upload", handler.Requests[1].RequestUri.AbsoluteUri);
+        Assert.Equal("crc32c=testval", handler.Requests[1].Headers["x-goog-hash"]);
+    }
+
+    [Fact]
+    public async Task LastRequestExecuting_SameOriginPathAndQuery_CompletesWithUpdatedUri()
+    {
+        using var handler = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.Method == HttpMethod.Post)
+            {
+                return CreateOkWithLocation("https://origin-a.example/upload");
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+
+        using var service = new MockClientService(
+            new BaseClientService.Initializer { HttpClientFactory = new MockHttpClientFactory(handler) },
+            "https://origin-a.example/");
+        using var content = new MemoryStream(CreatePayload(512));
+        var uploader = new TestUpload(service, "files", "POST", content, "application/octet-stream", ChunkSize);
+        uploader.LastRequestExecuting += req => req.RequestUri = new Uri("https://origin-a.example/upload/final?part=1");
+
+        var progress = await uploader.UploadAsync();
+
+        Assert.Null(progress.Exception);
+        Assert.Equal(UploadStatus.Completed, progress.Status);
+        Assert.Equal(2, handler.Requests.Count);
+        Assert.Equal(HttpMethod.Put, handler.Requests[1].Method);
+        Assert.Equal("https://origin-a.example/upload/final?part=1", handler.Requests[1].RequestUri.AbsoluteUri);
+    }
+
+    [Fact]
+    public async Task LastRequestExecuting_UnknownSizeStream_CrossOriginMutation_FailsWithoutPut()
+    {
+        using var handler = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.Method == HttpMethod.Post)
+            {
+                return CreateOkWithLocation("https://origin-a.example/upload");
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+
+        using var service = new MockClientService(
+            new BaseClientService.Initializer { HttpClientFactory = new MockHttpClientFactory(handler) },
+            "https://origin-a.example/");
+        using var content = new NonSeekableMemoryStream(CreatePayload(512));
+        var uploader = new TestUpload(service, "files", "POST", content, "application/octet-stream", ChunkSize);
+        uploader.LastRequestExecuting += req => req.RequestUri = new Uri("https://origin-b.example/upload?upload_id=private123");
+
+        var progress = await uploader.UploadAsync();
+
+        Assert.Equal(UploadStatus.Failed, progress.Status);
+        var ex = Assert.IsType<InvalidOperationException>(progress.Exception);
+        Assert.DoesNotContain("upload_id=private123", ex.Message);
+        Assert.Single(handler.Requests);
+        Assert.Equal(HttpMethod.Post, handler.Requests[0].Method);
+    }
+
     private static HttpResponseMessage CreateOkWithLocation(string location)
     {
         var resp = RecordingHttpMessageHandler.CreateOkJson();
