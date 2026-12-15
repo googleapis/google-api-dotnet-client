@@ -428,7 +428,9 @@ namespace Google.Apis.Upload
 
             try
             {
-                UploadUri = await InitiateSessionAsync(cancellationToken).ConfigureAwait(false);
+                var sessionUri = await InitiateSessionAsync(cancellationToken).ConfigureAwait(false);
+                ValidateUploadUri(sessionUri);
+                UploadUri = sessionUri;
                 if (ContentStream.CanSeek)
                 {
                     SendUploadSessionData(new ResumeableUploadSessionData(UploadUri));
@@ -942,6 +944,63 @@ namespace Google.Apis.Upload
             }
         }
 
+        #region URI Validation
+
+        private protected static void ValidateUploadUri(Uri uri, Uri expectedBaseUri = null)
+        {
+            if (uri == null || !uri.IsAbsoluteUri)
+            {
+                throw new InvalidOperationException("The upload URI must be an absolute HTTP or HTTPS URI.");
+            }
+
+            if (!UriUtilities.IsHttpOrHttpsScheme(uri))
+            {
+                throw new InvalidOperationException(
+                    $"The upload URI scheme '{uri.Scheme}' is not supported. Only http and https URIs are allowed.");
+            }
+
+            if (uri.Port <= 0)
+            {
+                throw new InvalidOperationException(
+                    $"The upload URI for origin '{UriUtilities.FormatOrigin(uri)}' must specify a valid port.");
+            }
+
+            if (!string.IsNullOrEmpty(uri.UserInfo))
+            {
+                throw new InvalidOperationException(
+                    $"The upload URI for origin '{UriUtilities.FormatOrigin(uri)}' must not contain user information.");
+            }
+
+            if (expectedBaseUri != null && !AreEquivalentOrigin(expectedBaseUri, uri))
+            {
+                throw new InvalidOperationException(
+                    $"The upload URI origin '{UriUtilities.FormatOrigin(uri)}' does not match the expected origin '{UriUtilities.FormatOrigin(expectedBaseUri)}'.");
+            }
+        }
+
+        private static bool AreEquivalentOrigin(Uri expectedBase, Uri candidate)
+        {
+            if (UriUtilities.AreSameOrigin(expectedBase, candidate))
+            {
+                return true;
+            }
+
+            // Allow local emulator host aliases (localhost, 127.0.0.1, ::1) for plaintext HTTP on the same port.
+            return string.Equals(expectedBase.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) &&
+                   string.Equals(candidate.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) &&
+                   expectedBase.Port == candidate.Port &&
+                   IsLoopbackAlias(expectedBase) &&
+                   IsLoopbackAlias(candidate);
+        }
+
+        private static bool IsLoopbackAlias(Uri uri) =>
+            string.Equals(uri.IdnHost, "localhost", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(uri.IdnHost, "127.0.0.1", StringComparison.Ordinal) ||
+            string.Equals(uri.IdnHost, "::1", StringComparison.Ordinal) ||
+            string.Equals(uri.IdnHost, "[::1]", StringComparison.Ordinal);
+
+        #endregion
+
         /// <summary>
         /// A buffer to be uploaded. This abstraction allows us to use small byte arrays,
         /// avoiding anything which might end up on the large object heap.
@@ -1272,13 +1331,25 @@ namespace Google.Apis.Upload
         {
             HttpRequestMessage request = CreateInitializeRequest();
             Options?.ModifySessionInitiationRequest?.Invoke(request);
+            Uri initiationUri = request.RequestUri;
+            ValidateUploadUri(initiationUri);
+
             using (var response = await Service.HttpClient.SendAsync(request, cancellationToken).ConfigureAwait(false))
             {
                 if (!response.IsSuccessStatusCode)
                 {
                     throw await ExceptionForResponseAsync(response).ConfigureAwait(false);
                 }
-                return response.Headers.Location;
+
+                // Uri.TryCreate(baseUri, relativeOrAbsoluteUri, ...) handles both absolute and relative Location headers.
+                if (response.Headers.Location == null ||
+                    !Uri.TryCreate(initiationUri, response.Headers.Location, out Uri sessionUri))
+                {
+                    throw new InvalidOperationException("The upload session initiation response did not contain a valid Location URI.");
+                }
+
+                ValidateUploadUri(sessionUri, initiationUri);
+                return sessionUri;
             }
         }
 
