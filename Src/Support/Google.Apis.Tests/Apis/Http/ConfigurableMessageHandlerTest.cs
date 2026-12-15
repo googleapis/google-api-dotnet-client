@@ -1300,6 +1300,30 @@ namespace Google.Apis.Tests.Apis.Http
             Assert.Single(logEntries, "D2017-01-02 03:04:05.000000 Google.Apis.Http.ConfigurableMessageHandler Response[00000001] Body: 'ABC...DE'");
         }
 
+        [Theory]
+        [InlineData("https://storage.googleapis.com/upload/storage/v1/b/bucket/o?uploadType=resumable&upload_id=secret-upload-id", "https://storage.googleapis.com/upload/storage/v1/b/bucket/o?uploadType=resumable&upload_id=[REDACTED]", "secret-upload-id")]
+        [InlineData("https://www.googleapis.com/storage/v1/b/bucket?key=synthetic-api-key&alt=json", "https://www.googleapis.com/storage/v1/b/bucket?key=[REDACTED]&alt=json", "synthetic-api-key")]
+        [InlineData("https://storage.googleapis.com/bucket/obj?X-Goog-Signature=deadbeef&X-Goog-Expires=300", "https://storage.googleapis.com/bucket/obj?X-Goog-Signature=[REDACTED]&X-Goog-Expires=300", "deadbeef")]
+        [InlineData("https://user:secret-pass@storage.googleapis.com/bucket/obj#access_token=frag-secret", "https://storage.googleapis.com/bucket/obj", "secret-pass")]
+        public async Task Logging_RequestUri_RedactsSensitiveData(string requestUri, string expectedLoggedUri, string secretValue)
+        {
+            var clock = new MockClock(new DateTime(2017, 1, 2, 3, 4, 5, DateTimeKind.Utc));
+            var logger = new MemoryLogger(LogLevel.All, clock: clock);
+            var configurableHandler = new ConfigurableMessageHandler(new MockMessageHandler())
+            {
+                LogEvents = ConfigurableMessageHandler.LogEventType.RequestUri,
+                InstanceLogger = logger
+            };
+            using (var client = new HttpClient(configurableHandler))
+            {
+                await client.GetAsync(requestUri);
+            }
+
+            var entry = Assert.Single(logger.LogEntries);
+            Assert.Contains($"URI: '{expectedLoggedUri}'", entry);
+            Assert.DoesNotContain(secretValue, entry);
+        }
+
         private class AddsQuotaProject : IHttpExecuteInterceptor
         {
             public Task InterceptAsync(HttpRequestMessage request, CancellationToken cancellationToken)

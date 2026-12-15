@@ -483,7 +483,8 @@ namespace Google.Apis.Http
                 {
                     if ((LogEvents & LogEventType.RequestUri) != 0)
                     {
-                        InstanceLogger.Debug("Request[{0}] (triesRemaining={1}) URI: '{2}'", loggingRequestId, triesRemaining, request.RequestUri);
+                        InstanceLogger.Debug("Request[{0}] (triesRemaining={1}) URI: '{2}'",
+                            loggingRequestId, triesRemaining, UriUtilities.RedactForLogging(request.RequestUri));
                     }
                     if ((LogEvents & LogEventType.RequestHeaders) != 0)
                     {
