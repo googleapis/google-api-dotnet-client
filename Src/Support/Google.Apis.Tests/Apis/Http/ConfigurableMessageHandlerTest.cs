@@ -1324,6 +1324,137 @@ namespace Google.Apis.Tests.Apis.Http
             Assert.DoesNotContain(secretValue, entry);
         }
 
+        [Theory]
+        [InlineData("Authorization", "Bearer synthetic-bearer-token")]
+        [InlineData("AUTHORIZATION", "Bearer synthetic-bearer-token")]
+        [InlineData("Proxy-Authorization", "Basic c2VjcmV0")]
+        [InlineData("Cookie", "session=secret-cookie")]
+        [InlineData("Cookie2", "$Version=1; secret=val")]
+        [InlineData("x-goog-api-key", "synthetic-api-key")]
+        [InlineData("x-goog-iam-authorization-token", "iam-secret-token")]
+        [InlineData("x-goog-iam-authority-selector", "selector-secret")]
+        [InlineData("x-goog-encryption-key", "K9zTsecretAES256Key==")]
+        [InlineData("X-Goog-Encryption-Key", "K9zTsecretAES256Key==")]
+        [InlineData("x-goog-encryption-key-sha256", "sha256-secret-digest")]
+        [InlineData("x-goog-encryption-algorithm", "AES256")]
+        [InlineData("x-goog-copy-source-encryption-key", "CopySourceSecretKey==")]
+        [InlineData("x-goog-copy-source-encryption-key-sha256", "copy-sha256-digest")]
+        [InlineData("x-aws-ec2-metadata-token", "aws-imds-secret-token")]
+        public async Task Logging_RequestHeaders_RedactsSensitiveHeaders(string headerName, string secretValue)
+        {
+            var clock = new MockClock(new DateTime(2017, 1, 2, 3, 4, 5, DateTimeKind.Utc));
+            var logger = new MemoryLogger(LogLevel.All, clock: clock);
+            var configurableHandler = new ConfigurableMessageHandler(new MockMessageHandler())
+            {
+                LogEvents = ConfigurableMessageHandler.LogEventType.RequestHeaders,
+                InstanceLogger = logger
+            };
+            using (var client = new HttpClient(configurableHandler))
+            {
+                var request = new HttpRequestMessage(HttpMethod.Get, "https://test-host/");
+                request.Headers.TryAddWithoutValidation(headerName, secretValue);
+                await client.SendAsync(request);
+            }
+
+            var entry = Assert.Single(logger.LogEntries);
+            Assert.Contains($"  [{headerName}] '[REDACTED]'", entry, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain(secretValue, entry);
+        }
+
+        [Theory]
+        [InlineData("X-HTTP-Method-Override", "PATCH")]
+        [InlineData("Metadata-Flavor", "Google")]
+        [InlineData("x-goog-user-project", "my-quota-project")]
+        [InlineData("If-Match", "\"etag-123\"")]
+        public async Task Logging_RequestHeaders_PreservesNonSecretHeaders(string headerName, string headerValue)
+        {
+            var clock = new MockClock(new DateTime(2017, 1, 2, 3, 4, 5, DateTimeKind.Utc));
+            var logger = new MemoryLogger(LogLevel.All, clock: clock);
+            var configurableHandler = new ConfigurableMessageHandler(new MockMessageHandler())
+            {
+                LogEvents = ConfigurableMessageHandler.LogEventType.RequestHeaders,
+                InstanceLogger = logger
+            };
+            using (var client = new HttpClient(configurableHandler))
+            {
+                var request = new HttpRequestMessage(HttpMethod.Get, "https://test-host/");
+                request.Headers.TryAddWithoutValidation(headerName, headerValue);
+                await client.SendAsync(request);
+            }
+
+            var entry = Assert.Single(logger.LogEntries);
+            Assert.Contains($"  [{headerName}] '{headerValue}'", entry);
+        }
+
+        [Fact]
+        public async Task Logging_RequestHeaders_RedactsSensitiveRefererUri()
+        {
+            var clock = new MockClock(new DateTime(2017, 1, 2, 3, 4, 5, DateTimeKind.Utc));
+            var logger = new MemoryLogger(LogLevel.All, clock: clock);
+            var configurableHandler = new ConfigurableMessageHandler(new MockMessageHandler())
+            {
+                LogEvents = ConfigurableMessageHandler.LogEventType.RequestHeaders,
+                InstanceLogger = logger
+            };
+            using (var client = new HttpClient(configurableHandler))
+            {
+                var request = new HttpRequestMessage(HttpMethod.Get, "https://test-host/");
+                request.Headers.Referrer = new Uri("https://referrer.example/page?token=secret-ref-token&tab=1");
+                await client.SendAsync(request);
+            }
+
+            var entry = Assert.Single(logger.LogEntries);
+            Assert.Contains("  [Referer] 'https://referrer.example/page?token=[REDACTED]&tab=1'", entry);
+            Assert.DoesNotContain("secret-ref-token", entry);
+        }
+
+        [Theory]
+        [InlineData("Set-Cookie", "session=secret-session-cookie; HttpOnly")]
+        [InlineData("Authorization", "Bearer unexpected-response-token")]
+        [InlineData("x-goog-encryption-key", "secret-response-key")]
+        public async Task Logging_ResponseHeaders_RedactsSensitiveHeaders(string headerName, string secretValue)
+        {
+            var clock = new MockClock(new DateTime(2017, 1, 2, 3, 4, 5, DateTimeKind.Utc));
+            var logger = new MemoryLogger(LogLevel.All, clock: clock);
+            var response = new HttpResponseMessage(HttpStatusCode.OK);
+            response.Headers.TryAddWithoutValidation(headerName, secretValue);
+            var configurableHandler = new ConfigurableMessageHandler(new MockMessageHandler { Response = response })
+            {
+                LogEvents = ConfigurableMessageHandler.LogEventType.ResponseHeaders,
+                InstanceLogger = logger
+            };
+            using (var client = new HttpClient(configurableHandler))
+            {
+                await client.GetAsync("https://test-host/");
+            }
+
+            var entry = Assert.Single(logger.LogEntries);
+            Assert.Contains($"  [{headerName}] '[REDACTED]'", entry, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain(secretValue, entry);
+        }
+
+        [Fact]
+        public async Task Logging_ResponseHeaders_RedactsSensitiveLocationUri()
+        {
+            var clock = new MockClock(new DateTime(2017, 1, 2, 3, 4, 5, DateTimeKind.Utc));
+            var logger = new MemoryLogger(LogLevel.All, clock: clock);
+            var response = new HttpResponseMessage(HttpStatusCode.OK);
+            response.Headers.Location = new Uri("https://storage.googleapis.com/upload/storage/v1/b/bkt/o?uploadType=resumable&upload_id=synthetic-upload-id");
+            var configurableHandler = new ConfigurableMessageHandler(new MockMessageHandler { Response = response })
+            {
+                LogEvents = ConfigurableMessageHandler.LogEventType.ResponseHeaders,
+                InstanceLogger = logger
+            };
+            using (var client = new HttpClient(configurableHandler))
+            {
+                await client.GetAsync("https://test-host/");
+            }
+
+            var entry = Assert.Single(logger.LogEntries);
+            Assert.Contains("  [Location] 'https://storage.googleapis.com/upload/storage/v1/b/bkt/o?uploadType=resumable&upload_id=[REDACTED]'", entry);
+            Assert.DoesNotContain("synthetic-upload-id", entry);
+        }
+
         private class AddsQuotaProject : IHttpExecuteInterceptor
         {
             public Task InterceptAsync(HttpRequestMessage request, CancellationToken cancellationToken)

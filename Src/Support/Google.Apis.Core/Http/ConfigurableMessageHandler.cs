@@ -403,9 +403,39 @@ namespace Google.Apis.Http
                 fmt.Append($"\n  [{{{i * 2}}}] '{{{1 + i * 2}}}'");
                 args[i * 2] = headers[i].Key;
                 argBuilder.Clear();
-                args[1 + i * 2] = string.Join("; ", headers[i].Value);
+                args[1 + i * 2] = FormatHeaderValueForLogging(headers[i].Key, headers[i].Value);
             }
             InstanceLogger.Debug(fmt.ToString(), args);
+        }
+
+        private static bool ShouldRedactHeaderForLogging(string headerName)
+        {
+            if (s_redactedLogHeaders.Contains(headerName))
+            {
+                return true;
+            }
+            foreach (var prefix in s_redactedLogHeaderPrefixes)
+            {
+                if (headerName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static string FormatHeaderValueForLogging(string headerName, IEnumerable<string> values)
+        {
+            if (ShouldRedactHeaderForLogging(headerName))
+            {
+                return UriUtilities.RedactedPlaceholder;
+            }
+            // Some headers (e.g. Location, Referer) contain URIs that may be partially redacted.
+            if (s_uriLogHeaders.Contains(headerName))
+            {
+                return string.Join("; ", values.Select(UriUtilities.RedactUriString));
+            }
+            return string.Join("; ", values);
         }
 
         private async Task LogBody(string fmtText, HttpContent content)
@@ -627,6 +657,37 @@ namespace Google.Apis.Http
             "x-goog-copy-source-encryption-",
             "x-aws-ec2-metadata-token",
         };
+
+        // Headers whose values carry secrets and are redacted in debug logs.
+        // Non-secret headers stripped on cross-origin redirects (Host, X-HTTP-Method-Override,
+        // Metadata-Flavor, x-goog-user-project, If-*) are kept visible for diagnostics.
+        private static readonly HashSet<string> s_redactedLogHeaders =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "Authorization",
+                "Proxy-Authorization",
+                "Cookie",
+                "Cookie2",
+                "Set-Cookie",
+                "x-goog-api-key",
+                "x-goog-iam-authorization-token",
+                "x-goog-iam-authority-selector",
+            };
+
+        private static readonly string[] s_redactedLogHeaderPrefixes =
+        {
+            "x-goog-encryption-",
+            "x-goog-copy-source-encryption-",
+            "x-aws-ec2-metadata-token",
+        };
+
+        // Headers whose values are URIs that may contain userinfo or sensitive query parameters.
+        private static readonly HashSet<string> s_uriLogHeaders =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "Location",
+                "Referer",
+            };
 
         private async Task ExecuteInterceptorsAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
