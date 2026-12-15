@@ -14,6 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+using Google.Apis.Http;
 using Google.Apis.Services;
 using Google.Apis.Tests.Mocks;
 using Google.Apis.Upload;
@@ -240,6 +241,149 @@ public class ResumableUploadUriValidationTest
         Assert.Empty(handler.Requests);
     }
 
+    [Fact]
+    public async Task CreateFromUploadUri_RejectsInvalidUris_AndAllowsValidResumeUri()
+    {
+        var invalidCreationUris = new[]
+        {
+            new Uri("/relative/upload", UriKind.Relative),
+            new Uri("ftp://origin-a.example/upload"),
+            new Uri("file:///upload"),
+            new Uri("https://origin-a.example:0/upload"),
+            new Uri("https://user:pass@origin-a.example/upload?tok=q1"),
+        };
+
+        foreach (var badUri in invalidCreationUris)
+        {
+            using var badContent = new MemoryStream(CreatePayload(128));
+            var ex = Assert.Throws<ArgumentException>(() =>
+                ResumableUpload.CreateFromUploadUri(badUri, badContent));
+            Assert.DoesNotContain("user:pass", ex.Message);
+            Assert.DoesNotContain("tok=q1", ex.Message);
+        }
+
+        using var handler = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.Headers.TryGetValue("Content-Range", out var cr) && cr.StartsWith("bytes */", StringComparison.Ordinal))
+            {
+                return RecordingHttpMessageHandler.CreateResponse((HttpStatusCode)308);
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+        using var inner = new ConfigurableHttpClient(new ConfigurableMessageHandler(handler));
+        var options = new ResumableUploadOptions { HttpClient = inner };
+
+        using var content = new MemoryStream(CreatePayload(512));
+        var uploader = ResumableUpload.CreateFromUploadUri(
+            new Uri("https://origin-a.example/upload?id=1"),
+            content,
+            options);
+
+        var progress = await uploader.ResumeAsync(new Uri("https://other-origin.example/upload/session"));
+        Assert.Equal(UploadStatus.Completed, progress.Status);
+        Assert.Equal(2, handler.Requests.Count);
+        Assert.All(handler.Requests, r => Assert.Equal("https://other-origin.example/upload/session", r.RequestUri.AbsoluteUri));
+    }
+
+    [Fact]
+    public async Task ResumeAsyncWithUri_RejectsInvalidAndUserInfoUriBeforeNetworkCallsAndPreservesState()
+    {
+        int calls = 0;
+        using var handler = new RecordingHttpMessageHandler(req =>
+        {
+            calls++;
+            if (req.Method == HttpMethod.Post)
+            {
+                return CreateOkWithLocation("https://origin-a.example/upload");
+            }
+            if (calls == 2)
+            {
+                return RecordingHttpMessageHandler.CreateResponse(HttpStatusCode.NotFound);
+            }
+            if (req.Headers.TryGetValue("Content-Range", out var cr) && cr.StartsWith("bytes */", StringComparison.Ordinal))
+            {
+                return RecordingHttpMessageHandler.CreateResponse((HttpStatusCode)308);
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+
+        using var service = new MockClientService(
+            new BaseClientService.Initializer { HttpClientFactory = new MockHttpClientFactory(handler) },
+            "https://origin-a.example/");
+        using var content = new MemoryStream(CreatePayload(512));
+        var uploader = new TestUpload(service, "files", "POST", content, "application/octet-stream", ChunkSize);
+
+        var initialProgress = await uploader.UploadAsync();
+        Assert.Equal(UploadStatus.Failed, initialProgress.Status);
+        Assert.Equal(2, handler.Requests.Count);
+
+        var invalidUris = new[]
+        {
+            new Uri("/relative/upload", UriKind.Relative),
+            new Uri("ftp://origin-a.example/upload"),
+            new Uri("file:///upload"),
+            new Uri("https://origin-a.example:0/upload"),
+            new Uri("https://user:pass@origin-a.example/upload?tok=q"),
+        };
+
+        foreach (var badUri in invalidUris)
+        {
+            var ex = await Assert.ThrowsAsync<ArgumentException>(() => uploader.ResumeAsync(badUri));
+            Assert.DoesNotContain("user:pass", ex.Message);
+            Assert.DoesNotContain("tok=q", ex.Message);
+        }
+
+        Assert.Equal(2, handler.Requests.Count);
+
+        var resumed = await uploader.ResumeAsync();
+        Assert.Equal(UploadStatus.Completed, resumed.Status);
+        Assert.Equal(4, handler.Requests.Count);
+        Assert.All(handler.Requests, r => Assert.Equal("origin-a.example", r.RequestUri.Host));
+    }
+
+    [Fact]
+    public async Task ResumeAsyncWithUri_ValidOtherOriginUri_SucceedsWithoutPinningToServiceBaseUri()
+    {
+        using var handler = new RecordingHttpMessageHandler(req =>
+        {
+            if (req.Headers.TryGetValue("Content-Range", out var cr) && cr.StartsWith("bytes */", StringComparison.Ordinal))
+            {
+                return RecordingHttpMessageHandler.CreateResponse((HttpStatusCode)308);
+            }
+            return RecordingHttpMessageHandler.CreateOkJson();
+        });
+
+        using var service = new MockClientService(
+            new BaseClientService.Initializer { HttpClientFactory = new MockHttpClientFactory(handler) },
+            "https://origin-a.example/");
+        using var content = new MemoryStream(CreatePayload(512));
+        var uploader = new TestUpload(service, "files", "POST", content, "application/octet-stream", ChunkSize);
+
+        var resumed = await uploader.ResumeAsync(new Uri("https://other-origin.example/upload/session"));
+
+        Assert.Null(resumed.Exception);
+        Assert.Equal(UploadStatus.Completed, resumed.Status);
+        Assert.Equal(2, handler.Requests.Count);
+        Assert.All(handler.Requests, r => Assert.Equal("https://other-origin.example/upload/session", r.RequestUri.AbsoluteUri));
+    }
+
+    [Fact]
+    public async Task ResumeAsyncWithUri_NonSeekableStream_PreservesNotImplementedException()
+    {
+        using var handler = new RecordingHttpMessageHandler(_ => RecordingHttpMessageHandler.CreateOkJson());
+        using var service = new MockClientService(
+            new BaseClientService.Initializer { HttpClientFactory = new MockHttpClientFactory(handler) },
+            "https://origin-a.example/");
+        using var content = new NonSeekableMemoryStream(CreatePayload(512));
+        var uploader = new TestUpload(service, "files", "POST", content, "application/octet-stream", ChunkSize);
+
+        await Assert.ThrowsAsync<NotImplementedException>(() =>
+            uploader.ResumeAsync(new Uri("https://other-origin.example/upload/session")));
+        await Assert.ThrowsAsync<NotImplementedException>(() =>
+            uploader.ResumeAsync(new Uri("ftp://origin-a.example/upload")));
+        Assert.Empty(handler.Requests);
+    }
+
     private static HttpResponseMessage CreateOkWithLocation(string location)
     {
         var resp = RecordingHttpMessageHandler.CreateOkJson();
@@ -270,5 +414,12 @@ public class ResumableUploadUriValidationTest
 
         public override Task<Uri> InitiateSessionAsync(CancellationToken cancellationToken = default(CancellationToken)) =>
             Task.FromResult(_sessionUri);
+    }
+
+    private sealed class NonSeekableMemoryStream : MemoryStream
+    {
+        public NonSeekableMemoryStream(byte[] buffer) : base(buffer) { }
+        public override bool CanSeek => false;
+        public override long Seek(long offset, SeekOrigin loc) => throw new NotSupportedException();
     }
 }

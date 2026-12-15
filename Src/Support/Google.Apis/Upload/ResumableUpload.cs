@@ -112,6 +112,7 @@ namespace Google.Apis.Upload
             ResumableUploadOptions options = null)
         {
             uploadUri.ThrowIfNull(nameof(uploadUri));
+            ValidateUploadUriArgument(uploadUri, nameof(uploadUri));
             return new InitiatedResumableUpload(uploadUri, contentStream, options);
         }
 
@@ -533,6 +534,7 @@ namespace Google.Apis.Upload
             {
                 if (ContentStream.CanSeek)
                 {
+                    ValidateUploadUriArgument(uploadUri, nameof(uploadUri));
                     Logger.Info("Resuming after program restart: UploadUri={0}", uploadUri);
                     UploadUri = uploadUri;
                 }
@@ -946,35 +948,51 @@ namespace Google.Apis.Upload
 
         #region URI Validation
 
-        private protected static void ValidateUploadUri(Uri uri, Uri expectedBaseUri = null)
+        private static string GetUploadUriValidationError(Uri uri, Uri expectedBaseUri = null)
         {
             if (uri == null || !uri.IsAbsoluteUri)
             {
-                throw new InvalidOperationException("The upload URI must be an absolute HTTP or HTTPS URI.");
+                return "The upload URI must be an absolute HTTP or HTTPS URI.";
             }
 
             if (!UriUtilities.IsHttpOrHttpsScheme(uri))
             {
-                throw new InvalidOperationException(
-                    $"The upload URI scheme '{uri.Scheme}' is not supported. Only http and https URIs are allowed.");
+                return $"The upload URI scheme '{uri.Scheme}' is not supported. Only http and https URIs are allowed.";
             }
 
             if (uri.Port <= 0)
             {
-                throw new InvalidOperationException(
-                    $"The upload URI for origin '{UriUtilities.FormatOrigin(uri)}' must specify a valid port.");
+                return $"The upload URI for origin '{UriUtilities.FormatOrigin(uri)}' must specify a valid port.";
             }
 
             if (!string.IsNullOrEmpty(uri.UserInfo))
             {
-                throw new InvalidOperationException(
-                    $"The upload URI for origin '{UriUtilities.FormatOrigin(uri)}' must not contain user information.");
+                return $"The upload URI for origin '{UriUtilities.FormatOrigin(uri)}' must not contain user information.";
             }
 
             if (expectedBaseUri != null && !AreEquivalentOrigin(expectedBaseUri, uri))
             {
-                throw new InvalidOperationException(
-                    $"The upload URI origin '{UriUtilities.FormatOrigin(uri)}' does not match the expected origin '{UriUtilities.FormatOrigin(expectedBaseUri)}'.");
+                return $"The upload URI origin '{UriUtilities.FormatOrigin(uri)}' does not match the expected origin '{UriUtilities.FormatOrigin(expectedBaseUri)}'.";
+            }
+
+            return null;
+        }
+
+        private protected static void ValidateUploadUri(Uri uri, Uri expectedBaseUri = null)
+        {
+            string error = GetUploadUriValidationError(uri, expectedBaseUri);
+            if (error != null)
+            {
+                throw new InvalidOperationException(error);
+            }
+        }
+
+        private static void ValidateUploadUriArgument(Uri uri, string paramName)
+        {
+            string error = GetUploadUriValidationError(uri);
+            if (error != null)
+            {
+                throw new ArgumentException(error, paramName);
             }
         }
 
