@@ -629,6 +629,14 @@ namespace Google.Apis.FirebaseML.v2beta.Data
     public class GoogleCloudAiplatformV1beta1AudioTranscription : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
+        /// Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the
+        /// detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM`
+        /// transcription mode.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("languageCode")]
+        public virtual string LanguageCode { get; set; }
+
+        /// <summary>
         /// Optional. A label identifying the speaker of this audio segment (e.g. `spk_1`, `spk_2`). Present when
         /// `diarization` is set.
         /// </summary>
@@ -1436,6 +1444,14 @@ namespace Google.Apis.FirebaseML.v2beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("description")]
         public virtual string Description { get; set; }
+
+        /// <summary>
+        /// Optional. Specifies whether the model gives an interim response before calling this function. This is a hint
+        /// to the model, so the behavior is best effort. This field is currently only supported by the
+        /// BidiGenerateContent method.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("interimResponse")]
+        public virtual string InterimResponse { get; set; }
 
         /// <summary>
         /// Required. The name of the function to call. Must start with a letter or an underscore. Must be a-z, A-Z,
@@ -2644,19 +2660,25 @@ namespace Google.Apis.FirebaseML.v2beta.Data
     public class GoogleCloudAiplatformV1beta1ImageConfig : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Optional. The desired aspect ratio for the generated images. The following aspect ratios are supported:
-        /// "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
+        /// Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on the model and
+        /// include: "1:1" "1:4", "4:1" "1:8", "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9" Cannot
+        /// be specified when `image_size` is set to custom pixel dimensions.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("aspectRatio")]
         public virtual string AspectRatio { get; set; }
+
+        /// <summary>Optional. Background transparency mode for generated images.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("background")]
+        public virtual string Background { get; set; }
 
         /// <summary>Optional. The image output format for generated images.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("imageOutputOptions")]
         public virtual GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions ImageOutputOptions { get; set; }
 
         /// <summary>
-        /// Optional. Specifies the size of generated images. Supported values are `1K`, `2K`, `4K`. If not specified,
-        /// the model will use default value `1K`.
+        /// Optional. Specifies the size of generated images. Supported values depend on the model and include `512`,
+        /// `1K`, `2K`, `4K`, `8K`, or custom pixel dimensions in `x` format (for example, `1024x1024`). Custom pixel
+        /// dimensions cannot be combined with `aspect_ratio`. If not specified, the model uses its default size.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("imageSize")]
         public virtual string ImageSize { get; set; }
@@ -2674,6 +2696,12 @@ namespace Google.Apis.FirebaseML.v2beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("prominentPeople")]
         public virtual string ProminentPeople { get; set; }
 
+        /// <summary>
+        /// Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("task")]
+        public virtual string Task { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -2688,6 +2716,17 @@ namespace Google.Apis.FirebaseML.v2beta.Data
         /// <summary>Optional. The image format that the output should be saved as.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("mimeType")]
         public virtual string MimeType { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata describing how the model uses an input image.</summary>
+    public class GoogleCloudAiplatformV1beta1ImageMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. How the model uses this image.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("referenceType")]
+        public virtual string ReferenceType { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -2906,6 +2945,12 @@ namespace Google.Apis.FirebaseML.v2beta.Data
         public virtual GoogleCloudAiplatformV1beta1FunctionResponse FunctionResponse { get; set; }
 
         /// <summary>
+        /// Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("imageMetadata")]
+        public virtual GoogleCloudAiplatformV1beta1ImageMetadata ImageMetadata { get; set; }
+
+        /// <summary>
         /// Optional. The inline data content of the part. This can be used to include images, audio, or video in a
         /// request.
         /// </summary>
@@ -2963,8 +3008,9 @@ namespace Google.Apis.FirebaseML.v2beta.Data
         public virtual GoogleCloudAiplatformV1beta1PartToolCall ToolCall { get; set; }
 
         /// <summary>
-        /// Optional. The output from a server-side `ToolCall` execution. This field is populated by the client with the
-        /// results of executing the corresponding `ToolCall`.
+        /// Optional. The output from a server-side `ToolCall` execution. The server populates this field with the
+        /// results of executing the corresponding `ToolCall`. The client should pass this message back to the API in a
+        /// subsequent turn along with the corresponding `ToolCall`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("toolResponse")]
         public virtual GoogleCloudAiplatformV1beta1PartToolResponse ToolResponse { get; set; }
