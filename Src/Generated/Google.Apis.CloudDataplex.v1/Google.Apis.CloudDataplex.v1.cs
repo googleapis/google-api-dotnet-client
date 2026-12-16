@@ -5118,7 +5118,11 @@ namespace Google.Apis.CloudDataplex.v1
                         this.service = service;
                     }
 
-                    /// <summary>Cancels a running/pending DataScan job.</summary>
+                    /// <summary>
+                    /// Cancels a running or pending DataScanJob resource.Canceling a job for a DataScan resource of
+                    /// type DATA_DOCUMENTATION is not supported. You can cancel jobs only for DataScan resources of
+                    /// type DATA_QUALITY, DATA_PROFILE, or DATA_DISCOVERY.
+                    /// </summary>
                     /// <param name="body">The body of the request.</param>
                     /// <param name="name">
                     /// Required. The resource name of the DataScanJob:
@@ -5131,7 +5135,11 @@ namespace Google.Apis.CloudDataplex.v1
                         return new CancelRequest(this.service, body, name);
                     }
 
-                    /// <summary>Cancels a running/pending DataScan job.</summary>
+                    /// <summary>
+                    /// Cancels a running or pending DataScanJob resource.Canceling a job for a DataScan resource of
+                    /// type DATA_DOCUMENTATION is not supported. You can cancel jobs only for DataScan resources of
+                    /// type DATA_QUALITY, DATA_PROFILE, or DATA_DISCOVERY.
+                    /// </summary>
                     public class CancelRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1CancelDataScanJobResponse>
                     {
                         /// <summary>Constructs a new Cancel request.</summary>
@@ -18015,6 +18023,10 @@ namespace Google.Apis.CloudDataplex.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("displayOrder")]
         public virtual System.Nullable<int> DisplayOrder { get; set; }
 
+        /// <summary>Optional. The Search annotation defines how a field is indexed and retrieved in search.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("search")]
+        public virtual GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch Search { get; set; }
+
         /// <summary>
         /// Optional. You can use String Type annotations to specify special meaning to string fields. The following
         /// values are supported: richText: The field must be interpreted as a rich text field. markdown: The field must
@@ -18029,6 +18041,22 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("stringValues")]
         public virtual System.Collections.Generic.IList<string> StringValues { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The Search annotation defines how a field is indexed and retrieved in search.</summary>
+    public class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Marks a field as retrievable so that its value is returned in
+        /// SearchEntriesResult.aspect_field_values of semantic search results (SearchEntriesRequest.semantic_search set
+        /// to true). Can only be set on primitive and enum fields, including the items of arrays and maps. Ignored for
+        /// aspect types whose data_classification is METADATA_AND_DATA.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("retrievable")]
+        public virtual System.Nullable<bool> Retrievable { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -19123,17 +19151,23 @@ namespace Google.Apis.CloudDataplex.v1.Data
     /// <summary>Identity of a business contact.</summary>
     public class GoogleCloudDataplexV1ContactIdentity : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Optional. Email ID or freeform ID of the Contact person.</summary>
+        /// <summary>
+        /// Optional. Email ID or freeform ID of the Contact person. If provided, must not be blank and cannot have
+        /// leading or trailing whitespace.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contactId")]
         public virtual string ContactId { get; set; }
 
-        /// <summary>Required. Name of the contact person for the Data Domain; unvalidated freeform text.</summary>
+        /// <summary>
+        /// Required. Name of the contact person for the Data Domain; freeform text. Must not be blank and cannot have
+        /// leading or trailing whitespace.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contactName")]
         public virtual string ContactName { get; set; }
 
         /// <summary>
         /// Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner, steward,
-        /// producer, admin.
+        /// producer, admin. Must not be blank and cannot have leading or trailing whitespace.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contactRole")]
         public virtual string ContactRole { get; set; }
@@ -19148,7 +19182,10 @@ namespace Google.Apis.CloudDataplex.v1.Data
     /// </summary>
     public class GoogleCloudDataplexV1Contacts : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Required. Identities of the business contacts.</summary>
+        /// <summary>
+        /// Required. Identities of the business contacts. Must not be empty, and at least one contact must have the
+        /// role owner.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("identities")]
         public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1ContactIdentity> Identities { get; set; }
 
@@ -19297,6 +19334,10 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("accessGroupConfigs")]
         public virtual System.Collections.Generic.IDictionary<string, GoogleCloudDataplexV1DataAssetAccessGroupConfig> AccessGroupConfigs { get; set; }
+
+        /// <summary>Output only. Type of the data asset.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("assetType")]
+        public virtual string AssetType { get; set; }
 
         private string _createTimeRaw;
 
@@ -26850,6 +26891,13 @@ namespace Google.Apis.CloudDataplex.v1.Data
     /// <summary>A single result of a SearchEntries request.</summary>
     public class GoogleCloudDataplexV1SearchEntriesResult : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Values of the retrievable fields of the aspects of the entry, populated for semantic search
+        /// (SearchEntriesRequest.semantic_search set to true).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("aspectFieldValues")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue> AspectFieldValues { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("dataplexEntry")]
         public virtual GoogleCloudDataplexV1Entry DataplexEntry { get; set; }
 
@@ -26860,6 +26908,28 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// <summary>Snippets.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippets")]
         public virtual GoogleCloudDataplexV1SearchEntriesResultSnippets Snippets { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents a single value from an aspect.</summary>
+    public class GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Canonical path of the aspect field. For struct_value, the aspect key:
+        /// {project_id}.{location}.{aspect_type_id}, followed by @{path} for an aspect on a path of the entry, such as
+        /// a column.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("path")]
+        public virtual string Path { get; set; }
+
+        /// <summary>
+        /// The retrievable fields of an aspect, keyed by field name, with nested records as structs and arrays as
+        /// lists.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("structValue")]
+        public virtual System.Collections.Generic.IDictionary<string, object> StructValue { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
