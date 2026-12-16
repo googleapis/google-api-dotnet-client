@@ -4492,6 +4492,16 @@ namespace Google.Apis.APIhub.v1
                     /// (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `&amp;gt;`
                     /// and `&amp;lt;`. * `resource_uri` - A URI to the deployment resource. Allowed comparison
                     /// operators: `=`. * `api_versions` - The API versions linked to this deployment. Allowed
+                    /// comparison operators: `:`. * `specs` - The specs linked to this deployment. Supports exact spec
+                    /// resource names
+                    /// (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}`) and
+                    /// version-scoped prefix wildcards
+                    /// (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/*`). Allowed
+                    /// comparison operators: `:`. * `api_operations` - The API operations linked to this deployment.
+                    /// Supports exact operation resource names
+                    /// (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}`)
+                    /// and version-scoped prefix wildcards
+                    /// (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/*`). Allowed
                     /// comparison operators: `:`. * `source_project` - The project/organization at source for the
                     /// deployment. Allowed comparison operators: `=`. * `source_environment` - The environment at
                     /// source for the deployment. Allowed comparison operators: `=`. *
@@ -5711,6 +5721,63 @@ namespace Google.Apis.APIhub.v1
                             ParameterType = "query",
                             DefaultValue = null,
                             Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>
+                /// Deletes a host project registration. The registration can be deleted only if no runtime projects are
+                /// attached to the host project and the host project has no API hub instance.
+                /// </summary>
+                /// <param name="name">
+                /// Required. The name of the Host Project Registration to delete. Format:
+                /// `projects/{project}/locations/{location}/hostProjectRegistrations/{host_project_registration}`
+                /// </param>
+                public virtual DeleteRequest Delete(string name)
+                {
+                    return new DeleteRequest(this.service, name);
+                }
+
+                /// <summary>
+                /// Deletes a host project registration. The registration can be deleted only if no runtime projects are
+                /// attached to the host project and the host project has no API hub instance.
+                /// </summary>
+                public class DeleteRequest : APIhubBaseServiceRequest<Google.Apis.APIhub.v1.Data.Empty>
+                {
+                    /// <summary>Constructs a new Delete request.</summary>
+                    public DeleteRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                    {
+                        Name = name;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The name of the Host Project Registration to delete. Format:
+                    /// `projects/{project}/locations/{location}/hostProjectRegistrations/{host_project_registration}`
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Name { get; private set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "delete";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "DELETE";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1/{+name}";
+
+                    /// <summary>Initializes Delete parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "name",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/hostProjectRegistrations/[^/]+$",
                         });
                     }
                 }
