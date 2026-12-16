@@ -22,6 +22,12 @@ namespace Google.Apis.Logging
     /// <summary>
     /// A logger than logs to StdError or StdOut.
     /// </summary>
+    /// <remarks>
+    /// Warning: Messages written by this logger are not automatically redacted and may contain sensitive
+    /// data such as authentication credentials, tokens, HTTP headers, URIs, and payloads. Enable logging for
+    /// troubleshooting only, avoid enabling it in production, and sanitize output before exporting or
+    /// sharing it.
+    /// </remarks>
     public sealed class ConsoleLogger : BaseLogger, ILogger
     {
         /// <summary>

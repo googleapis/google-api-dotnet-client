@@ -303,11 +303,22 @@ namespace Google.Apis.Http
         public bool AllowCrossOriginRedirects { get; set; }
 
         /// <summary>Gets or sets whether logging is enabled. Default value is <c>true</c>.</summary>
+        /// <remarks>
+        /// HTTP request and response logging only emits output when a logger has been registered via
+        /// <see cref="ApplicationContext.RegisterLogger(ILogger)"/>. See <see cref="LogEvents"/> and
+        /// <see cref="LogEventType"/> for security considerations when logging request or response data.
+        /// </remarks>
         public bool IsLoggingEnabled { get; set; }
 
         /// <summary>
         /// Specifies the type(s) of request/response events to log.
         /// </summary>
+        /// <remarks>
+        /// Warning: Logged HTTP request and response data is not automatically redacted and may contain
+        /// sensitive information such as authentication credentials, tokens, encryption keys, query parameters,
+        /// upload IDs, or payload data. Enable detailed HTTP logging for troubleshooting only, avoid enabling
+        /// it in production, and sanitize logs before exporting or sharing them.
+        /// </remarks>
         [Flags]
         public enum LogEventType
         {
@@ -318,17 +329,22 @@ namespace Google.Apis.Http
 
             /// <summary>
             /// Log the request URI.
+            /// Warning: Request URIs are logged without redaction and may contain sensitive data such as
+            /// API keys, tokens, or upload IDs.
             /// </summary>
             RequestUri = 1,
 
             /// <summary>
             /// Log the request headers.
+            /// Warning: Request headers are logged without redaction and may contain sensitive data such as
+            /// authorization tokens or encryption keys.
             /// </summary>
             RequestHeaders = 2,
 
             /// <summary>
             /// Log the request body. The body is assumed to be ASCII, and non-printable charaters are replaced by '.'.
             /// Warning: This causes the body content to be buffered in memory, so use with care for large requests.
+            /// Request bodies are logged without redaction and may contain sensitive data.
             /// </summary>
             RequestBody = 4,
 
@@ -339,12 +355,15 @@ namespace Google.Apis.Http
 
             /// <summary>
             /// Log the response headers.
+            /// Warning: Response headers are logged without redaction and may contain sensitive data such as
+            /// session URIs, tokens, or encryption-related headers.
             /// </summary>
             ResponseHeaders = 16,
 
             /// <summary>
             /// Log the response body. The body is assumed to be ASCII, and non-printable characters are replaced by '.'.
             /// Warning: This causes the body content to be buffered in memory, so use with care for large responses.
+            /// Response bodies are logged without redaction and may contain sensitive data.
             /// </summary>
             ResponseBody = 32,
 
@@ -357,6 +376,14 @@ namespace Google.Apis.Http
         /// <summary>
         /// The request/response types to log.
         /// </summary>
+        /// <remarks>
+        /// Warning: Enabling request or response logging (for example, <see cref="LogEventType.RequestHeaders"/>,
+        /// <see cref="LogEventType.RequestUri"/>, <see cref="LogEventType.RequestBody"/>,
+        /// <see cref="LogEventType.ResponseHeaders"/>, or <see cref="LogEventType.ResponseBody"/>) may write
+        /// unredacted sensitive data, including authentication tokens, encryption keys, and payloads, to the
+        /// registered logger. Use for troubleshooting only, avoid enabling in production, and sanitize logs
+        /// before exporting or sharing them.
+        /// </remarks>
         public LogEventType LogEvents { get; set; }
 
         /// <summary>Gets or sets the application name which will be used on the User-Agent header.</summary>

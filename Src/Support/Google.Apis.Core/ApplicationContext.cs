@@ -74,7 +74,10 @@ namespace Google
         public static Func<Type, IEnumerable<PropertyInfo>> RequestParameterProvider { get; private set; } = RequestParameterDescriptorProvider.GetUncachedRequestParameterProperties;
 
         /// <summary>Returns the logger used within this application context.</summary>
-        /// <remarks>It creates a <see cref="NullLogger"/> if no logger was registered previously</remarks>
+        /// <remarks>
+        /// It creates a <see cref="NullLogger"/> if no logger was registered previously.
+        /// See <see cref="RegisterLogger(ILogger)"/> for security considerations when enabling logging.
+        /// </remarks>
         public static ILogger Logger
         {
             get
@@ -85,6 +88,12 @@ namespace Google
         }
 
         /// <summary>Registers a logger with this application context.</summary>
+        /// <remarks>
+        /// Warning: Enabling logging may write sensitive data to logs, including authentication credentials,
+        /// tokens, HTTP headers, request URIs, and request or response payloads. Log output is not automatically
+        /// redacted. Enable logging for troubleshooting only, avoid enabling it in production, and sanitize
+        /// logs before exporting or sharing them.
+        /// </remarks>
         /// <exception cref="InvalidOperationException">Thrown if a logger was already registered.</exception>
         public static void RegisterLogger(ILogger loggerToRegister)
         {

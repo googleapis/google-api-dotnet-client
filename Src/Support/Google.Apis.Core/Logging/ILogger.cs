@@ -20,6 +20,12 @@ using System.ComponentModel;
 namespace Google.Apis.Logging
 {
     /// <summary>Describes a logging interface which is used for outputting messages.</summary>
+    /// <remarks>
+    /// Warning: Log messages passed to implementations of this interface are not automatically redacted
+    /// and may contain sensitive data such as authentication credentials, tokens, HTTP headers, URIs, and
+    /// payloads. Implementations that forward logs to external sinks should sanitize sensitive data or
+    /// restrict logging to local troubleshooting.
+    /// </remarks>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public interface ILogger
     {
