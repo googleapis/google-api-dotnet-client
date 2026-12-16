@@ -2130,6 +2130,14 @@ namespace Google.Apis.AccessApproval.v1.Data
         public virtual string ActiveKeyVersion { get; set; }
 
         /// <summary>
+        /// Optional. Optional policy configuration governing automated agent accesses. If no agent_approval_policy is
+        /// configured anywhere in the resource hierarchy, effective_approval_policy is applied to automated agent
+        /// accesses instead.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("agentApprovalPolicy")]
+        public virtual CustomerApprovalApprovalPolicy AgentApprovalPolicy { get; set; }
+
+        /// <summary>
         /// Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If the field is
         /// true, that indicates that an ancestor of this Project or Folder has set active_key_version (this field will
         /// always be unset for the organization since organizations do not have ancestors).
@@ -2149,6 +2157,14 @@ namespace Google.Apis.AccessApproval.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("approvalPolicy")]
         public virtual CustomerApprovalApprovalPolicy ApprovalPolicy { get; set; }
+
+        /// <summary>
+        /// Output only. Effective policy applied for automated agent accesses, inclusive of inheritance. If no
+        /// agent_approval_policy is configured anywhere in the resource hierarchy, this defaults to
+        /// effective_approval_policy.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("effectiveAgentApprovalPolicy")]
+        public virtual CustomerApprovalApprovalPolicy EffectiveAgentApprovalPolicy { get; set; }
 
         /// <summary>Output only. Effective policy applied for Access Approval, inclusive of inheritance.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("effectiveApprovalPolicy")]
@@ -2392,6 +2408,17 @@ namespace Google.Apis.AccessApproval.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("requestedLocations")]
         public virtual AccessLocations RequestedLocations { get; set; }
 
+        /// <summary>
+        /// The set of data access permission rules (e.g., metadata/customer data read/write) that apply to the approval
+        /// request.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestedPermissionRules")]
+        public virtual DataAccessPermissionRules RequestedPermissionRules { get; set; }
+
+        /// <summary>The type of principal initiating access.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("requestedPrincipalType")]
+        public virtual string RequestedPrincipalType { get; set; }
+
         /// <summary>The access reason for which approval is being requested.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("requestedReason")]
         public virtual AccessReason RequestedReason { get; set; }
@@ -2452,6 +2479,13 @@ namespace Google.Apis.AccessApproval.v1.Data
             get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(ExpireTimeRaw);
             set => ExpireTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
+
+        /// <summary>
+        /// Optional. The set of data access permission rules (e.g., metadata/customer data read/write) to apply to the
+        /// approval.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("permissionRules")]
+        public virtual DataAccessPermissionRules PermissionRules { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -2577,6 +2611,12 @@ namespace Google.Apis.AccessApproval.v1.Data
             set => InvalidateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
 
+        /// <summary>
+        /// The set of data access permission rules (e.g., metadata/customer data read/write) that were approved.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("permissionRules")]
+        public virtual DataAccessPermissionRules PermissionRules { get; set; }
+
         /// <summary>True when the request has been approved by the customer's defined policy.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("policyApproved")]
         public virtual System.Nullable<bool> PolicyApproved { get; set; }
@@ -2609,9 +2649,44 @@ namespace Google.Apis.AccessApproval.v1.Data
     /// <summary>Represents all the policies that can be set for Customer Approval.</summary>
     public class CustomerApprovalApprovalPolicy : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>Optional. Permission Rule tiers governing Config and Metadata access requests.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("configAndMetadataPermissionRule")]
+        public virtual string ConfigAndMetadataPermissionRule { get; set; }
+
+        /// <summary>
+        /// Optional. Controls whether Customer Data logs are governed by Metadata rules or Customer Data rules.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customerDataLogsPermissionRule")]
+        public virtual string CustomerDataLogsPermissionRule { get; set; }
+
+        /// <summary>Optional. Permission Rule tiers governing Customer Data access requests.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customerDataPermissionRule")]
+        public virtual string CustomerDataPermissionRule { get; set; }
+
         /// <summary>Optional. Policy for approval based on the justification given.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("justificationBasedApprovalPolicy")]
         public virtual string JustificationBasedApprovalPolicy { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Rules defining data access permissions for an access ticket or request.</summary>
+    public class DataAccessPermissionRules : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Permission rule governing Customer Data Logs access requests.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customerDataLogsPermissionRule")]
+        public virtual string CustomerDataLogsPermissionRule { get; set; }
+
+        /// <summary>Optional. Permission rule for accessing customer data on an access ticket or request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customerDataRule")]
+        public virtual string CustomerDataRule { get; set; }
+
+        /// <summary>
+        /// Optional. Permission rule for accessing config and metadata on an access ticket or request.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("metadataRule")]
+        public virtual string MetadataRule { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
