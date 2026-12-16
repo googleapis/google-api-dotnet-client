@@ -45,5 +45,10 @@
     "SIMULATOR",
     "EVAL",
     "AGENT_TOOL"
+  ],
+  "Google.Apis.CustomerEngagementSuite.v1beta.ProjectsResource+LocationsResource+DlpTemplatesResource+ListRequest.TypeEnum": [
+    "TEMPLATE_TYPE_UNSPECIFIED",
+    "INSPECT",
+    "DEIDENTIFY"
   ]
 }
