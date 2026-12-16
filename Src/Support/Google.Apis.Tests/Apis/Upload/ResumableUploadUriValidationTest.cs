@@ -385,13 +385,19 @@ public class ResumableUploadUriValidationTest
     }
 
     [Theory]
-    [InlineData("https://origin-b.example/upload?upload_id=private123")]
-    [InlineData("http://origin-a.example/upload?upload_id=private123")]
-    [InlineData("ftp://origin-a.example/upload?upload_id=private123")]
-    [InlineData("https://user:pass@origin-a.example/upload?upload_id=private123")]
-    [InlineData("/relative/upload?upload_id=private123")]
-    [InlineData(null)]
-    public async Task LastRequestExecuting_MutatingRequestUriToInvalidValue_FailsWithoutPut(string mutatedUri)
+    [InlineData("https://origin-b.example/upload?upload_id=private123", typeof(InvalidOperationException))]
+    [InlineData("http://origin-a.example/upload?upload_id=private123", typeof(InvalidOperationException))]
+#if NETFRAMEWORK
+    // On .NET Framework, HttpRequestMessage.RequestUri rejects non-HTTP(S) absolute URIs with ArgumentException
+    // inside the LastRequestExecuting callback before ValidateUploadUri is reached.
+    [InlineData("ftp://origin-a.example/upload?upload_id=private123", typeof(ArgumentException))]
+#else
+    [InlineData("ftp://origin-a.example/upload?upload_id=private123", typeof(InvalidOperationException))]
+#endif
+    [InlineData("https://user:pass@origin-a.example/upload?upload_id=private123", typeof(InvalidOperationException))]
+    [InlineData("/relative/upload?upload_id=private123", typeof(InvalidOperationException))]
+    [InlineData(null, typeof(InvalidOperationException))]
+    public async Task LastRequestExecuting_MutatingRequestUriToInvalidValue_FailsWithoutPut(string mutatedUri, Type expectedExceptionType)
     {
         using var handler = new RecordingHttpMessageHandler(req =>
         {
@@ -413,9 +419,9 @@ public class ResumableUploadUriValidationTest
         var progress = await uploader.UploadAsync();
 
         Assert.Equal(UploadStatus.Failed, progress.Status);
-        var ex = Assert.IsType<InvalidOperationException>(progress.Exception);
-        Assert.DoesNotContain("user:pass", ex.Message);
-        Assert.DoesNotContain("upload_id=private123", ex.Message);
+        Assert.IsType(expectedExceptionType, progress.Exception);
+        Assert.DoesNotContain("user:pass", progress.Exception.Message);
+        Assert.DoesNotContain("upload_id=private123", progress.Exception.Message);
         Assert.Single(handler.Requests);
         Assert.Equal(HttpMethod.Post, handler.Requests[0].Method);
     }
