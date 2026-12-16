@@ -6061,7 +6061,10 @@ namespace Google.Apis.GoogleAnalyticsAdmin.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("action")]
         public virtual System.Collections.Generic.IList<string> Action { get; set; }
 
-        /// <summary>Optional. If set, only return changes if they are made by a user in this list.</summary>
+        /// <summary>
+        /// Optional. If set, only return changes if they are made by a user in this list. At most 100 email addresses
+        /// can be specified.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("actorEmail")]
         public virtual System.Collections.Generic.IList<string> ActorEmail { get; set; }
 
