@@ -10474,7 +10474,8 @@ namespace Google.Apis.Drive.v2.Data
 
         /// <summary>
         /// Shortcut file details. Only populated for shortcut files, which have the mimeType field set to
-        /// `application/vnd.google-apps.shortcut`. Can only be set on `files.insert` requests.
+        /// `application/vnd.google-apps.shortcut` or `application/vnd.google-apps.external-shortcut`. Can only be set
+        /// on `files.insert` requests for `application/vnd.google-apps.shortcut`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("shortcutDetails")]
         public virtual ShortcutDetailsData ShortcutDetails { get; set; }
@@ -11012,7 +11013,8 @@ namespace Google.Apis.Drive.v2.Data
 
         /// <summary>
         /// Shortcut file details. Only populated for shortcut files, which have the mimeType field set to
-        /// `application/vnd.google-apps.shortcut`. Can only be set on `files.insert` requests.
+        /// `application/vnd.google-apps.shortcut` or `application/vnd.google-apps.external-shortcut`. Can only be set
+        /// on `files.insert` requests for `application/vnd.google-apps.shortcut`.
         /// </summary>
         public class ShortcutDetailsData
         {
@@ -11024,7 +11026,9 @@ namespace Google.Apis.Drive.v2.Data
 
             /// <summary>
             /// Output only. The MIME type of the file that this shortcut points to. The value of this field is a
-            /// snapshot of the target's MIME type, captured when the shortcut is created.
+            /// snapshot of the target's MIME type, captured when the shortcut is created. For external shortcuts, the
+            /// MIME type of the linked resource, such as `text/x-url`. You can't search for external shortcuts by
+            /// `targetMimeType`.
             /// </summary>
             [Newtonsoft.Json.JsonPropertyAttribute("targetMimeType")]
             public virtual string TargetMimeType { get; set; }
@@ -11032,6 +11036,13 @@ namespace Google.Apis.Drive.v2.Data
             /// <summary>Output only. The ResourceKey for the target file.</summary>
             [Newtonsoft.Json.JsonPropertyAttribute("targetResourceKey")]
             public virtual string TargetResourceKey { get; set; }
+
+            /// <summary>
+            /// Output only. The URL that this shortcut points to. Only populated for shortcuts with the MIME type
+            /// `application/vnd.google-apps.external-shortcut`. Never set together with `targetId`.
+            /// </summary>
+            [Newtonsoft.Json.JsonPropertyAttribute("targetUrl")]
+            public virtual string TargetUrl { get; set; }
         }
 
         /// <summary>
