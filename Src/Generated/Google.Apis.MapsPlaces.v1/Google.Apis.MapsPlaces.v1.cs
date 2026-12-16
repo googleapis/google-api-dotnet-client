@@ -1572,6 +1572,10 @@ namespace Google.Apis.MapsPlaces.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("currentSecondaryOpeningHours")]
         public virtual System.Collections.Generic.IList<GoogleMapsPlacesV1PlaceOpeningHours> CurrentSecondaryOpeningHours { get; set; }
 
+        /// <summary>Background color for icon_mask in dark mode in hex format, e.g. #F0B178.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("darkIconBackgroundColor")]
+        public virtual string DarkIconBackgroundColor { get; set; }
+
         /// <summary>Specifies if the business supports delivery.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("delivery")]
         public virtual System.Nullable<bool> Delivery { get; set; }
@@ -1595,7 +1599,11 @@ namespace Google.Apis.MapsPlaces.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("editorialSummary")]
         public virtual GoogleTypeLocalizedText EditorialSummary { get; set; }
 
-        /// <summary>Entrances for this destination.</summary>
+        /// <summary>
+        /// Entrances for this destination. Entrances are only populated for public places, such as businesses, venues,
+        /// or multi-unit complexes associated with a point of interest. Entrances are not populated for private
+        /// residences, such as single-family homes.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("entrances")]
         public virtual System.Collections.Generic.IList<GoogleMapsPlacesV1PlaceEntrance> Entrances { get; set; }
 
@@ -2072,8 +2080,10 @@ namespace Google.Apis.MapsPlaces.v1.Data
     }
 
     /// <summary>
-    /// An entrance is a single latitude/longitude coordinate pair that defines the location of an entry and exit point
-    /// for a place.
+    /// An entrance is a single latitude/longitude coordinate pair that defines the location of a building entry point
+    /// for a place. Entrances are only populated for public places, such as businesses, venues, or multi-unit complexes
+    /// associated with a point of interest. Entrances are not populated for private residences, such as single-family
+    /// homes.
     /// </summary>
     public class GoogleMapsPlacesV1PlaceEntrance : Google.Apis.Requests.IDirectResponseSchema
     {
