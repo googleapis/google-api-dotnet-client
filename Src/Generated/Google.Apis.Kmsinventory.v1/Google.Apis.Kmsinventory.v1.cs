@@ -1120,7 +1120,7 @@ namespace Google.Apis.Kmsinventory.v1.Data
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// Output only. The resource name for this CryptoKey in the format
+        /// Identifier. The resource name for this CryptoKey in the format
         /// `projects/*/locations/*/keyRings/*/cryptoKeys/*`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
@@ -1459,7 +1459,7 @@ namespace Google.Apis.Kmsinventory.v1.Data
         }
 
         /// <summary>
-        /// Output only. The resource name for this CryptoKeyVersion in the format
+        /// Identifier. The resource name for this CryptoKeyVersion in the format
         /// `projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
