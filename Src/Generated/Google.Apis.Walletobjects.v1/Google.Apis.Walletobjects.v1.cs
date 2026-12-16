@@ -34,6 +34,7 @@ namespace Google.Apis.Walletobjects.v1
         /// <param name="initializer">The service initializer.</param>
         public WalletobjectsService(Google.Apis.Services.BaseClientService.Initializer initializer) : base(initializer)
         {
+            Analytics = new AnalyticsResource(this);
             Eventticketclass = new EventticketclassResource(this);
             Eventticketobject = new EventticketobjectResource(this);
             Flightclass = new FlightclassResource(this);
@@ -89,6 +90,9 @@ namespace Google.Apis.Walletobjects.v1
             /// <summary>Private Service: https://www.googleapis.com/auth/wallet_object.issuer</summary>
             public const string WalletObjectIssuer = "https://www.googleapis.com/auth/wallet_object.issuer";
         }
+
+        /// <summary>Gets the Analytics resource.</summary>
+        public virtual AnalyticsResource Analytics { get; }
 
         /// <summary>Gets the Eventticketclass resource.</summary>
         public virtual EventticketclassResource Eventticketclass { get; }
@@ -329,6 +333,163 @@ namespace Google.Apis.Walletobjects.v1
                 DefaultValue = null,
                 Pattern = null,
             });
+        }
+    }
+
+    /// <summary>The "analytics" collection of methods.</summary>
+    public class AnalyticsResource
+    {
+        private const string Resource = "analytics";
+
+        /// <summary>The service which this resource belongs to.</summary>
+        private readonly Google.Apis.Services.IClientService service;
+
+        /// <summary>Constructs a new resource.</summary>
+        public AnalyticsResource(Google.Apis.Services.IClientService service)
+        {
+            this.service = service;
+        }
+
+        /// <summary>Returns analytics for a particular class over a requested date range.</summary>
+        /// <param name="issuerId">Required. The ID of the issuer account.</param>
+        public virtual QueryAnalyticsRequest QueryAnalytics(long issuerId)
+        {
+            return new QueryAnalyticsRequest(this.service, issuerId);
+        }
+
+        /// <summary>Returns analytics for a particular class over a requested date range.</summary>
+        public class QueryAnalyticsRequest : WalletobjectsBaseServiceRequest<Google.Apis.Walletobjects.v1.Data.QueryAnalyticsResponse>
+        {
+            /// <summary>Constructs a new QueryAnalytics request.</summary>
+            public QueryAnalyticsRequest(Google.Apis.Services.IClientService service, long issuerId) : base(service)
+            {
+                IssuerId = issuerId;
+                InitParameters();
+            }
+
+            /// <summary>Required. The ID of the issuer account.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("issuerId", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual long IssuerId { get; private set; }
+
+            /// <summary>
+            /// Required. The ID of the class. Analytics data is queried on a per-class basis. Class IDs should follow
+            /// the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("classId", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string ClassId { get; set; }
+
+            /// <summary>
+            /// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself
+            /// or a year and month where the day isn't significant.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("endDate.day", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<int> EndDateDay { get; set; }
+
+            /// <summary>
+            /// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("endDate.month", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<int> EndDateMonth { get; set; }
+
+            /// <summary>Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("endDate.year", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<int> EndDateYear { get; set; }
+
+            /// <summary>
+            /// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself
+            /// or a year and month where the day isn't significant.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("startDate.day", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<int> StartDateDay { get; set; }
+
+            /// <summary>
+            /// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("startDate.month", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<int> StartDateMonth { get; set; }
+
+            /// <summary>Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("startDate.year", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<int> StartDateYear { get; set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "queryAnalytics";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "GET";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "walletobjects/v1/analytics/{issuerId}";
+
+            /// <summary>Initializes QueryAnalytics parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("issuerId", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "issuerId",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("classId", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "classId",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("endDate.day", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "endDate.day",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("endDate.month", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "endDate.month",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("endDate.year", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "endDate.year",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("startDate.day", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "startDate.day",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("startDate.month", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "startDate.month",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("startDate.year", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "startDate.year",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
         }
     }
 
@@ -7232,6 +7393,35 @@ namespace Google.Apis.Walletobjects.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either
+    /// specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one
+    /// of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year
+    /// (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a
+    /// zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay *
+    /// google.type.DateTime * google.protobuf.Timestamp
+    /// </summary>
+    public class Date : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a
+        /// year and month where the day isn't significant.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("day")]
+        public virtual System.Nullable<int> Day { get; set; }
+
+        /// <summary>Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("month")]
+        public virtual System.Nullable<int> Month { get; set; }
+
+        /// <summary>Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("year")]
+        public virtual System.Nullable<int> Year { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class DateTime : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
@@ -7254,6 +7444,25 @@ namespace Google.Apis.Walletobjects.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("date")]
         public virtual string Date { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The aggregated metrics over a single time window specified by the given dates.</summary>
+    public class DatedMetric : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The end of the date range (exclusive) covered by the metric.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("endDate")]
+        public virtual Date EndDate { get; set; }
+
+        /// <summary>The aggregated metrics from start_date (inclusive) to end_date (exclusive).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("metric")]
+        public virtual Metric Metric { get; set; }
+
+        /// <summary>The start of the date range (inclusive) covered by the metric.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("startDate")]
+        public virtual Date StartDate { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -11284,6 +11493,25 @@ namespace Google.Apis.Walletobjects.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>The aggregated metrics over a single time window.</summary>
+    public class Metric : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The number of objects created.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("objectsCreatedCount")]
+        public virtual System.Nullable<long> ObjectsCreatedCount { get; set; }
+
+        /// <summary>The number of views of saved passes.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passViewsCount")]
+        public virtual System.Nullable<long> PassViewsCount { get; set; }
+
+        /// <summary>The number of passes saved.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passesSavedCount")]
+        public virtual System.Nullable<long> PassesSavedCount { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class ModifyLinkedOfferObjects : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>The linked offer object ids to add to the object.</summary>
@@ -12016,6 +12244,17 @@ namespace Google.Apis.Walletobjects.v1.Data
         /// <summary>The cost of the ticket.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ticketCost")]
         public virtual TicketCost TicketCost { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response with the queried analytics.</summary>
+    public class QueryAnalyticsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The series of metrics over the requested date range.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("metrics")]
+        public virtual System.Collections.Generic.IList<DatedMetric> Metrics { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
