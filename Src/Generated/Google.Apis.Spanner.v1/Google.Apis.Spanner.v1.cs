@@ -8272,6 +8272,13 @@ namespace Google.Apis.Spanner.v1
             public virtual string PageToken { get; set; }
 
             /// <summary>
+            /// Optional. If true, allow partial responses for requests that span multiple locations. Otherwise, if one
+            /// of the locations is unavailable, the request fails.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("returnPartialSuccess", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<bool> ReturnPartialSuccess { get; set; }
+
+            /// <summary>
             /// Specifies which parts of the Scan should be returned in the response. Note, only the SUMMARY view (the
             /// default) is currently supported for ListScans.
             /// </summary>
@@ -8342,6 +8349,14 @@ namespace Google.Apis.Spanner.v1
                 RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                 {
                     Name = "pageToken",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("returnPartialSuccess", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "returnPartialSuccess",
                     IsRequired = false,
                     ParameterType = "query",
                     DefaultValue = null,
@@ -12817,6 +12832,13 @@ namespace Google.Apis.Spanner.v1.Data
         /// <summary>Available scans based on the list query parameters.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("scans")]
         public virtual System.Collections.Generic.IList<Scan> Scans { get; set; }
+
+        /// <summary>
+        /// Unordered list. Locations that could not be reached. Populated when the request sets
+        /// `return_partial_success` to true.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("unreachable")]
+        public virtual System.Collections.Generic.IList<string> Unreachable { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
