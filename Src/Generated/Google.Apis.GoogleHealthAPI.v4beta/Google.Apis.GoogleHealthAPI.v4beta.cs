@@ -106,6 +106,12 @@ namespace Google.Apis.GoogleHealthAPI.v4beta
             /// <summary>Add nutrition data to Google Health, and edit or delete the data it adds.</summary>
             public static string GooglehealthNutritionWriteonly = "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly";
 
+            /// <summary>See your Google Health pregnancy data</summary>
+            public static string GooglehealthPregnancyReadonly = "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly";
+
+            /// <summary>Add pregnancy data to Google Health, and edit or delete the data it adds</summary>
+            public static string GooglehealthPregnancyWriteonly = "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly";
+
             /// <summary>See your Google Health profile data</summary>
             public static string GooglehealthProfileReadonly = "https://www.googleapis.com/auth/googlehealth.profile.readonly";
 
@@ -123,6 +129,12 @@ namespace Google.Apis.GoogleHealthAPI.v4beta
 
             /// <summary>Add settings data to Google Health, and edit or delete the data it adds.</summary>
             public static string GooglehealthSettingsWriteonly = "https://www.googleapis.com/auth/googlehealth.settings.writeonly";
+
+            /// <summary>See your Google Health sexual health data</summary>
+            public static string GooglehealthSexualHealthReadonly = "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly";
+
+            /// <summary>Add sexual health data to Google Health, and edit or delete the data it adds</summary>
+            public static string GooglehealthSexualHealthWriteonly = "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly";
 
             /// <summary>See your Google Health sleep data</summary>
             public static string GooglehealthSleepReadonly = "https://www.googleapis.com/auth/googlehealth.sleep.readonly";
@@ -178,6 +190,12 @@ namespace Google.Apis.GoogleHealthAPI.v4beta
             /// <summary>Add nutrition data to Google Health, and edit or delete the data it adds.</summary>
             public const string GooglehealthNutritionWriteonly = "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly";
 
+            /// <summary>See your Google Health pregnancy data</summary>
+            public const string GooglehealthPregnancyReadonly = "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly";
+
+            /// <summary>Add pregnancy data to Google Health, and edit or delete the data it adds</summary>
+            public const string GooglehealthPregnancyWriteonly = "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly";
+
             /// <summary>See your Google Health profile data</summary>
             public const string GooglehealthProfileReadonly = "https://www.googleapis.com/auth/googlehealth.profile.readonly";
 
@@ -195,6 +213,12 @@ namespace Google.Apis.GoogleHealthAPI.v4beta
 
             /// <summary>Add settings data to Google Health, and edit or delete the data it adds.</summary>
             public const string GooglehealthSettingsWriteonly = "https://www.googleapis.com/auth/googlehealth.settings.writeonly";
+
+            /// <summary>See your Google Health sexual health data</summary>
+            public const string GooglehealthSexualHealthReadonly = "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly";
+
+            /// <summary>Add sexual health data to Google Health, and edit or delete the data it adds</summary>
+            public const string GooglehealthSexualHealthWriteonly = "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly";
 
             /// <summary>See your Google Health sleep data</summary>
             public const string GooglehealthSleepReadonly = "https://www.googleapis.com/auth/googlehealth.sleep.readonly";
