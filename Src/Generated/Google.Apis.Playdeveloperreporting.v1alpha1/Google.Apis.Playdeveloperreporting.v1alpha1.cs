@@ -2940,11 +2940,11 @@ namespace Google.Apis.Playdeveloperreporting.v1alpha1.Data
     /// <summary>Identifier of a device.</summary>
     public class GooglePlayDeveloperReportingV1alpha1DeviceId : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Value of Build.BRAND.</summary>
+        /// <summary>Output only. Value of Build.BRAND.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("buildBrand")]
         public virtual string BuildBrand { get; set; }
 
-        /// <summary>Value of Build.DEVICE.</summary>
+        /// <summary>Output only. Value of Build.DEVICE.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("buildDevice")]
         public virtual string BuildDevice { get; set; }
 
@@ -2955,15 +2955,15 @@ namespace Google.Apis.Playdeveloperreporting.v1alpha1.Data
     /// <summary>Summary of a device</summary>
     public class GooglePlayDeveloperReportingV1alpha1DeviceModelSummary : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Identifier of the device.</summary>
+        /// <summary>Output only. Identifier of the device.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("deviceId")]
         public virtual GooglePlayDeveloperReportingV1alpha1DeviceId DeviceId { get; set; }
 
-        /// <summary>Link to the device in Play Device Catalog.</summary>
+        /// <summary>Output only. Link to the device in Play Device Catalog.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("deviceUri")]
         public virtual string DeviceUri { get; set; }
 
-        /// <summary>Display name of the device.</summary>
+        /// <summary>Output only. Display name of the device.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("marketingName")]
         public virtual string MarketingName { get; set; }
 
