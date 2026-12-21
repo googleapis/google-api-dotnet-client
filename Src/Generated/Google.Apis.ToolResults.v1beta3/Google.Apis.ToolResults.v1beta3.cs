@@ -4934,7 +4934,7 @@ namespace Google.Apis.ToolResults.v1beta3.Data
     {
         /// <summary>
         /// URI of the Xunit XML files to publish. The maximum size of the file this reference is pointing to is 50MB.
-        /// Required.
+        /// The maximum number of files per request is 20. Required.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("xunitXmlFiles")]
         public virtual System.Collections.Generic.IList<FileReference> XunitXmlFiles { get; set; }
