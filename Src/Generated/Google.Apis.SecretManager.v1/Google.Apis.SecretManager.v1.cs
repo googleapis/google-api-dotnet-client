@@ -1924,7 +1924,7 @@ namespace Google.Apis.SecretManager.v1
                 /// <summary>Updates metadata of an existing Secret.</summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The resource name of the Secret in the format `projects/*/secrets/*`.
+                /// Identifier. The resource name of the Secret in the format `projects/*/secrets/*`.
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.SecretManager.v1.Data.Secret body, string name)
                 {
@@ -1943,7 +1943,7 @@ namespace Google.Apis.SecretManager.v1
                     }
 
                     /// <summary>
-                    /// Output only. The resource name of the Secret in the format `projects/*/secrets/*`.
+                    /// Identifier. The resource name of the Secret in the format `projects/*/secrets/*`.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
@@ -3298,7 +3298,7 @@ namespace Google.Apis.SecretManager.v1
             /// <summary>Updates metadata of an existing Secret.</summary>
             /// <param name="body">The body of the request.</param>
             /// <param name="name">
-            /// Output only. The resource name of the Secret in the format `projects/*/secrets/*`.
+            /// Identifier. The resource name of the Secret in the format `projects/*/secrets/*`.
             /// </param>
             public virtual PatchRequest Patch(Google.Apis.SecretManager.v1.Data.Secret body, string name)
             {
@@ -3316,9 +3316,7 @@ namespace Google.Apis.SecretManager.v1
                     InitParameters();
                 }
 
-                /// <summary>
-                /// Output only. The resource name of the Secret in the format `projects/*/secrets/*`.
-                /// </summary>
+                /// <summary>Identifier. The resource name of the Secret in the format `projects/*/secrets/*`.</summary>
                 [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                 public virtual string Name { get; private set; }
 
@@ -4784,7 +4782,7 @@ namespace Google.Apis.SecretManager.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("labels")]
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
-        /// <summary>Output only. The resource name of the Secret in the format `projects/*/secrets/*`.</summary>
+        /// <summary>Identifier. The resource name of the Secret in the format `projects/*/secrets/*`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
