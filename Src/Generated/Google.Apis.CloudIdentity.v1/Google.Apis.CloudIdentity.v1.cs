@@ -5635,6 +5635,15 @@ namespace Google.Apis.CloudIdentity.v1
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
 
+            /// <summary>
+            /// Optional. Whether to return only the policies that the caller has access to. If `true`, the response
+            /// contains only those policies, which can be all or a subset of the customer's policies. If `false`, the
+            /// request fails with a `PERMISSION_DENIED` error when the caller doesn't have access to all of the
+            /// requested policies. Default: `false`.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("returnAccessibleResources", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<bool> ReturnAccessibleResources { get; set; }
+
             /// <summary>Gets the method name.</summary>
             public override string MethodName => "list";
 
@@ -5667,6 +5676,14 @@ namespace Google.Apis.CloudIdentity.v1
                 RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                 {
                     Name = "pageToken",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("returnAccessibleResources", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "returnAccessibleResources",
                     IsRequired = false,
                     ParameterType = "query",
                     DefaultValue = null,
@@ -7308,6 +7325,13 @@ namespace Google.Apis.CloudIdentity.v1.Data
 
     /// <summary>Metadata for SignoutDeviceUser LRO.</summary>
     public class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for signing out of the device.</summary>
+    public class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
