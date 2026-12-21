@@ -1954,6 +1954,14 @@ namespace Google.Apis.Looker.v1.Data
     public class ExportMetadata : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
+        /// Cloud SQL backup resource name (`projects/{project}/backups/{backup}`) produced by GCP-native Cloud SQL
+        /// export. When populated, logical MySQL dump files are omitted and Looker Core restores directly from this
+        /// backup.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cloudSqlBackup")]
+        public virtual string CloudSqlBackup { get; set; }
+
+        /// <summary>
         /// Opaque capability token for O2C Elite System Activity (ESA) direct dataset migration, encrypted by the
         /// exporter with the export encryption key (base64-encoded Cloud KMS ciphertext). It is minted by the exporter
         /// together with the cloned source dataset; Looker Core CLH decrypts it with the import's service account and
