@@ -1,0 +1,44 @@
+{
+  "Google.Apis.Weather.v1.CurrentConditionsResource+LookupRequest.UnitsSystemEnum": [
+    "UNITS_SYSTEM_UNSPECIFIED",
+    "IMPERIAL",
+    "METRIC"
+  ],
+  "Google.Apis.Weather.v1.ForecastResource+DaysResource+LookupRequest.UnitsSystemEnum": [
+    "UNITS_SYSTEM_UNSPECIFIED",
+    "IMPERIAL",
+    "METRIC"
+  ],
+  "Google.Apis.Weather.v1.ForecastResource+HoursResource+LookupRequest.UnitsSystemEnum": [
+    "UNITS_SYSTEM_UNSPECIFIED",
+    "IMPERIAL",
+    "METRIC"
+  ],
+  "Google.Apis.Weather.v1.ForecastResource+MinutesResource+LookupRequest.UnitsSystemEnum": [
+    "UNITS_SYSTEM_UNSPECIFIED",
+    "IMPERIAL",
+    "METRIC"
+  ],
+  "Google.Apis.Weather.v1.HistoryResource+HoursResource+LookupRequest.UnitsSystemEnum": [
+    "UNITS_SYSTEM_UNSPECIFIED",
+    "IMPERIAL",
+    "METRIC"
+  ],
+  "Google.Apis.Weather.v1.MapTypesResource+MapTilesResource+LookupMapTileRequest.MapTypeEnum": [
+    "MAP_TYPE_UNSPECIFIED",
+    "US_PRECIPITATION",
+    "EU_PRECIPITATION",
+    "US_PRECIPITATION_CURRENT",
+    "EU_PRECIPITATION_CURRENT",
+    "GLOBAL_PRECIPITATION"
+  ],
+  "Google.Apis.Weather.v1.WeatherBaseServiceRequest<<TResponse>>.AltEnum": [
+    "json",
+    "media",
+    "proto"
+  ],
+  "Google.Apis.Weather.v1.WeatherBaseServiceRequest<<TResponse>>.XgafvEnum": [
+    "1",
+    "2"
+  ]
+}
