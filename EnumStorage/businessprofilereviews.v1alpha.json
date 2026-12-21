@@ -1,0 +1,11 @@
+{
+  "Google.Apis.BusinessProfileReviews.v1alpha.BusinessProfileReviewsBaseServiceRequest<<TResponse>>.AltEnum": [
+    "json",
+    "media",
+    "proto"
+  ],
+  "Google.Apis.BusinessProfileReviews.v1alpha.BusinessProfileReviewsBaseServiceRequest<<TResponse>>.XgafvEnum": [
+    "1",
+    "2"
+  ]
+}
