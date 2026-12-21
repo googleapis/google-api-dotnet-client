@@ -12023,6 +12023,10 @@ namespace Google.Apis.GoogleAnalyticsAdmin.v1alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("betweenFilter")]
         public virtual GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter BetweenFilter { get; set; }
 
+        /// <summary>A filter for empty values such as `(not set)` and `""` values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("emptyFilter")]
+        public virtual GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter EmptyFilter { get; set; }
+
         /// <summary>
         /// Required. Immutable. The dimension name or metric name to filter. If the field name refers to a custom
         /// dimension or metric, a scope prefix will be added to the front of the custom dimensions or metric name. For
@@ -12069,6 +12073,13 @@ namespace Google.Apis.GoogleAnalyticsAdmin.v1alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("toValue")]
         public virtual GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue ToValue { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A filter for empty values. Matches dimension values that are `""` or `(not set)`.</summary>
+    public class GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -13935,6 +13946,10 @@ namespace Google.Apis.GoogleAnalyticsAdmin.v1alpha.Data
     /// <summary>A specific filter for a single dimension</summary>
     public class GoogleAnalyticsAdminV1alphaExpandedDataSetFilter : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>A filter for empty values such as `(not set)` and `""` values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("emptyFilter")]
+        public virtual GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter EmptyFilter { get; set; }
+
         /// <summary>Required. The dimension name to filter.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("fieldName")]
         public virtual string FieldName { get; set; }
@@ -13947,6 +13962,13 @@ namespace Google.Apis.GoogleAnalyticsAdmin.v1alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("stringFilter")]
         public virtual GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter StringFilter { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A filter for empty values. Matches dimension values that are `""` or `(not set)`.</summary>
+    public class GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -15695,7 +15717,10 @@ namespace Google.Apis.GoogleAnalyticsAdmin.v1alpha.Data
         [Newtonsoft.Json.JsonPropertyAttribute("action")]
         public virtual System.Collections.Generic.IList<string> Action { get; set; }
 
-        /// <summary>Optional. If set, only return changes if they are made by a user in this list.</summary>
+        /// <summary>
+        /// Optional. If set, only return changes if they are made by a user in this list. At most 100 email addresses
+        /// can be specified.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("actorEmail")]
         public virtual System.Collections.Generic.IList<string> ActorEmail { get; set; }
 
