@@ -23985,6 +23985,9 @@ namespace Google.Apis.Dialogflow.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("toolsetTools")]
         public virtual System.Collections.Generic.IList<GoogleCloudDialogflowV2ToolsetTool> ToolsetTools { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("translationContext")]
+        public virtual GoogleCloudDialogflowV2TranslationContext TranslationContext { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("triggerEvent")]
         public virtual string TriggerEvent { get; set; }
 
@@ -24363,6 +24366,9 @@ namespace Google.Apis.Dialogflow.v2.Data
         [Newtonsoft.Json.JsonPropertyAttribute("toolCallInfo")]
         public virtual System.Collections.Generic.IList<GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo> ToolCallInfo { get; set; }
 
+        [Newtonsoft.Json.JsonPropertyAttribute("translationSuggestion")]
+        public virtual GoogleCloudDialogflowV2TranslationSuggestion TranslationSuggestion { get; set; }
+
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -24533,6 +24539,18 @@ namespace Google.Apis.Dialogflow.v2.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("enableSentimentAnalysisV3")]
         public virtual System.Nullable<bool> EnableSentimentAnalysisV3 { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("sentimentAnalysisConfig")]
+        public virtual GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig SentimentAnalysisConfig { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("version")]
+        public virtual string Version { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -28582,6 +28600,57 @@ namespace Google.Apis.Dialogflow.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    public class GoogleCloudDialogflowV2TranslationContext : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("agentLanguageCode")]
+        public virtual string AgentLanguageCode { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("customerLanguageCode")]
+        public virtual string CustomerLanguageCode { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("translationCustomization")]
+        public virtual GoogleCloudDialogflowV2TranslationCustomization TranslationCustomization { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("version")]
+        public virtual string Version { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class GoogleCloudDialogflowV2TranslationCustomization : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("glossaryTerms")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm> GlossaryTerms { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("agentLanguageGlossary")]
+        public virtual string AgentLanguageGlossary { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("customerLanguageGlossary")]
+        public virtual string CustomerLanguageGlossary { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class GoogleCloudDialogflowV2TranslationSuggestion : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("originalMessage")]
+        public virtual GoogleCloudDialogflowV2MessageEntry OriginalMessage { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("translatedMessage")]
+        public virtual GoogleCloudDialogflowV2MessageEntry TranslatedMessage { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class GoogleCloudDialogflowV2UndeployConversationModelOperationMetadata : Google.Apis.Requests.IDirectResponseSchema
     {
         [Newtonsoft.Json.JsonPropertyAttribute("conversationModel")]
@@ -29330,6 +29399,9 @@ namespace Google.Apis.Dialogflow.v2.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("toolCallInfo")]
         public virtual System.Collections.Generic.IList<GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo> ToolCallInfo { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("translationSuggestion")]
+        public virtual GoogleCloudDialogflowV2beta1TranslationSuggestion TranslationSuggestion { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -30721,6 +30793,57 @@ namespace Google.Apis.Dialogflow.v2.Data
         public virtual string ETag { get; set; }
     }
 
+    public class GoogleCloudDialogflowV2beta1MessageEntry : Google.Apis.Requests.IDirectResponseSchema
+    {
+        private string _createTimeRaw;
+
+        private object _createTime;
+
+        [Newtonsoft.Json.JsonPropertyAttribute("createTime")]
+        public virtual string CreateTimeRaw
+        {
+            get => _createTimeRaw;
+            set
+            {
+                _createTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _createTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use CreateTimeDateTimeOffset instead.")]
+        public virtual object CreateTime
+        {
+            get => _createTime;
+            set
+            {
+                _createTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _createTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? CreateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(CreateTimeRaw);
+            set => CreateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("languageCode")]
+        public virtual string LanguageCode { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("role")]
+        public virtual string Role { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("text")]
+        public virtual string Text { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     public class GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest : Google.Apis.Requests.IDirectResponseSchema
     {
         [Newtonsoft.Json.JsonPropertyAttribute("payload")]
@@ -31451,6 +31574,18 @@ namespace Google.Apis.Dialogflow.v2.Data
 
         [Newtonsoft.Json.JsonPropertyAttribute("toolCallInfo")]
         public virtual GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo ToolCallInfo { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class GoogleCloudDialogflowV2beta1TranslationSuggestion : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("originalMessage")]
+        public virtual GoogleCloudDialogflowV2beta1MessageEntry OriginalMessage { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("translatedMessage")]
+        public virtual GoogleCloudDialogflowV2beta1MessageEntry TranslatedMessage { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
