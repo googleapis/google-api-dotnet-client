@@ -1410,6 +1410,67 @@ namespace Google.Apis.CloudAuditManager.v1
                 }
             }
 
+            /// <summary>Download multiple compliance documents in a single zip file.</summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="name">
+            /// Required. The name of the organization, folder, or project that you want to download compliance
+            /// documents for. Supported formats include: `organizations/{organization}/locations/global`
+            /// `folders/{folder}/locations/global` `projects/{project}/locations/global`
+            /// </param>
+            public virtual DownloadCertificationsRequest DownloadCertifications(Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest body, string name)
+            {
+                return new DownloadCertificationsRequest(this.service, body, name);
+            }
+
+            /// <summary>Download multiple compliance documents in a single zip file.</summary>
+            public class DownloadCertificationsRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsResponse>
+            {
+                /// <summary>Constructs a new DownloadCertifications request.</summary>
+                public DownloadCertificationsRequest(Google.Apis.Services.IClientService service, Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest body, string name) : base(service)
+                {
+                    Name = name;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. The name of the organization, folder, or project that you want to download compliance
+                /// documents for. Supported formats include: `organizations/{organization}/locations/global`
+                /// `folders/{folder}/locations/global` `projects/{project}/locations/global`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "downloadCertifications";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "POST";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}:downloadCertifications";
+
+                /// <summary>Initializes DownloadCertifications parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^folders/[^/]+/locations/[^/]+$",
+                    });
+                }
+            }
+
             /// <summary>
             /// Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager
             /// service agent in your workload and grants required permissions to the service agent. If you make this
@@ -2907,6 +2968,67 @@ namespace Google.Apis.CloudAuditManager.v1
                 }
             }
 
+            /// <summary>Download multiple compliance documents in a single zip file.</summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="name">
+            /// Required. The name of the organization, folder, or project that you want to download compliance
+            /// documents for. Supported formats include: `organizations/{organization}/locations/global`
+            /// `folders/{folder}/locations/global` `projects/{project}/locations/global`
+            /// </param>
+            public virtual DownloadCertificationsRequest DownloadCertifications(Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest body, string name)
+            {
+                return new DownloadCertificationsRequest(this.service, body, name);
+            }
+
+            /// <summary>Download multiple compliance documents in a single zip file.</summary>
+            public class DownloadCertificationsRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsResponse>
+            {
+                /// <summary>Constructs a new DownloadCertifications request.</summary>
+                public DownloadCertificationsRequest(Google.Apis.Services.IClientService service, Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest body, string name) : base(service)
+                {
+                    Name = name;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. The name of the organization, folder, or project that you want to download compliance
+                /// documents for. Supported formats include: `organizations/{organization}/locations/global`
+                /// `folders/{folder}/locations/global` `projects/{project}/locations/global`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "downloadCertifications";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "POST";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}:downloadCertifications";
+
+                /// <summary>Initializes DownloadCertifications parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^organizations/[^/]+/locations/[^/]+$",
+                    });
+                }
+            }
+
             /// <summary>
             /// Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager
             /// service agent in your workload and grants required permissions to the service agent. If you make this
@@ -4317,6 +4439,67 @@ namespace Google.Apis.CloudAuditManager.v1
                 }
             }
 
+            /// <summary>Download multiple compliance documents in a single zip file.</summary>
+            /// <param name="body">The body of the request.</param>
+            /// <param name="name">
+            /// Required. The name of the organization, folder, or project that you want to download compliance
+            /// documents for. Supported formats include: `organizations/{organization}/locations/global`
+            /// `folders/{folder}/locations/global` `projects/{project}/locations/global`
+            /// </param>
+            public virtual DownloadCertificationsRequest DownloadCertifications(Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest body, string name)
+            {
+                return new DownloadCertificationsRequest(this.service, body, name);
+            }
+
+            /// <summary>Download multiple compliance documents in a single zip file.</summary>
+            public class DownloadCertificationsRequest : CloudAuditManagerBaseServiceRequest<Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsResponse>
+            {
+                /// <summary>Constructs a new DownloadCertifications request.</summary>
+                public DownloadCertificationsRequest(Google.Apis.Services.IClientService service, Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest body, string name) : base(service)
+                {
+                    Name = name;
+                    Body = body;
+                    InitParameters();
+                }
+
+                /// <summary>
+                /// Required. The name of the organization, folder, or project that you want to download compliance
+                /// documents for. Supported formats include: `organizations/{organization}/locations/global`
+                /// `folders/{folder}/locations/global` `projects/{project}/locations/global`
+                /// </summary>
+                [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                public virtual string Name { get; private set; }
+
+                /// <summary>Gets or sets the body of this request.</summary>
+                Google.Apis.CloudAuditManager.v1.Data.DownloadCertificationsRequest Body { get; set; }
+
+                /// <summary>Returns the body of the request.</summary>
+                protected override object GetBody() => Body;
+
+                /// <summary>Gets the method name.</summary>
+                public override string MethodName => "downloadCertifications";
+
+                /// <summary>Gets the HTTP method.</summary>
+                public override string HttpMethod => "POST";
+
+                /// <summary>Gets the REST path.</summary>
+                public override string RestPath => "v1/{+name}:downloadCertifications";
+
+                /// <summary>Initializes DownloadCertifications parameter list.</summary>
+                protected override void InitParameters()
+                {
+                    base.InitParameters();
+                    RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                    {
+                        Name = "name",
+                        IsRequired = true,
+                        ParameterType = "path",
+                        DefaultValue = null,
+                        Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                    });
+                }
+            }
+
             /// <summary>
             /// Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager
             /// service agent in your workload and grants required permissions to the service agent. If you make this
@@ -5034,6 +5217,36 @@ namespace Google.Apis.CloudAuditManager.v1.Data
         /// <summary>URI for the Cloud Storage bucket, in the format `gs://{bucket_name}`.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("gcsBucketUri")]
         public virtual string GcsBucketUri { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The request message for DownloadCertifications.</summary>
+    public class DownloadCertificationsRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The certification framework to download. Supported values: `fedramp-20x-class-b`. Values are
+        /// case-insensitive. Unsupported values return an `INVALID_ARGUMENT` error.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("certificationFramework")]
+        public virtual string CertificationFramework { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// The response message for DownloadCertifications. The message includes the signed URI for the Cloud Storage
+    /// bucket that the compliance documents are stored in.
+    /// </summary>
+    public class DownloadCertificationsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// The URL for the ZIP file that includes the compliance documents of the selected frameworks.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("signedUrl")]
+        public virtual string SignedUrl { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
