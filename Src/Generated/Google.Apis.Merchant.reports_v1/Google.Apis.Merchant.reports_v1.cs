@@ -1995,7 +1995,7 @@ namespace Google.Apis.Merchant.reports_v1.Data
     /// </summary>
     public class YoutubeCampaignProductsStatsView : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Required. The id of the campaign. Required filter in `WHERE` clause.</summary>
+        /// <summary>Required. The id of the campaign. Required filter in `WHERE` clause. Cannot be selected.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("campaignId")]
         public virtual string CampaignId { get; set; }
 
@@ -2073,11 +2073,11 @@ namespace Google.Apis.Merchant.reports_v1.Data
     /// </summary>
     public class YoutubeCampaignVideosStatsView : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The ID of the campaign. Required filter in `WHERE` clause.</summary>
+        /// <summary>The ID of the campaign. Required filter in `WHERE` clause. Cannot be selected.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("campaignId")]
         public virtual string CampaignId { get; set; }
 
-        /// <summary>The ID of the creator channel. Required filter in `WHERE` clause.</summary>
+        /// <summary>The ID of the creator channel. Required filter in `WHERE` clause. Cannot be selected.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelId")]
         public virtual string ChannelId { get; set; }
 
@@ -2355,6 +2355,13 @@ namespace Google.Apis.Merchant.reports_v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("grossSales")]
         public virtual Price GrossSales { get; set; }
 
+        /// <summary>
+        /// Optional. The number of product impressions, which is the number of times your tagged products were shown to
+        /// viewers on the creator's YouTube content.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("impressions")]
+        public virtual System.Nullable<long> Impressions { get; set; }
+
         /// <summary>The net sales amount (includes both purchase and refunds).</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("netSales")]
         public virtual Price NetSales { get; set; }
@@ -2389,7 +2396,10 @@ namespace Google.Apis.Merchant.reports_v1.Data
     /// </summary>
     public class YoutubeIndividualCampaignStatsView : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**</summary>
+        /// <summary>
+        /// The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.** Cannot be
+        /// selected.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("campaignId")]
         public virtual string CampaignId { get; set; }
 
