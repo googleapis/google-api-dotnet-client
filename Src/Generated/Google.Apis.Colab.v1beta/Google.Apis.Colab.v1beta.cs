@@ -34,6 +34,7 @@ namespace Google.Apis.Colab.v1beta
         /// <param name="initializer">The service initializer.</param>
         public ColabService(Google.Apis.Services.BaseClientService.Initializer initializer) : base(initializer)
         {
+            Operations = new OperationsResource(this);
             Runtimes = new RuntimesResource(this);
             Runtimespecs = new RuntimespecsResource(this);
             V1beta = new V1betaResource(this);
@@ -78,6 +79,9 @@ namespace Google.Apis.Colab.v1beta
             /// <summary>Read-only access to your Colab resources</summary>
             public const string ColaboratoryReadonly = "https://www.googleapis.com/auth/colaboratory.readonly";
         }
+
+        /// <summary>Gets the Operations resource.</summary>
+        public virtual OperationsResource Operations { get; }
 
         /// <summary>Gets the Runtimes resource.</summary>
         public virtual RuntimesResource Runtimes { get; }
@@ -267,6 +271,208 @@ namespace Google.Apis.Colab.v1beta
                 DefaultValue = null,
                 Pattern = null,
             });
+        }
+    }
+
+    /// <summary>The "operations" collection of methods.</summary>
+    public class OperationsResource
+    {
+        private const string Resource = "operations";
+
+        /// <summary>The service which this resource belongs to.</summary>
+        private readonly Google.Apis.Services.IClientService service;
+
+        /// <summary>Constructs a new resource.</summary>
+        public OperationsResource(Google.Apis.Services.IClientService service)
+        {
+            this.service = service;
+        }
+
+        /// <summary>
+        /// Gets the latest state of a long-running operation. Clients can use this method to poll the operation result
+        /// at intervals as recommended by the API service.
+        /// </summary>
+        /// <param name="name">The name of the operation resource.</param>
+        public virtual GetRequest Get(string name)
+        {
+            return new GetRequest(this.service, name);
+        }
+
+        /// <summary>
+        /// Gets the latest state of a long-running operation. Clients can use this method to poll the operation result
+        /// at intervals as recommended by the API service.
+        /// </summary>
+        public class GetRequest : ColabBaseServiceRequest<Google.Apis.Colab.v1beta.Data.Operation>
+        {
+            /// <summary>Constructs a new Get request.</summary>
+            public GetRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+            {
+                Name = name;
+                InitParameters();
+            }
+
+            /// <summary>The name of the operation resource.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Name { get; private set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "get";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "GET";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "v1beta/{+name}";
+
+            /// <summary>Initializes Get parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "name",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = @"^operations/.*$",
+                });
+            }
+        }
+
+        /// <summary>
+        /// Lists operations that match the specified filter in the request. If the server doesn't support this method,
+        /// it returns `UNIMPLEMENTED`.
+        /// </summary>
+        public virtual ListRequest List()
+        {
+            return new ListRequest(this.service);
+        }
+
+        /// <summary>
+        /// Lists operations that match the specified filter in the request. If the server doesn't support this method,
+        /// it returns `UNIMPLEMENTED`.
+        /// </summary>
+        public class ListRequest : ColabBaseServiceRequest<Google.Apis.Colab.v1beta.Data.ListOperationsResponse>
+        {
+            /// <summary>Constructs a new List request.</summary>
+            public ListRequest(Google.Apis.Services.IClientService service) : base(service)
+            {
+                InitParameters();
+            }
+
+            /// <summary>The standard list page size.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<int> PageSize { get; set; }
+
+            /// <summary>The standard list page token.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string PageToken { get; set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "list";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "GET";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "v1beta/operations";
+
+            /// <summary>Initializes List parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "pageSize",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "pageToken",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+        }
+
+        /// <summary>
+        /// Waits until the specified long-running operation is done or reaches at most a specified timeout, returning
+        /// the latest state. If the operation is already done, the latest state is immediately returned. If the timeout
+        /// specified is greater than the default HTTP/RPC timeout, the HTTP/RPC timeout is used. If the server does not
+        /// support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort
+        /// basis. It may return the latest state before the specified timeout (including immediately), meaning even an
+        /// immediate response is no guarantee that the operation is done.
+        /// </summary>
+        /// <param name="name">The name of the operation resource to wait on.</param>
+        public virtual WaitRequest Wait(string name)
+        {
+            return new WaitRequest(this.service, name);
+        }
+
+        /// <summary>
+        /// Waits until the specified long-running operation is done or reaches at most a specified timeout, returning
+        /// the latest state. If the operation is already done, the latest state is immediately returned. If the timeout
+        /// specified is greater than the default HTTP/RPC timeout, the HTTP/RPC timeout is used. If the server does not
+        /// support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort
+        /// basis. It may return the latest state before the specified timeout (including immediately), meaning even an
+        /// immediate response is no guarantee that the operation is done.
+        /// </summary>
+        public class WaitRequest : ColabBaseServiceRequest<Google.Apis.Colab.v1beta.Data.Operation>
+        {
+            /// <summary>Constructs a new Wait request.</summary>
+            public WaitRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+            {
+                Name = name;
+                InitParameters();
+            }
+
+            /// <summary>The name of the operation resource to wait on.</summary>
+            [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Name { get; private set; }
+
+            /// <summary>
+            /// The maximum duration to wait before timing out. If left blank, the wait will be at most the time
+            /// permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the shorter
+            /// one will be used.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("timeout", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual object Timeout { get; set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "wait";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "GET";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "v1beta/{+name}:wait";
+
+            /// <summary>Initializes Wait parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "name",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = @"^operations/[^/]+$",
+                });
+                RequestParameters.Add("timeout", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "timeout",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
         }
     }
 
@@ -758,6 +964,21 @@ namespace Google.Apis.Colab.v1beta.Data
         /// <summary>Required. Runtime variant.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("variant")]
         public virtual string Variant { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The response message for Operations.ListOperations.</summary>
+    public class ListOperationsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The standard List next-page token.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>A list of operations that matches the specified filter in the request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("operations")]
+        public virtual System.Collections.Generic.IList<Operation> Operations { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
