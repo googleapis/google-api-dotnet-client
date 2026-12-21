@@ -986,6 +986,15 @@ namespace Google.Apis.ServiceControl.v1.Data
     public class CheckInfo : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
+        /// The unique id of the API key string in the format of "keystring:". Introduced for API Keys V3, where an API
+        /// key is a combination of a key (identified by `api_key_uid`) and one or more key strings (each with its own
+        /// UID). This field will be populated when the consumer passed to Chemist is an API key and all the API key
+        /// related validations are successful.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("apiKeyStringUid")]
+        public virtual string ApiKeyStringUid { get; set; }
+
+        /// <summary>
         /// The unique id of the api key in the format of "apikey:". This field will be populated when the consumer
         /// passed to Chemist is an API key and all the API key related validations are successful.
         /// </summary>
