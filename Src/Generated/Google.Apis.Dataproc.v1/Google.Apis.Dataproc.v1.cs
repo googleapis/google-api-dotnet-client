@@ -819,7 +819,7 @@ namespace Google.Apis.Dataproc.v1
                 /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The "resource name" of the autoscaling policy, as described in
+                /// Identifier. The "resource name" of the autoscaling policy, as described in
                 /// https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the
                 /// resource name of the policy has the following format:
                 /// projects/{project_id}/regions/{region}/autoscalingPolicies/{policy_id} For
@@ -846,7 +846,7 @@ namespace Google.Apis.Dataproc.v1
                     }
 
                     /// <summary>
-                    /// Output only. The "resource name" of the autoscaling policy, as described in
+                    /// Identifier. The "resource name" of the autoscaling policy, as described in
                     /// https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies,
                     /// the resource name of the policy has the following format:
                     /// projects/{project_id}/regions/{region}/autoscalingPolicies/{policy_id} For
@@ -7843,7 +7843,7 @@ namespace Google.Apis.Dataproc.v1
                 /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The resource name of the workflow template, as described in
+                /// Identifier. The resource name of the workflow template, as described in
                 /// https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the
                 /// resource name of the template has the following format:
                 /// projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For
@@ -7870,7 +7870,7 @@ namespace Google.Apis.Dataproc.v1
                     }
 
                     /// <summary>
-                    /// Output only. The resource name of the workflow template, as described in
+                    /// Identifier. The resource name of the workflow template, as described in
                     /// https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the
                     /// resource name of the template has the following format:
                     /// projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For
@@ -8434,7 +8434,7 @@ namespace Google.Apis.Dataproc.v1
                 /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The "resource name" of the autoscaling policy, as described in
+                /// Identifier. The "resource name" of the autoscaling policy, as described in
                 /// https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the
                 /// resource name of the policy has the following format:
                 /// projects/{project_id}/regions/{region}/autoscalingPolicies/{policy_id} For
@@ -8461,7 +8461,7 @@ namespace Google.Apis.Dataproc.v1
                     }
 
                     /// <summary>
-                    /// Output only. The "resource name" of the autoscaling policy, as described in
+                    /// Identifier. The "resource name" of the autoscaling policy, as described in
                     /// https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies,
                     /// the resource name of the policy has the following format:
                     /// projects/{project_id}/regions/{region}/autoscalingPolicies/{policy_id} For
@@ -12168,7 +12168,7 @@ namespace Google.Apis.Dataproc.v1
                 /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The resource name of the workflow template, as described in
+                /// Identifier. The resource name of the workflow template, as described in
                 /// https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the
                 /// resource name of the template has the following format:
                 /// projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For
@@ -12195,7 +12195,7 @@ namespace Google.Apis.Dataproc.v1
                     }
 
                     /// <summary>
-                    /// Output only. The resource name of the workflow template, as described in
+                    /// Identifier. The resource name of the workflow template, as described in
                     /// https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the
                     /// resource name of the template has the following format:
                     /// projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For
@@ -13026,7 +13026,7 @@ namespace Google.Apis.Dataproc.v1.Data
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// Output only. The "resource name" of the autoscaling policy, as described in
+        /// Identifier. The "resource name" of the autoscaling policy, as described in
         /// https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource
         /// name of the policy has the following format:
         /// projects/{project_id}/regions/{region}/autoscalingPolicies/{policy_id} For
@@ -13227,7 +13227,7 @@ namespace Google.Apis.Dataproc.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("labels")]
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
-        /// <summary>Output only. The resource name of the batch.</summary>
+        /// <summary>Identifier. The resource name of the batch.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
 
@@ -22226,7 +22226,7 @@ namespace Google.Apis.Dataproc.v1.Data
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// Output only. The resource name of the workflow template, as described in
+        /// Identifier. The resource name of the workflow template, as described in
         /// https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource
         /// name of the template has the following format:
         /// projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For
