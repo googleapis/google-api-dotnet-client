@@ -5840,6 +5840,15 @@ namespace Google.Apis.CloudIdentity.v1beta1
             [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
             public virtual string PageToken { get; set; }
 
+            /// <summary>
+            /// Optional. Whether to return only the policies that the caller has access to. If `true`, the response
+            /// contains only those policies, which can be all or a subset of the customer's policies. If `false`, the
+            /// request fails with a `PERMISSION_DENIED` error when the caller doesn't have access to all of the
+            /// requested policies. Default: `false`.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("returnAccessibleResources", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<bool> ReturnAccessibleResources { get; set; }
+
             /// <summary>Gets the method name.</summary>
             public override string MethodName => "list";
 
@@ -5872,6 +5881,14 @@ namespace Google.Apis.CloudIdentity.v1beta1
                 RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                 {
                     Name = "pageToken",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("returnAccessibleResources", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "returnAccessibleResources",
                     IsRequired = false,
                     ParameterType = "query",
                     DefaultValue = null,
@@ -6053,6 +6070,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Metadata for ApproveDeviceUser LRO.</summary>
+    public class ApproveDeviceUserMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Request message for approving the device to access user data.</summary>
     public class ApproveDeviceUserRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -6076,6 +6100,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("deviceUser")]
         public virtual DeviceUser DeviceUser { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata for BlockDeviceUser LRO.</summary>
+    public class BlockDeviceUserMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -6288,6 +6319,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Metadata for CancelWipeDevice LRO.</summary>
+    public class CancelWipeDeviceMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Request message for cancelling an unfinished device wipe.</summary>
     public class CancelWipeDeviceRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -6313,6 +6351,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("device")]
         public virtual Device Device { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata for CancelWipeDeviceUser LRO.</summary>
+    public class CancelWipeDeviceUserMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -6666,6 +6711,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         public virtual string ScoreReason { get; set; }
     }
 
+    /// <summary>Metadata for CreateDevice LRO.</summary>
+    public class CreateDeviceMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Request message for creating a Company Owned device.</summary>
     public class CreateDeviceRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -6743,6 +6795,20 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("stringValue")]
         public virtual string StringValue { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata for DeleteDevice LRO.</summary>
+    public class DeleteDeviceMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata for DeleteDeviceUser LRO.</summary>
+    public class DeleteDeviceUserMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -8506,6 +8572,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Response message for signing out of the device.</summary>
+    public class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Metadata for UpdateClientState LRO.</summary>
     public class GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -8995,6 +9068,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
         public virtual string NextPageToken { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata for ListEndpointApps LRO.</summary>
+    public class ListEndpointAppsMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -10037,6 +10117,20 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Metadata for SignoutDeviceUser LRO.</summary>
+    public class SignoutDeviceUserMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for signing out of the device.</summary>
+    public class SignoutDeviceUserResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// The `Status` type defines a logical error model that is suitable for different programming environments,
     /// including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains
@@ -10076,6 +10170,20 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("role")]
         public virtual string Role { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata for UpdateClientState LRO.</summary>
+    public class UpdateClientStateMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata for UpdateDevice LRO.</summary>
+    public class UpdateDeviceMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
@@ -10224,6 +10332,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Metadata for WipeDevice LRO.</summary>
+    public class WipeDeviceMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Request message for wiping all data on the device.</summary>
     public class WipeDeviceRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -10258,6 +10373,13 @@ namespace Google.Apis.CloudIdentity.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("device")]
         public virtual Device Device { get; set; }
 
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Metadata for WipeDeviceUser LRO.</summary>
+    public class WipeDeviceUserMetadata : Google.Apis.Requests.IDirectResponseSchema
+    {
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
     }
