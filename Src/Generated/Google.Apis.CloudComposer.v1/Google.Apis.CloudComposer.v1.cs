@@ -3121,9 +3121,24 @@ namespace Google.Apis.CloudComposer.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("resilienceMode")]
         public virtual string ResilienceMode { get; set; }
 
+        /// <summary>
+        /// Optional. The configuration for hibernating and resuming the environment on a schedule. Supported for
+        /// environments that have `mode` set to `DEVELOPMENT`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scheduledHibernationConfig")]
+        public virtual ScheduledHibernationConfig ScheduledHibernationConfig { get; set; }
+
         /// <summary>Optional. The configuration settings for software inside the environment.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("softwareConfig")]
         public virtual SoftwareConfig SoftwareConfig { get; set; }
+
+        /// <summary>
+        /// Optional. The configuration for the user workloads (Kubernetes pods started using KubernetesPodOperator)
+        /// running in the composer-user-workloads namespace. This field is supported for Cloud Composer environments in
+        /// versions `composer-3-airflow-*.*.*` and newer.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("userWorkloadsConfig")]
+        public virtual UserWorkloadsConfig UserWorkloadsConfig { get; set; }
 
         /// <summary>Optional. The configuration settings for the Airflow web server App Engine instance.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("webServerConfig")]
@@ -4164,6 +4179,41 @@ namespace Google.Apis.CloudComposer.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// The configuration for hibernating and resuming the environment on a schedule. Supported for environments that
+    /// have `mode` set to `DEVELOPMENT`.
+    /// </summary>
+    public class ScheduledHibernationConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Whether hibernating and resuming the environment on a schedule is enabled.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
+        public virtual System.Nullable<bool> Enabled { get; set; }
+
+        /// <summary>
+        /// Optional. The cron expressions representing the times when the environment will automatically hibernate,
+        /// entering the `HIBERNATED` state.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hibernationSchedules")]
+        public virtual System.Collections.Generic.IList<string> HibernationSchedules { get; set; }
+
+        /// <summary>
+        /// Optional. The cron expressions representing the times when the environment will automatically resume,
+        /// entering the `RUNNING` state.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resumptionSchedules")]
+        public virtual System.Collections.Generic.IList<string> ResumptionSchedules { get; set; }
+
+        /// <summary>
+        /// Optional. Time zone that sets the context to interpret the schedule expressions. Expected format is
+        /// "UTC+05", "UTC-03", etc.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("timeZone")]
+        public virtual string TimeZone { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>The configuration for scheduled snapshot creation mechanism.</summary>
     public class ScheduledSnapshotsConfig : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -4432,6 +4482,21 @@ namespace Google.Apis.CloudComposer.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Configuration for user workloads in a Composer environment.</summary>
+    public class UserWorkloadsConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. A list of service accounts used by user workloads. Currently, only KubernetesPodOperator workloads
+        /// support usage of custom service accounts different from the environment service account. There is a limit of
+        /// 100 user workloads service accounts per Composer environment. Only used in Composer 3.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("serviceAccounts")]
+        public virtual System.Collections.Generic.IList<UserWorkloadsServiceAccount> ServiceAccounts { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// User workloads ConfigMap used by Airflow tasks that run with Kubernetes executor or KubernetesPodOperator.
     /// </summary>
@@ -4476,6 +4541,26 @@ namespace Google.Apis.CloudComposer.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Describes a Kubernetes Service Account and its corresponding Google Service Account.</summary>
+    public class UserWorkloadsServiceAccount : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The email address of the Google Service Account that will be used by the Kubernetes Service
+        /// Account.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("googleServiceAccount")]
+        public virtual string GoogleServiceAccount { get; set; }
+
+        /// <summary>
+        /// Required. The name of the Kubernetes Service Account to be created in the Kubernetes cluster.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("kubernetesServiceAccount")]
+        public virtual string KubernetesServiceAccount { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
