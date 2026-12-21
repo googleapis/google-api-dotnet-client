@@ -1182,7 +1182,7 @@ namespace Google.Apis.Keep.v1.Data
 
         /// <summary>
         /// Used if this section's content is a block of text. The length of the text content must be less than 20,000
-        /// characters.
+        /// characters when creating a note.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("text")]
         public virtual TextContent Text { get; set; }
