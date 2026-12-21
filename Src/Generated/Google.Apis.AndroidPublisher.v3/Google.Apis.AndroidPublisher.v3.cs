@@ -17000,6 +17000,13 @@ namespace Google.Apis.AndroidPublisher.v3.Data
         [Newtonsoft.Json.JsonPropertyAttribute("firstReleaseDate")]
         public virtual Date FirstReleaseDate { get; set; }
 
+        /// <summary>
+        /// The date when the app was first released in the United States. Empty if the release date in the United
+        /// States is unavailable.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("firstReleaseDateInTheUnitedStates")]
+        public virtual Date FirstReleaseDateInTheUnitedStates { get; set; }
+
         /// <summary>Whether the app has ads.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("hasInAppAds")]
         public virtual System.Nullable<bool> HasInAppAds { get; set; }
@@ -19744,8 +19751,8 @@ namespace Google.Apis.AndroidPublisher.v3.Data
     }
 
     /// <summary>
-    /// Response listing all releases for a given track that are either ready to be sent for review, in review,
-    /// approved, not approved or available.
+    /// Response listing all releases for a given track that are either ready to be sent for review, queued for review,
+    /// in review, approved, not approved or available.
     /// </summary>
     public class ListReleaseSummariesResponse : Google.Apis.Requests.IDirectResponseSchema
     {
