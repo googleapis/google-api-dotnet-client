@@ -9243,6 +9243,10 @@ namespace Google.Apis.Container.v1beta1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("desiredStackType")]
         public virtual string DesiredStackType { get; set; }
 
+        /// <summary>Optional. The desired target node version for the cluster.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("desiredTargetNodeVersion")]
+        public virtual string DesiredTargetNodeVersion { get; set; }
+
         /// <summary>
         /// The desired Cloud TPU configuration. This field is deprecated due to the deprecation of 2VM TPU. The end of
         /// life date for 2VM TPU is 2025-04-25.
