@@ -23,5 +23,11 @@
     "GCE_VM",
     "AZURE_VM",
     "AWS_EC2"
+  ],
+  "Google.Apis.NetworkManagement.v1.ProjectsResource+LocationsResource+NetworkMonitoringProvidersResource+MonitoringPointsResource+DownloadRecreateInstallScriptRequest.CloudDeploymentTypeEnum": [
+    "CLOUD_DEPLOYMENT_TYPE_UNSPECIFIED",
+    "TERRAFORM",
+    "CLOUD_FORMATION",
+    "BICEP"
   ]
 }
