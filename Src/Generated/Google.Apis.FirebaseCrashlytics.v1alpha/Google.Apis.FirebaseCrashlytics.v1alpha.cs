@@ -321,7 +321,13 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     this.service = service;
                 }
 
-                /// <summary>Fetch a batch of up to 100 events by name.</summary>
+                /// <summary>
+                /// Fetch a batch of up to 100 events by name. Every entry in `names` must match the `parent` app and
+                /// project (`project` may be `-`), or the entire request fails with `INVALID_ARGUMENT`. Requested event
+                /// IDs that do not exist for the `parent` app (including IDs belonging to another app) or lack retained
+                /// details (for example, not sampled for detailed storage on mobile, deleted via
+                /// `DeleteUserCrashReports`, or past the 90-day retention window) are omitted from the response.
+                /// </summary>
                 /// <param name="parent">
                 /// Required. The firebase application. Format: "projects/{project}/apps/{app_id}".
                 /// </param>
@@ -330,7 +336,13 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     return new BatchGetRequest(this.service, parent);
                 }
 
-                /// <summary>Fetch a batch of up to 100 events by name.</summary>
+                /// <summary>
+                /// Fetch a batch of up to 100 events by name. Every entry in `names` must match the `parent` app and
+                /// project (`project` may be `-`), or the entire request fails with `INVALID_ARGUMENT`. Requested event
+                /// IDs that do not exist for the `parent` app (including IDs belonging to another app) or lack retained
+                /// details (for example, not sampled for detailed storage on mobile, deleted via
+                /// `DeleteUserCrashReports`, or past the 90-day retention window) are omitted from the response.
+                /// </summary>
                 public class BatchGetRequest : FirebaseCrashlyticsBaseServiceRequest<Google.Apis.FirebaseCrashlytics.v1alpha.Data.BatchGetEventsResponse>
                 {
                     /// <summary>Constructs a new BatchGet request.</summary>
@@ -402,7 +414,15 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                 }
 
                 /// <summary>
-                /// List the events for an issue matching filter criteria, sorted in descending order by timestamp.
+                /// List the events for an issue matching filter criteria, sorted in descending order by timestamp. For
+                /// mobile apps, this method mirrors the Firebase console and returns only events for which full event
+                /// details were retained within the 90-day retention window. When an issue and app version generate
+                /// high event volume, Crashlytics retains full details for a representative sample of events rather
+                /// than every occurrence; events deleted via `DeleteUserCrashReports` are also omitted. All processed
+                /// events remain counted in `GetReport` aggregate metrics and exported to BigQuery, so use the
+                /// [Crashlytics BigQuery export](https://firebase.google.com/docs/crashlytics/bigquery-export) for
+                /// complete event-level exports or reconciliation. For web apps, this method returns up to 10,000
+                /// matching events from Cloud Logging and is subject to any configured web session sampling.
                 /// </summary>
                 /// <param name="parent">
                 /// Required. The Firebase application. Format: "projects/{project}/apps/{app_id}".
@@ -413,7 +433,15 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                 }
 
                 /// <summary>
-                /// List the events for an issue matching filter criteria, sorted in descending order by timestamp.
+                /// List the events for an issue matching filter criteria, sorted in descending order by timestamp. For
+                /// mobile apps, this method mirrors the Firebase console and returns only events for which full event
+                /// details were retained within the 90-day retention window. When an issue and app version generate
+                /// high event volume, Crashlytics retains full details for a representative sample of events rather
+                /// than every occurrence; events deleted via `DeleteUserCrashReports` are also omitted. All processed
+                /// events remain counted in `GetReport` aggregate metrics and exported to BigQuery, so use the
+                /// [Crashlytics BigQuery export](https://firebase.google.com/docs/crashlytics/bigquery-export) for
+                /// complete event-level exports or reconciliation. For web apps, this method returns up to 10,000
+                /// matching events from Cloud Logging and is subject to any configured web session sampling.
                 /// </summary>
                 public class ListRequest : FirebaseCrashlyticsBaseServiceRequest<Google.Apis.FirebaseCrashlytics.v1alpha.Data.ListEventsResponse>
                 {
@@ -566,21 +594,24 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     }
 
                     /// <summary>
-                    /// Optional. A space separated list of filter terms matched against the contents of the issue.
-                    /// Contents include the title and the stack trace. Matches must begin at alphanumeric tokens, i.e.,
-                    /// 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if
-                    /// all filter terms match. All non-alphanumeric characters are ignored for matching. Filtering is
-                    /// assumed to be prefix-search and order-independent unless phrases are surrounded by "". Any terms
-                    /// contained in quotes are searched using exact-match (given filter term "foo", we will not return
-                    /// "foobar"), and must appear in the order given exactly. To get order-dependence but
-                    /// prefix-search, use a * within the quotes ("abc foo*" will match "abc foobar", but not "foo abc"
-                    /// "abcd foobar", or "abc xyz foobar").
+                    /// Optional. Only available for `topIssues` reports; ignored on other reports and `ListEvents`. For
+                    /// mobile apps, matches substrings of the issue title and subtitle. For web apps, a space-separated
+                    /// list of filter terms matched against the contents of the issue (including the title and the
+                    /// stack trace): Matches must begin at alphanumeric tokens, i.e., 'util.Sorted' matches
+                    /// 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter terms
+                    /// match. All non-alphanumeric characters are ignored for matching. Filtering is assumed to be
+                    /// prefix-search and order-independent unless phrases are surrounded by "". Any terms contained in
+                    /// quotes are searched using exact-match (given filter term "foo", we will not return "foobar"),
+                    /// and must appear in the order given exactly. To get order-dependence but prefix-search, use a *
+                    /// within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc
+                    /// xyz foobar").
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filter.issue.content", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string FilterIssueContent { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. This field matches [Issue.error_type].
+                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set a single value for the parameter, or
@@ -590,7 +621,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual System.Nullable<FilterIssueErrorTypesEnum> FilterIssueErrorTypes { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. This field matches [Issue.error_type].
+                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set one or more values for the parameter. Do not set both this property and
@@ -600,7 +632,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual Google.Apis.Util.Repeatable<FilterIssueErrorTypesEnum> FilterIssueErrorTypesList { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. This field matches [Issue.error_type].
+                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     public enum FilterIssueErrorTypesEnum
                     {
@@ -622,14 +655,15 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     }
 
                     /// <summary>
-                    /// Optional. Only counts events in the given issue ID. This field matches [Issue.id].
+                    /// Optional. Only counts events in the given issue ID. This field matches Issue.id.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filter.issue.id", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string FilterIssueId { get; set; }
 
                     /// <summary>
-                    /// Optional. Only returns issues currently marked with the given signals. This field matches
-                    /// [Issue.signals.signal].
+                    /// Optional. Only returns issues currently marked with the given signals. Mobile `topIssues`
+                    /// reports only; ignored on other mobile reports and mobile `ListEvents`, and rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches IssueSignals.signal.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set a single value for the parameter, or
@@ -639,8 +673,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual System.Nullable<FilterIssueSignalsEnum> FilterIssueSignals { get; set; }
 
                     /// <summary>
-                    /// Optional. Only returns issues currently marked with the given signals. This field matches
-                    /// [Issue.signals.signal].
+                    /// Optional. Only returns issues currently marked with the given signals. Mobile `topIssues`
+                    /// reports only; ignored on other mobile reports and mobile `ListEvents`, and rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches IssueSignals.signal.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set one or more values for the parameter. Do not set both this property and
@@ -650,8 +685,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual Google.Apis.Util.Repeatable<FilterIssueSignalsEnum> FilterIssueSignalsList { get; set; }
 
                     /// <summary>
-                    /// Optional. Only returns issues currently marked with the given signals. This field matches
-                    /// [Issue.signals.signal].
+                    /// Optional. Only returns issues currently marked with the given signals. Mobile `topIssues`
+                    /// reports only; ignored on other mobile reports and mobile `ListEvents`, and rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches IssueSignals.signal.
                     /// </summary>
                     public enum FilterIssueSignalsEnum
                     {
@@ -678,14 +714,14 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
 
                     /// <summary>
                     /// Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given
-                    /// issue state. Only available for `topIssues` reports.
+                    /// issue state. Only available for `topIssues` reports; ignored on other reports and `ListEvents`.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filter.issue.state", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual System.Nullable<FilterIssueStateEnum> FilterIssueState { get; set; }
 
                     /// <summary>
                     /// Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given
-                    /// issue state. Only available for `topIssues` reports.
+                    /// issue state. Only available for `topIssues` reports; ignored on other reports and `ListEvents`.
                     /// </summary>
                     public enum FilterIssueStateEnum
                     {
@@ -708,7 +744,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
 
                     /// <summary>
                     /// Optional. Only includes events for issues with the given issue states. Only available for
-                    /// `topIssues` reports.
+                    /// `topIssues` reports; ignored on other reports and `ListEvents`. If omitted on `topIssues`:
+                    /// mobile apps default to `OPEN` issues only (specify `OPEN`, `CLOSED`, and `MUTED` to include all
+                    /// states), while web apps include all issue states by default.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set a single value for the parameter, or
@@ -719,7 +757,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
 
                     /// <summary>
                     /// Optional. Only includes events for issues with the given issue states. Only available for
-                    /// `topIssues` reports.
+                    /// `topIssues` reports; ignored on other reports and `ListEvents`. If omitted on `topIssues`:
+                    /// mobile apps default to `OPEN` issues only (specify `OPEN`, `CLOSED`, and `MUTED` to include all
+                    /// states), while web apps include all issue states by default.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set one or more values for the parameter. Do not set both this property and
@@ -730,7 +770,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
 
                     /// <summary>
                     /// Optional. Only includes events for issues with the given issue states. Only available for
-                    /// `topIssues` reports.
+                    /// `topIssues` reports; ignored on other reports and `ListEvents`. If omitted on `topIssues`:
+                    /// mobile apps default to `OPEN` issues only (specify `OPEN`, `CLOSED`, and `MUTED` to include all
+                    /// states), while web apps include all issue states by default.
                     /// </summary>
                     public enum FilterIssueStatesEnum
                     {
@@ -752,8 +794,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     }
 
                     /// <summary>
-                    /// Optional. Only counts events for the given issue variant ID. This field matches
-                    /// [IssueVariant.id].
+                    /// Optional. Only counts events for the given issue variant ID. Mobile apps only; rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches IssueVariant.id.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filter.issue.variantId", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string FilterIssueVariantId { get; set; }
@@ -774,9 +816,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual Google.Apis.Util.Repeatable<string> FilterVersionDisplayNames { get; set; }
 
                     /// <summary>
-                    /// Optional. Filters events by `crashlytics_session_id` and/or `custom_keys`
-                    /// (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys). Supported
-                    /// fields and forms: * `crashlytics_session_id` (mobile apps only; matches
+                    /// Optional. Filters events by `crashlytics_session_id` and/or
+                    /// [`custom_keys`](https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys).
+                    /// Supported fields and forms: * `crashlytics_session_id` (mobile apps only; matches
                     /// Event.crashlytics_session_id): * Equality: `crashlytics_session_id = "abc"` * Has:
                     /// `crashlytics_session_id:"abc"` (matches the same events as equality) * OR across session IDs:
                     /// `crashlytics_session_id = "abc" OR crashlytics_session_id = "def"` * `custom_keys.` (matches
@@ -793,22 +835,28 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     /// other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported in
                     /// values; for custom keys, use `custom_keys.:*` to match events that set a key to any value. This
                     /// filter expression applies in addition to the `filter` field above. The syntax is a subset of
-                    /// AIP-160 (https://google.aip.dev/160).
+                    /// [AIP-160](https://google.aip.dev/160).
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filterExpression", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string FilterExpression { get; set; }
 
-                    /// <summary>Optional. The maximum number of events per page. If omitted, defaults to 10.</summary>
+                    /// <summary>
+                    /// Optional. The maximum number of events per page. If omitted, defaults to 25 for mobile apps and
+                    /// 10 for web apps.
+                    /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual System.Nullable<int> PageSize { get; set; }
 
-                    /// <summary>Optional. A page token, received from a previous calls.</summary>
+                    /// <summary>
+                    /// Optional. A page token, received from a previous call. For mobile apps, this token is valid for
+                    /// 10 minutes after it is issued.
+                    /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string PageToken { get; set; }
 
                     /// <summary>
-                    /// Optional. The list of Event fields to include in the response. If omitted, the full event is
-                    /// returned.
+                    /// Optional. The list of Event fields to include in the response (mobile apps only; ignored for web
+                    /// apps). If omitted, the full event is returned.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("readMask", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual object ReadMask { get; set; }
@@ -1415,7 +1463,17 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     this.service = service;
                 }
 
-                /// <summary>Get a report with its computed results.</summary>
+                /// <summary>
+                /// Get a report with its computed results. Reports aggregate all processed events matching the
+                /// requested filters within the last 90 days (defaulting to the previous 7 days when `filter.interval`
+                /// is omitted). On mobile apps, `events_count` reflects all processed events (including events whose
+                /// detailed payloads were not retained), while distinct user and session counts are approximate. On web
+                /// apps, use `metrics_mode` to choose between observed and extrapolated counts. Individual reports may
+                /// cap the number of returned groups or apply default filters (for example, `topIssues` defaults to
+                /// `OPEN` issues on mobile apps); check each report's `usage` field from `ListReports` or `GetReport`
+                /// for report-specific behavior and limits. For complete event-level exports and reconciliation, use
+                /// the [Crashlytics BigQuery export](https://firebase.google.com/docs/crashlytics/bigquery-export).
+                /// </summary>
                 /// <param name="name">
                 /// Required. The report name. Format: "projects/{project}/apps/{app_id}/reports/{report}".
                 /// </param>
@@ -1424,7 +1482,17 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     return new GetRequest(this.service, name);
                 }
 
-                /// <summary>Get a report with its computed results.</summary>
+                /// <summary>
+                /// Get a report with its computed results. Reports aggregate all processed events matching the
+                /// requested filters within the last 90 days (defaulting to the previous 7 days when `filter.interval`
+                /// is omitted). On mobile apps, `events_count` reflects all processed events (including events whose
+                /// detailed payloads were not retained), while distinct user and session counts are approximate. On web
+                /// apps, use `metrics_mode` to choose between observed and extrapolated counts. Individual reports may
+                /// cap the number of returned groups or apply default filters (for example, `topIssues` defaults to
+                /// `OPEN` issues on mobile apps); check each report's `usage` field from `ListReports` or `GetReport`
+                /// for report-specific behavior and limits. For complete event-level exports and reconciliation, use
+                /// the [Crashlytics BigQuery export](https://firebase.google.com/docs/crashlytics/bigquery-export).
+                /// </summary>
                 public class GetRequest : FirebaseCrashlyticsBaseServiceRequest<Google.Apis.FirebaseCrashlytics.v1alpha.Data.Report>
                 {
                     /// <summary>Constructs a new Get request.</summary>
@@ -1576,21 +1644,24 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     }
 
                     /// <summary>
-                    /// Optional. A space separated list of filter terms matched against the contents of the issue.
-                    /// Contents include the title and the stack trace. Matches must begin at alphanumeric tokens, i.e.,
-                    /// 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if
-                    /// all filter terms match. All non-alphanumeric characters are ignored for matching. Filtering is
-                    /// assumed to be prefix-search and order-independent unless phrases are surrounded by "". Any terms
-                    /// contained in quotes are searched using exact-match (given filter term "foo", we will not return
-                    /// "foobar"), and must appear in the order given exactly. To get order-dependence but
-                    /// prefix-search, use a * within the quotes ("abc foo*" will match "abc foobar", but not "foo abc"
-                    /// "abcd foobar", or "abc xyz foobar").
+                    /// Optional. Only available for `topIssues` reports; ignored on other reports and `ListEvents`. For
+                    /// mobile apps, matches substrings of the issue title and subtitle. For web apps, a space-separated
+                    /// list of filter terms matched against the contents of the issue (including the title and the
+                    /// stack trace): Matches must begin at alphanumeric tokens, i.e., 'util.Sorted' matches
+                    /// 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter terms
+                    /// match. All non-alphanumeric characters are ignored for matching. Filtering is assumed to be
+                    /// prefix-search and order-independent unless phrases are surrounded by "". Any terms contained in
+                    /// quotes are searched using exact-match (given filter term "foo", we will not return "foobar"),
+                    /// and must appear in the order given exactly. To get order-dependence but prefix-search, use a *
+                    /// within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc
+                    /// xyz foobar").
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filter.issue.content", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string FilterIssueContent { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. This field matches [Issue.error_type].
+                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set a single value for the parameter, or
@@ -1600,7 +1671,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual System.Nullable<FilterIssueErrorTypesEnum> FilterIssueErrorTypes { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. This field matches [Issue.error_type].
+                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set one or more values for the parameter. Do not set both this property and
@@ -1610,7 +1682,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual Google.Apis.Util.Repeatable<FilterIssueErrorTypesEnum> FilterIssueErrorTypesList { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. This field matches [Issue.error_type].
+                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     public enum FilterIssueErrorTypesEnum
                     {
@@ -1632,14 +1705,15 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     }
 
                     /// <summary>
-                    /// Optional. Only counts events in the given issue ID. This field matches [Issue.id].
+                    /// Optional. Only counts events in the given issue ID. This field matches Issue.id.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filter.issue.id", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string FilterIssueId { get; set; }
 
                     /// <summary>
-                    /// Optional. Only returns issues currently marked with the given signals. This field matches
-                    /// [Issue.signals.signal].
+                    /// Optional. Only returns issues currently marked with the given signals. Mobile `topIssues`
+                    /// reports only; ignored on other mobile reports and mobile `ListEvents`, and rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches IssueSignals.signal.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set a single value for the parameter, or
@@ -1649,8 +1723,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual System.Nullable<FilterIssueSignalsEnum> FilterIssueSignals { get; set; }
 
                     /// <summary>
-                    /// Optional. Only returns issues currently marked with the given signals. This field matches
-                    /// [Issue.signals.signal].
+                    /// Optional. Only returns issues currently marked with the given signals. Mobile `topIssues`
+                    /// reports only; ignored on other mobile reports and mobile `ListEvents`, and rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches IssueSignals.signal.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set one or more values for the parameter. Do not set both this property and
@@ -1660,8 +1735,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual Google.Apis.Util.Repeatable<FilterIssueSignalsEnum> FilterIssueSignalsList { get; set; }
 
                     /// <summary>
-                    /// Optional. Only returns issues currently marked with the given signals. This field matches
-                    /// [Issue.signals.signal].
+                    /// Optional. Only returns issues currently marked with the given signals. Mobile `topIssues`
+                    /// reports only; ignored on other mobile reports and mobile `ListEvents`, and rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches IssueSignals.signal.
                     /// </summary>
                     public enum FilterIssueSignalsEnum
                     {
@@ -1688,14 +1764,14 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
 
                     /// <summary>
                     /// Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given
-                    /// issue state. Only available for `topIssues` reports.
+                    /// issue state. Only available for `topIssues` reports; ignored on other reports and `ListEvents`.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filter.issue.state", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual System.Nullable<FilterIssueStateEnum> FilterIssueState { get; set; }
 
                     /// <summary>
                     /// Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given
-                    /// issue state. Only available for `topIssues` reports.
+                    /// issue state. Only available for `topIssues` reports; ignored on other reports and `ListEvents`.
                     /// </summary>
                     public enum FilterIssueStateEnum
                     {
@@ -1718,7 +1794,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
 
                     /// <summary>
                     /// Optional. Only includes events for issues with the given issue states. Only available for
-                    /// `topIssues` reports.
+                    /// `topIssues` reports; ignored on other reports and `ListEvents`. If omitted on `topIssues`:
+                    /// mobile apps default to `OPEN` issues only (specify `OPEN`, `CLOSED`, and `MUTED` to include all
+                    /// states), while web apps include all issue states by default.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set a single value for the parameter, or
@@ -1729,7 +1807,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
 
                     /// <summary>
                     /// Optional. Only includes events for issues with the given issue states. Only available for
-                    /// `topIssues` reports.
+                    /// `topIssues` reports; ignored on other reports and `ListEvents`. If omitted on `topIssues`:
+                    /// mobile apps default to `OPEN` issues only (specify `OPEN`, `CLOSED`, and `MUTED` to include all
+                    /// states), while web apps include all issue states by default.
                     /// </summary>
                     /// <remarks>
                     /// Use this property to set one or more values for the parameter. Do not set both this property and
@@ -1740,7 +1820,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
 
                     /// <summary>
                     /// Optional. Only includes events for issues with the given issue states. Only available for
-                    /// `topIssues` reports.
+                    /// `topIssues` reports; ignored on other reports and `ListEvents`. If omitted on `topIssues`:
+                    /// mobile apps default to `OPEN` issues only (specify `OPEN`, `CLOSED`, and `MUTED` to include all
+                    /// states), while web apps include all issue states by default.
                     /// </summary>
                     public enum FilterIssueStatesEnum
                     {
@@ -1762,8 +1844,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     }
 
                     /// <summary>
-                    /// Optional. Only counts events for the given issue variant ID. This field matches
-                    /// [IssueVariant.id].
+                    /// Optional. Only counts events for the given issue variant ID. Mobile apps only; rejected with
+                    /// `INVALID_ARGUMENT` for web apps. This field matches IssueVariant.id.
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("filter.issue.variantId", Google.Apis.Util.RequestParameterType.Query)]
                     public virtual string FilterIssueVariantId { get; set; }
@@ -2409,7 +2491,7 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                 public virtual string Name { get; private set; }
 
                 /// <summary>
-                /// Optional. The list of ProfilingManagerConfig fields to update (`gcs_bucket`,
+                /// Optional. The list of ProfilingManagerConfig fields to update (`bucket`,
                 /// `heap_dump_collection_enabled`). If omitted, all populated (non-default) fields are updated; specify
                 /// an explicit `update_mask` (or `*`) when clearing a field to its default value (such as `""` or
                 /// `false`).
@@ -2462,7 +2544,10 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha.Data
     /// <summary>Response message for the BatchGetEvents method.</summary>
     public class BatchGetEventsResponse : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>The list of retrieved events.</summary>
+        /// <summary>
+        /// The list of retrieved events. Requested event IDs that do not exist for the parent app (including IDs
+        /// belonging to another app), or that lack retained details, are expired, or were deleted, are omitted.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("events")]
         public virtual System.Collections.Generic.IList<Event> Events { get; set; }
 
@@ -3523,7 +3608,10 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha.Data
     /// <summary>Response message for the ListEvents method.</summary>
     public class ListEventsResponse : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Returns one element per event, in descending order the by event timestamp.</summary>
+        /// <summary>
+        /// Returns one element per retained event, in descending order by event timestamp. On mobile apps, high-volume
+        /// issues return a representative sample of retained events rather than every processed event.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("events")]
         public virtual System.Collections.Generic.IList<Event> Events { get; set; }
 
@@ -3775,7 +3863,10 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha.Data
     /// <summary>
     /// Response message for the GetReport method. A report consists of the results of a query over an application's
     /// events. The events may be filtered by various criteria defined in the filters proto. The result will consist of
-    /// a number of paginated groups, of a type relevant to the report such as issues or device models.
+    /// a number of paginated groups, of a type relevant to the report such as issues or device models. On mobile apps,
+    /// `events_count` is an exact count across all processed events matching the filters, while distinct user and
+    /// session counts (`impacted_users_count`, `total_users_count`, `impacted_sessions_count`, and
+    /// `total_sessions_count`) are approximate.
     /// </summary>
     public class Report : Google.Apis.Requests.IDirectResponseSchema
     {
