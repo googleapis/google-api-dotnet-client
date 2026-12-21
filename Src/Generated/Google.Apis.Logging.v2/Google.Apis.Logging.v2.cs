@@ -7030,8 +7030,8 @@ namespace Google.Apis.Logging.v2
                 /// <summary>Updates a log scope.</summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The resource name of the log scope.Log scopes are only available in the global
-                /// location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+                /// Identifier. The resource name of the log scope.Log scopes are only available in the global location.
+                /// For example:projects/my-project/locations/global/logScopes/my-log-scope
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.Logging.v2.Data.LogScope body, string name)
                 {
@@ -7050,7 +7050,7 @@ namespace Google.Apis.Logging.v2
                     }
 
                     /// <summary>
-                    /// Output only. The resource name of the log scope.Log scopes are only available in the global
+                    /// Identifier. The resource name of the log scope.Log scopes are only available in the global
                     /// location. For example:projects/my-project/locations/global/logScopes/my-log-scope
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -13678,8 +13678,8 @@ namespace Google.Apis.Logging.v2
                 /// <summary>Updates a log scope.</summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The resource name of the log scope.Log scopes are only available in the global
-                /// location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+                /// Identifier. The resource name of the log scope.Log scopes are only available in the global location.
+                /// For example:projects/my-project/locations/global/logScopes/my-log-scope
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.Logging.v2.Data.LogScope body, string name)
                 {
@@ -13698,7 +13698,7 @@ namespace Google.Apis.Logging.v2
                     }
 
                     /// <summary>
-                    /// Output only. The resource name of the log scope.Log scopes are only available in the global
+                    /// Identifier. The resource name of the log scope.Log scopes are only available in the global
                     /// location. For example:projects/my-project/locations/global/logScopes/my-log-scope
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -18206,8 +18206,8 @@ namespace Google.Apis.Logging.v2
                 /// <summary>Updates a log scope.</summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
-                /// Output only. The resource name of the log scope.Log scopes are only available in the global
-                /// location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+                /// Identifier. The resource name of the log scope.Log scopes are only available in the global location.
+                /// For example:projects/my-project/locations/global/logScopes/my-log-scope
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.Logging.v2.Data.LogScope body, string name)
                 {
@@ -18226,7 +18226,7 @@ namespace Google.Apis.Logging.v2
                     }
 
                     /// <summary>
-                    /// Output only. The resource name of the log scope.Log scopes are only available in the global
+                    /// Identifier. The resource name of the log scope.Log scopes are only available in the global
                     /// location. For example:projects/my-project/locations/global/logScopes/my-log-scope
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -23879,7 +23879,7 @@ namespace Google.Apis.Logging.v2.Data
         public virtual string Description { get; set; }
 
         /// <summary>
-        /// Output only. The resource name of the log scope.Log scopes are only available in the global location. For
+        /// Identifier. The resource name of the log scope.Log scopes are only available in the global location. For
         /// example:projects/my-project/locations/global/logScopes/my-log-scope
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
@@ -24212,7 +24212,7 @@ namespace Google.Apis.Logging.v2.Data
         public virtual string Filter { get; set; }
 
         /// <summary>
-        /// Output only. The resource name of the view.For
+        /// Identifier. The resource name of the view.For
         /// example:projects/my-project/locations/global/buckets/my-bucket/views/my-view
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
