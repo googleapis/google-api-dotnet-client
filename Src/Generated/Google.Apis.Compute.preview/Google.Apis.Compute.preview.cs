@@ -36,6 +36,7 @@ namespace Google.Apis.Compute.preview
         {
             AcceleratorInterconnectMemberInstances = new AcceleratorInterconnectMemberInstancesResource(this);
             AcceleratorInterconnects = new AcceleratorInterconnectsResource(this);
+            AcceleratorPodControllers = new AcceleratorPodControllersResource(this);
             AcceleratorTypes = new AcceleratorTypesResource(this);
             Addresses = new AddressesResource(this);
             Advice = new AdviceResource(this);
@@ -260,6 +261,9 @@ namespace Google.Apis.Compute.preview
 
         /// <summary>Gets the AcceleratorInterconnects resource.</summary>
         public virtual AcceleratorInterconnectsResource AcceleratorInterconnects { get; }
+
+        /// <summary>Gets the AcceleratorPodControllers resource.</summary>
+        public virtual AcceleratorPodControllersResource AcceleratorPodControllers { get; }
 
         /// <summary>Gets the AcceleratorTypes resource.</summary>
         public virtual AcceleratorTypesResource AcceleratorTypes { get; }
@@ -1717,6 +1721,521 @@ namespace Google.Apis.Compute.preview
                 RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
                 {
                     Name = "pageToken",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+
+            /// <inheritdoc/>
+            public override string ApiVersion => "2026-10-01-preview";
+        }
+    }
+
+    /// <summary>The "acceleratorPodControllers" collection of methods.</summary>
+    public class AcceleratorPodControllersResource
+    {
+        private const string Resource = "acceleratorPodControllers";
+
+        /// <summary>The service which this resource belongs to.</summary>
+        private readonly Google.Apis.Services.IClientService service;
+
+        /// <summary>Constructs a new resource.</summary>
+        public AcceleratorPodControllersResource(Google.Apis.Services.IClientService service)
+        {
+            this.service = service;
+        }
+
+        /// <summary>Deletes the specified AcceleratorPodController resource.</summary>
+        /// <param name="project"><c>null</c></param>
+        /// <param name="zone"><c>null</c></param>
+        /// <param name="resourceId"><c>null</c></param>
+        public virtual DeleteRequest Delete(string project, string zone, string resourceId)
+        {
+            return new DeleteRequest(this.service, project, zone, resourceId);
+        }
+
+        /// <summary>Deletes the specified AcceleratorPodController resource.</summary>
+        public class DeleteRequest : ComputeBaseServiceRequest<Google.Apis.Compute.preview.Data.Operation>
+        {
+            /// <summary>Constructs a new Delete request.</summary>
+            public DeleteRequest(Google.Apis.Services.IClientService service, string project, string zone, string resourceId) : base(service)
+            {
+                Project = project;
+                Zone = zone;
+                ResourceId = resourceId;
+                InitParameters();
+            }
+
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("zone", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Zone { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("resourceId", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string ResourceId { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string RequestId { get; set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "delete";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "DELETE";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}";
+
+            /// <summary>Initializes Delete parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("zone", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "zone",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("resourceId", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "resourceId",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = @"[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}",
+                });
+                RequestParameters.Add("requestId", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "requestId",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+
+            /// <inheritdoc/>
+            public override string ApiVersion => "2026-10-01-preview";
+        }
+
+        /// <summary>Gets the specified AcceleratorPodController resource.</summary>
+        /// <param name="project"><c>null</c></param>
+        /// <param name="zone"><c>null</c></param>
+        /// <param name="resourceId"><c>null</c></param>
+        public virtual GetRequest Get(string project, string zone, string resourceId)
+        {
+            return new GetRequest(this.service, project, zone, resourceId);
+        }
+
+        /// <summary>Gets the specified AcceleratorPodController resource.</summary>
+        public class GetRequest : ComputeBaseServiceRequest<Google.Apis.Compute.preview.Data.AcceleratorPodController>
+        {
+            /// <summary>Constructs a new Get request.</summary>
+            public GetRequest(Google.Apis.Services.IClientService service, string project, string zone, string resourceId) : base(service)
+            {
+                Project = project;
+                Zone = zone;
+                ResourceId = resourceId;
+                InitParameters();
+            }
+
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("zone", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Zone { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("resourceId", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string ResourceId { get; private set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "get";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "GET";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}";
+
+            /// <summary>Initializes Get parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("zone", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "zone",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("resourceId", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "resourceId",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = @"[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}",
+                });
+            }
+
+            /// <inheritdoc/>
+            public override string ApiVersion => "2026-10-01-preview";
+        }
+
+        /// <summary>Inserts a new AcceleratorPodController resource.</summary>
+        /// <param name="body">The body of the request.</param>
+        /// <param name="project"><c>null</c></param>
+        /// <param name="zone"><c>null</c></param>
+        public virtual InsertRequest Insert(Google.Apis.Compute.preview.Data.AcceleratorPodController body, string project, string zone)
+        {
+            return new InsertRequest(this.service, body, project, zone);
+        }
+
+        /// <summary>Inserts a new AcceleratorPodController resource.</summary>
+        public class InsertRequest : ComputeBaseServiceRequest<Google.Apis.Compute.preview.Data.Operation>
+        {
+            /// <summary>Constructs a new Insert request.</summary>
+            public InsertRequest(Google.Apis.Services.IClientService service, Google.Apis.Compute.preview.Data.AcceleratorPodController body, string project, string zone) : base(service)
+            {
+                Project = project;
+                Zone = zone;
+                Body = body;
+                InitParameters();
+            }
+
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("zone", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Zone { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string RequestId { get; set; }
+
+            /// <summary>Gets or sets the body of this request.</summary>
+            Google.Apis.Compute.preview.Data.AcceleratorPodController Body { get; set; }
+
+            /// <summary>Returns the body of the request.</summary>
+            protected override object GetBody() => Body;
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "insert";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "POST";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "projects/{project}/zones/{zone}/acceleratorPodControllers";
+
+            /// <summary>Initializes Insert parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("zone", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "zone",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("requestId", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "requestId",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+
+            /// <inheritdoc/>
+            public override string ApiVersion => "2026-10-01-preview";
+        }
+
+        /// <summary>Lists the AcceleratorPodController resources in the specified zone.</summary>
+        /// <param name="project"><c>null</c></param>
+        /// <param name="zone"><c>null</c></param>
+        public virtual ListRequest List(string project, string zone)
+        {
+            return new ListRequest(this.service, project, zone);
+        }
+
+        /// <summary>Lists the AcceleratorPodController resources in the specified zone.</summary>
+        public class ListRequest : ComputeBaseServiceRequest<Google.Apis.Compute.preview.Data.AcceleratorPodControllersListResponse>
+        {
+            /// <summary>Constructs a new List request.</summary>
+            public ListRequest(Google.Apis.Services.IClientService service, string project, string zone) : base(service)
+            {
+                Project = project;
+                Zone = zone;
+                InitParameters();
+            }
+
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("zone", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Zone { get; private set; }
+
+            /// <summary>
+            /// A filter expression that filters resources listed in the response. Most Compute resources support two
+            /// types of filter expressions: expressions that support regular expressions and expressions that follow
+            /// API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request.
+            /// If you want to use AIP-160, your expression must specify the field name, an operator, and the value that
+            /// you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be
+            /// either `=`, `!=`, `&amp;gt;`, `&amp;lt;`, `&amp;lt;=`, `&amp;gt;=` or `:`.  For example, if you are
+            /// filtering Compute Engine instances, you can exclude instances named `example-instance` by specifying
+            /// `name != example-instance`.  The `:*` comparison can be used to test whether a key has been defined. For
+            /// example, to find all objects with `owner` label use:
+            /// ```
+            /// labels.owner:*
+            /// ```
+            /// You can also filter nested
+            /// fields. For example, you could specify `scheduling.automaticRestart = false` to include instances only
+            /// if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based
+            /// onresource labels.  To filter on multiple expressions, provide each separate expression within
+            /// parentheses. For example:
+            /// ```
+            /// (scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")
+            /// ```
+            /// By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions
+            /// explicitly. For example:
+            /// ```
+            /// (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND
+            /// (scheduling.automaticRestart = true)
+            /// ```
+            /// If you want to use a regular expression, use the `eq` (equal)
+            /// or `ne` (not equal) operator against a single un-parenthesized expression with or without quotes or
+            /// against multiple parenthesized expressions. Examples:  `fieldname eq unquoted literal` `fieldname eq
+            /// 'single quoted literal'` `fieldname eq "double quoted literal"` `(fieldname1 eq literal) (fieldname2 ne
+            /// "literal")`  The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
+            /// The literal value must match the entire field.  For example, to filter for instances that do not end
+            /// with name "instance", you would use `name ne .*instance`.  You cannot combine constraints on multiple
+            /// fields using regular expressions.  Note: For non-aggregated `list` requests, `filter` and `orderBy`
+            /// cannot be combined in the same request.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string Filter { get; set; }
+
+            /// <summary>
+            /// The maximum number of results per page that should be returned. If the number of available results is
+            /// larger than `maxResults`, Compute Engine returns a `nextPageToken` that can be used to get the next page
+            /// of results in subsequent list requests. Acceptable values are `0` to `500`, inclusive. (Default: `500`)
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("maxResults", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual System.Nullable<long> MaxResults { get; set; }
+
+            /// <summary>
+            /// Sorts list results by a certain order. By default, results are returned in alphanumerical order based on
+            /// the resource name.  You can also sort results in descending order based on the creation timestamp using
+            /// `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse
+            /// chronological order (newest result first). Use this to sort resources like operations so that the newest
+            /// operation is returned first.  Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+            /// desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is
+            /// not supported.  For `aggregatedList` requests, `orderBy` sorts resources within each individual location
+            /// (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list`
+            /// requests, `orderBy` cannot be combined with `filter` in the same request.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("orderBy", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string OrderBy { get; set; }
+
+            /// <summary>
+            /// Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned by a previous list
+            /// request to get the next page of results.
+            /// </summary>
+            [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string PageToken { get; set; }
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "list";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "GET";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "projects/{project}/zones/{zone}/acceleratorPodControllers";
+
+            /// <summary>Initializes List parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("zone", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "zone",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("filter", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "filter",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("maxResults", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "maxResults",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = "500",
+                    Pattern = null,
+                });
+                RequestParameters.Add("orderBy", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "orderBy",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "pageToken",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+            }
+
+            /// <inheritdoc/>
+            public override string ApiVersion => "2026-10-01-preview";
+        }
+
+        /// <summary>Patches the specified AcceleratorPodController resource.</summary>
+        /// <param name="body">The body of the request.</param>
+        /// <param name="project"><c>null</c></param>
+        /// <param name="zone"><c>null</c></param>
+        /// <param name="resourceId"><c>null</c></param>
+        public virtual PatchRequest Patch(Google.Apis.Compute.preview.Data.AcceleratorPodController body, string project, string zone, string resourceId)
+        {
+            return new PatchRequest(this.service, body, project, zone, resourceId);
+        }
+
+        /// <summary>Patches the specified AcceleratorPodController resource.</summary>
+        public class PatchRequest : ComputeBaseServiceRequest<Google.Apis.Compute.preview.Data.Operation>
+        {
+            /// <summary>Constructs a new Patch request.</summary>
+            public PatchRequest(Google.Apis.Services.IClientService service, Google.Apis.Compute.preview.Data.AcceleratorPodController body, string project, string zone, string resourceId) : base(service)
+            {
+                Project = project;
+                Zone = zone;
+                ResourceId = resourceId;
+                Body = body;
+                InitParameters();
+            }
+
+            [Google.Apis.Util.RequestParameterAttribute("project", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Project { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("zone", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string Zone { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("resourceId", Google.Apis.Util.RequestParameterType.Path)]
+            public virtual string ResourceId { get; private set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("requestId", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual string RequestId { get; set; }
+
+            [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
+            public virtual object UpdateMask { get; set; }
+
+            /// <summary>Gets or sets the body of this request.</summary>
+            Google.Apis.Compute.preview.Data.AcceleratorPodController Body { get; set; }
+
+            /// <summary>Returns the body of the request.</summary>
+            protected override object GetBody() => Body;
+
+            /// <summary>Gets the method name.</summary>
+            public override string MethodName => "patch";
+
+            /// <summary>Gets the HTTP method.</summary>
+            public override string HttpMethod => "PATCH";
+
+            /// <summary>Gets the REST path.</summary>
+            public override string RestPath => "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}";
+
+            /// <summary>Initializes Patch parameter list.</summary>
+            protected override void InitParameters()
+            {
+                base.InitParameters();
+                RequestParameters.Add("project", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "project",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("zone", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "zone",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("resourceId", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "resourceId",
+                    IsRequired = true,
+                    ParameterType = "path",
+                    DefaultValue = null,
+                    Pattern = @"[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}",
+                });
+                RequestParameters.Add("requestId", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "requestId",
+                    IsRequired = false,
+                    ParameterType = "query",
+                    DefaultValue = null,
+                    Pattern = null,
+                });
+                RequestParameters.Add("updateMask", new Google.Apis.Discovery.Parameter
+                {
+                    Name = "updateMask",
                     IsRequired = false,
                     ParameterType = "query",
                     DefaultValue = null,
@@ -120839,6 +121358,134 @@ namespace Google.Apis.Compute.preview.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// Represents a controller for managing out-of-band access to an accelerator domain (e.g., NVLink Domain).
+    /// </summary>
+    public class AcceleratorPodController : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. [Output Only] Creation timestamp inRFC3339 text format.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("creationTimestamp")]
+        public virtual string CreationTimestamp { get; set; }
+
+        /// <summary>An optional description of this resource.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>
+        /// Output only. [Output Only] The unique identifier for the resource. This identifier is defined by the server.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("id")]
+        public virtual System.Nullable<ulong> Id { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
+
+        /// <summary>
+        /// Map of management interfaces. Keys must be valid RFC1035 names and at most 63 characters long. For
+        /// TYPE_NVLINK_SWITCH_MONITORING interfaces, keys must match the pattern "gnmi-nvswitch-[0-8]" (e.g.,
+        /// "gnmi-nvswitch-0" through "gnmi-nvswitch-8"). For TYPE_NVLINK_SWITCH_DEBUG interfaces, keys must match the
+        /// pattern "gnoi-nvswitch-[0-8]" (e.g., "gnoi-nvswitch-0" through "gnoi-nvswitch-8").
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("managementInterfaces")]
+        public virtual System.Collections.Generic.IDictionary<string, ManagementInterface> ManagementInterfaces { get; set; }
+
+        /// <summary>
+        /// Required. The name of the resource, provided by the client when initially creating the resource. The
+        /// resource name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must match the
+        /// regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter,
+        /// and all following characters must be a dash, lowercase letter, or digit, except the last character, which
+        /// cannot be a dash.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Output only. [Output Only] Server-defined URL for the resource.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
+        public virtual string SelfLink { get; set; }
+
+        /// <summary>Output only. [Output Only] Server-defined URL for the resource with the resource ID.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("selfLinkWithId")]
+        public virtual string SelfLinkWithId { get; set; }
+
+        /// <summary>
+        /// Required. The target accelerator domain this controller manages. This must be a resolvable identifier for
+        /// the specific NVLink Domain or TPU system (e.g., a Reservation Sub-block URI). Example:
+        /// "projects/my-project/reservations/my-reservation/subBlocks/subblock-1".
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("target")]
+        public virtual string Target { get; set; }
+
+        /// <summary>Output only. [Output Only] URL of the zone where the accelerator pod controller resides.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("zone")]
+        public virtual string Zone { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    public class AcceleratorPodControllersListResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("items")]
+        public virtual System.Collections.Generic.IList<AcceleratorPodController> Items { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
+        public virtual string SelfLink { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("warning")]
+        public virtual WarningData Warning { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+
+        public class WarningData
+        {
+            /// <summary>
+            /// [Output Only] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if
+            /// there are no results in the response.
+            /// </summary>
+            [Newtonsoft.Json.JsonPropertyAttribute("code")]
+            public virtual string Code { get; set; }
+
+            /// <summary>
+            /// [Output Only] Metadata about this warning in key: value format. For example:  "data": [   {    "key":
+            /// "scope",    "value": "zones/us-east1-d"   }]
+            /// </summary>
+            [Newtonsoft.Json.JsonPropertyAttribute("data")]
+            public virtual System.Collections.Generic.IList<DataData> Data { get; set; }
+
+            /// <summary>[Output Only] A human-readable description of the warning code.</summary>
+            [Newtonsoft.Json.JsonPropertyAttribute("message")]
+            public virtual string Message { get; set; }
+
+            /// <summary>
+            /// [Output Only] Metadata about this warning in key: value format. For example:  "data": [   {    "key":
+            /// "scope",    "value": "zones/us-east1-d"   }]
+            /// </summary>
+            public class DataData
+            {
+                /// <summary>
+                /// [Output Only] A key that provides more detail on the warning being returned. For example, for
+                /// warnings where there are no results in a list request for a particular zone, this key might be scope
+                /// and the key value might be the zone name. Other examples might be a key indicating a deprecated
+                /// resource and a suggested replacement, or a warning about invalid network settings (for example, if
+                /// an instance attempts to perform IP forwarding but is not enabled for IP forwarding).
+                /// </summary>
+                [Newtonsoft.Json.JsonPropertyAttribute("key")]
+                public virtual string Key { get; set; }
+
+                /// <summary>[Output Only] A warning data value corresponding to the key.</summary>
+                [Newtonsoft.Json.JsonPropertyAttribute("value")]
+                public virtual string Value { get; set; }
+            }
+        }
+    }
+
     /// <summary>Info for accelerator topologies within a densely packed reservation.</summary>
     public class AcceleratorTopologiesInfo : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -122527,6 +123174,20 @@ namespace Google.Apis.Compute.preview.Data
         /// <summary>The log type that this config enables.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("logType")]
         public virtual string LogType { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Authentication configuration for the management interface, typically using mTLS.</summary>
+    public class AuthenticationConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Resource name of the Cloud Certificate Manager TrustConfig used to validate client certificates
+        /// for mTLS. Format: projects/{project}/locations/{location}/trustConfigs/{trust_config}
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("trustConfig")]
+        public virtual string TrustConfig { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -137827,6 +138488,12 @@ namespace Google.Apis.Compute.preview.Data
         public virtual string MachineType { get; set; }
 
         /// <summary>
+        /// Map of management interfaces. Keys must be valid RFC1035 names and at most 63 characters long.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("managementInterfaces")]
+        public virtual System.Collections.Generic.IDictionary<string, InstanceManagementInterface> ManagementInterfaces { get; set; }
+
+        /// <summary>
         /// The metadata key/value pairs assigned to this instance. This includes metadata keys that were explicitly
         /// defined for the instance.
         /// </summary>
@@ -140826,6 +141493,72 @@ namespace Google.Apis.Compute.preview.Data
         /// <summary>Output only. Error message.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("message")]
         public virtual string Message { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Represents Out-of-Band (OOB) Host Management Interface configuration details for direct host control.
+    /// </summary>
+    public class InstanceManagementInterface : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The authentication configuration for secure connection.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("authenticationConfig")]
+        public virtual InstanceManagementInterfaceAuthenticationConfig AuthenticationConfig { get; set; }
+
+        /// <summary>
+        /// The IPv4 internal IP address assigned to this management interface endpoint. This address will be used by
+        /// the customer to route traffic to the management interface.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ipv4Address")]
+        public virtual string Ipv4Address { get; set; }
+
+        /// <summary>
+        /// The IPv6 internal IP address assigned to this management interface endpoint. This address will be used by
+        /// the customer to route traffic to the management interface if IPv6 is supported and configured.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ipv6Address")]
+        public virtual string Ipv6Address { get; set; }
+
+        /// <summary>
+        /// The URL of the VPC network to which the management interface endpoint is attached. The customer must ensure
+        /// that this network is correctly configured for routing to the instance.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("network")]
+        public virtual string Network { get; set; }
+
+        /// <summary>Output only. [Output Only] The current state of the management interface endpoint.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("state")]
+        public virtual string State { get; set; }
+
+        /// <summary>
+        /// The URL of the subnetwork from which to assign the IP address for the endpoint. The subnetwork must belong
+        /// to the specified network and have available IP addresses.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("subnetwork")]
+        public virtual string Subnetwork { get; set; }
+
+        /// <summary>
+        /// Required. The type of management service this interface provides. Supported types include HOST_MANAGEMENT
+        /// for direct host control.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Authentication configuration for the management interface, typically using mTLS.</summary>
+    public class InstanceManagementInterfaceAuthenticationConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Resource name of the Cloud Certificate Manager TrustConfig used to validate client certificates
+        /// for mTLS. Format: projects/{project}/locations/{location}/trustConfigs/{trust_config}
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("trustConfig")]
+        public virtual string TrustConfig { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -147272,6 +148005,57 @@ namespace Google.Apis.Compute.preview.Data
                 public virtual string Value { get; set; }
             }
         }
+    }
+
+    /// <summary>
+    /// Represents a managed interface for an accelerator domain. It defines the network endpoint and authentication
+    /// configuration needed to access specific management services like NMX-C or gNMI.
+    /// </summary>
+    public class ManagementInterface : Google.Apis.Requests.IDirectResponseSchema
+    {
+        [Newtonsoft.Json.JsonPropertyAttribute("authenticationConfig")]
+        public virtual AuthenticationConfig AuthenticationConfig { get; set; }
+
+        /// <summary>
+        /// The IPv4 internal IP address assigned to this management interface endpoint. This address will be used by
+        /// the customer to route traffic to the management interface.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ipv4Address")]
+        public virtual string Ipv4Address { get; set; }
+
+        /// <summary>
+        /// The IPv6 internal IP address assigned to this management interface endpoint. This address will be used by
+        /// the customer to route traffic to the management interface if IPv6 is supported and configured.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("ipv6Address")]
+        public virtual string Ipv6Address { get; set; }
+
+        /// <summary>
+        /// The URL of the VPC network to which the management interface endpoint is attached. The customer must ensure
+        /// that this network is correctly configured for routing to the accelerator domain.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("network")]
+        public virtual string Network { get; set; }
+
+        [Newtonsoft.Json.JsonPropertyAttribute("state")]
+        public virtual string State { get; set; }
+
+        /// <summary>
+        /// The URL of the subnetwork from which to assign the IP address for the endpoint. The subnetwork must belong
+        /// to the specified network and have available IP addresses.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("subnetwork")]
+        public virtual string Subnetwork { get; set; }
+
+        /// <summary>
+        /// Required. The type of management service this interface provides. Supported types include NMX-C for
+        /// partition management and gNMI for switch monitoring.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
     }
 
     /// <summary>A metadata key/value entry.</summary>
@@ -166299,7 +167083,10 @@ namespace Google.Apis.Compute.preview.Data
 
     public class SubnetworksScopedList : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>A list of subnetworks contained in this scope.</summary>
+        /// <summary>
+        /// A list of subnetworks contained in this scope. If there are no subnetworks created within the specified
+        /// scope, then this field is not included in the results.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subnetworks")]
         public virtual System.Collections.Generic.IList<Subnetwork> Subnetworks { get; set; }
 
@@ -171891,6 +172678,11 @@ namespace Google.Apis.Compute.preview.Data
         [Newtonsoft.Json.JsonPropertyAttribute("identityCertificateEnabled")]
         public virtual System.Nullable<bool> IdentityCertificateEnabled { get; set; }
 
+        /// <summary>
+        /// The type of identity used by the instance. Supported values:  * `IDENTITY_TYPE_UNSPECIFIED`: Default value.
+        /// Equivalent to   `SERVICE_ACCOUNT`. * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+        /// identity. * `AGENT_IDENTITY`: The instance uses an agent identity as its default   identity.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("identityType")]
         public virtual string IdentityType { get; set; }
 
