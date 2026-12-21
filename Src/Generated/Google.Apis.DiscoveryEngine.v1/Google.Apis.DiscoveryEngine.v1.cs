@@ -43134,6 +43134,65 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
     }
 
     /// <summary>
+    /// A connector tool, whether agents may call it, and when the user approves a call, as the admin records them on
+    /// `DataConnector.connector_tools`. `enabled` and `hitl_mode` match Agent Registry's `toolEnabled` and `hitlMode`.
+    /// </summary>
+    public class GoogleCloudDiscoveryengineV1alphaConnectorTool : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The tool's behavior hints. Unset means not declared, which permission defaults treat as
+        /// mutating.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
+        public virtual GoogleCloudDiscoveryengineV1alphaToolAnnotations Annotations { get; set; }
+
+        /// <summary>
+        /// Output only. Whether the connector offers the tool: a registry action listed in BAPConfig.enabled_actions or
+        /// read-only and always on, a runtime tool whose DynamicTool.enabled is set, or a custom tool the connector
+        /// lists. Only an available tool can be updated.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("available")]
+        public virtual System.Nullable<bool> Available { get; set; }
+
+        /// <summary>
+        /// Optional. Whether agents may call the tool: true while the tool is available and the admin allows it. On
+        /// update, sets whether the admin allows it.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enabled")]
+        public virtual System.Nullable<bool> Enabled { get; set; }
+
+        /// <summary>
+        /// Optional. When the user must approve a call to the tool: the admin's choice, or the default
+        /// (`HITL_MODE_DISABLED` when the tool only reads, else `HITL_MODE_IF_UNSAFE`) when there is none. The mode is
+        /// `HITL_MODE_UNSPECIFIED` while the admin disallows the tool. On update, sets the admin's choice, and
+        /// `HITL_MODE_UNSPECIFIED` restores the default; an update that disallows the tool clears it.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hitlMode")]
+        public virtual string HitlMode { get; set; }
+
+        /// <summary>
+        /// Output only. One-line description of the tool, from the same source as title. Empty when neither source has
+        /// one.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("shortDescription")]
+        public virtual string ShortDescription { get; set; }
+
+        /// <summary>
+        /// Output only. Display name of the tool, from the connector registry or, for a tool the registry does not
+        /// declare, from the connector's runtime tool list. Equal to tool_name when neither has one.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
+
+        /// <summary>Required. System name of the tool, e.g. "create_issue".</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("toolName")]
+        public virtual string ToolName { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
     /// The contact info stored in resource level. If both project level and resource level is populated, the resource
     /// level contact info will override the project level contact info.
     /// </summary>
@@ -43941,6 +44000,14 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("connectorSourceId")]
         public virtual string ConnectorSourceId { get; set; }
+
+        /// <summary>
+        /// Optional. The connector's tools, each with whether it is available, whether agents may call it, and its HITL
+        /// mode. Built when the connector is read; only the admin's choices are stored. On update, each listed tool's
+        /// `enabled` and `hitl_mode` replace the admin's choice; only an available tool can change.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("connectorTools")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDiscoveryengineV1alphaConnectorTool> ConnectorTools { get; set; }
 
         /// <summary>
         /// Output only. The type of connector. Each source can only map to one type. For example, salesforce,
@@ -52686,6 +52753,36 @@ namespace Google.Apis.DiscoveryEngine.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("uri")]
         public virtual string Uri { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Field-for-field the MCP `ToolAnnotations`. An unset hint means "not declared", not false -- the MCP defaults of
+    /// true are not applied.
+    /// </summary>
+    public class GoogleCloudDiscoveryengineV1alphaToolAnnotations : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Meaningful only when `read_only_hint` is false.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("destructiveHint")]
+        public virtual System.Nullable<bool> DestructiveHint { get; set; }
+
+        /// <summary>Repeated calls with the same arguments have no additional effect.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("idempotentHint")]
+        public virtual System.Nullable<bool> IdempotentHint { get; set; }
+
+        /// <summary>The tool interacts with an open world of external entities.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("openWorldHint")]
+        public virtual System.Nullable<bool> OpenWorldHint { get; set; }
+
+        /// <summary>Presence-tracked: unset means the surface said nothing, not false.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("readOnlyHint")]
+        public virtual System.Nullable<bool> ReadOnlyHint { get; set; }
+
+        /// <summary>Human-readable title for the tool.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("title")]
+        public virtual string Title { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
