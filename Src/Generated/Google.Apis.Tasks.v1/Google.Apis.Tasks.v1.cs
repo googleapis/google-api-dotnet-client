@@ -1382,6 +1382,46 @@ namespace Google.Apis.Tasks.v1.Data
     }
 
     /// <summary>
+    /// Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either
+    /// specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one
+    /// of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year
+    /// (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a
+    /// zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay *
+    /// google.type.DateTime * google.protobuf.Timestamp
+    /// </summary>
+    public class Date : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a
+        /// year and month where the day isn't significant.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("day")]
+        public virtual System.Nullable<int> Day { get; set; }
+
+        /// <summary>Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("month")]
+        public virtual System.Nullable<int> Month { get; set; }
+
+        /// <summary>Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("year")]
+        public virtual System.Nullable<int> Year { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Deadline information for a task.</summary>
+    public class Deadline : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The deadline date: a calendar date without a time zone.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("date")]
+        public virtual Date Date { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
     /// Information about the Drive resource where a task was assigned from (the document, sheet, etc.).
     /// </summary>
     public class DriveResourceInfo : Google.Apis.Requests.IDirectResponseSchema
@@ -1426,26 +1466,35 @@ namespace Google.Apis.Tasks.v1.Data
         public virtual AssignmentInfo AssignmentInfo { get; set; }
 
         /// <summary>
-        /// Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not been
-        /// completed.
+        /// Optional. Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not
+        /// been completed.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("completed")]
         public virtual string Completed { get; set; }
 
         /// <summary>
-        /// Flag indicating whether the task has been deleted. For assigned tasks this field is read-only. They can only
-        /// be deleted by calling tasks.delete, in which case both the assigned task and the original task (in Docs or
-        /// Chat Spaces) are deleted. To delete the assigned task only, navigate to the assignment surface and unassign
-        /// the task from there. The default is False.
+        /// Optional. The date by which the task should be completed. Not permitted to be set on recurring tasks. In
+        /// `tasks.update`, omitting `deadline` leaves an existing deadline unchanged; to clear it, pass an empty
+        /// `deadline` object (`{}`). Clearing or omitting it never fails.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("deadline")]
+        public virtual Deadline Deadline { get; set; }
+
+        /// <summary>
+        /// Optional. Flag indicating whether the task has been deleted. For assigned tasks this field is read-only.
+        /// They can only be deleted by calling tasks.delete, in which case both the assigned task and the original task
+        /// (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate to the assignment surface
+        /// and unassign the task from there. The default is False.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("deleted")]
         public virtual System.Nullable<bool> Deleted { get; set; }
 
         /// <summary>
-        /// Scheduled date for the task (as an RFC 3339 timestamp). Optional. This represents the day that the task
+        /// Optional. Scheduled date for the task (as an RFC 3339 timestamp). This represents the day that the task
         /// should be done, or that the task is visible on the calendar grid. It doesn't represent the deadline of the
-        /// task. Only date information is recorded; the time portion of the timestamp is discarded when setting this
-        /// field. It isn't possible to read or write the time that a task is scheduled for using the API.
+        /// task; use `deadline` for that. Only date information is recorded; the time portion of the timestamp is
+        /// discarded when setting this field. It isn't possible to read or write the time that a task is scheduled for
+        /// using the API.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("due")]
         public virtual string Due { get; set; }
@@ -1474,7 +1523,7 @@ namespace Google.Apis.Tasks.v1.Data
         public virtual System.Collections.Generic.IList<LinksData> Links { get; set; }
 
         /// <summary>
-        /// Notes describing the task. Tasks assigned from Google Docs cannot have notes. Optional. Maximum length
+        /// Optional. Notes describing the task. Tasks assigned from Google Docs cannot have notes. Maximum length
         /// allowed: 8192 characters.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("notes")]
@@ -1501,11 +1550,11 @@ namespace Google.Apis.Tasks.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>Status of the task. This is either "needsAction" or "completed".</summary>
+        /// <summary>Optional. Status of the task. This is either "needsAction" or "completed".</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual string Status { get; set; }
 
-        /// <summary>Title of the task. Maximum length allowed: 1024 characters.</summary>
+        /// <summary>Optional. Title of the task. Maximum length allowed: 1024 characters.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
@@ -1558,7 +1607,7 @@ namespace Google.Apis.Tasks.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("selfLink")]
         public virtual string SelfLink { get; set; }
 
-        /// <summary>Title of the task list. Maximum length allowed: 1024 characters.</summary>
+        /// <summary>Optional. Title of the task list. Maximum length allowed: 1024 characters.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("title")]
         public virtual string Title { get; set; }
 
