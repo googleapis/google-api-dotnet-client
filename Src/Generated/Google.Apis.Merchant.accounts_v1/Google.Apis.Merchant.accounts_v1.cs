@@ -3338,7 +3338,15 @@ namespace Google.Apis.Merchant.accounts_v1
                 }
             }
 
-            /// <summary>Enable participation in the specified program for the account.</summary>
+            /// <summary>
+            /// Enable participation in the specified program for the account. Executing this method requires
+            /// administrator access. If the program is already enabled, this method returns the current Program without
+            /// making changes. Before calling this method, check eligibility with GetProgram. If the account isn't
+            /// eligible to participate in the program (for example, state is `NOT_ELIGIBLE`), this method returns a
+            /// `FAILED_PRECONDITION` error. For more information about error response formats and error reasons, see
+            /// [Handle error responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+            /// messages](https://developers.google.com/merchant/api/guides/error-messages).
+            /// </summary>
             /// <param name="body">The body of the request.</param>
             /// <param name="name">
             /// Required. The name of the program for which to enable participation for the given account. Format:
@@ -3349,7 +3357,15 @@ namespace Google.Apis.Merchant.accounts_v1
                 return new EnableRequest(this.service, body, name);
             }
 
-            /// <summary>Enable participation in the specified program for the account.</summary>
+            /// <summary>
+            /// Enable participation in the specified program for the account. Executing this method requires
+            /// administrator access. If the program is already enabled, this method returns the current Program without
+            /// making changes. Before calling this method, check eligibility with GetProgram. If the account isn't
+            /// eligible to participate in the program (for example, state is `NOT_ELIGIBLE`), this method returns a
+            /// `FAILED_PRECONDITION` error. For more information about error response formats and error reasons, see
+            /// [Handle error responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+            /// messages](https://developers.google.com/merchant/api/guides/error-messages).
+            /// </summary>
             public class EnableRequest : MerchantBaseServiceRequest<Google.Apis.Merchant.accounts_v1.Data.Program>
             {
                 /// <summary>Constructs a new Enable request.</summary>
@@ -8170,10 +8186,10 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// string. All tier benefits will be displayed to users as a list. Structured benefits will be used to generate
         /// a description of the benefit. For example, a `points_earning_benefit` with a
         /// `points_earning_benefit_annotation` of 5 points per $1 spent will be displayed to users as "5 points earned
-        /// per $1 spent". Only one `points_earning_benefit` and one `shipping_benefit` are allowed per tier, while up
-        /// to 10 `points_redemption_benefit` are allowed per tier. Free-form strings will be displayed to users as-is.
-        /// A maximum of 10 free-form string benefits are allowed per tier. These constraints are enforced during API
-        /// requests.
+        /// per $1 spent". Each tier allows the following benefits: - One `points_earning_benefit` - One
+        /// `shipping_benefit` - One `price_benefit` - Up to 10 `points_redemption_benefit` items Free-form strings will
+        /// be displayed to users as-is. A maximum of 10 free-form string benefits are allowed per tier. These
+        /// constraints are enforced during API requests.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("tierBenefits")]
         public virtual System.Collections.Generic.IList<TierBenefit> TierBenefits { get; set; }
@@ -8820,6 +8836,21 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("currencyCode")]
         public virtual string CurrencyCode { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Pricing benefit provided to the user.</summary>
+    public class PriceBenefit : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. Indicates whether this tier has a price benefit. This does not indicate whether the merchant has
+        /// configured loyalty prices. Setting this to true will create a reminder in the Merchant Center UI that a
+        /// price benefit should be configured.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hasPriceBenefit")]
+        public virtual System.Nullable<bool> HasPriceBenefit { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -9608,6 +9639,10 @@ namespace Google.Apis.Merchant.accounts_v1.Data
         /// <summary>Points redemption benefit.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pointsRedemptionBenefit")]
         public virtual PointsRedemptionBenefit PointsRedemptionBenefit { get; set; }
+
+        /// <summary>Price benefit.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("priceBenefit")]
+        public virtual PriceBenefit PriceBenefit { get; set; }
 
         /// <summary>Shipping benefit.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("shippingBenefit")]
