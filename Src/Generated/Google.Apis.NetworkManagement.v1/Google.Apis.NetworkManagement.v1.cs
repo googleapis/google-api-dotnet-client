@@ -2357,26 +2357,26 @@ namespace Google.Apis.NetworkManagement.v1
                         public enum CloudDeploymentTypeEnum
                         {
                             /// <summary>
-                            /// Default value. If unspecified, defaults to `TERRAFORM` for `GCE_VM`, `BICEP` for
-                            /// `AZURE_VM`, and `CLOUD_FORMATION` for `AWS_EC2`.
+                            /// Default value. If unspecified, defaults to `TERRAFORM` for Compute Engine VMs, `BICEP`
+                            /// for Azure VMs, and `CLOUD_FORMATION` for AWS EC2 instances.
                             /// </summary>
                             [Google.Apis.Util.StringValueAttribute("CLOUD_DEPLOYMENT_TYPE_UNSPECIFIED")]
                             CLOUDDEPLOYMENTTYPEUNSPECIFIED = 0,
 
                             /// <summary>
-                            /// Deploys using Terraform. Supported only for `GCE_VM`, `AZURE_VM`, and `AWS_EC2`
-                            /// deployments.
+                            /// Deploys using Terraform. Supported only for Compute Engine VMs, Azure VMs, and AWS EC2
+                            /// instances.
                             /// </summary>
                             [Google.Apis.Util.StringValueAttribute("TERRAFORM")]
                             TERRAFORM = 1,
 
                             /// <summary>
-                            /// Deploys using AWS CloudFormation. Supported only for `AWS_EC2` deployments.
+                            /// Deploys using AWS CloudFormation. Supported only for AWS EC2 instances.
                             /// </summary>
                             [Google.Apis.Util.StringValueAttribute("CLOUD_FORMATION")]
                             CLOUDFORMATION = 2,
 
-                            /// <summary>Deploys using Azure Bicep. Supported only for `AZURE_VM` deployments.</summary>
+                            /// <summary>Deploys using Azure Bicep. Supported only for Azure VMs.</summary>
                             [Google.Apis.Util.StringValueAttribute("BICEP")]
                             BICEP = 3,
                         }
@@ -2449,8 +2449,10 @@ namespace Google.Apis.NetworkManagement.v1
                         public virtual string NtpServerSecondaryAddress { get; set; }
 
                         /// <summary>
-                        /// Optional. For Google Cloud MPs, this field indicates whether the Monitoring Point is
-                        /// deployed in a Private Service Connect deployment. Not used for non-Google Cloud MPs.
+                        /// Optional. Whether the MonitoringPoint connects to the provider through private connectivity,
+                        /// such as Private Service Connect. If `true`, the package for a `GCE_VM`, `AZURE_VM`, or
+                        /// `AWS_EC2` MonitoringPoint uses the private endpoints of the provider; otherwise, it uses the
+                        /// public endpoints. Not used for other types.
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("privateConnectivityEnabled", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual System.Nullable<bool> PrivateConnectivityEnabled { get; set; }
@@ -2648,9 +2650,20 @@ namespace Google.Apis.NetworkManagement.v1
                     }
 
                     /// <summary>
-                    /// Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints
-                    /// whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with
-                    /// `FAILED_PRECONDITION`.
+                    /// Downloads an install script for recreating a specific MonitoringPoint with the same GUID. The
+                    /// returned file depends on how the MonitoringPoint is deployed: * Docker or Podman container: a
+                    /// tar.gz file with Docker Compose files. * Helm: a tar.gz file with Helm chart values files. *
+                    /// Compute Engine VM: a zip file with a Terraform package. * Azure VM: a zip file with an Azure
+                    /// Bicep package (default) or a Terraform package. * AWS EC2 instance: a zip file with an AWS
+                    /// CloudFormation package (default) or a Terraform package. A MonitoringPoint whose
+                    /// `deployment_type` is `DOCKER`, `PODMAN`, or `HELM` gets a container or Helm package, even if it
+                    /// runs in a cloud. Otherwise, `host.cloud_provider` (`GCP`, `Azure`, or `AWS`) determines whether
+                    /// it is a Compute Engine VM, Azure VM, or AWS EC2 instance. Other MonitoringPoints can't be
+                    /// recreated. Only MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated;
+                    /// otherwise, the request fails with `FAILED_PRECONDITION`. Before you deploy the recreated
+                    /// package, delete or stop the original container or Helm release, or delete the original VM, so
+                    /// that only one deployment connects with the GUID. The package of a Compute Engine VM, Azure VM,
+                    /// or AWS EC2 instance names its cloud resources after the hostname, which can't change.
                     /// </summary>
                     /// <param name="name">
                     /// Required. Resource name of the MonitoringPoint. Format:
@@ -2662,9 +2675,20 @@ namespace Google.Apis.NetworkManagement.v1
                     }
 
                     /// <summary>
-                    /// Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints
-                    /// whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with
-                    /// `FAILED_PRECONDITION`.
+                    /// Downloads an install script for recreating a specific MonitoringPoint with the same GUID. The
+                    /// returned file depends on how the MonitoringPoint is deployed: * Docker or Podman container: a
+                    /// tar.gz file with Docker Compose files. * Helm: a tar.gz file with Helm chart values files. *
+                    /// Compute Engine VM: a zip file with a Terraform package. * Azure VM: a zip file with an Azure
+                    /// Bicep package (default) or a Terraform package. * AWS EC2 instance: a zip file with an AWS
+                    /// CloudFormation package (default) or a Terraform package. A MonitoringPoint whose
+                    /// `deployment_type` is `DOCKER`, `PODMAN`, or `HELM` gets a container or Helm package, even if it
+                    /// runs in a cloud. Otherwise, `host.cloud_provider` (`GCP`, `Azure`, or `AWS`) determines whether
+                    /// it is a Compute Engine VM, Azure VM, or AWS EC2 instance. Other MonitoringPoints can't be
+                    /// recreated. Only MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated;
+                    /// otherwise, the request fails with `FAILED_PRECONDITION`. Before you deploy the recreated
+                    /// package, delete or stop the original container or Helm release, or delete the original VM, so
+                    /// that only one deployment connects with the GUID. The package of a Compute Engine VM, Azure VM,
+                    /// or AWS EC2 instance names its cloud resources after the hostname, which can't change.
                     /// </summary>
                     public class DownloadRecreateInstallScriptRequest : NetworkManagementBaseServiceRequest<Google.Apis.NetworkManagement.v1.Data.HttpBody>
                     {
@@ -2682,9 +2706,71 @@ namespace Google.Apis.NetworkManagement.v1
                         [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                         public virtual string Name { get; private set; }
 
-                        /// <summary>Optional. The hostname of the MonitoringPoint, e.g. "test-vm"</summary>
+                        /// <summary>
+                        /// Optional. Specifies the deployment type for recreating a Compute Engine VM, Azure VM, or AWS
+                        /// EC2 instance. Supported values: `TERRAFORM` for Compute Engine VMs; `BICEP` or `TERRAFORM`
+                        /// for Azure VMs; and `CLOUD_FORMATION` or `TERRAFORM` for AWS EC2 instances. If unspecified,
+                        /// defaults to `TERRAFORM`, `BICEP`, and `CLOUD_FORMATION`, respectively. Must be unspecified
+                        /// for container and Helm MonitoringPoints.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("cloudDeploymentType", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<CloudDeploymentTypeEnum> CloudDeploymentType { get; set; }
+
+                        /// <summary>
+                        /// Optional. Specifies the deployment type for recreating a Compute Engine VM, Azure VM, or AWS
+                        /// EC2 instance. Supported values: `TERRAFORM` for Compute Engine VMs; `BICEP` or `TERRAFORM`
+                        /// for Azure VMs; and `CLOUD_FORMATION` or `TERRAFORM` for AWS EC2 instances. If unspecified,
+                        /// defaults to `TERRAFORM`, `BICEP`, and `CLOUD_FORMATION`, respectively. Must be unspecified
+                        /// for container and Helm MonitoringPoints.
+                        /// </summary>
+                        public enum CloudDeploymentTypeEnum
+                        {
+                            /// <summary>
+                            /// Default value. If unspecified, defaults to `TERRAFORM` for Compute Engine VMs, `BICEP`
+                            /// for Azure VMs, and `CLOUD_FORMATION` for AWS EC2 instances.
+                            /// </summary>
+                            [Google.Apis.Util.StringValueAttribute("CLOUD_DEPLOYMENT_TYPE_UNSPECIFIED")]
+                            CLOUDDEPLOYMENTTYPEUNSPECIFIED = 0,
+
+                            /// <summary>
+                            /// Deploys using Terraform. Supported only for Compute Engine VMs, Azure VMs, and AWS EC2
+                            /// instances.
+                            /// </summary>
+                            [Google.Apis.Util.StringValueAttribute("TERRAFORM")]
+                            TERRAFORM = 1,
+
+                            /// <summary>
+                            /// Deploys using AWS CloudFormation. Supported only for AWS EC2 instances.
+                            /// </summary>
+                            [Google.Apis.Util.StringValueAttribute("CLOUD_FORMATION")]
+                            CLOUDFORMATION = 2,
+
+                            /// <summary>Deploys using Azure Bicep. Supported only for Azure VMs.</summary>
+                            [Google.Apis.Util.StringValueAttribute("BICEP")]
+                            BICEP = 3,
+                        }
+
+                        /// <summary>
+                        /// Optional. The hostname for the recreated MonitoringPoint, for example `test-vm`. * Container
+                        /// or Helm MonitoringPoint: it keeps the existing hostname unless you set a new one. A new
+                        /// hostname must contain only ASCII letters, digits, and hyphens, and start with a letter or
+                        /// digit. It's required if the existing hostname can't be used in the package. * Compute Engine
+                        /// VM, Azure VM, or AWS EC2 instance: it always keeps the existing hostname, like its GUID. A
+                        /// different hostname fails with `INVALID_ARGUMENT`.
+                        /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("hostname", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual string Hostname { get; set; }
+
+                        /// <summary>
+                        /// Optional. Whether the MonitoringPoint connects to the provider through private connectivity,
+                        /// such as Private Service Connect. If `true`, the package for a Compute Engine VM, Azure VM,
+                        /// or AWS EC2 instance uses the private endpoints of the provider; otherwise, it uses the
+                        /// public endpoints. It isn't taken from the existing MonitoringPoint, so set it again if that
+                        /// MonitoringPoint uses private connectivity. Ignored for container and Helm MonitoringPoints,
+                        /// whose packages have files for both the public and the private endpoints.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("privateConnectivityEnabled", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<bool> PrivateConnectivityEnabled { get; set; }
 
                         /// <summary>Gets the method name.</summary>
                         public override string MethodName => "downloadRecreateInstallScript";
@@ -2707,9 +2793,25 @@ namespace Google.Apis.NetworkManagement.v1
                                 DefaultValue = null,
                                 Pattern = @"^projects/[^/]+/locations/[^/]+/networkMonitoringProviders/[^/]+/monitoringPoints/[^/]+$",
                             });
+                            RequestParameters.Add("cloudDeploymentType", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "cloudDeploymentType",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
                             RequestParameters.Add("hostname", new Google.Apis.Discovery.Parameter
                             {
                                 Name = "hostname",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("privateConnectivityEnabled", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "privateConnectivityEnabled",
                                 IsRequired = false,
                                 ParameterType = "query",
                                 DefaultValue = null,
