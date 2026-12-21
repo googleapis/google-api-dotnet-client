@@ -3153,6 +3153,14 @@ namespace Google.Apis.CloudComposer.v1beta1.Data
         public virtual SoftwareConfig SoftwareConfig { get; set; }
 
         /// <summary>
+        /// Optional. The configuration for the user workloads (Kubernetes pods started using KubernetesPodOperator)
+        /// running in the composer-user-workloads namespace. This field is supported for Cloud Composer environments in
+        /// versions `composer-3-airflow-*.*.*` and newer.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("userWorkloadsConfig")]
+        public virtual UserWorkloadsConfig UserWorkloadsConfig { get; set; }
+
+        /// <summary>
         /// Optional. The configuration settings for the Airflow web server App Engine instance. This field is supported
         /// for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*.
         /// </summary>
@@ -4528,6 +4536,21 @@ namespace Google.Apis.CloudComposer.v1beta1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Configuration for user workloads in a Composer environment.</summary>
+    public class UserWorkloadsConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. A list of service accounts used by user workloads. Currently, only KubernetesPodOperator workloads
+        /// support usage of custom service accounts different from the environment service account. There is a limit of
+        /// 100 user workloads service accounts per Composer environment. Only used in Composer 3.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("serviceAccounts")]
+        public virtual System.Collections.Generic.IList<UserWorkloadsServiceAccount> ServiceAccounts { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// User workloads ConfigMap used by Airflow tasks that run with Kubernetes executor or KubernetesPodOperator.
     /// </summary>
@@ -4579,6 +4602,26 @@ namespace Google.Apis.CloudComposer.v1beta1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Describes a Kubernetes Service Account and its corresponding Google Service Account.</summary>
+    public class UserWorkloadsServiceAccount : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The email address of the Google Service Account that will be used by the Kubernetes Service
+        /// Account.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("googleServiceAccount")]
+        public virtual string GoogleServiceAccount { get; set; }
+
+        /// <summary>
+        /// Required. The name of the Kubernetes Service Account to be created in the Kubernetes cluster.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("kubernetesServiceAccount")]
+        public virtual string KubernetesServiceAccount { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
