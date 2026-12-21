@@ -62,9 +62,6 @@ namespace Google.Apis.Colab.v1
         {
             /// <summary>Read, write, and delete your Colab resources</summary>
             public static string Colaboratory = "https://www.googleapis.com/auth/colaboratory";
-
-            /// <summary>Read-only access to your Colab resources</summary>
-            public static string ColaboratoryReadonly = "https://www.googleapis.com/auth/colaboratory.readonly";
         }
 
         /// <summary>Available OAuth 2.0 scope constants for use with the Colab API.</summary>
@@ -72,9 +69,6 @@ namespace Google.Apis.Colab.v1
         {
             /// <summary>Read, write, and delete your Colab resources</summary>
             public const string Colaboratory = "https://www.googleapis.com/auth/colaboratory";
-
-            /// <summary>Read-only access to your Colab resources</summary>
-            public const string ColaboratoryReadonly = "https://www.googleapis.com/auth/colaboratory.readonly";
         }
 
         /// <summary>Gets the Operations resource.</summary>
