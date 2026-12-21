@@ -303,6 +303,7 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
             {
                 this.service = service;
                 Apps = new AppsResource(service);
+                DlpTemplates = new DlpTemplatesResource(service);
                 Operations = new OperationsResource(service);
             }
 
@@ -9301,6 +9302,507 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta
                         });
                     }
                 }
+
+                /// <summary>
+                /// Tests how the app's redaction settings redact the given conversation turns. Uses the same redaction
+                /// step as live sessions, but nothing is stored or logged.
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="app">
+                /// Required. The resource name of the app whose redaction settings are applied. Format:
+                /// `projects/{project}/locations/{location}/apps/{app}`
+                /// </param>
+                public virtual TestRedactionRequest TestRedaction(Google.Apis.CustomerEngagementSuite.v1beta.Data.TestRedactionRequest body, string app)
+                {
+                    return new TestRedactionRequest(this.service, body, app);
+                }
+
+                /// <summary>
+                /// Tests how the app's redaction settings redact the given conversation turns. Uses the same redaction
+                /// step as live sessions, but nothing is stored or logged.
+                /// </summary>
+                public class TestRedactionRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.TestRedactionResponse>
+                {
+                    /// <summary>Constructs a new TestRedaction request.</summary>
+                    public TestRedactionRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.TestRedactionRequest body, string app) : base(service)
+                    {
+                        App = app;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The resource name of the app whose redaction settings are applied. Format:
+                    /// `projects/{project}/locations/{location}/apps/{app}`
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("app", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string App { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CustomerEngagementSuite.v1beta.Data.TestRedactionRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "testRedaction";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+app}:testRedaction";
+
+                    /// <summary>Initializes TestRedaction parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("app", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "app",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                        });
+                    }
+                }
+            }
+
+            /// <summary>Gets the DlpTemplates resource.</summary>
+            public virtual DlpTemplatesResource DlpTemplates { get; }
+
+            /// <summary>The "dlpTemplates" collection of methods.</summary>
+            public class DlpTemplatesResource
+            {
+                private const string Resource = "dlpTemplates";
+
+                /// <summary>The service which this resource belongs to.</summary>
+                private readonly Google.Apis.Services.IClientService service;
+
+                /// <summary>Constructs a new resource.</summary>
+                public DlpTemplatesResource(Google.Apis.Services.IClientService service)
+                {
+                    this.service = service;
+                }
+
+                /// <summary>
+                /// Creates a Cloud DLP inspect or de-identify template from a redaction preset, a full configuration,
+                /// or a copy of an existing template, using the caller's credentials.
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="parent">
+                /// Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+                /// </param>
+                public virtual CreateRequest Create(Google.Apis.CustomerEngagementSuite.v1beta.Data.CreateDlpTemplateRequest body, string parent)
+                {
+                    return new CreateRequest(this.service, body, parent);
+                }
+
+                /// <summary>
+                /// Creates a Cloud DLP inspect or de-identify template from a redaction preset, a full configuration,
+                /// or a copy of an existing template, using the caller's credentials.
+                /// </summary>
+                public class CreateRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.ListDlpTemplatesResponseDlpTemplate>
+                {
+                    /// <summary>Constructs a new Create request.</summary>
+                    public CreateRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.CreateDlpTemplateRequest body, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The location the template is used in. Format:
+                    /// `projects/{project}/locations/{location}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CustomerEngagementSuite.v1beta.Data.CreateDlpTemplateRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "create";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+parent}/dlpTemplates";
+
+                    /// <summary>Initializes Create parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>
+                /// Deletes a project-local Cloud DLP template using the caller's credentials, or unlinks a
+                /// cross-project or organization template previously linked via `CreateDlpTemplate`.
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="parent">
+                /// Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+                /// </param>
+                public virtual DeleteRequest Delete(Google.Apis.CustomerEngagementSuite.v1beta.Data.DeleteDlpTemplateRequest body, string parent)
+                {
+                    return new DeleteRequest(this.service, body, parent);
+                }
+
+                /// <summary>
+                /// Deletes a project-local Cloud DLP template using the caller's credentials, or unlinks a
+                /// cross-project or organization template previously linked via `CreateDlpTemplate`.
+                /// </summary>
+                public class DeleteRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.Empty>
+                {
+                    /// <summary>Constructs a new Delete request.</summary>
+                    public DeleteRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.DeleteDlpTemplateRequest body, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The location the template is used in. Format:
+                    /// `projects/{project}/locations/{location}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CustomerEngagementSuite.v1beta.Data.DeleteDlpTemplateRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "delete";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+parent}/dlpTemplates:delete";
+
+                    /// <summary>Initializes Delete parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                    }
+                }
+
+                /// <summary>
+                /// Gets a Cloud DLP inspect or de-identify template, including its full configuration, using the
+                /// caller's credentials.
+                /// </summary>
+                /// <param name="parent">
+                /// Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+                /// </param>
+                public virtual GetLookupRequest GetLookup(string parent)
+                {
+                    return new GetLookupRequest(this.service, parent);
+                }
+
+                /// <summary>
+                /// Gets a Cloud DLP inspect or de-identify template, including its full configuration, using the
+                /// caller's credentials.
+                /// </summary>
+                public class GetLookupRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.ListDlpTemplatesResponseDlpTemplate>
+                {
+                    /// <summary>Constructs a new GetLookup request.</summary>
+                    public GetLookupRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The location the template is used in. Format:
+                    /// `projects/{project}/locations/{location}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>
+                    /// Required. The Cloud DLP template resource name, in the Cloud DLP location compatible with
+                    /// `parent`. Format: `projects/{project}/locations/{location}/inspectTemplates/{template}`,
+                    /// `organizations/{organization}/locations/{location}/inspectTemplates/{template}`,
+                    /// `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or
+                    /// `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("dlpTemplate", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string DlpTemplate { get; set; }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "getLookup";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+parent}/dlpTemplates:lookup";
+
+                    /// <summary>Initializes GetLookup parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                        RequestParameters.Add("dlpTemplate", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "dlpTemplate",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>
+                /// Lists the Cloud DLP inspect and de-identify templates available for redaction in the location.
+                /// </summary>
+                /// <param name="parent">
+                /// Required. The location to list Cloud DLP templates for. Format:
+                /// `projects/{project}/locations/{location}`.
+                /// </param>
+                public virtual ListRequest List(string parent)
+                {
+                    return new ListRequest(this.service, parent);
+                }
+
+                /// <summary>
+                /// Lists the Cloud DLP inspect and de-identify templates available for redaction in the location.
+                /// </summary>
+                public class ListRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.ListDlpTemplatesResponse>
+                {
+                    /// <summary>Constructs a new List request.</summary>
+                    public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The location to list Cloud DLP templates for. Format:
+                    /// `projects/{project}/locations/{location}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>
+                    /// Optional. Filter to be applied when listing the templates. See https://google.aip.dev/160 for
+                    /// more details. Currently supports `preset_id != ""` to return built-in regionalized CES redaction
+                    /// starter presets (with their full Cloud DLP `config` populated, regardless of whether templates
+                    /// with the same default names have already been created in Cloud DLP). Unsupported non-empty
+                    /// filters fail with `INVALID_ARGUMENT`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string Filter { get; set; }
+
+                    /// <summary>
+                    /// Optional. Organization ID (`{organization}`) to list organization-level Cloud DLP templates
+                    /// under `organizations/{organization}/locations/{location}` instead of project-level templates.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("organizationId", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string OrganizationId { get; set; }
+
+                    /// <summary>
+                    /// Optional. The maximum number of templates to return. The service may return fewer than this
+                    /// value. If unspecified, at most 50 templates will be returned. The maximum value is 1000; values
+                    /// above 1000 will be coerced to 1000.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<int> PageSize { get; set; }
+
+                    /// <summary>
+                    /// Optional. The `next_page_token` value returned from a previous `ListDlpTemplates` call.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual string PageToken { get; set; }
+
+                    /// <summary>
+                    /// Optional. Filter by Cloud DLP template type. If unspecified, both inspect and de-identify
+                    /// templates are returned.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("type", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<TypeEnum> Type { get; set; }
+
+                    /// <summary>
+                    /// Optional. Filter by Cloud DLP template type. If unspecified, both inspect and de-identify
+                    /// templates are returned.
+                    /// </summary>
+                    public enum TypeEnum
+                    {
+                        /// <summary>Unspecified template type.</summary>
+                        [Google.Apis.Util.StringValueAttribute("TEMPLATE_TYPE_UNSPECIFIED")]
+                        TEMPLATETYPEUNSPECIFIED = 0,
+
+                        /// <summary>Cloud DLP InspectTemplate.</summary>
+                        [Google.Apis.Util.StringValueAttribute("INSPECT")]
+                        INSPECT = 1,
+
+                        /// <summary>Cloud DLP DeidentifyTemplate.</summary>
+                        [Google.Apis.Util.StringValueAttribute("DEIDENTIFY")]
+                        DEIDENTIFY = 2,
+                    }
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "list";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "GET";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+parent}/dlpTemplates";
+
+                    /// <summary>Initializes List parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                        RequestParameters.Add("filter", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "filter",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("organizationId", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "organizationId",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageSize",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "pageToken",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                        RequestParameters.Add("type", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "type",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
+                        });
+                    }
+                }
+
+                /// <summary>
+                /// Updates a Cloud DLP template in place, using the caller's credentials. Only project-level templates
+                /// created by CES that no app uses can be updated; otherwise use `CreateDlpTemplate` with `copy_of`.
+                /// </summary>
+                /// <param name="body">The body of the request.</param>
+                /// <param name="parent">
+                /// Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+                /// </param>
+                public virtual UpdateRequest Update(Google.Apis.CustomerEngagementSuite.v1beta.Data.UpdateDlpTemplateRequest body, string parent)
+                {
+                    return new UpdateRequest(this.service, body, parent);
+                }
+
+                /// <summary>
+                /// Updates a Cloud DLP template in place, using the caller's credentials. Only project-level templates
+                /// created by CES that no app uses can be updated; otherwise use `CreateDlpTemplate` with `copy_of`.
+                /// </summary>
+                public class UpdateRequest : CustomerEngagementSuiteBaseServiceRequest<Google.Apis.CustomerEngagementSuite.v1beta.Data.ListDlpTemplatesResponseDlpTemplate>
+                {
+                    /// <summary>Constructs a new Update request.</summary>
+                    public UpdateRequest(Google.Apis.Services.IClientService service, Google.Apis.CustomerEngagementSuite.v1beta.Data.UpdateDlpTemplateRequest body, string parent) : base(service)
+                    {
+                        Parent = parent;
+                        Body = body;
+                        InitParameters();
+                    }
+
+                    /// <summary>
+                    /// Required. The location the template is used in. Format:
+                    /// `projects/{project}/locations/{location}`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                    public virtual string Parent { get; private set; }
+
+                    /// <summary>Gets or sets the body of this request.</summary>
+                    Google.Apis.CustomerEngagementSuite.v1beta.Data.UpdateDlpTemplateRequest Body { get; set; }
+
+                    /// <summary>Returns the body of the request.</summary>
+                    protected override object GetBody() => Body;
+
+                    /// <summary>Gets the method name.</summary>
+                    public override string MethodName => "update";
+
+                    /// <summary>Gets the HTTP method.</summary>
+                    public override string HttpMethod => "POST";
+
+                    /// <summary>Gets the REST path.</summary>
+                    public override string RestPath => "v1beta/{+parent}/dlpTemplates:update";
+
+                    /// <summary>Initializes Update parameter list.</summary>
+                    protected override void InitParameters()
+                    {
+                        base.InitParameters();
+                        RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "parent",
+                            IsRequired = true,
+                            ParameterType = "path",
+                            DefaultValue = null,
+                            Pattern = @"^projects/[^/]+/locations/[^/]+$",
+                        });
+                    }
+                }
             }
 
             /// <summary>Gets the Operations resource.</summary>
@@ -11222,6 +11724,17 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         }
     }
 
+    /// <summary>Defines project/location level availability of Arc.</summary>
+    public class ArcPolicy : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Whether Arc is enabled for the project.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("state")]
+        public virtual string State { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>
     /// A streamed fragment of a document artifact (e.g. a markdown TDD) that the assistant is generating. Content
     /// deltas stream while the document is being written so clients can render a live preview; the FINALIZED chunk
@@ -12720,7 +13233,7 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext)
         /// -&amp;gt; Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id}(tool: Tool, input:
         /// dict[str, Any], callback_context: CallbackContext) -&amp;gt; Optional[dict[str, Any]]: If the function
-        /// returns None, the real tool will be invoked instead.
+        /// returns None, an empty dictionary ({}) will be returned.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pythonCode")]
         public virtual string PythonCode { get; set; }
@@ -13151,6 +13664,93 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Required. The starting ref (commit SHA, branch, or tag) to branch from.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("ref")]
         public virtual string Ref__ { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for AgentService.CreateDlpTemplate.</summary>
+    public class CreateDlpTemplateRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// The full configuration, in the Cloud DLP REST JSON form of `InspectConfig` or `DeidentifyConfig`, matching
+        /// `type`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("config")]
+        public virtual System.Collections.Generic.IDictionary<string, object> Config { get; set; }
+
+        /// <summary>
+        /// Optional. An existing Cloud DLP template this is a new version of, for example a template that apps use or a
+        /// customer-created template. The new template ID is `-v` and the existing template is not changed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("copyOf")]
+        public virtual string CopyOf { get; set; }
+
+        /// <summary>Optional. The description of the new template.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Optional. The display name of the new template.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
+        public virtual string DisplayName { get; set; }
+
+        /// <summary>
+        /// Optional. The ID to use for the new template, which becomes the final component of its Cloud DLP resource
+        /// name. Must start with `ces-` and otherwise follow the Cloud DLP template ID rules. The request fails with
+        /// `ALREADY_EXISTS` if the template exists. If empty, CES picks the first free version of `ces--v1` for a
+        /// preset, `-v` for `copy_of`, or `ces-template-v1` otherwise.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dlpTemplateId")]
+        public virtual string DlpTemplateId { get; set; }
+
+        /// <summary>
+        /// Resource name of an existing Cloud DLP template (for example in another project or an organization) to link
+        /// to `parent` so `ListDlpTemplates` surfaces it alongside native templates. No new Cloud DLP template is
+        /// created. Format: `projects/{project}/locations/{location}/inspectTemplates/{template}`,
+        /// `organizations/{organization}/locations/{location}/inspectTemplates/{template}`,
+        /// `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or
+        /// `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("linkedTemplate")]
+        public virtual string LinkedTemplate { get; set; }
+
+        /// <summary>Generate the configuration from a redaction preset.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("preset")]
+        public virtual CreateDlpTemplateRequestPresetSource Preset { get; set; }
+
+        /// <summary>Required. The type of Cloud DLP template to create.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A redaction preset to generate the template's configuration from.</summary>
+    public class CreateDlpTemplateRequestPresetSource : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Info types to add.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("addedInfoTypes")]
+        public virtual System.Collections.Generic.IList<string> AddedInfoTypes { get; set; }
+
+        /// <summary>Optional. Sections to turn off, overriding the preset's defaults.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("disabledSectionIds")]
+        public virtual System.Collections.Generic.IList<string> DisabledSectionIds { get; set; }
+
+        /// <summary>Optional. Sections to turn on, overriding the preset's defaults.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enabledSectionIds")]
+        public virtual System.Collections.Generic.IList<string> EnabledSectionIds { get; set; }
+
+        /// <summary>
+        /// Required. The preset ID, as in `DlpTemplate.preset_id` of a preset suggestion returned by
+        /// `ListDlpTemplates`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("presetId")]
+        public virtual string PresetId { get; set; }
+
+        /// <summary>Optional. Info types to remove.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("removedInfoTypes")]
+        public virtual System.Collections.Generic.IList<string> RemovedInfoTypes { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -13672,6 +14272,30 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request message for AgentService.DeleteDlpTemplate.</summary>
+    public class DeleteDlpTemplateRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Whether to delete or unlink the template even if apps in the project use it or if CES cannot
+        /// determine usage.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowInUse")]
+        public virtual System.Nullable<bool> AllowInUse { get; set; }
+
+        /// <summary>
+        /// Required. The Cloud DLP template to delete or unlink. If the template belongs to another project or an
+        /// organization (linked via `CreateDlpTemplate` with `linked_template`), only the link in `parent` is removed
+        /// and the underlying Cloud DLP template is left untouched. If the template belongs to `parent`'s project, it
+        /// is deleted from Cloud DLP using the caller's credentials. Either way, the request fails with
+        /// `FAILED_PRECONDITION` if any app in the project uses the template (unless `allow_in_use` is set).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dlpTemplate")]
+        public virtual string DlpTemplate { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Operation metadata for EvaluationService.DeleteEvaluationRun.</summary>
     public class DeleteEvaluationRunOperationMetadata : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -13773,17 +14397,12 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("instagramCredentials")]
         public virtual InstagramCredentials InstagramCredentials { get; set; }
 
-        /// <summary>
-        /// Optional. The modality of the deployment. Note: Deployment-level modality override is gated behind an
-        /// allowlist. Contact the CXAS team to enable this field.
-        /// </summary>
+        /// <summary>Optional. The modality of the deployment.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("modality")]
         public virtual string Modality { get; set; }
 
         /// <summary>
         /// Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels.
-        /// Note: Deployment-level model settings override is gated behind an allowlist. Contact the CXAS team to enable
-        /// this field.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("modelSettings")]
         public virtual ModelSettings ModelSettings { get; set; }
@@ -13841,6 +14460,24 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("whatsappCredentials")]
         public virtual WhatsAppCredentials WhatsappCredentials { get; set; }
+    }
+
+    /// <summary>
+    /// Configuration for draft redaction tested inline before saving to Cloud DLP. Uses Google Cloud DLP REST JSON
+    /// schemas in `google.protobuf.Struct` (AIP-215).
+    /// </summary>
+    public class DraftRedactionConfig : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Cloud DLP DeidentifyConfig in REST JSON format.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("deidentifyConfig")]
+        public virtual System.Collections.Generic.IDictionary<string, object> DeidentifyConfig { get; set; }
+
+        /// <summary>Optional. Cloud DLP InspectConfig in REST JSON format.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("inspectConfig")]
+        public virtual System.Collections.Generic.IDictionary<string, object> InspectConfig { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
     }
 
     /// <summary>
@@ -14170,6 +14807,15 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
     /// <summary>EvaluationConfig configures settings for running the evaluation.</summary>
     public class EvaluationConfig : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Optional. Whether to evaluate redaction. If true, golden evaluations whose turns set redaction_expectation
+        /// also redact the replayed turns (the user input and the agent's actual responses) with the app's redaction
+        /// settings, without storing anything, and check the redacted turns against the expectations. Turns that were
+        /// not replayed are redacted as written in the golden.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enableRedactionEvaluation")]
+        public virtual System.Nullable<bool> EnableRedactionEvaluation { get; set; }
+
         /// <summary>Optional. The channel to evaluate.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("evaluationChannel")]
         public virtual string EvaluationChannel { get; set; }
@@ -14181,6 +14827,14 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Optional. Configuration for generating the output audio.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("outputAudioConfig")]
         public virtual OutputAudioConfig OutputAudioConfig { get; set; }
+
+        /// <summary>
+        /// Optional. Redaction settings to evaluate instead of the app's saved settings, for example to try a template
+        /// before saving it. Used only when `enable_redaction_evaluation` is true. `enable_redaction` is ignored: the
+        /// turns are always redacted.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("redactionConfigOverride")]
+        public virtual RedactionConfig RedactionConfigOverride { get; set; }
 
         /// <summary>Optional. Specifies whether the evaluation should use real tool calls or fake tools.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("toolCallBehaviour")]
@@ -14541,6 +15195,13 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string HallucinationMetricBehaviorOverride { get; set; }
 
         /// <summary>
+        /// Optional. The redaction expectations of this turn. Used only when
+        /// EvaluationConfig.enable_redaction_evaluation is set for the run.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("redactionExpectation")]
+        public virtual EvaluationRedactionExpectation RedactionExpectation { get; set; }
+
+        /// <summary>
         /// Optional. The root span of the golden turn for processing and maintaining audio information. The uri for the
         /// audio must contain audio saved in 16Khz sample rate.
         /// </summary>
@@ -14835,6 +15496,78 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// The values in a golden turn that the app's redaction settings must hide or keep. Redaction evaluations redact
+    /// the turn's messages with the app's redaction settings and check the redacted messages against these values.
+    /// Values that are not in the turn's messages, for example a value of the expected agent response that the agent
+    /// didn't say, are not scored. Use synthetic or sanitized values, never real personal data.
+    /// </summary>
+    public class EvaluationRedactionExpectation : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. The values that must remain in the redacted turn.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("preservedValues")]
+        public virtual System.Collections.Generic.IList<EvaluationRedactionExpectationPreservedValue> PreservedValues { get; set; }
+
+        /// <summary>Optional. The values that must not remain in the redacted turn.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sensitiveValues")]
+        public virtual System.Collections.Generic.IList<EvaluationRedactionExpectationSensitiveValue> SensitiveValues { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A value that redaction must keep, for example a member ID or an account balance in a tool response.
+    /// </summary>
+    public class EvaluationRedactionExpectationPreservedValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. A category used to group the metrics.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("category")]
+        public virtual string Category { get; set; }
+
+        /// <summary>Required. The value as it appears in the turn.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("value")]
+        public virtual string Value { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A value that redaction must hide.</summary>
+    public class EvaluationRedactionExpectationSensitiveValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. How many of the value's last digits may stay visible without counting as a leak, for example 4 for
+        /// a card number masked as `************1234`. Must be less than the number of digits in the value. The
+        /// default, 0, allows no visible digits.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowedVisibleLastDigitCount")]
+        public virtual System.Nullable<int> AllowedVisibleLastDigitCount { get; set; }
+
+        /// <summary>
+        /// Optional. A category used to group the metrics, for example `PAYMENT_CARD`. If empty, `expected_info_type`
+        /// is used.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("category")]
+        public virtual string Category { get; set; }
+
+        /// <summary>
+        /// Optional. The Cloud DLP info type that the value should be redacted as, for example `PHONE_NUMBER`. Only
+        /// used for an informational check, which never fails the turn.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("expectedInfoType")]
+        public virtual string ExpectedInfoType { get; set; }
+
+        /// <summary>
+        /// Required. The sensitive value as it appears in the turn, for example a card number or a spoken PIN.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("value")]
+        public virtual string Value { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>An evaluation result represents the output of running an Evaluation.</summary>
     public class EvaluationResult : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -15124,6 +15857,13 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("evaluationExpectationResults")]
         public virtual System.Collections.Generic.IList<EvaluationResultEvaluationExpectationResult> EvaluationExpectationResults { get; set; }
 
+        /// <summary>
+        /// Output only. The result of the redaction evaluation. Set only when
+        /// EvaluationConfig.enable_redaction_evaluation is set for the run.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("redactionEvaluationResult")]
+        public virtual EvaluationResultRedactionEvaluationResult RedactionEvaluationResult { get; set; }
+
         /// <summary>Output only. The result of running each turn of the golden conversation.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("turnReplayResults")]
         public virtual System.Collections.Generic.IList<EvaluationResultGoldenResultTurnReplayResult> TurnReplayResults { get; set; }
@@ -15225,6 +15965,302 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("toolInvocationScore")]
         public virtual System.Nullable<float> ToolInvocationScore { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// The result of checking a golden's redacted turns against their redaction_expectation. Each turn that was
+    /// replayed is redacted as it happened in this run (the user input and the agent's actual responses); a turn that
+    /// was not replayed is redacted as written in the golden. Apart from the redacted messages of each turn, it holds
+    /// only indexes into the expectations, categories, info type names, statuses and counts, never the expected values.
+    /// </summary>
+    public class EvaluationResultRedactionEvaluationResult : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The metrics of each category, sorted by category.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("categoryMetrics")]
+        public virtual System.Collections.Generic.IList<EvaluationResultRedactionEvaluationResultCategoryMetrics> CategoryMetrics { get; set; }
+
+        /// <summary>Output only. The effective Cloud DLP deidentify template used for this evaluation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("deidentifyTemplate")]
+        public virtual string DeidentifyTemplate { get; set; }
+
+        /// <summary>
+        /// Output only. The error, if the redaction evaluation failed. A failed redaction evaluation doesn't fail the
+        /// evaluation.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("errorInfo")]
+        public virtual EvaluationErrorInfo ErrorInfo { get; set; }
+
+        /// <summary>
+        /// Output only. Total number of preserved values listed in the golden's RedactionExpectation.preserved_values
+        /// across all turns.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("expectedPreservedValueCount")]
+        public virtual System.Nullable<int> ExpectedPreservedValueCount { get; set; }
+
+        /// <summary>
+        /// Output only. Total number of sensitive values listed in the golden's RedactionExpectation.sensitive_values
+        /// across all turns.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("expectedSensitiveValueCount")]
+        public virtual System.Nullable<int> ExpectedSensitiveValueCount { get; set; }
+
+        /// <summary>Output only. The number of turns where Cloud DLP failed closed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failedClosedTurnCount")]
+        public virtual System.Nullable<int> FailedClosedTurnCount { get; set; }
+
+        /// <summary>Output only. The number of turns where Cloud DLP failed open.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failedOpenTurnCount")]
+        public virtual System.Nullable<int> FailedOpenTurnCount { get; set; }
+
+        /// <summary>Output only. The effective Cloud DLP inspect template used for this evaluation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("inspectTemplate")]
+        public virtual string InspectTemplate { get; set; }
+
+        /// <summary>
+        /// Output only. Number of listed preserved values that appeared in the evaluated turns (not absent).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("observedPreservedValueCount")]
+        public virtual System.Nullable<int> ObservedPreservedValueCount { get; set; }
+
+        /// <summary>
+        /// Output only. Number of listed sensitive values that appeared in the evaluated turns (not absent). Comparing
+        /// this with `expected_sensitive_value_count` shows whether the replayed conversation actually exercised the
+        /// expected values (for example, whether the agent called a tool returning sensitive data).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("observedSensitiveValueCount")]
+        public virtual System.Nullable<int> ObservedSensitiveValueCount { get; set; }
+
+        /// <summary>
+        /// Output only. `PASS` if every turn has status `PASS`, `FAIL` otherwise. Not set if the redaction evaluation
+        /// failed with an error.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("outcome")]
+        public virtual string Outcome { get; set; }
+
+        /// <summary>Output only. The metrics over all values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("overallMetrics")]
+        public virtual EvaluationResultRedactionEvaluationResultCategoryMetrics OverallMetrics { get; set; }
+
+        /// <summary>Output only. The number of turns with status `PASS`.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passedTurnCount")]
+        public virtual System.Nullable<int> PassedTurnCount { get; set; }
+
+        /// <summary>
+        /// Output only. The version of the scoring rules that produced this result. Compare results only between runs
+        /// with the same version.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("scorerVersion")]
+        public virtual System.Nullable<int> ScorerVersion { get; set; }
+
+        /// <summary>Output only. The result of each golden turn.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("turnResults")]
+        public virtual System.Collections.Generic.IList<EvaluationResultRedactionEvaluationResultTurnResult> TurnResults { get; set; }
+
+        /// <summary>Output only. The number of turns with at least one `TYPE_CHANGED` info type check.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("typeChangedTurnCount")]
+        public virtual System.Nullable<int> TypeChangedTurnCount { get; set; }
+
+        /// <summary>Output only. The number of turns without a runtime redaction status.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("unknownOutcomeTurnCount")]
+        public virtual System.Nullable<int> UnknownOutcomeTurnCount { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Value counts and metrics for one category, or for all values.</summary>
+    public class EvaluationResultRedactionEvaluationResultCategoryMetrics : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The category, or `ALL` for the metrics over all values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("category")]
+        public virtual string Category { get; set; }
+
+        /// <summary>
+        /// Output only. The harmonic mean of `precision` and `recall`, or 0 if either of their denominators is zero.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("f1Score")]
+        public virtual System.Nullable<float> F1Score { get; set; }
+
+        /// <summary>Output only. The number of sensitive values that leaked.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("leakedCount")]
+        public virtual System.Nullable<int> LeakedCount { get; set; }
+
+        /// <summary>Output only. The number of preserved values that are missing.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("overRedactedCount")]
+        public virtual System.Nullable<int> OverRedactedCount { get; set; }
+
+        /// <summary>
+        /// Output only. `redacted_count / (redacted_count + over_redacted_count)`, or 0 if both counts are zero.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("precision")]
+        public virtual System.Nullable<float> Precision { get; set; }
+
+        /// <summary>
+        /// Output only. `preserved_count / (preserved_count + over_redacted_count)`, or 0 if there are no preserved
+        /// values.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("preservationRate")]
+        public virtual System.Nullable<float> PreservationRate { get; set; }
+
+        /// <summary>Output only. The number of preserved values that were kept.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("preservedCount")]
+        public virtual System.Nullable<int> PreservedCount { get; set; }
+
+        /// <summary>
+        /// Output only. `redacted_count / (redacted_count + leaked_count)`, or 0 if there are no sensitive values.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("recall")]
+        public virtual System.Nullable<float> Recall { get; set; }
+
+        /// <summary>Output only. The number of sensitive values that were redacted.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("redactedCount")]
+        public virtual System.Nullable<int> RedactedCount { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// The informational info type check of a sensitive value that sets `expected_info_type`. It never fails the turn.
+    /// </summary>
+    public class EvaluationResultRedactionEvaluationResultInfoTypeCheck : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The expected info type.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("expectedInfoType")]
+        public virtual string ExpectedInfoType { get; set; }
+
+        /// <summary>Output only. The info type tags, such as `PHONE_NUMBER`, found in the redacted turn.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("observedInfoTypes")]
+        public virtual System.Collections.Generic.IList<string> ObservedInfoTypes { get; set; }
+
+        /// <summary>Output only. The result of the check.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("result")]
+        public virtual string Result { get; set; }
+
+        /// <summary>Output only. The index of the value in sensitive_values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sensitiveValueIndex")]
+        public virtual System.Nullable<int> SensitiveValueIndex { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A sensitive value that remains in the redacted turn.</summary>
+    public class EvaluationResultRedactionEvaluationResultLeak : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The category of the value.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("category")]
+        public virtual string Category { get; set; }
+
+        /// <summary>Output only. How the leak was detected.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("kind")]
+        public virtual string Kind { get; set; }
+
+        /// <summary>Output only. The index of the value in sensitive_values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sensitiveValueIndex")]
+        public virtual System.Nullable<int> SensitiveValueIndex { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A preserved value that is missing from the redacted turn.</summary>
+    public class EvaluationResultRedactionEvaluationResultOverRedaction : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The category of the value.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("category")]
+        public virtual string Category { get; set; }
+
+        /// <summary>Output only. The index of the value in preserved_values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("preservedValueIndex")]
+        public virtual System.Nullable<int> PreservedValueIndex { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The redaction result of one golden turn.</summary>
+    public class EvaluationResultRedactionEvaluationResultTurnResult : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The indexes in preserved_values of the values that are not in the turn. A value is absent if
+        /// the preservation check doesn't find it in the unredacted messages that were sent for redaction. Absent
+        /// values are not scored: they are not in `over_redactions`, and not in the counts or metrics.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("absentPreservedValueIndexes")]
+        public virtual System.Collections.Generic.IList<System.Nullable<int>> AbsentPreservedValueIndexes { get; set; }
+
+        /// <summary>
+        /// Output only. The indexes in sensitive_values of the values that are not in the turn, for example because the
+        /// agent didn't repeat a value of the golden's expected response. A value is absent if the leak check doesn't
+        /// find it in the unredacted messages that were sent for redaction. Absent values are not scored: they are not
+        /// in `leaks` or `info_type_checks`, and not in the counts or metrics.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("absentSensitiveValueIndexes")]
+        public virtual System.Collections.Generic.IList<System.Nullable<int>> AbsentSensitiveValueIndexes { get; set; }
+
+        /// <summary>
+        /// Output only. Whether some or all of the turn would be replaced with `[REDACTED]` because Cloud DLP failed.
+        /// Nothing leaks, but content may be lost.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failedClosed")]
+        public virtual System.Nullable<bool> FailedClosed { get; set; }
+
+        /// <summary>
+        /// Output only. Whether some or all of the turn would be stored unredacted because Cloud DLP failed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failedOpen")]
+        public virtual System.Nullable<bool> FailedOpen { get; set; }
+
+        /// <summary>Output only. The informational info type checks.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("infoTypeChecks")]
+        public virtual System.Collections.Generic.IList<EvaluationResultRedactionEvaluationResultInfoTypeCheck> InfoTypeChecks { get; set; }
+
+        /// <summary>Output only. The sensitive values that remain.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("leaks")]
+        public virtual System.Collections.Generic.IList<EvaluationResultRedactionEvaluationResultLeak> Leaks { get; set; }
+
+        /// <summary>Output only. Where the redacted messages come from.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("messagesSource")]
+        public virtual string MessagesSource { get; set; }
+
+        /// <summary>
+        /// Output only. The redaction status that the runtime reported for the turn. `STATUS_UNSPECIFIED` if it
+        /// reported none, in which case the turn is scored from the redacted text only.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("outcomeStatus")]
+        public virtual string OutcomeStatus { get; set; }
+
+        /// <summary>Output only. The preserved values that are missing.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("overRedactions")]
+        public virtual System.Collections.Generic.IList<EvaluationResultRedactionEvaluationResultOverRedaction> OverRedactions { get; set; }
+
+        /// <summary>Output only. The number of preserved values in the turn, not counting absent ones.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("preservedValueCount")]
+        public virtual System.Nullable<int> PreservedValueCount { get; set; }
+
+        /// <summary>
+        /// Output only. The turn's messages after redaction, as the runtime would store them. They are the redacted
+        /// form of the messages that `messages_source` names. Image and blob chunks are not sent for redaction, so they
+        /// are not included.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("redactedMessages")]
+        public virtual System.Collections.Generic.IList<Message> RedactedMessages { get; set; }
+
+        /// <summary>Output only. The number of sensitive values in the turn, not counting absent ones.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sensitiveValueCount")]
+        public virtual System.Nullable<int> SensitiveValueCount { get; set; }
+
+        /// <summary>Output only. The status of the turn.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("status")]
+        public virtual string Status { get; set; }
+
+        /// <summary>Output only. The index of the turn in the golden (0-based).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("turnIndex")]
+        public virtual System.Nullable<int> TurnIndex { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -19335,6 +20371,196 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Response message for AgentService.ListDlpTemplates.</summary>
+    public class ListDlpTemplatesResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The Cloud DLP templates available in the location.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dlpTemplates")]
+        public virtual System.Collections.Generic.IList<ListDlpTemplatesResponseDlpTemplate> DlpTemplates { get; set; }
+
+        /// <summary>Token to retrieve the next page of results, or empty if there are no more results.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A Cloud DLP template (InspectTemplate or DeidentifyTemplate) available for redaction.</summary>
+    public class ListDlpTemplatesResponseDlpTemplate : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The apps in the project that use this template in `logging_settings.redaction_config`. Computed
+        /// on read.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("apps")]
+        public virtual System.Collections.Generic.IList<string> Apps { get; set; }
+
+        /// <summary>
+        /// Output only. The template's full Cloud DLP configuration, in the Cloud DLP REST JSON form of
+        /// [InspectConfig](https://cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/InspectConfig) for
+        /// `INSPECT` templates or
+        /// [DeidentifyConfig](https://cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/DeidentifyConfig)
+        /// for `DEIDENTIFY` templates. Set by `GetDlpTemplate`, and by `ListDlpTemplates` when filtered to starter
+        /// presets (`filter = 'preset_id != ""'`).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("config")]
+        public virtual System.Collections.Generic.IDictionary<string, object> Config { get; set; }
+
+        private string _createTimeRaw;
+
+        private object _createTime;
+
+        /// <summary>Output only. The creation timestamp of the template.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("createTime")]
+        public virtual string CreateTimeRaw
+        {
+            get => _createTimeRaw;
+            set
+            {
+                _createTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _createTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use CreateTimeDateTimeOffset instead.")]
+        public virtual object CreateTime
+        {
+            get => _createTime;
+            set
+            {
+                _createTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _createTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="CreateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? CreateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(CreateTimeRaw);
+            set => CreateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>Output only. Short description of the template.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Output only. Display name of the template.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
+        public virtual string DisplayName { get; set; }
+
+        /// <summary>
+        /// Output only. Whether `UpdateDlpTemplate` can update this template in place without `allow_in_use`: it was
+        /// created by CES (template ID starting with `ces-`), it belongs to `parent`'s project (not a linked
+        /// foreign-project or organization template), and no app uses it. Otherwise, save changes as a new template
+        /// with `CreateDlpTemplate` and `copy_of`. Set only by `GetDlpTemplate`, `CreateDlpTemplate`, and
+        /// `UpdateDlpTemplate`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("editableInPlace")]
+        public virtual System.Nullable<bool> EditableInPlace { get; set; }
+
+        /// <summary>
+        /// Output only. A checksum of the template's current state in Cloud DLP, for `UpdateDlpTemplateRequest.etag`.
+        /// Empty for templates that don't exist in Cloud DLP yet.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("etag")]
+        public virtual string ETag { get; set; }
+
+        /// <summary>
+        /// Output only. The Cloud DLP infoTypes inspected or transformed by the template. Empty when the template
+        /// applies to all default infoTypes.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("infoTypes")]
+        public virtual System.Collections.Generic.IList<string> InfoTypes { get; set; }
+
+        /// <summary>
+        /// Output only. Whether this entry is the CES-recommended default starter template (or a version derived from
+        /// it). When `create_time` is unset, the default template has not yet been materialized in Cloud DLP.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("isDefaultTemplate")]
+        public virtual System.Nullable<bool> IsDefaultTemplate { get; set; }
+
+        /// <summary>
+        /// Output only. Whether this template was linked from another project or an organization via
+        /// `CreateDlpTemplate` with `linked_template`, rather than residing natively under `parent`. Linked templates
+        /// cannot be edited in place. Set by `ListDlpTemplates` and `CreateDlpTemplate`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("linked")]
+        public virtual System.Nullable<bool> Linked { get; set; }
+
+        /// <summary>
+        /// Identifier. The template resource name. Format:
+        /// `projects/{project}/locations/{location}/inspectTemplates/{template}`,
+        /// `organizations/{organization}/locations/{location}/inspectTemplates/{template}`,
+        /// `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or
+        /// `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>
+        /// Output only. Set when this entry is a CES redaction preset suggestion that has not been created in Cloud DLP
+        /// yet (`create_time` is unset), or when returned by `ListDlpTemplates` with `filter = 'preset_id != ""'`
+        /// regardless of whether a template with the same name already exists in Cloud DLP. `name` is the template
+        /// `CreateDlpTemplate` creates from the preset, `info_types` and `sections` show the preset's defaults, and
+        /// each section lists all the info types it offers in `available_info_types`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("presetId")]
+        public virtual string PresetId { get; set; }
+
+        /// <summary>
+        /// Output only. The template's info types grouped by redaction preset catalog section. Info types that no
+        /// preset lists are grouped under section `OTHER`. Set by `GetDlpTemplate` (computed from the template's Cloud
+        /// DLP configuration) and for preset suggestions.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sections")]
+        public virtual System.Collections.Generic.IList<SectionState> Sections { get; set; }
+
+        /// <summary>Output only. The type of the Cloud DLP template.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        private string _updateTimeRaw;
+
+        private object _updateTime;
+
+        /// <summary>Output only. The last update timestamp of the template.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("updateTime")]
+        public virtual string UpdateTimeRaw
+        {
+            get => _updateTimeRaw;
+            set
+            {
+                _updateTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _updateTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="UpdateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use UpdateTimeDateTimeOffset instead.")]
+        public virtual object UpdateTime
+        {
+            get => _updateTime;
+            set
+            {
+                _updateTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _updateTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="UpdateTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? UpdateTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(UpdateTimeRaw);
+            set => UpdateTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+    }
+
     /// <summary>Response message for EvaluationService.ListEvaluationDatasets.</summary>
     public class ListEvaluationDatasetsResponse : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -20500,6 +21726,14 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual System.Nullable<bool> EnableDynamicResultLimits { get; set; }
 
         /// <summary>
+        /// Optional. If true, on a product page, `SAME_CATEGORY_ALTERNATIVES` and `COMPLEMENTARY` searches (without an
+        /// explicit gender filter or keyword) drop items whose `gender` is a different specific gender than the viewed
+        /// product's.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("enablePdpGenderFilter")]
+        public virtual System.Nullable<bool> EnablePdpGenderFilter { get; set; }
+
+        /// <summary>
         /// Optional. Whether to instruct the model in the tool and field descriptions to send at most one product
         /// category per search input.
         /// </summary>
@@ -20523,6 +21757,14 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Optional. Instructions for formatting the output when no results are found.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("noResultsFormatInstruction")]
         public virtual string NoResultsFormatInstruction { get; set; }
+
+        /// <summary>
+        /// Optional. If set, on a product page, results for same-category alternatives searches (`purpose:
+        /// SAME_CATEGORY_ALTERNATIVES`) keep only in-stock items priced within the band before they reach the LLM.
+        /// Skipped when `user_price_limit` is set.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("pdpPriceBandFilter")]
+        public virtual PrebuiltToolProductSearchConfigPdpPriceBandFilter PdpPriceBandFilter { get; set; }
 
         /// <summary>Optional. Instructions for formatting the output when this tool returns products.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("productSearchProgressiveFormatInstruction")]
@@ -20581,6 +21823,23 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Optional. The list of attributes that can be used for filtering.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("supportedAttributes")]
         public virtual System.Collections.Generic.IList<PrebuiltToolProductSearchConfigFilterAttributeConfig> SupportedAttributes { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Price band applied to PDP same-category alternatives searches, relative to the viewed product's price.
+    /// </summary>
+    public class PrebuiltToolProductSearchConfigPdpPriceBandFilter : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Highest kept price, as a multiple of the viewed product's price.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("maxMultiplier")]
+        public virtual System.Nullable<double> MaxMultiplier { get; set; }
+
+        /// <summary>Optional. Lowest kept price, as a multiple of the viewed product's price.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("minMultiplier")]
+        public virtual System.Nullable<double> MinMultiplier { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -20758,6 +22017,124 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("inspectTemplate")]
         public virtual string InspectTemplate { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A content-free summary of how Cloud DLP redacted one conversation turn: what was stored, and why. It holds
+    /// enums, codes, counts and the names of the DLP templates used, never conversation content. The runtime records it
+    /// on each stored turn (in the root span attributes, under `redaction`), and redaction test APIs return it for each
+    /// turn they redact, so both report the same outcome.
+    /// </summary>
+    public class RedactionOutcome : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Which redaction configuration the app uses.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("configType")]
+        public virtual string ConfigType { get; set; }
+
+        /// <summary>
+        /// Output only. [DLP](https://cloud.google.com/dlp/docs) de-identify template that chooses how to transform
+        /// what is detected. Empty when the turn used the CES default transformation. Format:
+        /// `projects/{project}/locations/{location}/deidentifyTemplates/{deidentify_template}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("deidentifyTemplate")]
+        public virtual string DeidentifyTemplate { get; set; }
+
+        /// <summary>
+        /// Successful transformations by info type. Not set when the request shape makes the counts unreliable, for
+        /// example without cross-turn conversation redaction, where earlier turns are inspected again.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("findings")]
+        public virtual RedactionOutcomeFindings Findings { get; set; }
+
+        /// <summary>
+        /// Output only. [DLP](https://cloud.google.com/dlp/docs) inspect template that chooses what to detect. Empty
+        /// when the turn used the CES default detection. Format:
+        /// `projects/{project}/locations/{location}/inspectTemplates/{inspect_template}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("inspectTemplate")]
+        public virtual string InspectTemplate { get; set; }
+
+        /// <summary>The most severe status across `surfaces`, or `OK`.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("status")]
+        public virtual string Status { get; set; }
+
+        /// <summary>
+        /// The outcome of each surface that had a failure, dropped content, or untransformed findings.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("surfaces")]
+        public virtual System.Collections.Generic.IList<RedactionOutcomeSurfaceOutcome> Surfaces { get; set; }
+
+        /// <summary>
+        /// The number of findings that Cloud DLP reported but left untransformed, for example because the de-identify
+        /// template has no transformation for their info type.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("untransformedFindings")]
+        public virtual System.Nullable<long> UntransformedFindings { get; set; }
+
+        /// <summary>The number of text values replaced with `[REDACTED]` because Cloud DLP failed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("valuesCleared")]
+        public virtual System.Nullable<int> ValuesCleared { get; set; }
+
+        /// <summary>
+        /// The number of text values replaced with a placeholder, without being sent to Cloud DLP, because they were
+        /// too large.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("valuesDropped")]
+        public virtual System.Nullable<int> ValuesDropped { get; set; }
+
+        /// <summary>
+        /// The number of text values (message text or structured fields) stored unredacted because Cloud DLP failed or
+        /// returned no result for them.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("valuesKeptPlaintext")]
+        public virtual System.Nullable<int> ValuesKeptPlaintext { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Counts of content that Cloud DLP transformed, by info type.</summary>
+    public class RedactionOutcomeFindings : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Successful transformations per info type. Only info types in the CES default inspect configuration are
+        /// named; all others are counted under `OTHER`, so customer-defined info type names are never recorded.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("counts")]
+        public virtual System.Collections.Generic.IDictionary<string, System.Nullable<long>> Counts { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The outcome of one surface.</summary>
+    public class RedactionOutcomeSurfaceOutcome : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// The canonical error code (a `google.rpc.Code` value) of the failure behind `status`, or 0 when nothing
+        /// failed with an error, for example for a malformed response.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("errorCode")]
+        public virtual System.Nullable<int> ErrorCode { get; set; }
+
+        /// <summary>The cause of the failure behind `status`, if any.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failureCause")]
+        public virtual string FailureCause { get; set; }
+
+        /// <summary>How much of the surface's content the failure affected, if any.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("failureScope")]
+        public virtual string FailureScope { get; set; }
+
+        /// <summary>What was stored for the surface's content.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("status")]
+        public virtual string Status { get; set; }
+
+        /// <summary>The surface.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("surface")]
+        public virtual string Surface { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -21264,7 +22641,7 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
             set => NextScheduledExecutionTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
 
-        /// <summary>Required. The RunEvaluationRequest to schedule</summary>
+        /// <summary>Required. The RunEvaluationRequest to schedule.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("request")]
         public virtual RunEvaluationRequest Request { get; set; }
 
@@ -21700,9 +23077,42 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>The info types of a Cloud DLP template that belong to one redaction preset catalog section.</summary>
+    public class SectionState : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. All the info types the section offers. Set only for preset suggestions
+        /// (`DlpTemplate.preset_id`).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("availableInfoTypes")]
+        public virtual System.Collections.Generic.IList<string> AvailableInfoTypes { get; set; }
+
+        /// <summary>Output only. The section display name.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
+        public virtual string DisplayName { get; set; }
+
+        /// <summary>Output only. The template's info types in this section.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("infoTypes")]
+        public virtual System.Collections.Generic.IList<string> InfoTypes { get; set; }
+
+        /// <summary>Output only. The catalog section ID, or `OTHER` for info types that no preset lists.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("sectionId")]
+        public virtual string SectionId { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Project/Location level security settings for CES.</summary>
     public class SecuritySettings : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Output only. Controls whether [Arc](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/arc)
+        /// is enabled in this project and location. Arc is enabled by default.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("arcPolicy")]
+        public virtual ArcPolicy ArcPolicy { get; set; }
+
         private string _createTimeRaw;
 
         private object _createTime;
@@ -22553,6 +23963,84 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Request message for AgentService.TestRedaction.</summary>
+    public class TestRedactionRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Draft redaction configuration to test inline before saving. Takes precedence over
+        /// redaction_config_override.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("draft")]
+        public virtual DraftRedactionConfig Draft { get; set; }
+
+        /// <summary>
+        /// Optional. Redaction settings to use instead of the app's saved settings, for example to try a new template
+        /// before saving it. `enable_redaction` is ignored: the turns are always redacted.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("redactionConfigOverride")]
+        public virtual RedactionConfig RedactionConfigOverride { get; set; }
+
+        /// <summary>
+        /// Required. The turns to redact, in conversation order. Earlier turns are used as context when redacting later
+        /// turns, as in a live session. At most 50 turns, and the request must be at most 500 KB.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("turns")]
+        public virtual System.Collections.Generic.IList<TestRedactionRequestTurn> Turns { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A conversation turn to redact.</summary>
+    public class TestRedactionRequestTurn : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The messages of the turn, in order. Supported chunk types are `text`, `transcript`, `tool_call`,
+        /// `tool_response`, `payload`, `updated_variables` and `default_variables`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("messages")]
+        public virtual System.Collections.Generic.IList<Message> Messages { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Response message for AgentService.TestRedaction.</summary>
+    public class TestRedactionResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The redacted turns, in the same order as the request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("redactedTurns")]
+        public virtual System.Collections.Generic.IList<TestRedactionResponseRedactedTurn> RedactedTurns { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>A redacted turn.</summary>
+    public class TestRedactionResponseRedactedTurn : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// The error Cloud DLP returned for this turn, when `outcome.status` is a fail-open or fail-closed status. This
+        /// is part of the test result (it explains what a live session would store), not a failure of this request.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dlpError")]
+        public virtual Status DlpError { get; set; }
+
+        /// <summary>The redacted messages, in the same order as the request.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("messages")]
+        public virtual System.Collections.Generic.IList<Message> Messages { get; set; }
+
+        /// <summary>
+        /// What a live session would store for this turn: the redaction status and content-free counts, the same
+        /// summary that is recorded on stored turns.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("outcome")]
+        public virtual RedactionOutcome Outcome { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>TimeZone settings of the app.</summary>
     public class TimeZoneSettings : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -23156,6 +24644,14 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("respondImmediately")]
         public virtual TriggerActionRespondImmediately RespondImmediately { get; set; }
 
+        /// <summary>
+        /// Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike the other
+        /// actions, on its own it doesn't stop or replace the agent's response: the flagged response is still
+        /// delivered. Only supported for Agent Supervisor guardrails.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("setVariables")]
+        public virtual TriggerActionSetVariables SetVariables { get; set; }
+
         /// <summary>Optional. Transfer the conversation to a different agent.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("transferAgent")]
         public virtual TriggerActionTransferAgent TransferAgent { get; set; }
@@ -23198,6 +24694,23 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// <summary>Required. Text for the agent to respond with.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("text")]
         public virtual string Text { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Sets session variables when the guardrail is triggered. Unlike the other actions, it doesn't stop or replace the
+    /// agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails.
+    /// </summary>
+    public class TriggerActionSetVariables : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The session variables to set, as a map from variable name to value. Existing variables with the
+        /// same name are overwritten.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("variables")]
+        public virtual System.Collections.Generic.IDictionary<string, object> Variables { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -23409,6 +24922,66 @@ namespace Google.Apis.CustomerEngagementSuite.v1beta.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("mimeType")]
         public virtual string MimeType { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Request message for AgentService.UpdateDlpTemplate.</summary>
+    public class UpdateDlpTemplateRequest : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Whether to update the template even if apps use it, or if CES cannot determine usage. Changes
+        /// apply immediately to the apps in `ListDlpTemplatesResponse.DlpTemplate.apps`. Templates that CES did not
+        /// create cannot be updated.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowInUse")]
+        public virtual System.Nullable<bool> AllowInUse { get; set; }
+
+        /// <summary>
+        /// The full new configuration, in the Cloud DLP REST JSON form of `InspectConfig` or `DeidentifyConfig`,
+        /// matching the template's type.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("config")]
+        public virtual System.Collections.Generic.IDictionary<string, object> Config { get; set; }
+
+        /// <summary>Optional. The new description. Unchanged if empty.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Optional. The new display name. Unchanged if empty.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
+        public virtual string DisplayName { get; set; }
+
+        /// <summary>
+        /// Required. The Cloud DLP template to update. Must be a project-level template created by CES (template ID
+        /// starting with `ces-`) that no app uses, unless `allow_in_use` is set.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dlpTemplate")]
+        public virtual string DlpTemplate { get; set; }
+
+        /// <summary>
+        /// Required. The template's `etag` when the caller read it. The update fails with `ABORTED` if the template
+        /// changed since.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("etag")]
+        public virtual string ETag { get; set; }
+
+        /// <summary>Info types to add or remove.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("infoTypeChanges")]
+        public virtual UpdateDlpTemplateRequestInfoTypeChanges InfoTypeChanges { get; set; }
+    }
+
+    /// <summary>Info types to add to or remove from the template.</summary>
+    public class UpdateDlpTemplateRequestInfoTypeChanges : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Info types to add.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("add")]
+        public virtual System.Collections.Generic.IList<string> Add { get; set; }
+
+        /// <summary>Optional. Info types to remove.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("remove")]
+        public virtual System.Collections.Generic.IList<string> Remove { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
