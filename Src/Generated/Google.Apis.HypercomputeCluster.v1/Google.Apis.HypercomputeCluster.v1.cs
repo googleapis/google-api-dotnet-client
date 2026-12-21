@@ -1720,8 +1720,9 @@ namespace Google.Apis.HypercomputeCluster.v1.Data
         public virtual string Network { get; set; }
 
         /// <summary>
-        /// Required. Immutable. Particular subnetwork to use, in the format
-        /// `projects/{project}/regions/{region}/subnetworks/{subnetwork}`.
+        /// Optional. Immutable. Particular subnetwork to use, in the format
+        /// `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. Required unless `subnetworks` is set;
+        /// `subnetwork` and `subnetworks` are mutually exclusive.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subnetwork")]
         public virtual string Subnetwork { get; set; }
@@ -1907,7 +1908,8 @@ namespace Google.Apis.HypercomputeCluster.v1.Data
 
         /// <summary>
         /// Output only. Name of the particular subnetwork being used by the cluster, in the format
-        /// `projects/{project}/regions/{region}/subnetworks/{subnetwork}`.
+        /// `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. If the cluster uses multiple subnetworks of
+        /// this network, this is the primary subnetwork.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subnetwork")]
         public virtual string Subnetwork { get; set; }
