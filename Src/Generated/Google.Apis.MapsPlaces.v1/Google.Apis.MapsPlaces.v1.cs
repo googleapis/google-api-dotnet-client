@@ -1556,7 +1556,10 @@ namespace Google.Apis.MapsPlaces.v1.Data
         /// The time period starts at midnight on the date of the request and ends at 11:59 pm six days later. If the
         /// actual opening hours are outside of this range, the opening hours will be truncated. For example, if a place
         /// is open from 10pm yesterday to 6am today, the opening hours will be truncated to 12am today to 6am today.
-        /// This field includes the special_days subfield of all hours, set for dates that have exceptional hours.
+        /// This field includes the special_days subfield of all hours, set for dates that have exceptional hours. If
+        /// the place is closed for the entire seven-day window (for example, due to special hours), `open_now` is
+        /// `false`, `periods` is empty, `weekday_descriptions` lists all seven days as closed, and `next_open_time` is
+        /// not set. If opening hours are unavailable for the place, `current_opening_hours` is not set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("currentOpeningHours")]
         public virtual GoogleMapsPlacesV1PlaceOpeningHours CurrentOpeningHours { get; set; }
@@ -1567,10 +1570,16 @@ namespace Google.Apis.MapsPlaces.v1.Data
         /// drive through hours or delivery hours as its secondary hours. This field populates the type subfield, which
         /// draws from a predefined list of opening hours types (such as DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the
         /// types of the place. This field includes the special_days subfield of all hours, set for dates that have
-        /// exceptional hours.
+        /// exceptional hours. If a secondary hours schedule is closed for the entire seven-day window (for example, due
+        /// to special hours), `open_now` is `false`, `periods` is empty, `weekday_descriptions` lists all seven days as
+        /// closed, and `next_open_time` is not set.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("currentSecondaryOpeningHours")]
         public virtual System.Collections.Generic.IList<GoogleMapsPlacesV1PlaceOpeningHours> CurrentSecondaryOpeningHours { get; set; }
+
+        /// <summary>Background color for icon_mask in dark mode in hex format, e.g. #F0B178.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("darkIconBackgroundColor")]
+        public virtual string DarkIconBackgroundColor { get; set; }
 
         /// <summary>Specifies if the business supports delivery.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("delivery")]
@@ -1595,7 +1604,11 @@ namespace Google.Apis.MapsPlaces.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("editorialSummary")]
         public virtual GoogleTypeLocalizedText EditorialSummary { get; set; }
 
-        /// <summary>Entrances for this destination.</summary>
+        /// <summary>
+        /// Entrances for this destination. Entrances are only populated for public places, such as businesses, venues,
+        /// or multi-unit complexes associated with a point of interest. Entrances are not populated for private
+        /// residences, such as single-family homes.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("entrances")]
         public virtual System.Collections.Generic.IList<GoogleMapsPlacesV1PlaceEntrance> Entrances { get; set; }
 
@@ -1803,7 +1816,8 @@ namespace Google.Apis.MapsPlaces.v1.Data
         /// [`hour`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point)
         /// with value `0`, and
         /// [`minute`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point)
-        /// with value `0`.
+        /// with value `0`. Regular opening hours do not incorporate special opening hours. Use `current_opening_hours`
+        /// for the seven-day schedule incorporating special opening hours.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("regularOpeningHours")]
         public virtual GoogleMapsPlacesV1PlaceOpeningHours RegularOpeningHours { get; set; }
@@ -2072,8 +2086,10 @@ namespace Google.Apis.MapsPlaces.v1.Data
     }
 
     /// <summary>
-    /// An entrance is a single latitude/longitude coordinate pair that defines the location of an entry and exit point
-    /// for a place.
+    /// An entrance is a single latitude/longitude coordinate pair that defines the location of a building entry point
+    /// for a place. Entrances are only populated for public places, such as businesses, venues, or multi-unit complexes
+    /// associated with a point of interest. Entrances are not populated for private residences, such as single-family
+    /// homes.
     /// </summary>
     public class GoogleMapsPlacesV1PlaceEntrance : Google.Apis.Requests.IDirectResponseSchema
     {
