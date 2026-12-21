@@ -728,7 +728,7 @@ namespace Google.Apis.ManagedServiceforMicrosoftActiveDirectoryConsumerAPI.v1
                         /// <summary>Updates the labels for specified Backup.</summary>
                         /// <param name="body">The body of the request.</param>
                         /// <param name="name">
-                        /// Output only. The unique name of the Backup in the form of
+                        /// Identifier. The unique name of the Backup in the form of
                         /// `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`
                         /// </param>
                         public virtual PatchRequest Patch(Google.Apis.ManagedServiceforMicrosoftActiveDirectoryConsumerAPI.v1.Data.Backup body, string name)
@@ -748,7 +748,7 @@ namespace Google.Apis.ManagedServiceforMicrosoftActiveDirectoryConsumerAPI.v1
                             }
 
                             /// <summary>
-                            /// Output only. The unique name of the Backup in the form of
+                            /// Identifier. The unique name of the Backup in the form of
                             /// `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`
                             /// </summary>
                             [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -3170,7 +3170,7 @@ namespace Google.Apis.ManagedServiceforMicrosoftActiveDirectoryConsumerAPI.v1
                     /// <summary>Updates the labels for specified Peering.</summary>
                     /// <param name="body">The body of the request.</param>
                     /// <param name="name">
-                    /// Output only. Unique name of the peering in this scope including projects and location using the
+                    /// Identifier. Unique name of the peering in this scope including projects and location using the
                     /// form: `projects/{project_id}/locations/global/peerings/{peering_id}`.
                     /// </param>
                     public virtual PatchRequest Patch(Google.Apis.ManagedServiceforMicrosoftActiveDirectoryConsumerAPI.v1.Data.Peering body, string name)
@@ -3190,7 +3190,7 @@ namespace Google.Apis.ManagedServiceforMicrosoftActiveDirectoryConsumerAPI.v1
                         }
 
                         /// <summary>
-                        /// Output only. Unique name of the peering in this scope including projects and location using
+                        /// Identifier. Unique name of the peering in this scope including projects and location using
                         /// the form: `projects/{project_id}/locations/global/peerings/{peering_id}`.
                         /// </summary>
                         [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
@@ -3608,7 +3608,7 @@ namespace Google.Apis.ManagedServiceforMicrosoftActiveDirectoryConsumerAPI.v1.Da
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// Output only. The unique name of the Backup in the form of
+        /// Identifier. The unique name of the Backup in the form of
         /// `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
@@ -5633,7 +5633,7 @@ namespace Google.Apis.ManagedServiceforMicrosoftActiveDirectoryConsumerAPI.v1.Da
         public virtual System.Collections.Generic.IDictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// Output only. Unique name of the peering in this scope including projects and location using the form:
+        /// Identifier. Unique name of the peering in this scope including projects and location using the form:
         /// `projects/{project_id}/locations/global/peerings/{peering_id}`.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
