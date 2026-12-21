@@ -6977,6 +6977,13 @@ namespace Google.Apis.Dataform.v1.Data
         public virtual string DefaultSchema { get; set; }
 
         /// <summary>
+        /// Output only. Whether OpenLineage events are emitted for actions in this workflow. Reflects the
+        /// `lineage.enabled` setting from `workflow_settings.yaml`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("lineageEnabled")]
+        public virtual System.Nullable<bool> LineageEnabled { get; set; }
+
+        /// <summary>
         /// Optional. The pipeline options which defines the pipeline type and path within the Git repository.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pipelineConfig")]
