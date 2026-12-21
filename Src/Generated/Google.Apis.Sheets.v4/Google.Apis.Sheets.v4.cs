@@ -3419,6 +3419,13 @@ namespace Google.Apis.Sheets.v4.Data
     /// </summary>
     public class BooleanCondition : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Optional. Whether multiple selections are allowed. Supported for data validation ONE_OF_LIST and
+        /// ONE_OF_RANGE conditions with chip custom UI mode.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("allowMultipleSelections")]
+        public virtual System.Nullable<bool> AllowMultipleSelections { get; set; }
+
         /// <summary>The type of condition.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("type")]
         public virtual string Type { get; set; }
@@ -4355,6 +4362,12 @@ namespace Google.Apis.Sheets.v4.Data
     public class ConditionValue : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
+        /// Optional. The dropdown styling to use for the value. Supported for data validation ONE_OF_LIST condition.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dropdownStyle")]
+        public virtual DropdownStyle DropdownStyle { get; set; }
+
+        /// <summary>
         /// A relative date (based on the current date). Valid only if the type is DATE_BEFORE, DATE_AFTER,
         /// DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative dates are not supported in data validation. They are
         /// supported only in conditional formatting and conditional filters.
@@ -4964,6 +4977,12 @@ namespace Google.Apis.Sheets.v4.Data
         [Newtonsoft.Json.JsonPropertyAttribute("condition")]
         public virtual BooleanCondition Condition { get; set; }
 
+        /// <summary>
+        /// Optional. The custom UI mode to use for dropdowns. Will only be used if show_custom_ui is true.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customUiMode")]
+        public virtual string CustomUiMode { get; set; }
+
         /// <summary>A message to show the user when adding data to the cell.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("inputMessage")]
         public virtual string InputMessage { get; set; }
@@ -5504,6 +5523,21 @@ namespace Google.Apis.Sheets.v4.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("position")]
         public virtual EmbeddedObjectPosition Position { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Styling for dropdowns.</summary>
+    public class DropdownStyle : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Optional. Background color of the dropdown.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("backgroundColorStyle")]
+        public virtual ColorStyle BackgroundColorStyle { get; set; }
+
+        /// <summary>Optional. Text color of the dropdown.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("foregroundColorStyle")]
+        public virtual ColorStyle ForegroundColorStyle { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
