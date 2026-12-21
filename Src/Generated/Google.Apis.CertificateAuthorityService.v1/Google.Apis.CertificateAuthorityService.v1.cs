@@ -6248,7 +6248,11 @@ namespace Google.Apis.CertificateAuthorityService.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("province")]
         public virtual string Province { get; set; }
 
-        /// <summary>This field can be used in place of the named subject fields.</summary>
+        /// <summary>
+        /// This field can be used in place of the named subject fields. Note: `rdn_sequence` is not supported with CEL
+        /// expressions in CertificateIdentityConstraints or conditional IAM policies that inspect the certificate
+        /// subject; requests that combine them will be rejected.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("rdnSequence")]
         public virtual System.Collections.Generic.IList<RelativeDistinguishedName> RdnSequence { get; set; }
 
