@@ -1020,6 +1020,14 @@ namespace Google.Apis.FirebaseAppDistribution.v1alpha
                         [Google.Apis.Util.RequestParameterAttribute("releaseTestId", Google.Apis.Util.RequestParameterType.Query)]
                         public virtual string ReleaseTestId { get; set; }
 
+                        /// <summary>
+                        /// Optional. If true, uses the login credentials from the app's stored TestConfig verbatim.
+                        /// Must not be set if `release_test.login_credential` is set. Fails with `FAILED_PRECONDITION`
+                        /// if no credentials are saved in the TestConfig.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("useTestConfigLoginCredentials", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<bool> UseTestConfigLoginCredentials { get; set; }
+
                         /// <summary>Gets or sets the body of this request.</summary>
                         Google.Apis.FirebaseAppDistribution.v1alpha.Data.GoogleFirebaseAppdistroV1alphaReleaseTest Body { get; set; }
 
@@ -1050,6 +1058,14 @@ namespace Google.Apis.FirebaseAppDistribution.v1alpha
                             RequestParameters.Add("releaseTestId", new Google.Apis.Discovery.Parameter
                             {
                                 Name = "releaseTestId",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("useTestConfigLoginCredentials", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "useTestConfigLoginCredentials",
                                 IsRequired = false,
                                 ParameterType = "query",
                                 DefaultValue = null,
@@ -3025,6 +3041,10 @@ namespace Google.Apis.FirebaseAppDistribution.v1alpha.Data
         /// <summary>Optional. Password for automated tests</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("password")]
         public virtual string Password { get; set; }
+
+        /// <summary>Output only. Whether a password is saved for this credential.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passwordSet")]
+        public virtual System.Nullable<bool> PasswordSet { get; set; }
 
         /// <summary>Optional. Username for automated tests</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("username")]
