@@ -170082,7 +170082,10 @@ namespace Google.Apis.Compute.beta.Data
 
     public class SubnetworksScopedList : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>A list of subnetworks contained in this scope.</summary>
+        /// <summary>
+        /// A list of subnetworks contained in this scope. If there are no subnetworks created within the specified
+        /// scope, then this field is not included in the results.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subnetworks")]
         public virtual System.Collections.Generic.IList<Subnetwork> Subnetworks { get; set; }
 
@@ -175752,6 +175755,11 @@ namespace Google.Apis.Compute.beta.Data
         [Newtonsoft.Json.JsonPropertyAttribute("identityCertificateEnabled")]
         public virtual System.Nullable<bool> IdentityCertificateEnabled { get; set; }
 
+        /// <summary>
+        /// The type of identity used by the instance. Supported values:  * `IDENTITY_TYPE_UNSPECIFIED`: Default value.
+        /// Equivalent to   `SERVICE_ACCOUNT`. * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+        /// identity. * `AGENT_IDENTITY`: The instance uses an agent identity as its default   identity.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("identityType")]
         public virtual string IdentityType { get; set; }
 
