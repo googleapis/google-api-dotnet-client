@@ -10894,8 +10894,8 @@ namespace Google.Apis.BigtableAdmin.v2.Data
         public virtual AutomatedBackupPolicy AutomatedBackupPolicy { get; set; }
 
         /// <summary>
-        /// If specified, enable the change stream on this table. Otherwise, the change stream is disabled and the
-        /// change stream is not retained.
+        /// If specified, enables the change stream on every cluster of this table with the given retention. If unset,
+        /// no table-level change stream is configured.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("changeStreamConfig")]
         public virtual ChangeStreamConfig ChangeStreamConfig { get; set; }
