@@ -8093,7 +8093,10 @@ namespace Google.Apis.VMMigrationService.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("registrationId")]
         public virtual string RegistrationId { get; set; }
 
-        /// <summary>The service account to use in the connector when communicating with the cloud.</summary>
+        /// <summary>
+        /// The service account to use in the connector when communicating with the cloud. The caller must have the
+        /// `iam.serviceAccounts.actAs` permission on this service account.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("serviceAccount")]
         public virtual string ServiceAccount { get; set; }
 
