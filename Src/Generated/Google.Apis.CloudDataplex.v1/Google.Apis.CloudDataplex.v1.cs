@@ -5118,7 +5118,11 @@ namespace Google.Apis.CloudDataplex.v1
                         this.service = service;
                     }
 
-                    /// <summary>Cancels a running/pending DataScan job.</summary>
+                    /// <summary>
+                    /// Cancels a running or pending DataScanJob resource.Canceling a job for a DataScan resource of
+                    /// type DATA_DOCUMENTATION is not supported. You can cancel jobs only for DataScan resources of
+                    /// type DATA_QUALITY, DATA_PROFILE, DATA_DISCOVERY, or DATA_QUALITY_ROLLUP.
+                    /// </summary>
                     /// <param name="body">The body of the request.</param>
                     /// <param name="name">
                     /// Required. The resource name of the DataScanJob:
@@ -5131,7 +5135,11 @@ namespace Google.Apis.CloudDataplex.v1
                         return new CancelRequest(this.service, body, name);
                     }
 
-                    /// <summary>Cancels a running/pending DataScan job.</summary>
+                    /// <summary>
+                    /// Cancels a running or pending DataScanJob resource.Canceling a job for a DataScan resource of
+                    /// type DATA_DOCUMENTATION is not supported. You can cancel jobs only for DataScan resources of
+                    /// type DATA_QUALITY, DATA_PROFILE, DATA_DISCOVERY, or DATA_QUALITY_ROLLUP.
+                    /// </summary>
                     public class CancelRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1CancelDataScanJobResponse>
                     {
                         /// <summary>Constructs a new Cancel request.</summary>
@@ -6697,8 +6705,192 @@ namespace Google.Apis.CloudDataplex.v1
                 public EntryGroupsResource(Google.Apis.Services.IClientService service)
                 {
                     this.service = service;
+                    ChangeEvents = new ChangeEventsResource(service);
                     Entries = new EntriesResource(service);
                     EntryLinks = new EntryLinksResource(service);
+                }
+
+                /// <summary>Gets the ChangeEvents resource.</summary>
+                public virtual ChangeEventsResource ChangeEvents { get; }
+
+                /// <summary>The "changeEvents" collection of methods.</summary>
+                public class ChangeEventsResource
+                {
+                    private const string Resource = "changeEvents";
+
+                    /// <summary>The service which this resource belongs to.</summary>
+                    private readonly Google.Apis.Services.IClientService service;
+
+                    /// <summary>Constructs a new resource.</summary>
+                    public ChangeEventsResource(Google.Apis.Services.IClientService service)
+                    {
+                        this.service = service;
+                    }
+
+                    /// <summary>Gets details of a single ChangeEvent.</summary>
+                    /// <param name="name">
+                    /// Required. The resource name of the ChangeEvent, in the format:
+                    /// projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}/changeEvents/{change_event_id}.
+                    /// </param>
+                    public virtual GetRequest Get(string name)
+                    {
+                        return new GetRequest(this.service, name);
+                    }
+
+                    /// <summary>Gets details of a single ChangeEvent.</summary>
+                    public class GetRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1ChangeEvent>
+                    {
+                        /// <summary>Constructs a new Get request.</summary>
+                        public GetRequest(Google.Apis.Services.IClientService service, string name) : base(service)
+                        {
+                            Name = name;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The resource name of the ChangeEvent, in the format:
+                        /// projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}/changeEvents/{change_event_id}.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Name { get; private set; }
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "get";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "GET";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1/{+name}";
+
+                        /// <summary>Initializes Get parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("name", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "name",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+/changeEvents/[^/]+$",
+                            });
+                        }
+                    }
+
+                    /// <summary>
+                    /// Lists ChangeEvents under an entry group, or across all entry groups in a project and location
+                    /// (using wildcard -). Results are returned in reverse chronological order (event_time descending).
+                    /// The new_state and old_state fields in the returned ChangeEvent objects are omitted. Use
+                    /// GetChangeEvent to retrieve them.
+                    /// </summary>
+                    /// <param name="parent">
+                    /// Required. The parent entry group name, in the format:
+                    /// projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}. Use - as
+                    /// the entry_group_id to list change events across all entry groups.
+                    /// </param>
+                    public virtual ListRequest List(string parent)
+                    {
+                        return new ListRequest(this.service, parent);
+                    }
+
+                    /// <summary>
+                    /// Lists ChangeEvents under an entry group, or across all entry groups in a project and location
+                    /// (using wildcard -). Results are returned in reverse chronological order (event_time descending).
+                    /// The new_state and old_state fields in the returned ChangeEvent objects are omitted. Use
+                    /// GetChangeEvent to retrieve them.
+                    /// </summary>
+                    public class ListRequest : CloudDataplexBaseServiceRequest<Google.Apis.CloudDataplex.v1.Data.GoogleCloudDataplexV1ListChangeEventsResponse>
+                    {
+                        /// <summary>Constructs a new List request.</summary>
+                        public ListRequest(Google.Apis.Services.IClientService service, string parent) : base(service)
+                        {
+                            Parent = parent;
+                            InitParameters();
+                        }
+
+                        /// <summary>
+                        /// Required. The parent entry group name, in the format:
+                        /// projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}. Use -
+                        /// as the entry_group_id to list change events across all entry groups.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("parent", Google.Apis.Util.RequestParameterType.Path)]
+                        public virtual string Parent { get; private set; }
+
+                        /// <summary>
+                        /// Optional. Filter expression to restrict the returned change events. Supported filter fields
+                        /// and operators: - resource: Exact match (=) or prefix match (:). - resource_type: Exact match
+                        /// (=). - action_type: Exact match (=). - author: Exact match (=). - event_time: Relational
+                        /// operators (&amp;gt;, &amp;gt;=, &amp;lt;, &amp;lt;=). - aspect_keys: Has element operator
+                        /// (:). Filters by modified aspect keys.String equality (=) and aspect_keys (:) support *
+                        /// wildcards. * cannot be escaped to match a literal asterisk in these operators (\* is still
+                        /// treated as a wildcard), whereas resource: performs a literal prefix match.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("filter", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual string Filter { get; set; }
+
+                        /// <summary>
+                        /// Optional. Maximum number of ChangeEvents to return. The service may return fewer than this
+                        /// value. If unspecified, at most 10 events will be returned. The maximum value is 100; values
+                        /// above 100 will be coerced to 100.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("pageSize", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual System.Nullable<int> PageSize { get; set; }
+
+                        /// <summary>
+                        /// Optional. A page token, received from a previous ListChangeEvents call. Provide this to
+                        /// retrieve the subsequent page.
+                        /// </summary>
+                        [Google.Apis.Util.RequestParameterAttribute("pageToken", Google.Apis.Util.RequestParameterType.Query)]
+                        public virtual string PageToken { get; set; }
+
+                        /// <summary>Gets the method name.</summary>
+                        public override string MethodName => "list";
+
+                        /// <summary>Gets the HTTP method.</summary>
+                        public override string HttpMethod => "GET";
+
+                        /// <summary>Gets the REST path.</summary>
+                        public override string RestPath => "v1/{+parent}/changeEvents";
+
+                        /// <summary>Initializes List parameter list.</summary>
+                        protected override void InitParameters()
+                        {
+                            base.InitParameters();
+                            RequestParameters.Add("parent", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "parent",
+                                IsRequired = true,
+                                ParameterType = "path",
+                                DefaultValue = null,
+                                Pattern = @"^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+$",
+                            });
+                            RequestParameters.Add("filter", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "filter",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("pageSize", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "pageSize",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                            RequestParameters.Add("pageToken", new Google.Apis.Discovery.Parameter
+                            {
+                                Name = "pageToken",
+                                IsRequired = false,
+                                ParameterType = "query",
+                                DefaultValue = null,
+                                Pattern = null,
+                            });
+                        }
+                    }
                 }
 
                 /// <summary>Gets the Entries resource.</summary>
@@ -16743,7 +16935,7 @@ namespace Google.Apis.CloudDataplex.v1
 
             /// <summary>
             /// Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to
-            /// 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields
+            /// 10 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields
             /// by default (when all_schema_fields is false, subject to context_budget). On wide tables with many
             /// column-level glossary terms, some linked terms may not be returned.
             /// </summary>
@@ -16759,7 +16951,7 @@ namespace Google.Apis.CloudDataplex.v1
 
             /// <summary>
             /// Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to
-            /// 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields
+            /// 10 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields
             /// by default (when all_schema_fields is false, subject to context_budget). On wide tables with many
             /// column-level glossary terms, some linked terms may not be returned.
             /// </summary>
@@ -18015,6 +18207,10 @@ namespace Google.Apis.CloudDataplex.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("displayOrder")]
         public virtual System.Nullable<int> DisplayOrder { get; set; }
 
+        /// <summary>Optional. The Search annotation defines how a field is indexed and retrieved in search.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("search")]
+        public virtual GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch Search { get; set; }
+
         /// <summary>
         /// Optional. You can use String Type annotations to specify special meaning to string fields. The following
         /// values are supported: richText: The field must be interpreted as a rich text field. markdown: The field must
@@ -18029,6 +18225,22 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("stringValues")]
         public virtual System.Collections.Generic.IList<string> StringValues { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The Search annotation defines how a field is indexed and retrieved in search.</summary>
+    public class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. Marks a field as retrievable so that its value is returned in
+        /// SearchEntriesResult.aspect_field_values of semantic search results (SearchEntriesRequest.semantic_search set
+        /// to true). Can only be set on primitive and enum fields, including the items of arrays and maps. Ignored for
+        /// aspect types whose data_classification is METADATA_AND_DATA.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("retrievable")]
+        public virtual System.Nullable<bool> Retrievable { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
@@ -18908,6 +19120,131 @@ namespace Google.Apis.CloudDataplex.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// A change event represents a single change to a resource in the Knowledge Catalog.The old_state and new_state
+    /// fields (of type ResourceState) represent the state of the resource before and after the change, respectively.
+    /// For CREATE events, old_state is not set. For DELETE events, new_state is not set.These states are not full
+    /// copies of the resource, but are stripped down to contain only: The fields that were actually modified in this
+    /// change, as specified in the change_mask. Resource identifiers and required fields necessary to identify and
+    /// interpret the resource: For EntryGroup: name is omitted as it is already present in ChangeEvent.resource. For
+    /// Entry: entry_type (Required). name is omitted as it is already present in ChangeEvent.resource. For EntryLink:
+    /// entry_link_type (Required). entry_references is included for CREATE and DELETE events. name is omitted as it is
+    /// already present in ChangeEvent.resource. Modified aspects (contained within Entry or EntryLink), whose keys are
+    /// listed in aspect_keys. The populated fields of each Aspect depend on how the aspect changed: For created aspects
+    /// (present only in new_state): only data and, if set, aspect_source are populated. Other fields such as
+    /// aspect_type and path are omitted (they can be derived from the aspect map key). For updated aspects (present in
+    /// old_state and new_state): only the modified fields among data and aspect_source are populated. For example, an
+    /// aspect_source-only update populates only aspect_source and omits data (omitting data does not indicate that data
+    /// was cleared). Other fields such as aspect_type and path are omitted. For deleted aspects (present only in
+    /// old_state): the full Aspect before deletion is populated, including aspect_type, path (for Entry), data,
+    /// aspect_source (if set), and output-only metadata fields (create_time and update_time).Output-only metadata
+    /// fields of the resource, create_time and update_time, are excluded from old_state and new_state as they are
+    /// redundant with the ChangeEvent's own event_time.
+    /// </summary>
+    public class GoogleCloudDataplexV1ChangeEvent : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The type of action that triggered this change event.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("actionType")]
+        public virtual string ActionType { get; set; }
+
+        /// <summary>
+        /// Output only. The keys of the Aspects that were modified in this change. Only populated if the changed
+        /// resource is an Entry or EntryLink. Uses the same key format as Entry.aspects and EntryLink.aspects:
+        /// {project_number}.{location_id}.{aspect_type_id} for top-level aspects, or
+        /// {project_number}.{location_id}.{aspect_type_id}@{path} for path-level Entry aspects.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("aspectKeys")]
+        public virtual System.Collections.Generic.IList<string> AspectKeys { get; set; }
+
+        /// <summary>Output only. The email address of the user or service account that initiated the change.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("author")]
+        public virtual string Author { get; set; }
+
+        /// <summary>
+        /// Output only. The field mask containing the paths of the fields modified in this change. For CREATE and
+        /// DELETE actions, this mask contains a single path '*' representing a full change of all fields in the
+        /// resource.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("changeMask")]
+        public virtual object ChangeMask { get; set; }
+
+        private string _eventTimeRaw;
+
+        private object _eventTime;
+
+        /// <summary>Output only. The time when the change was applied to the catalog.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("eventTime")]
+        public virtual string EventTimeRaw
+        {
+            get => _eventTimeRaw;
+            set
+            {
+                _eventTime = Google.Apis.Util.Utilities.DeserializeForGoogleFormat(value);
+                _eventTimeRaw = value;
+            }
+        }
+
+        /// <summary><seealso cref="object"/> representation of <see cref="EventTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        [System.ObsoleteAttribute("This property is obsolete and may behave unexpectedly; please use EventTimeDateTimeOffset instead.")]
+        public virtual object EventTime
+        {
+            get => _eventTime;
+            set
+            {
+                _eventTimeRaw = Google.Apis.Util.Utilities.SerializeForGoogleFormat(value);
+                _eventTime = value;
+            }
+        }
+
+        /// <summary><seealso cref="System.DateTimeOffset"/> representation of <see cref="EventTimeRaw"/>.</summary>
+        [Newtonsoft.Json.JsonIgnoreAttribute]
+        public virtual System.DateTimeOffset? EventTimeDateTimeOffset
+        {
+            get => Google.Apis.Util.DiscoveryFormat.ParseGoogleDateTimeToDateTimeOffset(EventTimeRaw);
+            set => EventTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
+        }
+
+        /// <summary>
+        /// Output only. Identifier. The relative resource name of the change event, in the format:
+        /// projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}/changeEvents/{change_event_id}.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>
+        /// Output only. The state of the resource after this change was applied. In case of DELETE, this field is not
+        /// set. This sub-message is populated ONLY with the fields specified in the change_mask and ONLY with the
+        /// aspects specified in aspect_keys. This field is omitted in ListChangeEvents and only returned in
+        /// GetChangeEvent.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("newState")]
+        public virtual GoogleCloudDataplexV1ResourceState NewState { get; set; }
+
+        /// <summary>
+        /// Output only. The state of the resource before this change was applied. In case of CREATE, this field is not
+        /// set. This sub-message is populated ONLY with the fields specified in the change_mask and ONLY with the
+        /// aspects specified in aspect_keys. This field is omitted in ListChangeEvents and only returned in
+        /// GetChangeEvent.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("oldState")]
+        public virtual GoogleCloudDataplexV1ResourceState OldState { get; set; }
+
+        /// <summary>
+        /// Output only. The relative resource name of the resource that was changed, e.g.:
+        /// projects/{project_id}/locations/{location_id}/entryGroups/{entry_group_id}/entries/{entry_id}.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resource")]
+        public virtual string Resource { get; set; }
+
+        /// <summary>Output only. The type of resource that was changed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resourceType")]
+        public virtual string ResourceType { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Represents a proposed change to a metadata resource.</summary>
     public class GoogleCloudDataplexV1ChangeRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -19123,17 +19460,23 @@ namespace Google.Apis.CloudDataplex.v1.Data
     /// <summary>Identity of a business contact.</summary>
     public class GoogleCloudDataplexV1ContactIdentity : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Optional. Email ID or freeform ID of the Contact person.</summary>
+        /// <summary>
+        /// Optional. Email ID or freeform ID of the Contact person. If provided, must not be blank and cannot have
+        /// leading or trailing whitespace.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contactId")]
         public virtual string ContactId { get; set; }
 
-        /// <summary>Required. Name of the contact person for the Data Domain; unvalidated freeform text.</summary>
+        /// <summary>
+        /// Required. Name of the contact person for the Data Domain; freeform text. Must not be blank and cannot have
+        /// leading or trailing whitespace.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contactName")]
         public virtual string ContactName { get; set; }
 
         /// <summary>
         /// Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner, steward,
-        /// producer, admin.
+        /// producer, admin. Must not be blank and cannot have leading or trailing whitespace.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("contactRole")]
         public virtual string ContactRole { get; set; }
@@ -19148,7 +19491,10 @@ namespace Google.Apis.CloudDataplex.v1.Data
     /// </summary>
     public class GoogleCloudDataplexV1Contacts : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Required. Identities of the business contacts.</summary>
+        /// <summary>
+        /// Required. Identities of the business contacts. Must not be empty, and at least one contact must have the
+        /// role owner.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("identities")]
         public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1ContactIdentity> Identities { get; set; }
 
@@ -19297,6 +19643,10 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("accessGroupConfigs")]
         public virtual System.Collections.Generic.IDictionary<string, GoogleCloudDataplexV1DataAssetAccessGroupConfig> AccessGroupConfigs { get; set; }
+
+        /// <summary>Output only. Type of the data asset.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("assetType")]
+        public virtual string AssetType { get; set; }
 
         private string _createTimeRaw;
 
@@ -20887,6 +21237,96 @@ namespace Google.Apis.CloudDataplex.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>DataQualityRollupDimensionResult provides a per-dimension view of the rollup results.</summary>
+    public class GoogleCloudDataplexV1DataQualityRollupDimensionResult : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The dimension config specified in the DataQualityRollupSpec, as is.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dimension")]
+        public virtual GoogleCloudDataplexV1DataQualityRollupDimensionThreshold Dimension { get; set; }
+
+        /// <summary>Output only. Number of member assets evaluated for this dimension in a Data Product scan.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("evaluatedAssetCount")]
+        public virtual System.Nullable<int> EvaluatedAssetCount { get; set; }
+
+        /// <summary>Output only. Whether the dimension passed or failed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passed")]
+        public virtual System.Nullable<bool> Passed { get; set; }
+
+        /// <summary>
+        /// Output only. The dimension-level data quality score for this data scan job.The score ranges between 0.0,
+        /// 100.0.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("score")]
+        public virtual System.Nullable<float> Score { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>DataQualityRollupDimensionThreshold provides a threshold for a dimension.</summary>
+    public class GoogleCloudDataplexV1DataQualityRollupDimensionThreshold : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The name of the dimension. Only predefined dimensions are supported. Allowed values are:
+        /// COMPLETENESS, ACCURACY, CONSISTENCY, VALIDITY, UNIQUENESS, FRESHNESS, and VOLUME.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Required. The minimum passing quality score threshold in 0.0, 100.0.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("threshold")]
+        public virtual System.Nullable<float> Threshold { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The output of a data quality rollup scan.</summary>
+    public class GoogleCloudDataplexV1DataQualityRollupResult : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Output only. The status of publishing the data scan as Dataplex Universal Catalog metadata.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("catalogPublishingStatus")]
+        public virtual GoogleCloudDataplexV1DataScanCatalogPublishingStatus CatalogPublishingStatus { get; set; }
+
+        /// <summary>Output only. A list of results at the dimension level.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dimensionResults")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1DataQualityRollupDimensionResult> DimensionResults { get; set; }
+
+        /// <summary>Output only. Overall data quality result -- true if all thresholds passed.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("passed")]
+        public virtual System.Nullable<bool> Passed { get; set; }
+
+        /// <summary>Output only. The overall data quality score in 0.0, 100.0.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("score")]
+        public virtual System.Nullable<float> Score { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Settings for a data quality rollup scan.</summary>
+    public class GoogleCloudDataplexV1DataQualityRollupSpec : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Optional. If set, the latest DataScan job result will be published as Dataplex Universal Catalog metadata.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("catalogPublishingEnabled")]
+        public virtual System.Nullable<bool> CatalogPublishingEnabled { get; set; }
+
+        /// <summary>Optional. The dimension thresholds for the data quality rollup scan.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dimensionThresholds")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1DataQualityRollupDimensionThreshold> DimensionThresholds { get; set; }
+
+        /// <summary>Optional. The minimum passing quality score threshold in 0.0, 100.0.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("overallScoreThreshold")]
+        public virtual System.Nullable<float> OverallScoreThreshold { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>A rule captures data quality intent about a data source.</summary>
     public class GoogleCloudDataplexV1DataQualityRule : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -21731,7 +22171,9 @@ namespace Google.Apis.CloudDataplex.v1.Data
     /// (https://cloud.google.com/bigquery/docs/automatic-discovery). Data documentation: analyzes the table or dataset
     /// metadata and generates insights. For tables, insights include descriptions and sample SQL queries. For datasets,
     /// insights include descriptions, schema relationships and sample SQL queries. For more information, see Generate
-    /// data insights in BigQuery (https://cloud.google.com/bigquery/docs/data-insights).
+    /// data insights in BigQuery (https://cloud.google.com/bigquery/docs/data-insights). Data quality rollup: computes
+    /// overall and per-dimension data quality scores for a data product and evaluates them against the configured
+    /// thresholds.
     /// </summary>
     public class GoogleCloudDataplexV1DataScan : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -21803,6 +22245,14 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// <summary>Output only. The result of a data quality scan.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataQualityResult")]
         public virtual GoogleCloudDataplexV1DataQualityResult DataQualityResult { get; set; }
+
+        /// <summary>Output only. The result of a data quality rollup scan.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataQualityRollupResult")]
+        public virtual GoogleCloudDataplexV1DataQualityRollupResult DataQualityRollupResult { get; set; }
+
+        /// <summary>Optional. Settings for a data quality rollup scan.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataQualityRollupSpec")]
+        public virtual GoogleCloudDataplexV1DataQualityRollupSpec DataQualityRollupSpec { get; set; }
 
         /// <summary>Settings for a data quality scan.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataQualitySpec")]
@@ -22486,6 +22936,14 @@ namespace Google.Apis.CloudDataplex.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("dataQualityResult")]
         public virtual GoogleCloudDataplexV1DataQualityResult DataQualityResult { get; set; }
 
+        /// <summary>Output only. The result of a data quality rollup scan.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataQualityRollupResult")]
+        public virtual GoogleCloudDataplexV1DataQualityRollupResult DataQualityRollupResult { get; set; }
+
+        /// <summary>Output only. Settings for a data quality rollup scan.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("dataQualityRollupSpec")]
+        public virtual GoogleCloudDataplexV1DataQualityRollupSpec DataQualityRollupSpec { get; set; }
+
         /// <summary>Output only. Settings for a data quality scan.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("dataQualitySpec")]
         public virtual GoogleCloudDataplexV1DataQualitySpec DataQualitySpec { get; set; }
@@ -22613,7 +23071,9 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// //storage.googleapis.com/projects/PROJECT_ID/buckets/BUCKET_ID or BigQuery table of type "TABLE" for
         /// DataProfileScan/DataQualityScan/DataDocumentationScan Format:
         /// //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID or BigQuery dataset for
-        /// DataDocumentationScan only Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID
+        /// DataDocumentationScan only Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID or Data
+        /// product for DataQualityRollupScan only Format:
+        /// //dataplex.googleapis.com/projects/PROJECT_ID/locations/LOCATION_ID/dataProducts/DATA_PRODUCT_ID
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("resource")]
         public virtual string Resource { get; set; }
@@ -25189,6 +25649,24 @@ namespace Google.Apis.CloudDataplex.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>Response message for ListChangeEvents.</summary>
+    public class GoogleCloudDataplexV1ListChangeEventsResponse : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>The list of ChangeEvents.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("changeEvents")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1ChangeEvent> ChangeEvents { get; set; }
+
+        /// <summary>
+        /// A token, which can be sent as page_token to retrieve the next page. If this field is omitted, there are no
+        /// subsequent pages.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("nextPageToken")]
+        public virtual string NextPageToken { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Response message for ListChangeRequests.</summary>
     public class GoogleCloudDataplexV1ListChangeRequestsResponse : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -26643,6 +27121,28 @@ namespace Google.Apis.CloudDataplex.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>
+    /// Wrapper for polymorphic resource payloads. Represents a partial state of a resource in a ChangeEvent. See the
+    /// ChangeEvent documentation for details on which fields are populated in this message.
+    /// </summary>
+    public class GoogleCloudDataplexV1ResourceState : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The state of the Entry.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("entry")]
+        public virtual GoogleCloudDataplexV1Entry Entry { get; set; }
+
+        /// <summary>Output only. The state of the EntryGroup.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("entryGroup")]
+        public virtual GoogleCloudDataplexV1EntryGroup EntryGroup { get; set; }
+
+        /// <summary>Output only. The state of the EntryLink.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("entryLink")]
+        public virtual GoogleCloudDataplexV1EntryLink EntryLink { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>Run DataScan Request</summary>
     public class GoogleCloudDataplexV1RunDataScanRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -26850,6 +27350,13 @@ namespace Google.Apis.CloudDataplex.v1.Data
     /// <summary>A single result of a SearchEntries request.</summary>
     public class GoogleCloudDataplexV1SearchEntriesResult : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Values of the retrievable fields of the aspects of the entry, populated for semantic search
+        /// (SearchEntriesRequest.semantic_search set to true).
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("aspectFieldValues")]
+        public virtual System.Collections.Generic.IList<GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue> AspectFieldValues { get; set; }
+
         [Newtonsoft.Json.JsonPropertyAttribute("dataplexEntry")]
         public virtual GoogleCloudDataplexV1Entry DataplexEntry { get; set; }
 
@@ -26860,6 +27367,28 @@ namespace Google.Apis.CloudDataplex.v1.Data
         /// <summary>Snippets.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("snippets")]
         public virtual GoogleCloudDataplexV1SearchEntriesResultSnippets Snippets { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Represents a single value from an aspect.</summary>
+    public class GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Canonical path of the aspect field. For struct_value, the aspect key:
+        /// {project_id}.{location}.{aspect_type_id}, followed by @{path} for an aspect on a path of the entry, such as
+        /// a column.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("path")]
+        public virtual string Path { get; set; }
+
+        /// <summary>
+        /// The retrievable fields of an aspect, keyed by field name, with nested records as structs and arrays as
+        /// lists.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("structValue")]
+        public virtual System.Collections.Generic.IDictionary<string, object> StructValue { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
