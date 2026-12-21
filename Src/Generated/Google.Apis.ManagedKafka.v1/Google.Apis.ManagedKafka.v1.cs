@@ -7191,7 +7191,7 @@ namespace Google.Apis.ManagedKafka.v1.Data
     public class Acl : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Required. The ACL entries that apply to the resource pattern. The maximum number of allowed entries 100.
+        /// Required. The ACL entries that apply to the resource pattern. The maximum number of allowed entries is 1000.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("aclEntries")]
         public virtual System.Collections.Generic.IList<AclEntry> AclEntries { get; set; }
@@ -7407,7 +7407,7 @@ namespace Google.Apis.ManagedKafka.v1.Data
         /// `bootstrap-...managedkafka.s.cloud.goog` or `bootstrap...managedkafka..cloud.goog` (legacy format). ##
         /// Examples: `bootstrap-nol2mecj8p94jhx2ge2rg54579a.c0aad26f.europe-west1.managedkafka.s.cloud.goog` -
         /// `bootstrap.my-cluster.us-central1.managedkafka.my-project.cloud.goog` The port number is omitted so clients
-        /// can connect to their target listener (for example, `:9092` for TLS or `:9094` for mTLS).
+        /// can connect to their target listener (for example, `:9092` for TLS or `:9192` for mTLS).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("bootstrapAddress")]
         public virtual string BootstrapAddress { get; set; }
