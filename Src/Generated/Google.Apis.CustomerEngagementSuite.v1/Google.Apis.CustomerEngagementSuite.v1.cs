@@ -7839,7 +7839,7 @@ namespace Google.Apis.CustomerEngagementSuite.v1.Data
         /// all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext)
         /// -&amp;gt; Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id}(tool: Tool, input:
         /// dict[str, Any], callback_context: CallbackContext) -&amp;gt; Optional[dict[str, Any]]: If the function
-        /// returns None, the real tool will be invoked instead.
+        /// returns None, an empty dictionary ({}) will be returned.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("pythonCode")]
         public virtual string PythonCode { get; set; }
@@ -8711,17 +8711,12 @@ namespace Google.Apis.CustomerEngagementSuite.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("instagramCredentials")]
         public virtual InstagramCredentials InstagramCredentials { get; set; }
 
-        /// <summary>
-        /// Optional. The modality of the deployment. Note: Deployment-level modality override is gated behind an
-        /// allowlist. Contact the CXAS team to enable this field.
-        /// </summary>
+        /// <summary>Optional. The modality of the deployment.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("modality")]
         public virtual string Modality { get; set; }
 
         /// <summary>
         /// Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels.
-        /// Note: Deployment-level model settings override is gated behind an allowlist. Contact the CXAS team to enable
-        /// this field.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("modelSettings")]
         public virtual ModelSettings ModelSettings { get; set; }
@@ -13892,6 +13887,14 @@ namespace Google.Apis.CustomerEngagementSuite.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("respondImmediately")]
         public virtual TriggerActionRespondImmediately RespondImmediately { get; set; }
 
+        /// <summary>
+        /// Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike the other
+        /// actions, on its own it doesn't stop or replace the agent's response: the flagged response is still
+        /// delivered. Only supported for Agent Supervisor guardrails.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("setVariables")]
+        public virtual TriggerActionSetVariables SetVariables { get; set; }
+
         /// <summary>Optional. Transfer the conversation to a different agent.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("transferAgent")]
         public virtual TriggerActionTransferAgent TransferAgent { get; set; }
@@ -13934,6 +13937,23 @@ namespace Google.Apis.CustomerEngagementSuite.v1.Data
         /// <summary>Required. Text for the agent to respond with.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("text")]
         public virtual string Text { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// Sets session variables when the guardrail is triggered. Unlike the other actions, it doesn't stop or replace the
+    /// agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails.
+    /// </summary>
+    public class TriggerActionSetVariables : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>
+        /// Required. The session variables to set, as a map from variable name to value. Existing variables with the
+        /// same name are overwritten.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("variables")]
+        public virtual System.Collections.Generic.IDictionary<string, object> Variables { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }
