@@ -5343,11 +5343,18 @@ namespace Google.Apis.CloudFilestore.v1.Data
     /// <summary>VolumePool representation of a Cloud Filestore volume pool.</summary>
     public class VolumePool : Google.Apis.Requests.IDirectResponseSchema
     {
-        /// <summary>Optional. The number of active volumes. Default: 100.</summary>
+        /// <summary>
+        /// Optional. The number of active volumes in the pool. Must be positive if set. Default: 100. Note: The pool's
+        /// total provisioned IOPS (`active_volume_count * active_volume_iops`) must be at least 3,000.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("activeVolumeCount")]
         public virtual System.Nullable<int> ActiveVolumeCount { get; set; }
 
-        /// <summary>Optional. The number of IOPs provisioned per active volume.</summary>
+        /// <summary>
+        /// Optional. The number of IOPS provisioned per active volume. Must be between 500 and 10,000 if set. Default:
+        /// 500. Note: The pool's total provisioned IOPS (`active_volume_count * active_volume_iops`) must be at least
+        /// 3,000.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("activeVolumeIops")]
         public virtual System.Nullable<int> ActiveVolumeIops { get; set; }
 
