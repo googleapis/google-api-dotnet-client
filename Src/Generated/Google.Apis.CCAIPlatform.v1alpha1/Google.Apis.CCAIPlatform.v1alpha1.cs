@@ -2574,7 +2574,9 @@ namespace Google.Apis.CCAIPlatform.v1alpha1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("ssoUri")]
         public virtual string SsoUri { get; set; }
 
-        /// <summary>Email address of the first admin users.</summary>
+        /// <summary>
+        /// Deprecated: Use `ContactCenter.user_email` instead. Email address of the first admin users.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("userEmail")]
         public virtual string UserEmail { get; set; }
 
