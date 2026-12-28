@@ -1206,8 +1206,7 @@ namespace Google.Apis.GoogleHealthAPI.v4
             /// <summary>Forward a manifest request for a given SHL</summary>
             /// <param name="body">The body of the request.</param>
             /// <param name="externalShlId">
-            /// Required. External ID mapping to a ShlSharedLinkCapabilityToken object See
-            /// https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q
+            /// Required. External ID mapping to a URL token that resolves to a SMART Health Link.
             /// </param>
             public virtual GetShlManifestRequest GetShlManifest(Google.Apis.GoogleHealthAPI.v4.Data.ManifestParams body, string externalShlId)
             {
@@ -1226,8 +1225,7 @@ namespace Google.Apis.GoogleHealthAPI.v4
                 }
 
                 /// <summary>
-                /// Required. External ID mapping to a ShlSharedLinkCapabilityToken object See
-                /// https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q
+                /// Required. External ID mapping to a URL token that resolves to a SMART Health Link.
                 /// </summary>
                 [Google.Apis.Util.RequestParameterAttribute("externalShlId", Google.Apis.Util.RequestParameterType.Path)]
                 public virtual string ExternalShlId { get; private set; }
@@ -1282,8 +1280,7 @@ namespace Google.Apis.GoogleHealthAPI.v4
 
             /// <summary>Forward a resource request for a given SHL</summary>
             /// <param name="externalShlId">
-            /// Required. External ID mapping to a ShlSharedLinkCapabilityToken object See
-            /// https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q
+            /// Required. External ID mapping to a URL token that resolves to a SMART Health Link.
             /// </param>
             /// <param name="resourceToken">
             /// Required. Encoded, encrypted message containing resource access details
@@ -1305,8 +1302,7 @@ namespace Google.Apis.GoogleHealthAPI.v4
                 }
 
                 /// <summary>
-                /// Required. External ID mapping to a ShlSharedLinkCapabilityToken object See
-                /// https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q
+                /// Required. External ID mapping to a URL token that resolves to a SMART Health Link.
                 /// </summary>
                 [Google.Apis.Util.RequestParameterAttribute("externalShlId", Google.Apis.Util.RequestParameterType.Path)]
                 public virtual string ExternalShlId { get; private set; }
