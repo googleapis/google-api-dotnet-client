@@ -3,7 +3,7 @@
   <!-- nupkg information -->
   <PropertyGroup>
     <Title>Google.Apis.SaaSServiceManagement.v1beta1 Client Library</Title>
-    <Version>1.80.0.4364</Version>
+    <Version>1.80.0.4367</Version>
     <Authors>Google LLC</Authors>
     <Copyright>Copyright 2026 Google LLC</Copyright>
     <PackageTags>Google</PackageTags>
