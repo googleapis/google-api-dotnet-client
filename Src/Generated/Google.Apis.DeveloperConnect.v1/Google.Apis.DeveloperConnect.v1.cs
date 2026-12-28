@@ -6258,6 +6258,10 @@ namespace Google.Apis.DeveloperConnect.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("path")]
         public virtual string Path { get; set; }
 
+        /// <summary>The previous path of the file. Only populated when `status` is "RENAMED".</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("previousPath")]
+        public virtual string PreviousPath { get; set; }
+
         /// <summary>Status of change: "ADDED", "MODIFIED", "REMOVED", "RENAMED".</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("status")]
         public virtual string Status { get; set; }
@@ -7508,6 +7512,14 @@ namespace Google.Apis.DeveloperConnect.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("baseRef")]
         public virtual string BaseRef { get; set; }
 
+        /// <summary>
+        /// Output only. The base commit SHA. For GitHub and GitHub Enterprise, this is the tip of the base branch
+        /// recorded on the pull request. For GitLab and GitLab Enterprise, this is the merge-base commit and may be
+        /// empty in list responses or while diff references are still being computed.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("baseSha")]
+        public virtual string BaseSha { get; set; }
+
         /// <summary>Optional. The body description of the PR.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("body")]
         public virtual string Body { get; set; }
@@ -7627,9 +7639,19 @@ namespace Google.Apis.DeveloperConnect.v1.Data
             set => DeclineTimeRaw = Google.Apis.Util.DiscoveryFormat.FormatDateTimeOffsetToGoogleDateTime(value);
         }
 
+        /// <summary>
+        /// Output only. Whether the Pull Request is a draft. Ignored by `OpenGitRepositoryLinkPullRequest`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("draft")]
+        public virtual System.Nullable<bool> Draft { get; set; }
+
         /// <summary>Required. The name of the source (head) branch that contains the changes.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("headRef")]
         public virtual string HeadRef { get; set; }
+
+        /// <summary>Output only. The commit SHA of the head (source) branch tip.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("headSha")]
+        public virtual string HeadSha { get; set; }
 
         /// <summary>Output only. The HTML URL of the pull request on the SCM provider.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("htmlUrl")]
