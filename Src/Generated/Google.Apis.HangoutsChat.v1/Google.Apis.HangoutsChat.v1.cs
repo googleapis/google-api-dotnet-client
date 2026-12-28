@@ -5556,28 +5556,32 @@ namespace Google.Apis.HangoutsChat.v1
 
             /// <summary>
             /// Required. The updated field paths, comma separated if there are multiple. You can update the following
-            /// fields for a space: `space_details`: Updates the space's description and guidelines. You must pass
-            /// description and guidelines in the update request as `SpaceDetails`. If you only want to update one of
-            /// the fields, pass the existing value for the other field. `display_name`: Only supports updating the
-            /// display name for spaces where `spaceType` field is `SPACE`. If you receive the error message
-            /// `ALREADY_EXISTS`, try a different value. An existing space within the Google Workspace organization
-            /// might already use this display name. `space_type`: Only supports changing a `GROUP_CHAT` space type to
-            /// `SPACE`. Include `display_name` together with `space_type` in the update mask and ensure that the
-            /// specified space has a non-empty display name and the `SPACE` space type. Including the `space_type` mask
-            /// and the `SPACE` type in the specified space when updating the display name is optional if the existing
-            /// space already has the `SPACE` type. Trying to update the space type in other ways results in an invalid
-            /// argument error. `space_type` is not supported with `useAdminAccess`. `space_history_state`: Updates
-            /// [space history settings](https://support.google.com/chat/answer/7664687) by turning history on or off
-            /// for the space. Only supported if history settings are enabled for the Google Workspace organization. To
-            /// update the space history state, you must omit all other field masks in your request.
-            /// `space_history_state` is not supported with `useAdminAccess`. `access_settings.audience`: Updates the
-            /// [access setting](https://support.google.com/chat/answer/11971020) of who can discover the space, join
-            /// the space, and preview the messages in named space where `spaceType` field is `SPACE`. If the existing
-            /// space has a target audience, you can remove the audience and restrict space access by omitting a value
-            /// for this field mask. To update access settings for a space, the authenticating user must be a space
-            /// manager and omit all other field masks in your request. You can't update this field if the space is in
-            /// [import mode](https://developers.google.com/workspace/chat/import-data-overview). To learn more, see
-            /// [Make a space discoverable to specific
+            /// fields for a space: `space_details`: Updates the space's description and guidelines. Doesn't update the
+            /// space's avatar. You must pass description and guidelines in the update request as `SpaceDetails`. If you
+            /// only want to update one of the fields, pass the existing value for the other field.
+            /// `space_details.avatar`: Updates the space's avatar. Only supported for spaces where `spaceType` is
+            /// `SPACE`. Cannot be combined with upgrading a `GROUP_CHAT` to a `SPACE`. To clear the avatar and revert
+            /// to the default monogram, include `space_details.avatar` in the update mask and omit `avatar` in the
+            /// request body. `display_name`: Only supports updating the display name for spaces where `spaceType` field
+            /// is `SPACE`. If you receive the error message `ALREADY_EXISTS`, try a different value. An existing space
+            /// within the Google Workspace organization might already use this display name. `space_type`: Only
+            /// supports changing a `GROUP_CHAT` space type to `SPACE`. Include `display_name` together with
+            /// `space_type` in the update mask and ensure that the specified space has a non-empty display name and the
+            /// `SPACE` space type. Including the `space_type` mask and the `SPACE` type in the specified space when
+            /// updating the display name is optional if the existing space already has the `SPACE` type. Trying to
+            /// update the space type in other ways results in an invalid argument error. `space_type` is not supported
+            /// with `useAdminAccess`. `space_history_state`: Updates [space history
+            /// settings](https://support.google.com/chat/answer/7664687) by turning history on or off for the space.
+            /// Only supported if history settings are enabled for the Google Workspace organization. To update the
+            /// space history state, you must omit all other field masks in your request. `space_history_state` is not
+            /// supported with `useAdminAccess`. `access_settings.audience`: Updates the [access
+            /// setting](https://support.google.com/chat/answer/11971020) of who can discover the space, join the space,
+            /// and preview the messages in named space where `spaceType` field is `SPACE`. If the existing space has a
+            /// target audience, you can remove the audience and restrict space access by omitting a value for this
+            /// field mask. To update access settings for a space, the authenticating user must be a space manager and
+            /// omit all other field masks in your request. You can't update this field if the space is in [import
+            /// mode](https://developers.google.com/workspace/chat/import-data-overview). To learn more, see [Make a
+            /// space discoverable to specific
             /// users](https://developers.google.com/workspace/chat/space-target-audience). `access_settings.audience`
             /// is not supported with `useAdminAccess`. `access_settings.access_permission_settings`: Updates the
             /// [access permission settings](https://support.google.com/chat/answer/11971020) of who can discover and
@@ -7976,6 +7980,17 @@ namespace Google.Apis.HangoutsChat.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>An avatar.</summary>
+    public class Avatar : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>An emoji that represents the avatar. Only Unicode emojis are supported.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("emoji")]
+        public virtual Emoji Emoji { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>A button. Can be a text button or an image button.</summary>
     public class Button : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -8961,7 +8976,7 @@ namespace Google.Apis.HangoutsChat.v1.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>An emoji that is used as a reaction to a message.</summary>
+    /// <summary>An emoji that is used as a reaction to a message or as a space avatar.</summary>
     public class Emoji : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>A custom emoji.</summary>
@@ -13438,7 +13453,7 @@ namespace Google.Apis.HangoutsChat.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("singleUserBotDm")]
         public virtual System.Nullable<bool> SingleUserBotDm { get; set; }
 
-        /// <summary>Optional. Details about the space including description and rules.</summary>
+        /// <summary>Optional. Details about the space including description, rules, and avatar.</summary>
         [Newtonsoft.Json.JsonPropertyAttribute("spaceDetails")]
         public virtual SpaceDetails SpaceDetails { get; set; }
 
@@ -13504,9 +13519,17 @@ namespace Google.Apis.HangoutsChat.v1.Data
         public virtual string ETag { get; set; }
     }
 
-    /// <summary>Details about the space including description and rules.</summary>
+    /// <summary>Details about the space including description, rules, and avatar.</summary>
     public class SpaceDetails : Google.Apis.Requests.IDirectResponseSchema
     {
+        /// <summary>
+        /// Optional. An avatar that displays next to the space's display name. Only supported for spaces where
+        /// `spaceType` is `SPACE`. When unset, Google Chat displays a default monogram. Only Unicode emojis are
+        /// supported; custom emoji avatars aren't supported.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("avatar")]
+        public virtual Avatar Avatar { get; set; }
+
         /// <summary>
         /// Optional. A description of the space. For example, describe the space's discussion topic, functional
         /// purpose, or participants. Supports up to 4,096 characters.
@@ -13862,7 +13885,7 @@ namespace Google.Apis.HangoutsChat.v1.Data
     {
         /// <summary>
         /// Optional. An interactive widget that appears at the bottom of a message. Only supported when committing a
-        /// stream message. For details, see [Add interactive widgets at the bottom of a
+        /// stream message; ignored otherwise. For details, see [Add interactive widgets at the bottom of a
         /// message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets).
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("accessoryWidget")]
@@ -13870,8 +13893,8 @@ namespace Google.Apis.HangoutsChat.v1.Data
 
         /// <summary>
         /// Optional. A [card](https://developers.google.com/workspace/chat/api/reference/rest/v1/cards). Only supported
-        /// when committing a stream message. To learn how to create a message that contains cards, see [Send a
-        /// message](https://developers.google.com/workspace/chat/create-messages). [Card
+        /// when committing a stream message; ignored otherwise. To learn how to create a message that contains cards,
+        /// see [Send a message](https://developers.google.com/workspace/chat/create-messages). [Card
         /// builder](https://addons.gsuite.google.com/uikit/builder)
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("card")]
@@ -13887,7 +13910,7 @@ namespace Google.Apis.HangoutsChat.v1.Data
 
         /// <summary>
         /// Optional. A source to be displayed under the message as a footer link. Only supported when committing a
-        /// stream message.
+        /// stream message; ignored otherwise.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("citedSource")]
         public virtual CitedSource CitedSource { get; set; }
@@ -14203,7 +14226,7 @@ namespace Google.Apis.HangoutsChat.v1.Data
     }
 
     /// <summary>
-    /// If your Chat app [authenticates as a
+    /// A user in Google Chat. When returned as an output from a request, if your Chat app [authenticates as a
     /// user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), the output for a `User`
     /// resource (such as in the Messages and Memberships APIs) only populates the `name` and `type` fields for both
     /// internal and external users, unless they are members of the space or have prior affinity with the calling user.
@@ -14233,7 +14256,11 @@ namespace Google.Apis.HangoutsChat.v1.Data
         [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
         public virtual string DisplayName { get; set; }
 
-        /// <summary>Unique identifier of the user's Google Workspace domain.</summary>
+        /// <summary>
+        /// Unique, opaque identifier of the user's Google Workspace domain, rather than a human-readable domain name
+        /// such as `example.com`. This field is populated only for non-anonymous human Google Workspace users. It's
+        /// empty in gRPC and omitted in JSON for Chat apps, personal Google Accounts, and anonymous users.
+        /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("domainId")]
         public virtual string DomainId { get; set; }
 

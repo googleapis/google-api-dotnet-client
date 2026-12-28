@@ -1628,7 +1628,7 @@ namespace Google.Apis.SaaSServiceManagement.v1
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
                 /// Identifier. The resource name (full URI of the resource) following the standard naming scheme:
-                /// "projects/{project}/locations/{location}/rollout/{rollout_id}"
+                /// "projects/{project}/locations/{location}/rollouts/{rollout_id}"
                 /// </param>
                 public virtual PatchRequest Patch(Google.Apis.SaaSServiceManagement.v1.Data.Rollout body, string name)
                 {
@@ -1648,7 +1648,7 @@ namespace Google.Apis.SaaSServiceManagement.v1
 
                     /// <summary>
                     /// Identifier. The resource name (full URI of the resource) following the standard naming scheme:
-                    /// "projects/{project}/locations/{location}/rollout/{rollout_id}"
+                    /// "projects/{project}/locations/{location}/rollouts/{rollout_id}"
                     /// </summary>
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
@@ -4826,8 +4826,8 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
     {
         /// <summary>
         /// Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external
-        /// tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when
-        /// modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+        /// tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info:
+        /// https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
@@ -4999,8 +4999,8 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
     {
         /// <summary>
         /// Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external
-        /// tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when
-        /// modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+        /// tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info:
+        /// https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
@@ -5158,7 +5158,7 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
 
         /// <summary>
         /// Identifier. The resource name (full URI of the resource) following the standard naming scheme:
-        /// "projects/{project}/locations/{location}/rollout/{rollout_id}"
+        /// "projects/{project}/locations/{location}/rollouts/{rollout_id}"
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
@@ -5381,8 +5381,8 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
     {
         /// <summary>
         /// Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external
-        /// tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when
-        /// modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+        /// tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info:
+        /// https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
@@ -5586,8 +5586,8 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
     {
         /// <summary>
         /// Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external
-        /// tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when
-        /// modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+        /// tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info:
+        /// https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
@@ -5899,8 +5899,8 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
     {
         /// <summary>
         /// Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external
-        /// tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when
-        /// modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+        /// tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info:
+        /// https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
@@ -6055,8 +6055,8 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
     {
         /// <summary>
         /// Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external
-        /// tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when
-        /// modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+        /// tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info:
+        /// https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
@@ -6399,8 +6399,8 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
     {
         /// <summary>
         /// Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external
-        /// tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when
-        /// modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+        /// tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info:
+        /// https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }
@@ -6624,8 +6624,8 @@ namespace Google.Apis.SaaSServiceManagement.v1.Data
     {
         /// <summary>
         /// Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external
-        /// tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when
-        /// modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+        /// tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info:
+        /// https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("annotations")]
         public virtual System.Collections.Generic.IDictionary<string, string> Annotations { get; set; }

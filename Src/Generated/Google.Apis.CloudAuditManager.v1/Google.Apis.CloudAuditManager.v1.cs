@@ -4742,6 +4742,287 @@ namespace Google.Apis.CloudAuditManager.v1
 }
 namespace Google.Apis.CloudAuditManager.v1.Data
 {
+    /// <summary>A cloud control in a framework.</summary>
+    public class AuditCloudControlDetail : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The description of the cloud control.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Output only. The friendly name of the cloud control.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
+        public virtual string DisplayName { get; set; }
+
+        /// <summary>Output only. The major version of the cloud control.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("majorRevisionId")]
+        public virtual System.Nullable<long> MajorRevisionId { get; set; }
+
+        /// <summary>
+        /// Output only. The name of the cloud control, in one of the following formats: *
+        /// `organizations/{organization}/locations/{location}/cloudControls/{cloud_control}` *
+        /// `projects/{project}/locations/{location}/cloudControls/{cloud_control}` When available, this value matches
+        /// the `cloud_control_resource_name` field of the `AuditObservationDetail` messages that were evaluated for
+        /// this cloud control.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>
+        /// Output only. The effective parameter values, including your overrides and default values, that were used to
+        /// evaluate the cloud control.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("parameters")]
+        public virtual System.Collections.Generic.IList<AuditParameter> Parameters { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A cloud control group in a framework. A cloud control group associates a set of cloud controls with a control of
+    /// the framework.
+    /// </summary>
+    public class AuditCloudControlGroupDetail : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The cloud controls that are included in the cloud control group.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cloudControls")]
+        public virtual System.Collections.Generic.IList<AuditCloudControlDetail> CloudControls { get; set; }
+
+        /// <summary>
+        /// Output only. The name of the industry-defined control that's associated with the cloud controls in this
+        /// group, in one of the following formats: *
+        /// `organizations/{organization}/locations/{location}/controls/{control}` *
+        /// `projects/{project}/locations/{location}/controls/{control}` Empty if the cloud control group isn't
+        /// associated with a control.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("control")]
+        public virtual string Control { get; set; }
+
+        /// <summary>
+        /// Output only. The identifier of the control that's associated with the cloud control group. The identifier is
+        /// the same as the control report name. It isn't necessarily the same as the `{control}` segment of the
+        /// `control` resource name. Empty if the cloud control group isn't associated with a control.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("controlId")]
+        public virtual string ControlId { get; set; }
+
+        /// <summary>Output only. The description of the cloud control group.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Output only. The major version of the cloud control group.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("majorRevisionId")]
+        public virtual System.Nullable<long> MajorRevisionId { get; set; }
+
+        /// <summary>
+        /// Output only. The name of the cloud control group, in one of the following formats: *
+        /// `organizations/{organization}/locations/{location}/cloudControlGroups/{cloud_control_group}` *
+        /// `projects/{project}/locations/{location}/cloudControlGroups/{cloud_control_group}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Output only. The type of cloud control group.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// The compliance framework that an audit report was generated for, exported to your Cloud Storage bucket as part
+    /// of the audit report. Use it to map each observation to the cloud controls, cloud control groups, and controls of
+    /// the framework.
+    /// </summary>
+    public class AuditFrameworkDetail : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The cloud control groups that are included in the framework.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cloudControlGroups")]
+        public virtual System.Collections.Generic.IList<AuditCloudControlGroupDetail> CloudControlGroups { get; set; }
+
+        /// <summary>
+        /// Output only. The cloud controls that are directly included in the framework without a cloud control group.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cloudControls")]
+        public virtual System.Collections.Generic.IList<AuditCloudControlDetail> CloudControls { get; set; }
+
+        /// <summary>Output only. The description of the framework.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("description")]
+        public virtual string Description { get; set; }
+
+        /// <summary>Output only. The friendly name of the framework.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("displayName")]
+        public virtual string DisplayName { get; set; }
+
+        /// <summary>Output only. The major version of the framework that was used for the audit report.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("majorRevisionId")]
+        public virtual System.Nullable<long> MajorRevisionId { get; set; }
+
+        /// <summary>
+        /// Output only. The name of the framework, in one of the following formats: *
+        /// `organizations/{organization}/locations/{location}/frameworks/{framework}` *
+        /// `projects/{project}/locations/{location}/frameworks/{framework}`
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Output only. The type of framework.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("type")]
+        public virtual string Type { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// The detailed information for a single observation that's exported to your Cloud Storage bucket as part of an
+    /// audit report.
+    /// </summary>
+    public class AuditObservationDetail : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The actual value of the measured field on the resource.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("actualValue")]
+        public virtual string ActualValue { get; set; }
+
+        /// <summary>Output only. The display name of the cloud control.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cloudControlDisplayName")]
+        public virtual string CloudControlDisplayName { get; set; }
+
+        /// <summary>Output only. The resource name of the cloud control.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("cloudControlResourceName")]
+        public virtual string CloudControlResourceName { get; set; }
+
+        /// <summary>Output only. Instructions to resolve the observation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("customerRemediationInstructions")]
+        public virtual string CustomerRemediationInstructions { get; set; }
+
+        /// <summary>Output only. The evaluated asset types and their instances.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("evaluatedAssetTypeDetails")]
+        public virtual System.Collections.Generic.IList<EvaluatedAssetTypeDetail> EvaluatedAssetTypeDetails { get; set; }
+
+        /// <summary>Output only. The evaluation state of the observation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("evaluationState")]
+        public virtual string EvaluationState { get; set; }
+
+        /// <summary>Output only. The path to the evidence in your Cloud Storage bucket.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("evidencePath")]
+        public virtual string EvidencePath { get; set; }
+
+        /// <summary>
+        /// Output only. A human-readable description of the expectation. This field is set only for manual measurements
+        /// and data extraction constraints.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("expectationDescription")]
+        public virtual string ExpectationDescription { get; set; }
+
+        /// <summary>Output only. The expected value of the measured field.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("expectedValue")]
+        public virtual string ExpectedValue { get; set; }
+
+        /// <summary>
+        /// Output only. A human-readable description of the expression that was evaluated for the observation.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("expressionDescription")]
+        public virtual string ExpressionDescription { get; set; }
+
+        /// <summary>
+        /// Output only. The hierarchy of the attribute that's measured. For example, `attribute1 -&amp;gt; attribute2
+        /// -&amp;gt; attribute3`.
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("measuredField")]
+        public virtual string MeasuredField { get; set; }
+
+        /// <summary>Output only. The unique identifier of the measurement.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("measurementId")]
+        public virtual string MeasurementId { get; set; }
+
+        /// <summary>Output only. The source type of the measurement.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("measurementType")]
+        public virtual string MeasurementType { get; set; }
+
+        /// <summary>Output only. The unique identifier of the observation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("observationId")]
+        public virtual string ObservationId { get; set; }
+
+        /// <summary>Output only. The name of the audited resource.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resourceName")]
+        public virtual string ResourceName { get; set; }
+
+        /// <summary>Output only. The type of the audited resource.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resourceType")]
+        public virtual string ResourceType { get; set; }
+
+        /// <summary>Output only. The review state of the observation.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("reviewState")]
+        public virtual string ReviewState { get; set; }
+
+        /// <summary>Output only. The name of the Google Cloud service that the audited resource belongs to.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("serviceName")]
+        public virtual string ServiceName { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A list of observation details that's exported to your Cloud Storage bucket as part of an audit report.
+    /// </summary>
+    public class AuditObservationDetailList : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The observation details.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("observationDetails")]
+        public virtual System.Collections.Generic.IList<AuditObservationDetail> ObservationDetails { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>
+    /// A parameter of a cloud control, as a key-value pair. For example, `{"name": "location", "parameter_value":
+    /// {"string_value": "us-west1"}}`.
+    /// </summary>
+    public class AuditParameter : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The name or key of the parameter.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("name")]
+        public virtual string Name { get; set; }
+
+        /// <summary>Output only. The value of the parameter.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("parameterValue")]
+        public virtual AuditParameterValue ParameterValue { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>The value of a cloud control parameter.</summary>
+    public class AuditParameterValue : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. A boolean value.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("boolValue")]
+        public virtual System.Nullable<bool> BoolValue { get; set; }
+
+        /// <summary>Output only. A numeric value.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("numberValue")]
+        public virtual System.Nullable<double> NumberValue { get; set; }
+
+        /// <summary>Output only. A nested parameter, used when the value is one of several named options.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("oneofValue")]
+        public virtual AuditParameter OneofValue { get; set; }
+
+        /// <summary>Output only. A list of string values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stringListValue")]
+        public virtual AuditStringList StringListValue { get; set; }
+
+        /// <summary>Output only. A string value.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("stringValue")]
+        public virtual string StringValue { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>An audit report.</summary>
     public class AuditReport : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -5100,6 +5381,17 @@ namespace Google.Apis.CloudAuditManager.v1.Data
         public virtual string ETag { get; set; }
     }
 
+    /// <summary>A list of string values of a cloud control parameter.</summary>
+    public class AuditStringList : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. The string values.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("values")]
+        public virtual System.Collections.Generic.IList<string> Values { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
     /// <summary>The request message for Operations.CancelOperation.</summary>
     public class CancelOperationRequest : Google.Apis.Requests.IDirectResponseSchema
     {
@@ -5226,8 +5518,10 @@ namespace Google.Apis.CloudAuditManager.v1.Data
     public class DownloadCertificationsRequest : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// Required. The certification framework to download. Supported values: `fedramp-20x-class-b`. Values are
-        /// case-insensitive. Unsupported values return an `INVALID_ARGUMENT` error.
+        /// Required. The certification framework to download. Supported values: * `fedramp-20x-class-b` *
+        /// `fedramp-cr26-google-services-certification-data` * `fedramp-cr26-workspace-certification-data` *
+        /// `fedramp-cr26-emergency-test-files` Values are case-insensitive. Unsupported values return an
+        /// `INVALID_ARGUMENT` error.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("certificationFramework")]
         public virtual string CertificationFramework { get; set; }
@@ -5320,6 +5614,52 @@ namespace Google.Apis.CloudAuditManager.v1.Data
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("name")]
         public virtual string Name { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Evaluated asset details grouped by type.</summary>
+    public class EvaluatedAssetTypeDetail : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. Unique identifier of the asset.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("assetId")]
+        public virtual string AssetId { get; set; }
+
+        /// <summary>Output only. Type of the asset (primary or secondary).</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("assetType")]
+        public virtual string AssetType { get; set; }
+
+        /// <summary>Output only. Details of the evaluated attributes of the resource.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("evaluatedAttributeDetails")]
+        public virtual System.Collections.Generic.IList<EvaluatedAttributeDetail> EvaluatedAttributeDetails { get; set; }
+
+        /// <summary>Output only. Filter expression applied to the asset.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("filterExpression")]
+        public virtual string FilterExpression { get; set; }
+
+        /// <summary>Output only. Names of the resources.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resourceNames")]
+        public virtual System.Collections.Generic.IList<string> ResourceNames { get; set; }
+
+        /// <summary>Output only. Type of the resource.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("resourceType")]
+        public virtual string ResourceType { get; set; }
+
+        /// <summary>The ETag of the item.</summary>
+        public virtual string ETag { get; set; }
+    }
+
+    /// <summary>Details of an evaluated attribute of a resource.</summary>
+    public class EvaluatedAttributeDetail : Google.Apis.Requests.IDirectResponseSchema
+    {
+        /// <summary>Output only. Unique identifier of the attribute.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("attributeId")]
+        public virtual string AttributeId { get; set; }
+
+        /// <summary>Output only. Name or hierarchy of the field that was audited.</summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("auditedField")]
+        public virtual string AuditedField { get; set; }
 
         /// <summary>The ETag of the item.</summary>
         public virtual string ETag { get; set; }

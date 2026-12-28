@@ -324,9 +324,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                 /// <summary>
                 /// Fetch a batch of up to 100 events by name. Every entry in `names` must match the `parent` app and
                 /// project (`project` may be `-`), or the entire request fails with `INVALID_ARGUMENT`. Requested event
-                /// IDs that do not exist for the `parent` app (including IDs belonging to another app) or lack retained
-                /// details (for example, not sampled for detailed storage on mobile, deleted via
-                /// `DeleteUserCrashReports`, or past the 90-day retention window) are omitted from the response.
+                /// IDs that don't exist for the `parent` app, including IDs belonging to another app, or lack retained
+                /// details, including not sampled for detailed storage on mobile, deleted using
+                /// `DeleteUserCrashReports`, or past the 90-day retention window, are omitted from the response.
                 /// </summary>
                 /// <param name="parent">
                 /// Required. The firebase application. Format: "projects/{project}/apps/{app_id}".
@@ -339,9 +339,9 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                 /// <summary>
                 /// Fetch a batch of up to 100 events by name. Every entry in `names` must match the `parent` app and
                 /// project (`project` may be `-`), or the entire request fails with `INVALID_ARGUMENT`. Requested event
-                /// IDs that do not exist for the `parent` app (including IDs belonging to another app) or lack retained
-                /// details (for example, not sampled for detailed storage on mobile, deleted via
-                /// `DeleteUserCrashReports`, or past the 90-day retention window) are omitted from the response.
+                /// IDs that don't exist for the `parent` app, including IDs belonging to another app, or lack retained
+                /// details, including not sampled for detailed storage on mobile, deleted using
+                /// `DeleteUserCrashReports`, or past the 90-day retention window, are omitted from the response.
                 /// </summary>
                 public class BatchGetRequest : FirebaseCrashlyticsBaseServiceRequest<Google.Apis.FirebaseCrashlytics.v1alpha.Data.BatchGetEventsResponse>
                 {
@@ -610,7 +610,7 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual string FilterIssueContent { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// Optional. Mobile apps only. Only counts events of the given error types. Rejected with
                     /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     /// <remarks>
@@ -621,7 +621,7 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual System.Nullable<FilterIssueErrorTypesEnum> FilterIssueErrorTypes { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// Optional. Mobile apps only. Only counts events of the given error types. Rejected with
                     /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     /// <remarks>
@@ -632,7 +632,7 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual Google.Apis.Util.Repeatable<FilterIssueErrorTypesEnum> FilterIssueErrorTypesList { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// Optional. Mobile apps only. Only counts events of the given error types. Rejected with
                     /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     public enum FilterIssueErrorTypesEnum
@@ -1466,13 +1466,13 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                 /// <summary>
                 /// Get a report with its computed results. Reports aggregate all processed events matching the
                 /// requested filters within the last 90 days (defaulting to the previous 7 days when `filter.interval`
-                /// is omitted). On mobile apps, `events_count` reflects all processed events (including events whose
-                /// detailed payloads were not retained), while distinct user and session counts are approximate. On web
+                /// is omitted). On mobile apps, `events_count` reflects all processed events, including events whose
+                /// detailed payloads weren't retained, while distinct user and session counts are approximate. On web
                 /// apps, use `metrics_mode` to choose between observed and extrapolated counts. Individual reports may
-                /// cap the number of returned groups or apply default filters (for example, `topIssues` defaults to
-                /// `OPEN` issues on mobile apps); check each report's `usage` field from `ListReports` or `GetReport`
-                /// for report-specific behavior and limits. For complete event-level exports and reconciliation, use
-                /// the [Crashlytics BigQuery export](https://firebase.google.com/docs/crashlytics/bigquery-export).
+                /// cap the number of returned groups or apply default filters. Check each report's `usage` field from
+                /// `ListReports` or `GetReport` for report-specific behavior and limits. For complete event-level
+                /// exports and reconciliation, use the [Crashlytics BigQuery
+                /// export](https://firebase.google.com/docs/crashlytics/bigquery-export).
                 /// </summary>
                 /// <param name="name">
                 /// Required. The report name. Format: "projects/{project}/apps/{app_id}/reports/{report}".
@@ -1485,13 +1485,13 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                 /// <summary>
                 /// Get a report with its computed results. Reports aggregate all processed events matching the
                 /// requested filters within the last 90 days (defaulting to the previous 7 days when `filter.interval`
-                /// is omitted). On mobile apps, `events_count` reflects all processed events (including events whose
-                /// detailed payloads were not retained), while distinct user and session counts are approximate. On web
+                /// is omitted). On mobile apps, `events_count` reflects all processed events, including events whose
+                /// detailed payloads weren't retained, while distinct user and session counts are approximate. On web
                 /// apps, use `metrics_mode` to choose between observed and extrapolated counts. Individual reports may
-                /// cap the number of returned groups or apply default filters (for example, `topIssues` defaults to
-                /// `OPEN` issues on mobile apps); check each report's `usage` field from `ListReports` or `GetReport`
-                /// for report-specific behavior and limits. For complete event-level exports and reconciliation, use
-                /// the [Crashlytics BigQuery export](https://firebase.google.com/docs/crashlytics/bigquery-export).
+                /// cap the number of returned groups or apply default filters. Check each report's `usage` field from
+                /// `ListReports` or `GetReport` for report-specific behavior and limits. For complete event-level
+                /// exports and reconciliation, use the [Crashlytics BigQuery
+                /// export](https://firebase.google.com/docs/crashlytics/bigquery-export).
                 /// </summary>
                 public class GetRequest : FirebaseCrashlyticsBaseServiceRequest<Google.Apis.FirebaseCrashlytics.v1alpha.Data.Report>
                 {
@@ -1660,7 +1660,7 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual string FilterIssueContent { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// Optional. Mobile apps only. Only counts events of the given error types. Rejected with
                     /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     /// <remarks>
@@ -1671,7 +1671,7 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual System.Nullable<FilterIssueErrorTypesEnum> FilterIssueErrorTypes { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// Optional. Mobile apps only. Only counts events of the given error types. Rejected with
                     /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     /// <remarks>
@@ -1682,7 +1682,7 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                     public virtual Google.Apis.Util.Repeatable<FilterIssueErrorTypesEnum> FilterIssueErrorTypesList { get; set; }
 
                     /// <summary>
-                    /// Optional. Only counts events of the given error types. Mobile apps only; rejected with
+                    /// Optional. Mobile apps only. Only counts events of the given error types. Rejected with
                     /// `INVALID_ARGUMENT` for web apps. This field matches Issue.error_type.
                     /// </summary>
                     public enum FilterIssueErrorTypesEnum
@@ -2493,8 +2493,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha
                 /// <summary>
                 /// Optional. The list of ProfilingManagerConfig fields to update (`bucket`,
                 /// `heap_dump_collection_enabled`). If omitted, all populated (non-default) fields are updated; specify
-                /// an explicit `update_mask` (or `*`) when clearing a field to its default value (such as `""` or
-                /// `false`).
+                /// an explicit `update_mask` or `*` when clearing a field to its default value, such as `""` or
+                /// `false`.
                 /// </summary>
                 [Google.Apis.Util.RequestParameterAttribute("updateMask", Google.Apis.Util.RequestParameterType.Query)]
                 public virtual object UpdateMask { get; set; }
@@ -2545,8 +2545,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha.Data
     public class BatchGetEventsResponse : Google.Apis.Requests.IDirectResponseSchema
     {
         /// <summary>
-        /// The list of retrieved events. Requested event IDs that do not exist for the parent app (including IDs
-        /// belonging to another app), or that lack retained details, are expired, or were deleted, are omitted.
+        /// The list of retrieved events. Requested event IDs that don't exist for the parent app, including IDs
+        /// belonging to another app, or that lack retained details, are expired, or were deleted, are omitted.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("events")]
         public virtual System.Collections.Generic.IList<Event> Events { get; set; }
@@ -3211,8 +3211,8 @@ namespace Google.Apis.FirebaseCrashlytics.v1alpha.Data
         public virtual string AlertType { get; set; }
 
         /// <summary>
-        /// Optional. Channel format to generate the alert policy for. `EMAIL` renders a rich HTML template (using
-        /// `language`, defaulting to the requester's language preference), and `INTEGRATION` always uses en-US with a
+        /// Optional. Channel format to generate the alert policy for. `EMAIL` renders a rich HTML template using
+        /// `language`, defaulting to the requester's language preference, and `INTEGRATION` always uses en-US with a
         /// concise Markdown template. Defaults to EMAIL behavior when unspecified.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("channelFormat")]

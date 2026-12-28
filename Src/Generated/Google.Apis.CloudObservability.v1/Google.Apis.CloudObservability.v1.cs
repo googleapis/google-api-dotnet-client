@@ -2507,9 +2507,22 @@ namespace Google.Apis.CloudObservability.v1
                 }
 
                 /// <summary>
-                /// Initiates reprovisioning of a bucket. This is allowed only a single time for a bucket and results in
-                /// data loss. Subsequent calls to this method for the same bucket will result in a FAILED_PRECONDITION
-                /// (400 Bad Request) error.
+                /// Initiates reprovisioning of a `_Trace` observability bucket to match the configured default
+                /// `Settings` (storage location and Cloud KMS key) for the project, folder, or organization. Use this
+                /// method to satisfy data residency or CMEK requirements, such as retroactively appling CMEK or
+                /// changing a bucket's storage location. To update only a bucket's `display_name`, `description`, or
+                /// existing `cmek_settings.kms_key`, use `UpdateBucket`. Reprovisioning is an asynchronous,
+                /// long-running operation that typically takes several hours to complete. Limitations: *
+                /// **Single-use:** Allowed at most once per bucket. Subsequent calls for the same bucket fail with
+                /// `FAILED_PRECONDITION` (400 Bad Request). * **`_Trace` buckets only:** Only buckets named `_Trace`
+                /// are eligible. * **Configuration change required:** Default `Settings` must exist and require
+                /// changing the bucket's location or upgrading from Google-default encryption to CMEK. Replacing CMEK
+                /// with Google-default encryption is not supported. * **Permanent data loss:** All data stored in the
+                /// bucket before reprovisioning is initiated is permanently deleted and cannot be recovered. * **Impact
+                /// on links:** Changing the bucket's location deletes existing `Link` resources and linked BigQuery
+                /// datasets, which must be recreated. * **Irreversible:** A reprovisioning operation cannot be
+                /// cancelled or undone; cancellation requests are ignored. * **Queries during operation:** Query
+                /// behavior is undefined while reprovisioning is in progress.
                 /// </summary>
                 /// <param name="body">The body of the request.</param>
                 /// <param name="name">
@@ -2522,9 +2535,22 @@ namespace Google.Apis.CloudObservability.v1
                 }
 
                 /// <summary>
-                /// Initiates reprovisioning of a bucket. This is allowed only a single time for a bucket and results in
-                /// data loss. Subsequent calls to this method for the same bucket will result in a FAILED_PRECONDITION
-                /// (400 Bad Request) error.
+                /// Initiates reprovisioning of a `_Trace` observability bucket to match the configured default
+                /// `Settings` (storage location and Cloud KMS key) for the project, folder, or organization. Use this
+                /// method to satisfy data residency or CMEK requirements, such as retroactively appling CMEK or
+                /// changing a bucket's storage location. To update only a bucket's `display_name`, `description`, or
+                /// existing `cmek_settings.kms_key`, use `UpdateBucket`. Reprovisioning is an asynchronous,
+                /// long-running operation that typically takes several hours to complete. Limitations: *
+                /// **Single-use:** Allowed at most once per bucket. Subsequent calls for the same bucket fail with
+                /// `FAILED_PRECONDITION` (400 Bad Request). * **`_Trace` buckets only:** Only buckets named `_Trace`
+                /// are eligible. * **Configuration change required:** Default `Settings` must exist and require
+                /// changing the bucket's location or upgrading from Google-default encryption to CMEK. Replacing CMEK
+                /// with Google-default encryption is not supported. * **Permanent data loss:** All data stored in the
+                /// bucket before reprovisioning is initiated is permanently deleted and cannot be recovered. * **Impact
+                /// on links:** Changing the bucket's location deletes existing `Link` resources and linked BigQuery
+                /// datasets, which must be recreated. * **Irreversible:** A reprovisioning operation cannot be
+                /// cancelled or undone; cancellation requests are ignored. * **Queries during operation:** Query
+                /// behavior is undefined while reprovisioning is in progress.
                 /// </summary>
                 public class ReprovisionRequest : CloudObservabilityBaseServiceRequest<Google.Apis.CloudObservability.v1.Data.Operation>
                 {
@@ -2987,6 +3013,14 @@ namespace Google.Apis.CloudObservability.v1
                     [Google.Apis.Util.RequestParameterAttribute("name", Google.Apis.Util.RequestParameterType.Path)]
                     public virtual string Name { get; private set; }
 
+                    /// <summary>
+                    /// Optional. If set to true, the Cloud Scheduler job referenced by the report's `scheduling_job`
+                    /// field is also deleted. If false (the default) and the report has a `scheduling_job`, the request
+                    /// fails with `FAILED_PRECONDITION`.
+                    /// </summary>
+                    [Google.Apis.Util.RequestParameterAttribute("force", Google.Apis.Util.RequestParameterType.Query)]
+                    public virtual System.Nullable<bool> Force { get; set; }
+
                     /// <summary>Gets the method name.</summary>
                     public override string MethodName => "delete";
 
@@ -3007,6 +3041,14 @@ namespace Google.Apis.CloudObservability.v1
                             ParameterType = "path",
                             DefaultValue = null,
                             Pattern = @"^projects/[^/]+/locations/[^/]+/reports/[^/]+$",
+                        });
+                        RequestParameters.Add("force", new Google.Apis.Discovery.Parameter
+                        {
+                            Name = "force",
+                            IsRequired = false,
+                            ParameterType = "query",
+                            DefaultValue = null,
+                            Pattern = null,
                         });
                     }
                 }
@@ -5021,7 +5063,8 @@ namespace Google.Apis.CloudObservability.v1.Data
     }
 
     /// <summary>
-    /// Request for reprovisioning a bucket, replaces configuration with that of the configured Observability settings.
+    /// Request for reprovisioning a bucket. Replaces the bucket's storage location and CMEK configuration with the
+    /// configured default `Settings`.
     /// </summary>
     public class ReprovisionBucketRequest : Google.Apis.Requests.IDirectResponseSchema
     {
