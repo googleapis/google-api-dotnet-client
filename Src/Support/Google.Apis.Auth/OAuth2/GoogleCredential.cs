@@ -34,7 +34,7 @@ namespace Google.Apis.Auth.OAuth2
     /// See <see cref="GetApplicationDefaultAsync(CancellationToken)"/> for the credential retrieval logic.
     /// </para>
     /// </summary>
-    public class GoogleCredential : ICredential, ITokenAccessWithHeaders, IOidcTokenProvider, IBlobSigner, IHttpExecuteInterceptor
+    public class GoogleCredential : ICredential, ITokenAccessWithHeaders, IOidcTokenProvider, IBlobSigner, IHttpExecuteInterceptor, IHttpUnsuccessfulResponseHandler
     {
         /// <summary>Provider implements the logic for creating the application default credential.</summary>
         private static readonly DefaultCredentialProvider defaultCredentialProvider = new DefaultCredentialProvider();
@@ -431,10 +431,8 @@ namespace Google.Apis.Auth.OAuth2
         public GoogleCredential CreateWithUniverseDomain(string universeDomain) =>
             new GoogleCredential(credential.WithUniverseDomain(universeDomain));
 
-        void IConfigurableHttpClientInitializer.Initialize(ConfigurableHttpClient httpClient)
-        {
-            credential.Initialize(httpClient);
-        }
+        void IConfigurableHttpClientInitializer.Initialize(ConfigurableHttpClient httpClient) =>
+            httpClient.MessageHandler.Credential = this;
 
         Task<string> ITokenAccess.GetAccessTokenForRequestAsync(string authUri, CancellationToken cancellationToken) =>
             credential.GetAccessTokenForRequestAsync(authUri, cancellationToken);
@@ -500,5 +498,9 @@ namespace Google.Apis.Auth.OAuth2
             }
             await credential.InterceptAsync(request, cancellationToken).ConfigureAwait(false);
         }
+
+        // Proxy IHttpUnsuccessfulResponseHandler's only method.
+        Task<bool> IHttpUnsuccessfulResponseHandler.HandleResponseAsync(HandleUnsuccessfulResponseArgs args) =>
+            credential.HandleResponseAsync(args);
     }
 }

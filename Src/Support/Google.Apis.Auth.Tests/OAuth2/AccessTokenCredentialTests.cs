@@ -15,8 +15,11 @@ limitations under the License.
 */
 
 using Google.Apis.Auth.OAuth2;
+using Google.Apis.Http;
 using System;
+using System.Net;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
 
@@ -72,6 +75,25 @@ public class AccessTokenCredentialTests
 
         Assert.Equal(FakeUniverseDomain, newCredential.GetUniverseDomain());
         Assert.Equal(FakeUniverseDomain, await newCredential.GetUniverseDomainAsync(default));
+    }
+
+    [Fact]
+    public async Task HandleResponseAsync_ReturnsFalse()
+    {
+        IHttpUnsuccessfulResponseHandler credential = new AccessTokenCredential(FakeAccessToken, FakeAccessMethod.Default);
+        using var request = new HttpRequestMessage(HttpMethod.Get, "https://service.example/resource");
+        using var response = new HttpResponseMessage(HttpStatusCode.Unauthorized);
+
+        bool handled = await credential.HandleResponseAsync(new HandleUnsuccessfulResponseArgs
+        {
+            Request = request,
+            Response = response,
+            TotalTries = 3,
+            CurrentFailedTry = 1,
+            CancellationToken = CancellationToken.None
+        });
+
+        Assert.False(handled);
     }
 
     private class FakeAccessMethod : IAccessMethod

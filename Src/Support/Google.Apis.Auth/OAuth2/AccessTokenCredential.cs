@@ -103,5 +103,9 @@ namespace Google.Apis.Auth.OAuth2
 
             return Task.FromResult(true);
         }
+
+        // Only method in IHttpUnsuccessfulResponseHandler. Access tokens cannot be refreshed.
+        Task<bool> IHttpUnsuccessfulResponseHandler.HandleResponseAsync(HandleUnsuccessfulResponseArgs args) =>
+            Task.FromResult(false);
     }
 }
