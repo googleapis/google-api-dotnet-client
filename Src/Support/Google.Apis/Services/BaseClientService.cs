@@ -82,6 +82,10 @@ namespace Google.Apis.Services
             /// <see cref="ConfigurableHttpClient"/> and 
             /// <see cref="ConfigurableMessageHandler"/>.
             /// </summary>
+            /// <remarks>
+            /// Universe domain validation against <see cref="UniverseDomain"/> applies only when this property is a
+            /// <c>GoogleCredential</c>. Wrap concrete Google credentials with <c>ToGoogleCredential()</c> to enable it.
+            /// </remarks>
             public IConfigurableHttpClientInitializer HttpClientInitializer { get; set; }
 
             /// <summary>
@@ -128,8 +132,11 @@ namespace Google.Apis.Services
             /// <para>
             /// <see cref="UniverseDomain"/> is used to build the endpoint to connect to, unless <see cref="BaseUri"/>
             /// is set, in which case <see cref="BaseUri"/> will be used without further modification.
-            /// <see cref="UniverseDomain"/> may also be used by the credential, if any, to validate against its
-            /// own universe domain.
+            /// </para>
+            /// <para>
+            /// Universe domain validation applies only when <see cref="HttpClientInitializer"/> or a per-call
+            /// credential is a <c>GoogleCredential</c>, and still runs when <see cref="BaseUri"/> is set.
+            /// Wrap concrete Google credentials with <c>ToGoogleCredential()</c> to enable it.
             /// </para>
             /// </remarks>
             public string UniverseDomain { get; set; }

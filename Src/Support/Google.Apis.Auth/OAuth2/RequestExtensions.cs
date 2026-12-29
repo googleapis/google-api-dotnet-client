@@ -32,6 +32,10 @@ namespace Google.Apis.Auth.OAuth2
         /// Do not call more than once per request instance, as each call incrementally adds the provided credential.
         /// To perform identical requests but with distinct credentials, create a separate request instance for each credential.
         /// </summary>
+        /// <remarks>
+        /// Universe domain validation applies only when <paramref name="credential"/> is a
+        /// <see cref="GoogleCredential"/>. Wrap concrete Google credentials with <c>ToGoogleCredential()</c> to enable it.
+        /// </remarks>
         /// <typeparam name="T">The request type.</typeparam>
         /// <param name="request">The request which requires a credential. Must not be null.</param>
         /// <param name="credential">The credential to use for this request only. Must not be null.</param>
@@ -40,11 +44,6 @@ namespace Google.Apis.Auth.OAuth2
         {
             request.ThrowIfNull(nameof(request));
             credential.ThrowIfNull(nameof(credential));
-            // Get underlying credential if passed credential is a GoogleCredential.
-            if (credential is GoogleCredential googleCredential)
-            {
-                credential = googleCredential.UnderlyingCredential;
-            }
             // Add the required execute interceptor to this request.
             var httpExecuteInterceptor = credential as IHttpExecuteInterceptor;
             if (httpExecuteInterceptor == null)

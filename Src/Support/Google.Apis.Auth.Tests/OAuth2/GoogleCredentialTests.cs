@@ -20,6 +20,7 @@ using Google.Apis.Auth.OAuth2.Requests;
 using Google.Apis.Auth.OAuth2.Responses;
 using Google.Apis.Http;
 using Google.Apis.Json;
+using Google.Apis.Services;
 using Google.Apis.Tests.Mocks;
 using Google.Apis.Util;
 using Google.Apis.Util.Store;
@@ -29,6 +30,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -559,6 +561,50 @@ TOgrHXgWf1cxYf5cB8DfC3NoaYZ4D3Wh9Qjn3cl36CXfSKEnPK49DkrGZz1avAjV
             Assert.Equal(fakeAccessToken, httpHandler.RequestHeaders.Authorization.Parameter);
         }
 
+        [Fact]
+        public void Initialize_SetsGoogleCredentialOnMessageHandler()
+        {
+            var credential = GoogleCredential.FromAccessToken("fake_token");
+            using var service = new MockClientService(new BaseClientService.Initializer
+            {
+                HttpClientInitializer = credential
+            });
+
+            Assert.Same(credential, service.HttpClient.MessageHandler.Credential);
+        }
+
+        [Fact]
+        public async Task UnauthorizedResponse_RefreshesToken()
+        {
+            var clock = new MockClock(new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc));
+            using var tokenHandler = new RecordingHttpMessageHandler(_ =>
+                RecordingHttpMessageHandler.CreateOkJson("{\"access_token\":\"refreshed-tok\",\"expires_in\":3600}"));
+            var inner = new ServiceAccountCredential(new ServiceAccountCredential.Initializer("my.service.account.id")
+            {
+                Clock = clock,
+                HttpClientFactory = new MockHttpClientFactory(tokenHandler),
+                Scopes = new[] { "scope" }
+            }.FromPrivateKey(ServiceAccountCredentialTests.PrivateKey))
+            {
+                Token = new TokenResponse { AccessToken = "initial-tok", ExpiresInSeconds = 3600, IssuedUtc = clock.UtcNow }
+            };
+
+            int attempts = 0;
+            using var handler = new RecordingHttpMessageHandler(_ =>
+                ++attempts == 1
+                    ? RecordingHttpMessageHandler.CreateResponse(HttpStatusCode.Unauthorized, "unauthorized")
+                    : RecordingHttpMessageHandler.CreateResponse(HttpStatusCode.OK, "ok"));
+            using var service = CreateClientService(handler, inner.ToGoogleCredential());
+
+            using var response = await service.HttpClient.GetAsync("https://service.example/resource");
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Single(tokenHandler.Requests);
+            Assert.Equal(2, handler.Requests.Count);
+            Assert.Equal("Bearer initial-tok", handler.Requests[0].Headers["Authorization"]);
+            Assert.Equal("Bearer refreshed-tok", handler.Requests[1].Headers["Authorization"]);
+        }
+
         public static IEnumerable<object[]> CredentialsForTesting
         {
             get
@@ -846,6 +892,66 @@ TOgrHXgWf1cxYf5cB8DfC3NoaYZ4D3Wh9Qjn3cl36CXfSKEnPK49DkrGZz1avAjV
             Assert.Null(request.Headers.Authorization?.Parameter);
         }
 
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("custom.domain", "custom.domain")]
+        public async Task UniverseDomain_ClientRequest_MatchingSucceeds(
+            string clientUniverseDomain, string credentialUniverseDomain)
+        {
+            var credential = GoogleCredential.FromAccessToken("fake_token")
+                .CreateWithUniverseDomain(credentialUniverseDomain);
+            using var handler = new RecordingHttpMessageHandler(_ =>
+                RecordingHttpMessageHandler.CreateResponse(HttpStatusCode.OK, "ok"));
+            using var service = CreateClientService(handler, credential, clientUniverseDomain);
+
+            using var response = await service.HttpClient.GetAsync("https://service.example/resource");
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("Bearer fake_token", Assert.Single(handler.Requests).Headers["Authorization"]);
+        }
+
+        [Theory]
+        [InlineData(null, "custom.domain")]
+        [InlineData("custom.domain", null)]
+        [InlineData("custom1.domain", "custom2.domain")]
+        public async Task UniverseDomain_ClientRequest_MismatchedThrows(
+            string clientUniverseDomain, string credentialUniverseDomain)
+        {
+            var credential = GoogleCredential.FromAccessToken("fake_token")
+                .CreateWithUniverseDomain(credentialUniverseDomain);
+            using var handler = new RecordingHttpMessageHandler(_ =>
+                RecordingHttpMessageHandler.CreateResponse(HttpStatusCode.OK, "ok"));
+            using var service = CreateClientService(handler, credential, clientUniverseDomain);
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() =>
+                service.HttpClient.GetAsync("https://service.example/resource"));
+            Assert.Empty(handler.Requests);
+        }
+
+        [Fact]
+        public async Task UniverseDomain_ClientRequest_ComputeCredentialSkipsValidation()
+        {
+            var clock = new MockClock(new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc));
+            var computeCredential = new ComputeCredential(new ComputeCredential.Initializer
+            {
+                Clock = clock,
+                UniverseDomain = "explicit.domain"
+            })
+            {
+                Token = new TokenResponse { AccessToken = "compute-token", ExpiresInSeconds = 3600, IssuedUtc = clock.UtcNow }
+            };
+
+            using var handler = new RecordingHttpMessageHandler(_ =>
+                RecordingHttpMessageHandler.CreateResponse(HttpStatusCode.OK, "ok"));
+            using var service = CreateClientService(
+                handler, GoogleCredential.FromComputeCredential(computeCredential), "other.domain");
+
+            using var response = await service.HttpClient.GetAsync("https://service.example/resource");
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("Bearer compute-token", Assert.Single(handler.Requests).Headers["Authorization"]);
+        }
+
         public static TheoryData<string, string, string, string> ImpersonatedUniverseDomainData()
         {
             const string customDomain = "fake.universe.domain.com";
@@ -1119,5 +1225,16 @@ TOgrHXgWf1cxYf5cB8DfC3NoaYZ4D3Wh9Qjn3cl36CXfSKEnPK49DkrGZz1avAjV
 
             public bool ShouldForceTokenRetrieval() => throw new NotImplementedException();
         }
+
+        private static MockClientService CreateClientService(
+            HttpMessageHandler handler,
+            IConfigurableHttpClientInitializer initializer,
+            string universeDomain = null) =>
+            new MockClientService(new BaseClientService.Initializer
+            {
+                HttpClientFactory = new MockHttpClientFactory(handler),
+                HttpClientInitializer = initializer,
+                UniverseDomain = universeDomain
+            });
     }
 }
