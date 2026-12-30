@@ -14,7 +14,6 @@
   
   // b/287068812 method.request.type instead of method.request.$ref
   // type is not a supported field in method.request.
-  "integrations.v1alpha",
   "integrations.v1",
   "integrations.v2",
   "datalineage.v1",
